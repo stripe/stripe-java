@@ -171,6 +171,19 @@ public class ClientRequestOutcomeTelemetryTest {
   }
 
   @Test
+  public void testNullSuccessBodyIsInvalidResponse() throws StripeException {
+    Mockito.doReturn(new StripeResponse(200, headers(null), "null"))
+        .when(httpClient)
+        .request(Mockito.any());
+
+    assertThrows(ApiException.class, () -> getter.request(apiRequest(0), Balance.class));
+
+    JsonObject metrics = pollMetrics();
+    assertEquals("invalid_response", metrics.get("error").getAsString());
+    assertEquals(200, metrics.get("http_status").getAsInt());
+  }
+
+  @Test
   public void testMetricIdsAreDistinct() {
     RequestTelemetry telemetry = new RequestTelemetry();
     for (int i = 0; i < 2; i++) {
