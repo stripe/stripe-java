@@ -42,4 +42,10 @@ public final class MoneyManagementService extends ApiService {
             options);
     return this.request(request, RecipientVerification.class);
   }
+
+  public com.stripe.service.v2.testhelpers.moneymanagement.InboundTransferService
+      inboundTransfers() {
+    return new com.stripe.service.v2.testhelpers.moneymanagement.InboundTransferService(
+        this.getResponseGetter());
+  }
 }

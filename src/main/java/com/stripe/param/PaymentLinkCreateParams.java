@@ -7976,6 +7976,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
   }
 
   public enum PaymentMethodType implements ApiRequestParams.EnumParam {
+    @SerializedName("aeon_pay")
+    AEON_PAY("aeon_pay"),
+
     @SerializedName("affirm")
     AFFIRM("affirm"),
 
@@ -7990,6 +7993,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     @SerializedName("au_becs_debit")
     AU_BECS_DEBIT("au_becs_debit"),
+
+    @SerializedName("au_pay")
+    AU_PAY("au_pay"),
 
     @SerializedName("bacs_debit")
     BACS_DEBIT("bacs_debit"),
@@ -8014,6 +8020,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     @SerializedName("cashapp")
     CASHAPP("cashapp"),
+
+    @SerializedName("dbarai")
+    DBARAI("dbarai"),
 
     @SerializedName("eps")
     EPS("eps"),
@@ -8044,6 +8053,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     @SerializedName("mb_way")
     MB_WAY("mb_way"),
+
+    @SerializedName("merpay")
+    MERPAY("merpay"),
 
     @SerializedName("mobilepay")
     MOBILEPAY("mobilepay"),
@@ -8080,6 +8092,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     @SerializedName("qris")
     QRIS("qris"),
+
+    @SerializedName("rakuten_pay")
+    RAKUTEN_PAY("rakuten_pay"),
 
     @SerializedName("rechnung")
     RECHNUNG("rechnung"),

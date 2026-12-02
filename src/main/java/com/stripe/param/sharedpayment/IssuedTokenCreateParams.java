@@ -45,10 +45,7 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
   @SerializedName("return_url")
   String returnUrl;
 
-  /**
-   * <strong>Required.</strong> Seller details of the SharedPaymentIssuedToken, including network_id
-   * and external_id.
-   */
+  /** Seller details of the SharedPaymentIssuedToken, including network_id and external_id. */
   @SerializedName("seller_details")
   SellerDetails sellerDetails;
 
@@ -215,10 +212,7 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /**
-     * <strong>Required.</strong> Seller details of the SharedPaymentIssuedToken, including
-     * network_id and external_id.
-     */
+    /** Seller details of the SharedPaymentIssuedToken, including network_id and external_id. */
     public Builder setSellerDetails(IssuedTokenCreateParams.SellerDetails sellerDetails) {
       this.sellerDetails = sellerDetails;
       return this;

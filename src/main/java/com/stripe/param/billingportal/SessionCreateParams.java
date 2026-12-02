@@ -461,6 +461,10 @@ public class SessionCreateParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
+    /** Configuration when {@code flow_data.type=payment_method_update}. */
+    @SerializedName("payment_method_update")
+    PaymentMethodUpdate paymentMethodUpdate;
+
     /** Configuration when {@code flow_data.type=subscription_cancel}. */
     @SerializedName("subscription_cancel")
     SubscriptionCancel subscriptionCancel;
@@ -484,6 +488,7 @@ public class SessionCreateParams extends ApiRequestParams {
     private FlowData(
         AfterCompletion afterCompletion,
         Map<String, Object> extraParams,
+        PaymentMethodUpdate paymentMethodUpdate,
         SubscriptionCancel subscriptionCancel,
         SubscriptionPause subscriptionPause,
         SubscriptionUpdate subscriptionUpdate,
@@ -491,6 +496,7 @@ public class SessionCreateParams extends ApiRequestParams {
         Type type) {
       this.afterCompletion = afterCompletion;
       this.extraParams = extraParams;
+      this.paymentMethodUpdate = paymentMethodUpdate;
       this.subscriptionCancel = subscriptionCancel;
       this.subscriptionPause = subscriptionPause;
       this.subscriptionUpdate = subscriptionUpdate;
@@ -507,6 +513,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
       private Map<String, Object> extraParams;
 
+      private PaymentMethodUpdate paymentMethodUpdate;
+
       private SubscriptionCancel subscriptionCancel;
 
       private SubscriptionPause subscriptionPause;
@@ -522,6 +530,7 @@ public class SessionCreateParams extends ApiRequestParams {
         return new SessionCreateParams.FlowData(
             this.afterCompletion,
             this.extraParams,
+            this.paymentMethodUpdate,
             this.subscriptionCancel,
             this.subscriptionPause,
             this.subscriptionUpdate,
@@ -559,6 +568,13 @@ public class SessionCreateParams extends ApiRequestParams {
           this.extraParams = new HashMap<>();
         }
         this.extraParams.putAll(map);
+        return this;
+      }
+
+      /** Configuration when {@code flow_data.type=payment_method_update}. */
+      public Builder setPaymentMethodUpdate(
+          SessionCreateParams.FlowData.PaymentMethodUpdate paymentMethodUpdate) {
+        this.paymentMethodUpdate = paymentMethodUpdate;
         return this;
       }
 
@@ -868,6 +884,88 @@ public class SessionCreateParams extends ApiRequestParams {
 
         Type(String value) {
           this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class PaymentMethodUpdate {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * The ID of the subscription whose payment method the customer will update. The new payment
+       * method is set as the subscription's {@code default_payment_method} instead of the
+       * customer's {@code invoice_settings.default_payment_method}. Only supported in the
+       * redesigned customer portal.
+       */
+      @SerializedName("subscription")
+      String subscription;
+
+      private PaymentMethodUpdate(Map<String, Object> extraParams, String subscription) {
+        this.extraParams = extraParams;
+        this.subscription = subscription;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private String subscription;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public SessionCreateParams.FlowData.PaymentMethodUpdate build() {
+          return new SessionCreateParams.FlowData.PaymentMethodUpdate(
+              this.extraParams, this.subscription);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SessionCreateParams.FlowData.PaymentMethodUpdate#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SessionCreateParams.FlowData.PaymentMethodUpdate#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * The ID of the subscription whose payment method the customer will update. The new payment
+         * method is set as the subscription's {@code default_payment_method} instead of the
+         * customer's {@code invoice_settings.default_payment_method}. Only supported in the
+         * redesigned customer portal.
+         */
+        public Builder setSubscription(String subscription) {
+          this.subscription = subscription;
+          return this;
         }
       }
     }

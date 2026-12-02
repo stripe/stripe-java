@@ -55,6 +55,13 @@ public class Transaction extends ApiResource
   @SerializedName("amount_details")
   AmountDetails amountDetails;
 
+  /**
+   * Details about ATM activity, such as the ATM name and location. Present only for ATM
+   * transactions (MCC 6011) on supported networks; null otherwise.
+   */
+  @SerializedName("atm_data")
+  AtmData atmData;
+
   /** The {@code Authorization} object that led to this transaction. */
   @SerializedName("authorization")
   @Getter(lombok.AccessLevel.NONE)
@@ -491,6 +498,29 @@ public class Transaction extends ApiResource
     /** The amount of cash requested by the cardholder. */
     @SerializedName("cashback_amount")
     Long cashbackAmount;
+  }
+
+  /**
+   * For more details about AtmData, please refer to the <a href="https://docs.stripe.com/api">API
+   * Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class AtmData extends StripeObject {
+    /**
+     * The ATM location as provided by the card network, such as a street address or branch
+     * descriptor. Not a validated postal address.
+     */
+    @SerializedName("location_descriptor")
+    String locationDescriptor;
+
+    /**
+     * The ATM institution or operator name, label, or identifier as provided by the card network.
+     * Not guaranteed to be human-readable.
+     */
+    @SerializedName("name_descriptor")
+    String nameDescriptor;
   }
 
   /**

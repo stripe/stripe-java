@@ -2998,6 +2998,9 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @SerializedName("amount_authorized")
       Long amountAuthorized;
 
+      @SerializedName("benefits")
+      Benefits benefits;
+
       /**
        * Card brand. Can be {@code amex}, {@code cartes_bancaires}, {@code diners}, {@code
        * discover}, {@code eftpos_au}, {@code jcb}, {@code link}, {@code mastercard}, {@code
@@ -3196,6 +3199,35 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
 
       @SerializedName("wallet")
       Wallet wallet;
+
+      /**
+       * For more details about Benefits, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Benefits extends StripeObject {
+        @SerializedName("fr_meal_voucher")
+        FrMealVoucher frMealVoucher;
+
+        /** Issuer of the benefit card utilized on this payment. */
+        @SerializedName("issuer")
+        String issuer;
+
+        /**
+         * For more details about FrMealVoucher, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class FrMealVoucher extends StripeObject {
+          /** The 14-digit SIRET of the meal voucher acceptor used for this charge. */
+          @SerializedName("siret")
+          String siret;
+        }
+      }
 
       /**
        * For more details about Fleet, please refer to the <a href="https://docs.stripe.com/api">API
@@ -5417,6 +5449,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       /** The buyer identifier provided by NICE for this Toss Pay account, when available. */
       @SerializedName("buyer_id")
       String buyerId;
+
+      /** ID of the multi-use Mandate created by, or used to make, this Toss Pay payment. */
+      @SerializedName("mandate")
+      String mandate;
     }
 
     /**

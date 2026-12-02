@@ -822,6 +822,9 @@ public class VerificationReport extends ApiResource implements HasId {
     @SerializedName("fraudulent_selfie")
     FraudulentSelfie fraudulentSelfie;
 
+    @SerializedName("suspicious_behavior")
+    SuspiciousBehavior suspiciousBehavior;
+
     /**
      * For more details about FraudulentDocument, please refer to the <a
      * href="https://docs.stripe.com/api">API Reference.</a>
@@ -871,7 +874,7 @@ public class VerificationReport extends ApiResource implements HasId {
          * The name of the specific indicator used in the risk assessment.
          *
          * <p>One of {@code dob_mismatch}, {@code forged_document}, {@code name_mismatch}, {@code
-         * other}, or {@code static_document}.
+         * other}, or {@code presentation_attack}.
          */
         @SerializedName("indicator")
         String indicator;
@@ -1097,7 +1100,62 @@ public class VerificationReport extends ApiResource implements HasId {
          * The name of the specific indicator used in the risk assessment.
          *
          * <p>One of {@code duplicate_selfie}, {@code duplicate_selfie_mismatched_data}, {@code
-         * face_mismatch}, {@code other}, or {@code static_selfie}.
+         * face_mismatch}, {@code other}, or {@code presentation_attack}.
+         */
+        @SerializedName("indicator")
+        String indicator;
+      }
+    }
+
+    /**
+     * For more details about SuspiciousBehavior, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SuspiciousBehavior extends StripeObject {
+      /**
+       * Array of objects representing individual factors that contributed to the calculated risk
+       * level.
+       */
+      @SerializedName("indicators")
+      List<VerificationReport.Signals.SuspiciousBehavior.Indicator> indicators;
+
+      /**
+       * Categorical assessment of the behavior risk.
+       *
+       * <p>One of {@code elevated}, {@code highest}, {@code low}, {@code normal}, {@code
+       * not_assessed}, or {@code unknown}.
+       */
+      @SerializedName("risk_level")
+      String riskLevel;
+
+      /**
+       * For more details about Indicator, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Indicator extends StripeObject {
+        /** A brief explanation of how this indicator contributed to the risk level. */
+        @SerializedName("explanation")
+        String explanation;
+
+        /**
+         * The effect this indicator had on the overall risk level.
+         *
+         * <p>One of {@code decrease}, {@code neutral}, {@code slight_increase}, or {@code
+         * strong_increase}.
+         */
+        @SerializedName("impact")
+        String impact;
+
+        /**
+         * The name of the specific indicator used in the risk assessment.
+         *
+         * <p>One of {@code geolocation}, or {@code other}.
          */
         @SerializedName("indicator")
         String indicator;

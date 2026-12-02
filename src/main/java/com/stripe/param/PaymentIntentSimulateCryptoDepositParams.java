@@ -179,12 +179,6 @@ public class PaymentIntentSimulateCryptoDepositParams extends ApiRequestParams {
     @SerializedName("base")
     BASE("base"),
 
-    @SerializedName("ethereum")
-    ETHEREUM("ethereum"),
-
-    @SerializedName("polygon")
-    POLYGON("polygon"),
-
     @SerializedName("solana")
     SOLANA("solana"),
 
@@ -200,14 +194,14 @@ public class PaymentIntentSimulateCryptoDepositParams extends ApiRequestParams {
   }
 
   public enum TokenCurrency implements ApiRequestParams.EnumParam {
+    @SerializedName("ousd")
+    OUSD("ousd"),
+
+    @SerializedName("phantom_cash")
+    PHANTOM_CASH("phantom_cash"),
+
     @SerializedName("usdc")
-    USDC("usdc"),
-
-    @SerializedName("usdg")
-    USDG("usdg"),
-
-    @SerializedName("usdp")
-    USDP("usdp");
+    USDC("usdc");
 
     @Getter(onMethod_ = {@Override})
     private final String value;

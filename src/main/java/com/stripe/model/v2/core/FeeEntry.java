@@ -9,7 +9,10 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-/** A FeeEntry is the atomic, append-only record of an assessed fee. */
+/**
+ * A FeeEntry is an atomic record of an assessed fee. Its assessment attributes are immutable, while
+ * its FeeBatch association and derived status can change as the fee progresses through billing.
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)
@@ -26,7 +29,11 @@ public class FeeEntry extends StripeObject implements HasId {
   @SerializedName("created")
   Instant created;
 
-  /** The ID of the FeeBatch that collected this fee, if any. */
+  /**
+   * The ID of the FeeBatch currently assigned to collect this fee, if any. If Stripe cancels the
+   * assigned FeeBatch before billing, Stripe reassigns the FeeEntry to a replacement FeeBatch.
+   * During reassociation, this field can temporarily continue to reference the canceled FeeBatch.
+   */
   @SerializedName("fee_batch")
   String feeBatch;
 
@@ -63,6 +70,17 @@ public class FeeEntry extends StripeObject implements HasId {
   @SerializedName("reason")
   String reason;
 
+  /**
+   * The current billing status of the fee. Every FeeEntry eventually transitions from {@code
+   * assessed} to {@code billed} when its associated FeeBatch is billed. While {@code assessed}, its
+   * FeeBatch association can change if the assigned batch is canceled. Once {@code billed}, the
+   * status and FeeBatch association are terminal.
+   *
+   * <p>One of {@code assessed}, or {@code billed}.
+   */
+  @SerializedName("status")
+  String status;
+
   /** The tax portion of the fee, if applicable. */
   @SerializedName("tax")
   Tax tax;
@@ -70,7 +88,8 @@ public class FeeEntry extends StripeObject implements HasId {
   /**
    * The category of this fee.
    *
-   * <p>One of {@code application_fee}, {@code passthrough_fee}, or {@code stripe_fee}.
+   * <p>One of {@code application_fee}, {@code passthrough_fee}, {@code referral_fee}, or {@code
+   * stripe_fee}.
    */
   @SerializedName("type")
   String type;
@@ -102,6 +121,10 @@ public class FeeEntry extends StripeObject implements HasId {
     @SerializedName("network")
     Network network;
 
+    /** Details for a referral fee charged by a Shared Payment Token issuer. */
+    @SerializedName("shared_payment_token_issuer")
+    SharedPaymentTokenIssuer sharedPaymentTokenIssuer;
+
     /** Details for a fee charged by Stripe. */
     @SerializedName("stripe")
     Stripe stripe;
@@ -109,7 +132,8 @@ public class FeeEntry extends StripeObject implements HasId {
     /**
      * The type of entity that charged this fee.
      *
-     * <p>One of {@code application}, {@code network}, or {@code stripe}.
+     * <p>One of {@code application}, {@code network}, {@code shared_payment_token_issuer}, or
+     * {@code stripe}.
      */
     @SerializedName("type")
     String type;
@@ -129,6 +153,16 @@ public class FeeEntry extends StripeObject implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Network extends StripeObject {
+      /** Human-readable product name, e.g. &quot;Card payments - Stripe fee&quot;. */
+      @SerializedName("feature_name")
+      String featureName;
+    }
+
+    /** Details for a referral fee charged by a Shared Payment Token issuer. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SharedPaymentTokenIssuer extends StripeObject {
       /** Human-readable product name, e.g. &quot;Card payments - Stripe fee&quot;. */
       @SerializedName("feature_name")
       String featureName;
