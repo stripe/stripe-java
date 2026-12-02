@@ -173,6 +173,16 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
   Card card;
 
   /**
+   * CareCredit is a health and wellness credit card that customers can use to pay for eligible
+   * purchases, including with promotional financing. Customers are redirected from your website or
+   * app, authorize the payment with CareCredit, then return to your website or app. You get <a
+   * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+   * notification</a> of whether the payment succeeded or failed.
+   */
+  @SerializedName("carecredit")
+  Carecredit carecredit;
+
+  /**
    * Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded
    * with either Visa or Mastercard, meaning you can process these cards over either Cartes
    * Bancaires or the Visa or Mastercard networks. Check this <a
@@ -254,6 +264,16 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
    */
   @SerializedName("fr_meal_voucher_conecs")
   FrMealVoucherConecs frMealVoucherConecs;
+
+  /**
+   * Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers
+   * split a bill into smaller payments. Customers are redirected from your website or app,
+   * authorize the payment with Flex, then return to your website or app. You get <a
+   * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+   * notification</a> of whether the payment succeeded or failed.
+   */
+  @SerializedName("getflex")
+  Getflex getflex;
 
   /**
    * giropay is a German payment method based on online banking, introduced in 2006. It allows
@@ -564,6 +584,16 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
   Sequra sequra;
 
   /**
+   * Sezzle is a buy now, pay later payment method where customers split their purchase into
+   * installments. Customers are redirected from your website or app, authorize the payment with
+   * Sezzle, then return to your website or app. You get <a
+   * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+   * notification</a> of whether the payment succeeded or failed.
+   */
+  @SerializedName("sezzle")
+  Sezzle sezzle;
+
+  /**
    * ShopeePay is a <a href="https://docs.stripe.com/payments/payment-methods#usage">single use</a>
    * digital wallet payment method popular in Indonesia. When paying with GoPay, customers
    * authenticate and approve payments using the Shopee app. Desktop checkout is performed by
@@ -682,6 +712,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
       Blik blik,
       Boleto boleto,
       Card card,
+      Carecredit carecredit,
       CartesBancaires cartesBancaires,
       Cashapp cashapp,
       Crypto crypto,
@@ -692,6 +723,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
       Map<String, Object> extraParams,
       Fpx fpx,
       FrMealVoucherConecs frMealVoucherConecs,
+      Getflex getflex,
       Giropay giropay,
       GooglePay googlePay,
       Gopay gopay,
@@ -729,6 +761,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
       Scalapay scalapay,
       SepaDebit sepaDebit,
       Sequra sequra,
+      Sezzle sezzle,
       Shopeepay shopeepay,
       Sofort sofort,
       Sunbit sunbit,
@@ -759,6 +792,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     this.blik = blik;
     this.boleto = boleto;
     this.card = card;
+    this.carecredit = carecredit;
     this.cartesBancaires = cartesBancaires;
     this.cashapp = cashapp;
     this.crypto = crypto;
@@ -769,6 +803,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     this.extraParams = extraParams;
     this.fpx = fpx;
     this.frMealVoucherConecs = frMealVoucherConecs;
+    this.getflex = getflex;
     this.giropay = giropay;
     this.googlePay = googlePay;
     this.gopay = gopay;
@@ -806,6 +841,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     this.scalapay = scalapay;
     this.sepaDebit = sepaDebit;
     this.sequra = sequra;
+    this.sezzle = sezzle;
     this.shopeepay = shopeepay;
     this.sofort = sofort;
     this.sunbit = sunbit;
@@ -862,6 +898,8 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
 
     private Card card;
 
+    private Carecredit carecredit;
+
     private CartesBancaires cartesBancaires;
 
     private Cashapp cashapp;
@@ -881,6 +919,8 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     private Fpx fpx;
 
     private FrMealVoucherConecs frMealVoucherConecs;
+
+    private Getflex getflex;
 
     private Giropay giropay;
 
@@ -956,6 +996,8 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
 
     private Sequra sequra;
 
+    private Sezzle sezzle;
+
     private Shopeepay shopeepay;
 
     private Sofort sofort;
@@ -1000,6 +1042,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
           this.blik,
           this.boleto,
           this.card,
+          this.carecredit,
           this.cartesBancaires,
           this.cashapp,
           this.crypto,
@@ -1010,6 +1053,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
           this.extraParams,
           this.fpx,
           this.frMealVoucherConecs,
+          this.getflex,
           this.giropay,
           this.googlePay,
           this.gopay,
@@ -1047,6 +1091,7 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
           this.scalapay,
           this.sepaDebit,
           this.sequra,
+          this.sezzle,
           this.shopeepay,
           this.sofort,
           this.sunbit,
@@ -1259,6 +1304,18 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     }
 
     /**
+     * CareCredit is a health and wellness credit card that customers can use to pay for eligible
+     * purchases, including with promotional financing. Customers are redirected from your website
+     * or app, authorize the payment with CareCredit, then return to your website or app. You get <a
+     * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+     * notification</a> of whether the payment succeeded or failed.
+     */
+    public Builder setCarecredit(PaymentMethodConfigurationUpdateParams.Carecredit carecredit) {
+      this.carecredit = carecredit;
+      return this;
+    }
+
+    /**
      * Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded
      * with either Visa or Mastercard, meaning you can process these cards over either Cartes
      * Bancaires or the Visa or Mastercard networks. Check this <a
@@ -1397,6 +1454,18 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     public Builder setFrMealVoucherConecs(
         PaymentMethodConfigurationUpdateParams.FrMealVoucherConecs frMealVoucherConecs) {
       this.frMealVoucherConecs = frMealVoucherConecs;
+      return this;
+    }
+
+    /**
+     * Flex is a buy now, pay later payment method for recurring bills, such as rent, where
+     * customers split a bill into smaller payments. Customers are redirected from your website or
+     * app, authorize the payment with Flex, then return to your website or app. You get <a
+     * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+     * notification</a> of whether the payment succeeded or failed.
+     */
+    public Builder setGetflex(PaymentMethodConfigurationUpdateParams.Getflex getflex) {
+      this.getflex = getflex;
       return this;
     }
 
@@ -1789,6 +1858,18 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
      */
     public Builder setSequra(PaymentMethodConfigurationUpdateParams.Sequra sequra) {
       this.sequra = sequra;
+      return this;
+    }
+
+    /**
+     * Sezzle is a buy now, pay later payment method where customers split their purchase into
+     * installments. Customers are redirected from your website or app, authorize the payment with
+     * Sezzle, then return to your website or app. You get <a
+     * href="https://docs.stripe.com/payments/payment-methods#payment-notification">immediate
+     * notification</a> of whether the payment succeeded or failed.
+     */
+    public Builder setSezzle(PaymentMethodConfigurationUpdateParams.Sezzle sezzle) {
+      this.sezzle = sezzle;
       return this;
     }
 
@@ -4904,6 +4985,172 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
 
   @Getter
   @EqualsAndHashCode(callSuper = false)
+  public static class Carecredit {
+    /** Whether or not the payment method should be displayed. */
+    @SerializedName("display_preference")
+    DisplayPreference displayPreference;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private Carecredit(DisplayPreference displayPreference, Map<String, Object> extraParams) {
+      this.displayPreference = displayPreference;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private DisplayPreference displayPreference;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public PaymentMethodConfigurationUpdateParams.Carecredit build() {
+        return new PaymentMethodConfigurationUpdateParams.Carecredit(
+            this.displayPreference, this.extraParams);
+      }
+
+      /** Whether or not the payment method should be displayed. */
+      public Builder setDisplayPreference(
+          PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference displayPreference) {
+        this.displayPreference = displayPreference;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * PaymentMethodConfigurationUpdateParams.Carecredit#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link PaymentMethodConfigurationUpdateParams.Carecredit#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class DisplayPreference {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** The account's preference for whether or not to display this payment method. */
+      @SerializedName("preference")
+      Preference preference;
+
+      private DisplayPreference(Map<String, Object> extraParams, Preference preference) {
+        this.extraParams = extraParams;
+        this.preference = preference;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private Preference preference;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference build() {
+          return new PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference(
+              this.extraParams, this.preference);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The account's preference for whether or not to display this payment method. */
+        public Builder setPreference(
+            PaymentMethodConfigurationUpdateParams.Carecredit.DisplayPreference.Preference
+                preference) {
+          this.preference = preference;
+          return this;
+        }
+      }
+
+      public enum Preference implements ApiRequestParams.EnumParam {
+        @SerializedName("none")
+        NONE("none"),
+
+        @SerializedName("off")
+        OFF("off"),
+
+        @SerializedName("on")
+        ON("on");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Preference(String value) {
+          this.value = value;
+        }
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
   public static class CartesBancaires {
     /** Whether or not the payment method should be displayed. */
     @SerializedName("display_preference")
@@ -6204,6 +6451,172 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
         /** The account's preference for whether or not to display this payment method. */
         public Builder setPreference(
             PaymentMethodConfigurationUpdateParams.FrMealVoucherConecs.DisplayPreference.Preference
+                preference) {
+          this.preference = preference;
+          return this;
+        }
+      }
+
+      public enum Preference implements ApiRequestParams.EnumParam {
+        @SerializedName("none")
+        NONE("none"),
+
+        @SerializedName("off")
+        OFF("off"),
+
+        @SerializedName("on")
+        ON("on");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Preference(String value) {
+          this.value = value;
+        }
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Getflex {
+    /** Whether or not the payment method should be displayed. */
+    @SerializedName("display_preference")
+    DisplayPreference displayPreference;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private Getflex(DisplayPreference displayPreference, Map<String, Object> extraParams) {
+      this.displayPreference = displayPreference;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private DisplayPreference displayPreference;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public PaymentMethodConfigurationUpdateParams.Getflex build() {
+        return new PaymentMethodConfigurationUpdateParams.Getflex(
+            this.displayPreference, this.extraParams);
+      }
+
+      /** Whether or not the payment method should be displayed. */
+      public Builder setDisplayPreference(
+          PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference displayPreference) {
+        this.displayPreference = displayPreference;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * PaymentMethodConfigurationUpdateParams.Getflex#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link PaymentMethodConfigurationUpdateParams.Getflex#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class DisplayPreference {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** The account's preference for whether or not to display this payment method. */
+      @SerializedName("preference")
+      Preference preference;
+
+      private DisplayPreference(Map<String, Object> extraParams, Preference preference) {
+        this.extraParams = extraParams;
+        this.preference = preference;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private Preference preference;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference build() {
+          return new PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference(
+              this.extraParams, this.preference);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The account's preference for whether or not to display this payment method. */
+        public Builder setPreference(
+            PaymentMethodConfigurationUpdateParams.Getflex.DisplayPreference.Preference
                 preference) {
           this.preference = preference;
           return this;
@@ -12161,6 +12574,171 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
         /** The account's preference for whether or not to display this payment method. */
         public Builder setPreference(
             PaymentMethodConfigurationUpdateParams.Sequra.DisplayPreference.Preference preference) {
+          this.preference = preference;
+          return this;
+        }
+      }
+
+      public enum Preference implements ApiRequestParams.EnumParam {
+        @SerializedName("none")
+        NONE("none"),
+
+        @SerializedName("off")
+        OFF("off"),
+
+        @SerializedName("on")
+        ON("on");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Preference(String value) {
+          this.value = value;
+        }
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Sezzle {
+    /** Whether or not the payment method should be displayed. */
+    @SerializedName("display_preference")
+    DisplayPreference displayPreference;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private Sezzle(DisplayPreference displayPreference, Map<String, Object> extraParams) {
+      this.displayPreference = displayPreference;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private DisplayPreference displayPreference;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public PaymentMethodConfigurationUpdateParams.Sezzle build() {
+        return new PaymentMethodConfigurationUpdateParams.Sezzle(
+            this.displayPreference, this.extraParams);
+      }
+
+      /** Whether or not the payment method should be displayed. */
+      public Builder setDisplayPreference(
+          PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference displayPreference) {
+        this.displayPreference = displayPreference;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * PaymentMethodConfigurationUpdateParams.Sezzle#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link PaymentMethodConfigurationUpdateParams.Sezzle#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class DisplayPreference {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** The account's preference for whether or not to display this payment method. */
+      @SerializedName("preference")
+      Preference preference;
+
+      private DisplayPreference(Map<String, Object> extraParams, Preference preference) {
+        this.extraParams = extraParams;
+        this.preference = preference;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private Preference preference;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference build() {
+          return new PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference(
+              this.extraParams, this.preference);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The account's preference for whether or not to display this payment method. */
+        public Builder setPreference(
+            PaymentMethodConfigurationUpdateParams.Sezzle.DisplayPreference.Preference preference) {
           this.preference = preference;
           return this;
         }

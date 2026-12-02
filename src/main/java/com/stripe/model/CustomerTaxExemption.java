@@ -35,6 +35,14 @@ public class CustomerTaxExemption extends ApiResource implements HasId {
   @SerializedName("created")
   Long created;
 
+  /**
+   * How was the exemption created
+   *
+   * <p>One of {@code automatic_customer_liability_shift}, or {@code manual}.
+   */
+  @SerializedName("creation_source")
+  String creationSource;
+
   /** ID of the customer this tax exemption belongs to. */
   @SerializedName("customer")
   String customer;

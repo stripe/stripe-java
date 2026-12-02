@@ -228,6 +228,10 @@ public class Session extends ApiResource implements HasId {
     @SerializedName("customer_update")
     CustomerUpdate customerUpdate;
 
+    /** Configuration when {@code flow.type=payment_method_update}. */
+    @SerializedName("payment_method_update")
+    PaymentMethodUpdate paymentMethodUpdate;
+
     /** Configuration when {@code flow.type=subscription_cancel}. */
     @SerializedName("subscription_cancel")
     SubscriptionCancel subscriptionCancel;
@@ -313,6 +317,19 @@ public class Session extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class CustomerUpdate extends StripeObject {}
+
+    /**
+     * For more details about PaymentMethodUpdate, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class PaymentMethodUpdate extends StripeObject {
+      /** The ID of the subscription whose payment method the customer will update. */
+      @SerializedName("subscription")
+      String subscription;
+    }
 
     /**
      * For more details about SubscriptionCancel, please refer to the <a
