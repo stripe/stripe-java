@@ -19,13 +19,13 @@ import java.util.Map;
 public final class ContextScopedStripeResponseGetter implements StripeResponseGetter {
   private final StripeResponseGetter delegate;
   private final String stripeContext;
-  private final Authenticator eventAuthenticator;
+  private final Authenticator authenticatorOverride;
 
   private ContextScopedStripeResponseGetter(
-      StripeResponseGetter delegate, String stripeContext, Authenticator eventAuthenticator) {
+      StripeResponseGetter delegate, String stripeContext, Authenticator authenticatorOverride) {
     this.delegate = delegate;
     this.stripeContext = stripeContext;
-    this.eventAuthenticator = eventAuthenticator;
+    this.authenticatorOverride = authenticatorOverride;
   }
 
   /**
@@ -36,7 +36,7 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
     if (delegate instanceof ContextScopedStripeResponseGetter) {
       ContextScopedStripeResponseGetter scoped = (ContextScopedStripeResponseGetter) delegate;
       return new ContextScopedStripeResponseGetter(
-          scoped.delegate, stripeContext, scoped.eventAuthenticator);
+          scoped.delegate, stripeContext, scoped.authenticatorOverride);
     }
     return new ContextScopedStripeResponseGetter(delegate, stripeContext, null);
   }
@@ -81,8 +81,8 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
       builder.setStripeContext(stripeContext == null ? "" : stripeContext);
     }
     builder.stripeAccountSuppressed = true;
-    if (eventAuthenticator != null && builder.getAuthenticator() == null) {
-      builder.setAuthenticator(eventAuthenticator);
+    if (authenticatorOverride != null && builder.getAuthenticator() == null) {
+      builder.setAuthenticator(authenticatorOverride);
     }
     return builder;
   }
@@ -98,10 +98,10 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
 
   private <T extends StripeObject> T retainScope(T resource, RequestOptions options) {
     if (resource instanceof StripeActiveObject) {
-      // The event authenticator is only for the related-object fetch. Keep its context
-      // on the fetched resource without changing the credential default for instance methods.
+      // Keep the request context on the returned resource without carrying over this getter's
+      // credential override to later instance methods.
       StripeResponseGetter retained =
-          eventAuthenticator == null
+          authenticatorOverride == null
               ? this
               : new ContextScopedStripeResponseGetter(delegate, stripeContext, null);
       ((StripeActiveObject) resource).setResponseGetter(retained);
