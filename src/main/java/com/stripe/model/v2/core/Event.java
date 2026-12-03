@@ -10,12 +10,14 @@ import com.stripe.model.StripeRawJsonObject;
 import com.stripe.model.v2.EventDataClassLookup;
 import com.stripe.net.ApiRequest;
 import com.stripe.net.ApiResource;
+import com.stripe.net.Authenticator;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.ContextScopedStripeResponseGetter;
 import com.stripe.net.RequestOptions;
 import com.stripe.net.StripeResponseGetter;
 import java.time.Instant;
 import java.util.Map;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -85,6 +87,14 @@ public class Event extends StripeObject implements HasId, StripeActiveObject {
 
   transient StripeResponseGetter responseGetter;
 
+  @Getter(AccessLevel.NONE)
+  private transient Authenticator relatedObjectAuthenticator;
+
+  /** For internal SDK use. Retains only the request authenticator for related-object fetches. */
+  public void setRequestOptions(RequestOptions options) {
+    this.relatedObjectAuthenticator = options == null ? null : options.getAuthenticator();
+  }
+
   @Override
   public void setResponseGetter(StripeResponseGetter responseGetter) {
     this.responseGetter = responseGetter;
@@ -120,6 +130,7 @@ public class Event extends StripeObject implements HasId, StripeActiveObject {
 
     RequestOptions.RequestOptionsBuilder optsBuilder = new RequestOptions.RequestOptionsBuilder();
     optsBuilder.setStripeRequestTrigger("event=" + id);
+    optsBuilder.setAuthenticator(relatedObjectAuthenticator);
 
     RequestOptions opts = optsBuilder.build();
 

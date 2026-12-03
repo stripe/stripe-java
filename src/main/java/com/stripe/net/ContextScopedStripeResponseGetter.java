@@ -56,10 +56,6 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
         .build();
   }
 
-  private StripeResponseGetter scopeResponseGetter(StripeResponseGetter getter) {
-    return getter == delegate ? this : withStripeContext(getter, stripeContext);
-  }
-
   private <T extends StripeObject> T retainScope(T resource) {
     if (resource instanceof StripeActiveObject) {
       ((StripeActiveObject) resource).setResponseGetter(this);
@@ -67,21 +63,12 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
     return resource;
   }
 
-  private boolean usesBuiltInDelegate() {
-    // A custom subclass can override either request entry point.
-    return delegate.getClass() == LiveStripeResponseGetter.class;
-  }
-
   @Override
   @SuppressWarnings("TypeParameterUnusedInFormals")
   public <T extends StripeObject> T request(ApiRequest request, Type typeToken)
       throws StripeException {
-    ApiRequest scopedRequest = request.withOptions(scope(request.getOptions()));
-    if (usesBuiltInDelegate()) {
-      return ((LiveStripeResponseGetter) delegate)
-          .requestWithResponseScope(scopedRequest, typeToken, this::scopeResponseGetter);
-    }
-    return retainScope(delegate.request(scopedRequest, typeToken));
+    return retainScope(
+        delegate.request(request.withOptions(scope(request.getOptions())), typeToken));
   }
 
   @Override
@@ -105,9 +92,6 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
       RequestOptions options,
       ApiMode apiMode)
       throws StripeException {
-    if (usesBuiltInDelegate()) {
-      return request(new ApiRequest(baseAddress, method, path, params, options), typeToken);
-    }
     return retainScope(
         delegate.request(baseAddress, method, path, params, typeToken, scope(options), apiMode));
   }

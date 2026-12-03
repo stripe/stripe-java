@@ -127,7 +127,11 @@ public class ContextScopedStripeResponseGetterTest {
       when(httpClient.requestWithRetries(any()))
           .thenReturn(
               response(eventJson("ctx_event")), response(productJson()), response(productJson()));
-      RequestOptions options = RequestOptions.builder().setApiKey("sk_test_event").build();
+      RequestOptions options =
+          RequestOptions.builder()
+              .setApiKey("sk_test_event")
+              .setBaseUrl("https://events.example.com")
+              .build();
 
       V1ProductUpdatedEvent event =
           (V1ProductUpdatedEvent) eventClient.v2().core().events().retrieve("evt_123", options);
@@ -147,6 +151,8 @@ public class ContextScopedStripeResponseGetterTest {
           requests.getAllValues().get(2).headers().firstValue("Authorization").get());
       assertScope(requests.getAllValues().get(1), "ctx_event", null);
       assertScope(requests.getAllValues().get(2), "ctx_event", null);
+      assertEquals("events.example.com", requests.getAllValues().get(0).url().getHost());
+      assertEquals("api.stripe.com", requests.getAllValues().get(1).url().getHost());
       for (String rendered : Arrays.asList(event.toJson(), event.toString())) {
         assertFalse(rendered.contains("sk_test_event"));
         assertFalse(rendered.contains("sk_test_original"));
