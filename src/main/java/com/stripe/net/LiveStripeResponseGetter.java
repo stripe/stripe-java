@@ -14,6 +14,7 @@ import com.stripe.exception.oauth.UnsupportedGrantTypeException;
 import com.stripe.exception.oauth.UnsupportedResponseTypeException;
 import com.stripe.model.*;
 import com.stripe.model.oauth.OAuthError;
+import com.stripe.model.v2.core.Event;
 import com.stripe.util.Stopwatch;
 import java.io.IOException;
 import java.io.InputStream;
@@ -180,9 +181,22 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       ((StripeCollectionInterface<?>) resource).setRequestParams(apiRequest.getParams());
     }
 
+    Authenticator requestAuthenticator =
+        apiRequest.getOptions() == null ? null : apiRequest.getOptions().getAuthenticator();
+    if (resource instanceof Event && requestAuthenticator != null) {
+      ((Event) resource).setRelatedObjectAuthenticator(requestAuthenticator);
+    }
     if (resource instanceof com.stripe.model.v2.StripeCollection<?>) {
-      ((com.stripe.model.v2.StripeCollection<?>) resource)
-          .setRequestOptions(apiRequest.getOptions());
+      com.stripe.model.v2.StripeCollection<?> collection =
+          (com.stripe.model.v2.StripeCollection<?>) resource;
+      collection.setRequestOptions(apiRequest.getOptions());
+      if (requestAuthenticator != null && collection.getData() != null) {
+        for (StripeObjectInterface item : collection.getData()) {
+          if (item instanceof Event) {
+            ((Event) item).setRelatedObjectAuthenticator(requestAuthenticator);
+          }
+        }
+      }
     }
     if (resource instanceof com.stripe.model.v2.StripeSearchResult<?>) {
       ((com.stripe.model.v2.StripeSearchResult<?>) resource)

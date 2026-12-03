@@ -139,6 +139,16 @@ client.v1().customers().list(requestOptions);
 client.v1().customers().retrieve("cus_123456789", requestOptions);
 ```
 
+Pass credentials again when calling an instance method on a returned resource.
+For example, `customer.delete()` uses the client's API key. To use a
+per-request key for both calls, pass it to each one:
+
+```java
+RequestOptions credentials = RequestOptions.builder().setApiKey("sk_test_...").build();
+Customer customer = client.v1().customers().retrieve("cus_123456789", credentials);
+customer.delete(credentials);
+```
+
 ### Suppressing Stripe notices
 
 The SDK may print notices from Stripe that it receives in the `Stripe-Notice` header. These notices are always printed when the SDK runs in an agent environment. For API calls to test accounts or sandboxes, notices are also printed when the SDK runs outside an agent environment. To suppress notices when the SDK runs outside an agent environment, set the `STRIPE_SUPPRESS_NOTICES` environment variable to `true` before running your integration.

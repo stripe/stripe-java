@@ -120,6 +120,63 @@ public class ContextScopedStripeResponseGetterTest {
   }
 
   @Test
+  public void retrievedEventUsesRequestAuthenticatorForRelatedFetch() throws StripeException {
+    for (StripeClient eventClient :
+        Arrays.asList(client, client.withStripeContext(StripeContext.parse("ctx_retrieve")))) {
+      clearInvocations(httpClient);
+      when(httpClient.requestWithRetries(any()))
+          .thenReturn(response(eventJson("ctx_event")), response(productJson()));
+      RequestOptions options = RequestOptions.builder().setApiKey("sk_test_event").build();
+
+      V1ProductUpdatedEvent event =
+          (V1ProductUpdatedEvent) eventClient.v2().core().events().retrieve("evt_123", options);
+      event.fetchRelatedObject();
+
+      ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
+      verify(httpClient, times(2)).requestWithRetries(requests.capture());
+      for (StripeRequest request : requests.getAllValues()) {
+        assertEquals("Bearer sk_test_event", request.headers().firstValue("Authorization").get());
+      }
+      assertScope(requests.getAllValues().get(1), "ctx_event", null);
+      for (String rendered : Arrays.asList(event.toJson(), event.toString())) {
+        assertFalse(rendered.contains("sk_test_event"));
+        assertFalse(rendered.contains("sk_test_original"));
+      }
+    }
+  }
+
+  @Test
+  public void listedEventsUseEachPagesAuthenticatorForRelatedFetch() throws StripeException {
+    when(httpClient.requestWithRetries(any()))
+        .thenReturn(
+            response(
+                "{\"data\":["
+                    + eventJson("ctx_first")
+                    + "],\"next_page_url\":\"/v2/core/events?page=next\"}"),
+            response(productJson()),
+            response("{\"data\":[" + eventJson("ctx_second") + "],\"next_page_url\":null}"),
+            response(productJson()));
+    RequestOptions firstOptions = RequestOptions.builder().setApiKey("sk_test_first").build();
+    RequestOptions nextOptions = RequestOptions.builder().setApiKey("sk_test_next").build();
+
+    Iterator<Event> events =
+        client.v2().core().events().list(firstOptions).autoPagingIterable(nextOptions).iterator();
+    ((V1ProductUpdatedEvent) events.next()).fetchRelatedObject();
+    ((V1ProductUpdatedEvent) events.next()).fetchRelatedObject();
+
+    ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
+    verify(httpClient, times(4)).requestWithRetries(requests.capture());
+    assertEquals(
+        "Bearer sk_test_first",
+        requests.getAllValues().get(1).headers().firstValue("Authorization").get());
+    assertEquals(
+        "Bearer sk_test_next",
+        requests.getAllValues().get(3).headers().firstValue("Authorization").get());
+    assertScope(requests.getAllValues().get(1), "ctx_first", null);
+    assertScope(requests.getAllValues().get(3), "ctx_second", null);
+  }
+
+  @Test
   public void fullEventFetchAndMutationUseServerContext() throws StripeException {
     for (String context : Arrays.asList(null, "", "acct_child")) {
       clearInvocations(httpClient);
@@ -131,6 +188,8 @@ public class ContextScopedStripeResponseGetterTest {
       verify(httpClient, times(2)).requestWithRetries(requests.capture());
       for (StripeRequest request : requests.getAllValues()) {
         assertScope(request, context == null || context.isEmpty() ? null : context, null);
+        assertEquals(
+            "Bearer sk_test_original", request.headers().firstValue("Authorization").get());
       }
       assertEquals(
           "event=evt_123",
