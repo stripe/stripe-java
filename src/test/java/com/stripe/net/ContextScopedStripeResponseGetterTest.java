@@ -125,19 +125,28 @@ public class ContextScopedStripeResponseGetterTest {
         Arrays.asList(client, client.withStripeContext(StripeContext.parse("ctx_retrieve")))) {
       clearInvocations(httpClient);
       when(httpClient.requestWithRetries(any()))
-          .thenReturn(response(eventJson("ctx_event")), response(productJson()));
+          .thenReturn(
+              response(eventJson("ctx_event")), response(productJson()), response(productJson()));
       RequestOptions options = RequestOptions.builder().setApiKey("sk_test_event").build();
 
       V1ProductUpdatedEvent event =
           (V1ProductUpdatedEvent) eventClient.v2().core().events().retrieve("evt_123", options);
-      event.fetchRelatedObject();
+      Product product = event.fetchRelatedObject();
+      product.delete();
 
       ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
-      verify(httpClient, times(2)).requestWithRetries(requests.capture());
-      for (StripeRequest request : requests.getAllValues()) {
-        assertEquals("Bearer sk_test_event", request.headers().firstValue("Authorization").get());
-      }
+      verify(httpClient, times(3)).requestWithRetries(requests.capture());
+      assertEquals(
+          "Bearer sk_test_event",
+          requests.getAllValues().get(0).headers().firstValue("Authorization").get());
+      assertEquals(
+          "Bearer sk_test_event",
+          requests.getAllValues().get(1).headers().firstValue("Authorization").get());
+      assertEquals(
+          "Bearer sk_test_original",
+          requests.getAllValues().get(2).headers().firstValue("Authorization").get());
       assertScope(requests.getAllValues().get(1), "ctx_event", null);
+      assertScope(requests.getAllValues().get(2), "ctx_event", null);
       for (String rendered : Arrays.asList(event.toJson(), event.toString())) {
         assertFalse(rendered.contains("sk_test_event"));
         assertFalse(rendered.contains("sk_test_original"));
@@ -159,8 +168,9 @@ public class ContextScopedStripeResponseGetterTest {
     RequestOptions firstOptions = RequestOptions.builder().setApiKey("sk_test_first").build();
     RequestOptions nextOptions = RequestOptions.builder().setApiKey("sk_test_next").build();
 
+    StripeClient scoped = client.withStripeContext(StripeContext.parse("ctx_list"));
     Iterator<Event> events =
-        client.v2().core().events().list(firstOptions).autoPagingIterable(nextOptions).iterator();
+        scoped.v2().core().events().list(firstOptions).autoPagingIterable(nextOptions).iterator();
     ((V1ProductUpdatedEvent) events.next()).fetchRelatedObject();
     ((V1ProductUpdatedEvent) events.next()).fetchRelatedObject();
 
