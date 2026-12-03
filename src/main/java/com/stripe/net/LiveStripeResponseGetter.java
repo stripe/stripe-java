@@ -14,7 +14,6 @@ import com.stripe.exception.oauth.UnsupportedGrantTypeException;
 import com.stripe.exception.oauth.UnsupportedResponseTypeException;
 import com.stripe.model.*;
 import com.stripe.model.oauth.OAuthError;
-import com.stripe.model.v2.StripeCollection;
 import com.stripe.model.v2.core.Event;
 import com.stripe.util.Stopwatch;
 import java.io.IOException;
@@ -185,8 +184,9 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     if (resource instanceof Event) {
       ((Event) resource).setRequestOptions(apiRequest.getOptions());
     }
-    if (resource instanceof StripeCollection<?>) {
-      StripeCollection<?> collection = (StripeCollection<?>) resource;
+    if (resource instanceof com.stripe.model.v2.StripeCollection<?>) {
+      com.stripe.model.v2.StripeCollection<?> collection =
+          (com.stripe.model.v2.StripeCollection<?>) resource;
       collection.setRequestOptions(apiRequest.getOptions());
       if (collection.getData() != null) {
         for (StripeObjectInterface item : collection.getData()) {
