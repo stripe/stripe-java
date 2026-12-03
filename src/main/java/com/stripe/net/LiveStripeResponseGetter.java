@@ -14,6 +14,8 @@ import com.stripe.exception.oauth.UnsupportedGrantTypeException;
 import com.stripe.exception.oauth.UnsupportedResponseTypeException;
 import com.stripe.model.*;
 import com.stripe.model.oauth.OAuthError;
+import com.stripe.model.v2.StripeCollection;
+import com.stripe.model.v2.core.Event;
 import com.stripe.util.Stopwatch;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 import java.util.logging.Logger;
 
 public class LiveStripeResponseGetter implements StripeResponseGetter {
@@ -33,7 +36,9 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   private final HttpClient httpClient;
   private final StripeResponseGetterOptions options;
 
-  private final RequestTelemetry requestTelemetry = new RequestTelemetry();
+  private final RequestTelemetry requestTelemetry;
+  private final LiveStripeResponseGetter baseGetter;
+  private final Authenticator authenticatorOverride;
 
   @FunctionalInterface
   private interface RequestSendFunction<R> {
@@ -60,7 +65,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
    * parameters.
    */
   public LiveStripeResponseGetter() {
-    this(null, null);
+    this(null);
   }
 
   /**
@@ -81,6 +86,27 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   public LiveStripeResponseGetter(StripeResponseGetterOptions options, HttpClient httpClient) {
     this.options = options != null ? options : GlobalStripeResponseGetterOptions.INSTANCE;
     this.httpClient = (httpClient != null) ? httpClient : buildDefaultHttpClient();
+    this.requestTelemetry = new RequestTelemetry();
+    this.baseGetter = null;
+    this.authenticatorOverride = null;
+  }
+
+  private LiveStripeResponseGetter(
+      LiveStripeResponseGetter baseGetter, Authenticator authenticator) {
+    this.options = baseGetter.options;
+    this.httpClient = baseGetter.httpClient;
+    this.requestTelemetry = baseGetter.requestTelemetry;
+    this.baseGetter = baseGetter;
+    this.authenticatorOverride = authenticator;
+  }
+
+  private RequestOptions mergeOptions(RequestOptions requestOptions) {
+    RequestOptions merged = RequestOptions.merge(this.options, requestOptions);
+    if (authenticatorOverride != null
+        && (requestOptions == null || requestOptions.getAuthenticator() == null)) {
+      return merged.toBuilderFullCopy().setAuthenticator(authenticatorOverride).build();
+    }
+    return merged;
   }
 
   /**
@@ -144,11 +170,28 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   }
 
   @Override
-  @SuppressWarnings({"TypeParameterUnusedInFormals", "unchecked"})
+  @SuppressWarnings("TypeParameterUnusedInFormals")
   public <T extends StripeObject> T request(ApiRequest apiRequest, Type typeToken)
       throws StripeException {
+    return requestInternal(apiRequest, typeToken, UnaryOperator.identity());
+  }
 
-    RequestOptions mergedOptions = RequestOptions.merge(this.options, apiRequest.getOptions());
+  @SuppressWarnings("TypeParameterUnusedInFormals")
+  <T extends StripeObject> T requestWithResponseScope(
+      ApiRequest apiRequest,
+      Type typeToken,
+      UnaryOperator<StripeResponseGetter> scopeResponseGetter)
+      throws StripeException {
+    return requestInternal(apiRequest, typeToken, scopeResponseGetter);
+  }
+
+  @SuppressWarnings({"TypeParameterUnusedInFormals", "unchecked"})
+  private <T extends StripeObject> T requestInternal(
+      ApiRequest apiRequest,
+      Type typeToken,
+      UnaryOperator<StripeResponseGetter> scopeResponseGetter)
+      throws StripeException {
+    RequestOptions mergedOptions = mergeOptions(apiRequest.getOptions());
 
     if (RequestOptions.unsafeGetStripeVersionOverride(mergedOptions) != null) {
       apiRequest = apiRequest.addUsage("unsafe_stripe_version_override");
@@ -168,9 +211,14 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       handleError(response, apiRequest.getApiMode());
     }
 
+    // The credential override belongs to this request unless response processing opts in.
+    LiveStripeResponseGetter responseDelegate = baseGetter == null ? this : baseGetter;
     T resource = null;
     try {
-      resource = (T) ApiResource.deserializeStripeObject(responseBody, typeToken, this);
+      resource =
+          (T)
+              ApiResource.deserializeStripeObject(
+                  responseBody, typeToken, scopeResponseGetter.apply(responseDelegate));
     } catch (JsonSyntaxException e) {
       throw makeMalformedJsonError(responseBody, responseCode, requestId, e);
     }
@@ -180,12 +228,11 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       ((StripeCollectionInterface<?>) resource).setRequestParams(apiRequest.getParams());
     }
 
-    ContextScopedStripeResponseGetter.bindEventAuthenticator(
-        resource, this, apiRequest.getOptions());
-    if (resource instanceof com.stripe.model.v2.StripeCollection<?>) {
-      ((com.stripe.model.v2.StripeCollection<?>) resource)
-          .setRequestOptions(apiRequest.getOptions());
+    if (resource instanceof StripeCollection<?>) {
+      ((StripeCollection<?>) resource).setRequestOptions(apiRequest.getOptions());
     }
+    bindEventAuthenticator(
+        resource, apiRequest.getOptions(), responseDelegate, scopeResponseGetter);
     if (resource instanceof com.stripe.model.v2.StripeSearchResult<?>) {
       ((com.stripe.model.v2.StripeSearchResult<?>) resource)
           .setRequestParams(
@@ -199,9 +246,42 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     return resource;
   }
 
+  private static void bindEventAuthenticator(
+      StripeObject resource,
+      RequestOptions requestOptions,
+      LiveStripeResponseGetter responseDelegate,
+      UnaryOperator<StripeResponseGetter> scopeResponseGetter) {
+    if (requestOptions == null || requestOptions.getAuthenticator() == null) {
+      return;
+    }
+    Authenticator authenticator = requestOptions.getAuthenticator();
+    // Bind after deserialization has installed the scoped base getter on the collection and items.
+    if (resource instanceof Event) {
+      ((Event) resource)
+          .setResponseGetter(
+              scopeResponseGetter.apply(
+                  new LiveStripeResponseGetter(responseDelegate, authenticator)));
+    } else if (resource instanceof StripeCollection<?>) {
+      StripeCollection<?> collection = (StripeCollection<?>) resource;
+      StripeResponseGetter eventGetter = null;
+      if (collection.getData() != null) {
+        for (StripeObjectInterface item : collection.getData()) {
+          if (item instanceof Event) {
+            if (eventGetter == null) {
+              eventGetter =
+                  scopeResponseGetter.apply(
+                      new LiveStripeResponseGetter(responseDelegate, authenticator));
+            }
+            ((Event) item).setResponseGetter(eventGetter);
+          }
+        }
+      }
+    }
+  }
+
   @Override
   public InputStream requestStream(ApiRequest apiRequest) throws StripeException {
-    RequestOptions mergedOptions = RequestOptions.merge(this.options, apiRequest.getOptions());
+    RequestOptions mergedOptions = mergeOptions(apiRequest.getOptions());
 
     if (RequestOptions.unsafeGetStripeVersionOverride(mergedOptions) != null) {
       apiRequest = apiRequest.addUsage("unsafe_stripe_version_override");
@@ -238,7 +318,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
 
   @Override
   public StripeResponse rawRequest(RawApiRequest apiRequest) throws StripeException {
-    RequestOptions mergedOptions = RequestOptions.merge(this.options, apiRequest.getOptions());
+    RequestOptions mergedOptions = mergeOptions(apiRequest.getOptions());
 
     if (RequestOptions.unsafeGetStripeVersionOverride(mergedOptions) != null) {
       apiRequest = apiRequest.addUsage("unsafe_stripe_version_override");
@@ -499,6 +579,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   @Override
   public void validateRequestOptions(RequestOptions options) {
     if ((options == null || options.getAuthenticator() == null)
+        && authenticatorOverride == null
         && this.options.getAuthenticator() == null) {
       throw new ApiKeyMissingException(
           "API key is not set. You can set the API key globally using Stripe.ApiKey, or by passing RequestOptions");

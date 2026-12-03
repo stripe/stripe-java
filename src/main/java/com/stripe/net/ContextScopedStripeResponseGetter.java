@@ -3,9 +3,6 @@ package com.stripe.net;
 import com.stripe.exception.StripeException;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
-import com.stripe.model.StripeObjectInterface;
-import com.stripe.model.v2.StripeCollection;
-import com.stripe.model.v2.core.Event;
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.util.Map;
@@ -19,13 +16,10 @@ import java.util.Map;
 public final class ContextScopedStripeResponseGetter implements StripeResponseGetter {
   private final StripeResponseGetter delegate;
   private final String stripeContext;
-  private final Authenticator authenticatorOverride;
 
-  private ContextScopedStripeResponseGetter(
-      StripeResponseGetter delegate, String stripeContext, Authenticator authenticatorOverride) {
+  private ContextScopedStripeResponseGetter(StripeResponseGetter delegate, String stripeContext) {
     this.delegate = delegate;
     this.stripeContext = stripeContext;
-    this.authenticatorOverride = authenticatorOverride;
   }
 
   /**
@@ -34,40 +28,9 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
   public static ContextScopedStripeResponseGetter withStripeContext(
       StripeResponseGetter delegate, String stripeContext) {
     if (delegate instanceof ContextScopedStripeResponseGetter) {
-      ContextScopedStripeResponseGetter scoped = (ContextScopedStripeResponseGetter) delegate;
-      return new ContextScopedStripeResponseGetter(
-          scoped.delegate, stripeContext, scoped.authenticatorOverride);
+      delegate = ((ContextScopedStripeResponseGetter) delegate).delegate;
     }
-    return new ContextScopedStripeResponseGetter(delegate, stripeContext, null);
-  }
-
-  static void bindEventAuthenticator(
-      StripeObject resource, StripeResponseGetter getter, RequestOptions options) {
-    if (options == null || options.getAuthenticator() == null) {
-      return;
-    }
-    if (getter instanceof ContextScopedStripeResponseGetter) {
-      getter = ((ContextScopedStripeResponseGetter) getter).delegate;
-    }
-    Authenticator authenticator = options.getAuthenticator();
-    if (resource instanceof Event) {
-      bindEventAuthenticator((Event) resource, getter, authenticator);
-    } else if (resource instanceof StripeCollection<?>) {
-      StripeCollection<?> collection = (StripeCollection<?>) resource;
-      if (collection.getData() != null) {
-        for (StripeObjectInterface item : collection.getData()) {
-          if (item instanceof Event) {
-            bindEventAuthenticator((Event) item, getter, authenticator);
-          }
-        }
-      }
-    }
-  }
-
-  private static void bindEventAuthenticator(
-      Event event, StripeResponseGetter getter, Authenticator authenticator) {
-    event.setResponseGetter(
-        new ContextScopedStripeResponseGetter(getter, event.getContext(), authenticator));
+    return new ContextScopedStripeResponseGetter(delegate, stripeContext);
   }
 
   /** Returns the scoped default context, including null when the context is cleared. */
@@ -81,9 +44,6 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
       builder.setStripeContext(stripeContext == null ? "" : stripeContext);
     }
     builder.stripeAccountSuppressed = true;
-    if (authenticatorOverride != null && builder.getAuthenticator() == null) {
-      builder.setAuthenticator(authenticatorOverride);
-    }
     return builder;
   }
 
@@ -96,27 +56,32 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
         .build();
   }
 
-  private <T extends StripeObject> T retainScope(T resource, RequestOptions options) {
+  private StripeResponseGetter scopeResponseGetter(StripeResponseGetter getter) {
+    return getter == delegate ? this : withStripeContext(getter, stripeContext);
+  }
+
+  private <T extends StripeObject> T retainScope(T resource) {
     if (resource instanceof StripeActiveObject) {
-      // Keep the request context on the returned resource without carrying over this getter's
-      // credential override to later instance methods.
-      StripeResponseGetter retained =
-          authenticatorOverride == null
-              ? this
-              : new ContextScopedStripeResponseGetter(delegate, stripeContext, null);
-      ((StripeActiveObject) resource).setResponseGetter(retained);
-      bindEventAuthenticator(resource, retained, options);
+      ((StripeActiveObject) resource).setResponseGetter(this);
     }
     return resource;
+  }
+
+  private boolean usesBuiltInDelegate() {
+    // A custom subclass can override either request entry point.
+    return delegate.getClass() == LiveStripeResponseGetter.class;
   }
 
   @Override
   @SuppressWarnings("TypeParameterUnusedInFormals")
   public <T extends StripeObject> T request(ApiRequest request, Type typeToken)
       throws StripeException {
-    return retainScope(
-        delegate.request(request.withOptions(scope(request.getOptions())), typeToken),
-        request.getOptions());
+    ApiRequest scopedRequest = request.withOptions(scope(request.getOptions()));
+    if (usesBuiltInDelegate()) {
+      return ((LiveStripeResponseGetter) delegate)
+          .requestWithResponseScope(scopedRequest, typeToken, this::scopeResponseGetter);
+    }
+    return retainScope(delegate.request(scopedRequest, typeToken));
   }
 
   @Override
@@ -140,9 +105,11 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
       RequestOptions options,
       ApiMode apiMode)
       throws StripeException {
+    if (usesBuiltInDelegate()) {
+      return request(new ApiRequest(baseAddress, method, path, params, options), typeToken);
+    }
     return retainScope(
-        delegate.request(baseAddress, method, path, params, typeToken, scope(options), apiMode),
-        options);
+        delegate.request(baseAddress, method, path, params, typeToken, scope(options), apiMode));
   }
 
   @Override
