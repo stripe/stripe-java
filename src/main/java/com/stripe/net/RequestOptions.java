@@ -110,6 +110,10 @@ public class RequestOptions {
     return stripeAccount;
   }
 
+  boolean isStripeAccountSuppressed() {
+    return stripeAccountSuppressed;
+  }
+
   public String getStripeVersion() {
     return stripeVersion;
   }
@@ -282,10 +286,10 @@ public class RequestOptions {
     }
 
     /**
-     * Empties the current builder value for StripeContext, which will defer to the client options.
+     * Removes the explicit context from this builder. The request uses the inherited context, if
+     * any, or the client's default context.
      *
-     * <p>To send no context at all, call `setContext(new StripeContext())`or set the context to an
-     * empty string.
+     * <p>To send no context at all, set the context to an empty string.
      */
     public RequestOptionsBuilder clearStripeContext() {
       this.stripeContext = null;
