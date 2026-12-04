@@ -125,6 +125,16 @@ public class StripeClientTest extends BaseStripeTest {
   }
 
   @Test
+  public void gsonOmitsServiceRequestTransport() {
+    Gson gson = new Gson();
+    StripeClient client = new StripeClient(CLIENT_API_KEY);
+    String json = gson.toJson(client.v1().customers());
+
+    assertFalse(gson.fromJson(json, JsonObject.class).has("responseGetter"));
+    assertFalse(json.contains(CLIENT_API_KEY));
+  }
+
+  @Test
   public void clientOptionsDefaults() {
     StripeResponseGetterOptions options = StripeClient.builder().setApiKey("sk_123").buildOptions();
 

@@ -11,8 +11,9 @@ import lombok.Getter;
 
 /** The base class for all services. */
 public abstract class ApiService {
+  // Keep request credentials out of reflective serialization.
   @Getter(AccessLevel.PROTECTED)
-  private final StripeResponseGetter responseGetter;
+  private final transient StripeResponseGetter responseGetter;
 
   protected ApiService(StripeResponseGetter responseGetter) {
     this.responseGetter = responseGetter;
