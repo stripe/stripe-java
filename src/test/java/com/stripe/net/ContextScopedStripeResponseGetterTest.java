@@ -242,6 +242,17 @@ public class ContextScopedStripeResponseGetterTest {
 
   @Test
   public void listedEventsUseEachPagesAuthenticatorForRelatedFetch() throws StripeException {
+    assertListedEventsUsePageAuthenticator(
+        RequestOptions.builder().setApiKey("sk_test_next").build(), "Bearer sk_test_next");
+  }
+
+  @Test
+  public void listedEventsUseClientAuthenticatorWhenNextPageHasNoOverride() throws StripeException {
+    assertListedEventsUsePageAuthenticator(RequestOptions.getDefault(), "Bearer sk_test_original");
+  }
+
+  private void assertListedEventsUsePageAuthenticator(
+      RequestOptions nextOptions, String nextAuthorization) throws StripeException {
     when(httpClient.requestWithRetries(any()))
         .thenReturn(
             response(
@@ -252,7 +263,6 @@ public class ContextScopedStripeResponseGetterTest {
             response("{\"data\":[" + eventJson("ctx_second") + "],\"next_page_url\":null}"),
             response(productJson()));
     RequestOptions firstOptions = RequestOptions.builder().setApiKey("sk_test_first").build();
-    RequestOptions nextOptions = RequestOptions.getDefault();
 
     StripeClient scoped = client.withStripeContext(StripeContext.parse("ctx_list"));
     Iterator<Event> events =
@@ -266,7 +276,7 @@ public class ContextScopedStripeResponseGetterTest {
         "Bearer sk_test_first",
         requests.getAllValues().get(1).headers().firstValue("Authorization").get());
     assertEquals(
-        "Bearer sk_test_original",
+        nextAuthorization,
         requests.getAllValues().get(3).headers().firstValue("Authorization").get());
     assertScope(requests.getAllValues().get(1), "ctx_first", null);
     assertScope(requests.getAllValues().get(3), "ctx_second", null);

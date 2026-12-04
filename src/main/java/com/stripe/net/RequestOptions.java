@@ -282,8 +282,8 @@ public class RequestOptions {
     }
 
     /**
-     * Removes the explicit context from this builder. The request uses the context from the original
-     * request, if any, or the client's default context.
+     * Removes the explicit context from this builder. The request uses the context from the
+     * original request, if any, or the client's default context.
      *
      * <p>To send no context at all, set the context to an empty string.
      */
