@@ -41,6 +41,8 @@ import org.mockito.Mockito;
 import org.mockito.stubbing.Answer;
 
 public class StripeClientTest extends BaseStripeTest {
+  private static final String CLIENT_API_KEY = "sk_test_serializationregression";
+
   private Boolean originalTelemetry;
 
   @BeforeEach
@@ -110,6 +112,16 @@ public class StripeClientTest extends BaseStripeTest {
     client.terminal().readers().retrieve("r_123");
 
     assertTrue(Mockito.mockingDetails(responseGetter).getInvocations().stream().count() > 0);
+  }
+
+  @Test
+  public void gsonOmitsRequestTransport() {
+    Gson gson = new Gson();
+    StripeClient client = new StripeClient(CLIENT_API_KEY);
+    String json = gson.toJson(client);
+
+    assertFalse(gson.fromJson(json, JsonObject.class).has("responseGetter"));
+    assertFalse(json.contains(CLIENT_API_KEY));
   }
 
   @Test
@@ -314,7 +326,7 @@ public class StripeClientTest extends BaseStripeTest {
 
     StripeClient client =
         StripeClient.builder()
-            .setApiKey(TEST_API_KEY)
+            .setApiKey(CLIENT_API_KEY)
             .setApiBase(getStripeMockUrl())
             .setHttpClient(customHttpClient)
             .build();
@@ -323,6 +335,9 @@ public class StripeClientTest extends BaseStripeTest {
 
     ArgumentCaptor<StripeRequest> requestCaptor = ArgumentCaptor.forClass(StripeRequest.class);
     Mockito.verify(customHttpClient, Mockito.atLeastOnce()).request(requestCaptor.capture());
+    assertEquals(
+        "Bearer " + CLIENT_API_KEY,
+        requestCaptor.getValue().headers().firstValue("Authorization").orElse(null));
   }
 
   @Test
