@@ -22,7 +22,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
   public TaxId create(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, TaxId.class);
   }
 
@@ -37,7 +37,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -56,7 +56,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TaxIdCollection.class);
   }
 
@@ -71,7 +71,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -95,7 +95,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
       throws StripeException {
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TaxId.class);
   }
 
@@ -105,7 +105,7 @@ public class TaxIdCollection extends StripeCollection<TaxId> {
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,

@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ProductCreateParams;
 import com.stripe.param.ProductListParams;
 import com.stripe.param.ProductRetrieveParams;
@@ -271,7 +270,7 @@ public class Product extends ApiResource implements HasId, MetadataStore<Product
   public Product delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/products/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Product.class);
   }
 
@@ -450,7 +449,7 @@ public class Product extends ApiResource implements HasId, MetadataStore<Product
   public Product update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/products/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Product.class);
   }
 
@@ -470,7 +469,7 @@ public class Product extends ApiResource implements HasId, MetadataStore<Product
     String path = String.format("/v1/products/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -547,9 +546,9 @@ public class Product extends ApiResource implements HasId, MetadataStore<Product
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(defaultPrice, responseGetter);
-    trySetResponseGetter(taxCode, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(defaultPrice, visitor);
+    visitActiveChild(taxCode, visitor);
   }
 }

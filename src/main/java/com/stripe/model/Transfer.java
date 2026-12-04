@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.TransferCreateParams;
 import com.stripe.param.TransferListParams;
 import com.stripe.param.TransferRetrieveParams;
@@ -392,7 +391,7 @@ public class Transfer extends ApiResource
       throws StripeException {
     String path = String.format("/v1/transfers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Transfer.class);
   }
 
@@ -417,7 +416,7 @@ public class Transfer extends ApiResource
     String path = String.format("/v1/transfers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -427,12 +426,12 @@ public class Transfer extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(destination, responseGetter);
-    trySetResponseGetter(destinationPayment, responseGetter);
-    trySetResponseGetter(reversals, responseGetter);
-    trySetResponseGetter(sourceTransaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(destination, visitor);
+    visitActiveChild(destinationPayment, visitor);
+    visitActiveChild(reversals, visitor);
+    visitActiveChild(sourceTransaction, visitor);
   }
 }

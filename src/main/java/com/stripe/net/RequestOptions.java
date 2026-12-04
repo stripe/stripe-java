@@ -282,10 +282,10 @@ public class RequestOptions {
     }
 
     /**
-     * Empties the current builder value for StripeContext, which will defer to the client options.
+     * Removes the explicit context from this builder. The request uses the context from the
+     * original request, if any, or the client's default context.
      *
-     * <p>To send no context at all, call `setContext(new StripeContext())`or set the context to an
-     * empty string.
+     * <p>To send no context at all, set the context to an empty string.
      */
     public RequestOptionsBuilder clearStripeContext() {
       this.stripeContext = null;
@@ -502,6 +502,46 @@ public class RequestOptions {
       throw new InvalidRequestOptionsException("Empty stripe account specified!");
     }
     return normalized;
+  }
+
+  static RequestOptions credentialAndRoutingOptions(RequestOptions options) {
+    if (options == null
+        || (options.authenticator == null
+            && options.stripeAccount == null
+            && !options.stripeAccountSuppressed
+            && options.stripeContext == null)) {
+      return null;
+    }
+
+    RequestOptionsBuilder defaults =
+        builder()
+            .setAuthenticator(options.authenticator)
+            .setStripeAccount(options.stripeAccount)
+            .setStripeContext(options.stripeContext);
+    defaults.stripeAccountSuppressed = options.stripeAccountSuppressed;
+    return defaults.build();
+  }
+
+  static RequestOptions withDefaults(RequestOptions options, RequestOptions defaults) {
+    if (defaults == null) {
+      return options;
+    }
+    if (options == null) {
+      return credentialAndRoutingOptions(defaults);
+    }
+
+    RequestOptionsBuilder builder = options.toBuilderFullCopy();
+    if (options.authenticator == null) {
+      builder.setAuthenticator(defaults.authenticator);
+    }
+    if (options.stripeAccount == null && !options.stripeAccountSuppressed) {
+      builder.setStripeAccount(defaults.stripeAccount);
+      builder.stripeAccountSuppressed = defaults.stripeAccountSuppressed;
+    }
+    if (options.stripeContext == null) {
+      builder.setStripeContext(defaults.stripeContext);
+    }
+    return builder.build();
   }
 
   static RequestOptions merge(StripeResponseGetterOptions clientOptions, RequestOptions options) {

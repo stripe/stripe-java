@@ -41,7 +41,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, TransferReversal.class);
   }
 
@@ -76,7 +76,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -105,7 +105,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TransferReversalCollection.class);
   }
 
@@ -131,7 +131,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -164,7 +164,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
       throws StripeException {
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TransferReversal.class);
   }
 
@@ -178,7 +178,7 @@ public class TransferReversalCollection extends StripeCollection<TransferReversa
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,

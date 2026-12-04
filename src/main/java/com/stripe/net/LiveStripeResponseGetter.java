@@ -203,6 +203,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
                   : new java.util.HashMap<>(apiRequest.getParams()));
     }
 
+    ApiResource.retainRequestOptions(resource, apiRequest.getOptions());
     resource.setLastResponse(response);
 
     return resource;

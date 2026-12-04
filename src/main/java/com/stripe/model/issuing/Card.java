@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.CardCreateParams;
 import com.stripe.param.issuing.CardDeliverCardParams;
 import com.stripe.param.issuing.CardFailCardParams;
@@ -401,7 +400,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
   public Card update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/issuing/cards/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Card.class);
   }
 
@@ -421,7 +420,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     String path = String.format("/v1/issuing/cards/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -622,8 +621,9 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
       String result;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(normalizedAddress, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(normalizedAddress, visitor);
       }
     }
 
@@ -646,9 +646,10 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
-      trySetResponseGetter(addressValidation, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
+      visitActiveChild(addressValidation, visitor);
     }
   }
 
@@ -869,7 +870,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               "/v1/test_helpers/issuing/cards/%s/shipping/deliver",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Card.class);
     }
 
@@ -893,7 +895,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -933,7 +935,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               "/v1/test_helpers/issuing/cards/%s/shipping/fail",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Card.class);
     }
 
@@ -954,7 +957,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -994,7 +997,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               "/v1/test_helpers/issuing/cards/%s/shipping/return",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Card.class);
     }
 
@@ -1016,7 +1020,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1056,7 +1060,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               "/v1/test_helpers/issuing/cards/%s/shipping/ship",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Card.class);
     }
 
@@ -1077,7 +1082,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1121,7 +1126,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               "/v1/test_helpers/issuing/cards/%s/shipping/submit",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Card.class);
     }
 
@@ -1145,7 +1151,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1156,12 +1162,12 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(cardholder, responseGetter);
-    trySetResponseGetter(personalizationDesign, responseGetter);
-    trySetResponseGetter(replacedBy, responseGetter);
-    trySetResponseGetter(replacementFor, responseGetter);
-    trySetResponseGetter(shipping, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(cardholder, visitor);
+    visitActiveChild(personalizationDesign, visitor);
+    visitActiveChild(replacedBy, visitor);
+    visitActiveChild(replacementFor, visitor);
+    visitActiveChild(shipping, visitor);
   }
 }

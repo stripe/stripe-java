@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SetupIntentCancelParams;
 import com.stripe.param.SetupIntentConfirmParams;
 import com.stripe.param.SetupIntentCreateParams;
@@ -442,7 +441,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path =
         String.format("/v1/setup_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -474,7 +473,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format("/v1/setup_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -552,7 +551,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path =
         String.format("/v1/setup_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -592,7 +591,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format("/v1/setup_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -776,7 +775,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
       throws StripeException {
     String path = String.format("/v1/setup_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -791,7 +790,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path = String.format("/v1/setup_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -822,7 +821,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format(
             "/v1/setup_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -840,7 +839,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
             "/v1/setup_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1820,15 +1819,15 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(lastSetupError, responseGetter);
-    trySetResponseGetter(latestAttempt, responseGetter);
-    trySetResponseGetter(mandate, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(singleUseMandate, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(application, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(lastSetupError, visitor);
+    visitActiveChild(latestAttempt, visitor);
+    visitActiveChild(mandate, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(singleUseMandate, visitor);
   }
 }

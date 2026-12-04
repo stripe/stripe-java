@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PaymentAttemptRecordListParams;
 import com.stripe.param.PaymentAttemptRecordRetrieveParams;
 import java.util.List;
@@ -1046,9 +1045,10 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -1087,8 +1087,9 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       String phone;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -2084,9 +2085,10 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -3178,9 +3180,10 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -3334,8 +3337,9 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(mandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(mandate, visitor);
       }
     }
 
@@ -3392,12 +3396,13 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
     public static class Zip extends StripeObject {}
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(bancontact, responseGetter);
-      trySetResponseGetter(billingDetails, responseGetter);
-      trySetResponseGetter(ideal, responseGetter);
-      trySetResponseGetter(sofort, responseGetter);
-      trySetResponseGetter(usBankAccount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(bancontact, visitor);
+      visitActiveChild(billingDetails, visitor);
+      visitActiveChild(ideal, visitor);
+      visitActiveChild(sofort, visitor);
+      visitActiveChild(usBankAccount, visitor);
     }
   }
 
@@ -3456,15 +3461,16 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
     String phone;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(paymentMethodDetails, responseGetter);
-    trySetResponseGetter(shippingDetails, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(paymentMethodDetails, visitor);
+    visitActiveChild(shippingDetails, visitor);
   }
 }

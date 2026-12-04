@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PersonUpdateParams;
 import java.math.BigDecimal;
 import java.util.List;
@@ -270,7 +269,7 @@ public class Person extends ApiResource implements HasId, MetadataStore<Person> 
             "/v1/accounts/%s/persons/%s",
             ApiResource.urlEncodeId(this.getAccount()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Person.class);
   }
 
@@ -288,7 +287,7 @@ public class Person extends ApiResource implements HasId, MetadataStore<Person> 
             "/v1/accounts/%s/persons/%s",
             ApiResource.urlEncodeId(this.getAccount()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Person.class);
   }
 
@@ -305,7 +304,7 @@ public class Person extends ApiResource implements HasId, MetadataStore<Person> 
             ApiResource.urlEncodeId(this.getAccount()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1026,9 +1025,10 @@ public class Person extends ApiResource implements HasId, MetadataStore<Person> 
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(back, responseGetter);
-        trySetResponseGetter(front, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(back, visitor);
+        visitActiveChild(front, visitor);
       }
     }
 
@@ -1116,24 +1116,26 @@ public class Person extends ApiResource implements HasId, MetadataStore<Person> 
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(back, responseGetter);
-        trySetResponseGetter(front, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(back, visitor);
+        visitActiveChild(front, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(additionalDocument, responseGetter);
-      trySetResponseGetter(document, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(additionalDocument, visitor);
+      visitActiveChild(document, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(address, responseGetter);
-    trySetResponseGetter(registeredAddress, responseGetter);
-    trySetResponseGetter(verification, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(address, visitor);
+    visitActiveChild(registeredAddress, visitor);
+    visitActiveChild(verification, visitor);
   }
 }

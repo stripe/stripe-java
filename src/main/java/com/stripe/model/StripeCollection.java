@@ -40,6 +40,10 @@ public class StripeCollection<T extends HasId> extends StripeObject
     implements StripeCollectionInterface<T>, StripeActiveObject {
   private transient StripeResponseGetter responseGetter;
 
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  private transient RequestOptions defaultRequestOptions;
+
   String object;
 
   @Getter(onMethod_ = {@Override})
@@ -89,12 +93,30 @@ public class StripeCollection<T extends HasId> extends StripeObject
   }
 
   @Override
+  public void setDefaultRequestOptions(RequestOptions options) {
+    this.defaultRequestOptions = options;
+  }
+
+  protected ApiRequest buildApiRequest(
+      BaseAddress baseAddress,
+      ApiResource.RequestMethod method,
+      String path,
+      Map<String, Object> params,
+      RequestOptions options) {
+    return new ApiRequest(baseAddress, method, path, params, options, defaultRequestOptions);
+  }
+
+  @Override
   public void setResponseGetter(StripeResponseGetter responseGetter) {
     this.responseGetter = responseGetter;
+    StripeActiveObject.super.setResponseGetter(responseGetter);
+  }
 
+  @Override
+  public void forEachActiveChild(java.util.function.Consumer<StripeActiveObject> visitor) {
     if (this.data != null) {
       for (T item : data) {
-        trySetResponseGetter(item, responseGetter);
+        visitActiveChild(item, visitor);
       }
     }
   }

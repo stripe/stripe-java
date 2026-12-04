@@ -115,7 +115,7 @@ public class InvoiceRenderingTemplate extends ApiResource implements HasId {
         String.format(
             "/v1/invoice_rendering_templates/%s/archive", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, InvoiceRenderingTemplate.class);
   }
 
@@ -143,7 +143,7 @@ public class InvoiceRenderingTemplate extends ApiResource implements HasId {
             "/v1/invoice_rendering_templates/%s/archive", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -272,7 +272,7 @@ public class InvoiceRenderingTemplate extends ApiResource implements HasId {
         String.format(
             "/v1/invoice_rendering_templates/%s/unarchive", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, InvoiceRenderingTemplate.class);
   }
 
@@ -291,7 +291,7 @@ public class InvoiceRenderingTemplate extends ApiResource implements HasId {
             "/v1/invoice_rendering_templates/%s/unarchive", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

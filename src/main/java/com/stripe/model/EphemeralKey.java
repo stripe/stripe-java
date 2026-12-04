@@ -142,7 +142,7 @@ public class EphemeralKey extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/ephemeral_keys/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, EphemeralKey.class);
   }
 
@@ -157,7 +157,7 @@ public class EphemeralKey extends ApiResource implements HasId {
     String path = String.format("/v1/ephemeral_keys/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.DELETE,
             path,
