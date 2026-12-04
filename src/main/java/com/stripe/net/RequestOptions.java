@@ -282,8 +282,8 @@ public class RequestOptions {
     }
 
     /**
-     * Removes the explicit context from this builder. The request uses the inherited context, if
-     * any, or the client's default context.
+     * Removes the explicit context from this builder. The request uses the context from the original
+     * request, if any, or the client's default context.
      *
      * <p>To send no context at all, set the context to an empty string.
      */
@@ -504,7 +504,7 @@ public class RequestOptions {
     return normalized;
   }
 
-  static RequestOptions inheritedDefaults(RequestOptions options) {
+  static RequestOptions credentialAndRoutingOptions(RequestOptions options) {
     if (options == null
         || (options.authenticator == null
             && options.stripeAccount == null
@@ -522,12 +522,12 @@ public class RequestOptions {
     return defaults.build();
   }
 
-  static RequestOptions withInheritedDefaults(RequestOptions options, RequestOptions defaults) {
+  static RequestOptions withDefaults(RequestOptions options, RequestOptions defaults) {
     if (defaults == null) {
       return options;
     }
     if (options == null) {
-      return inheritedDefaults(defaults);
+      return credentialAndRoutingOptions(defaults);
     }
 
     RequestOptionsBuilder builder = options.toBuilderFullCopy();

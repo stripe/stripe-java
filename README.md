@@ -152,10 +152,10 @@ Customer customer = client.v1().customers().retrieve(customerId, accountOptions)
 customer.delete();
 ```
 
-Options you explicitly pass to an instance method take precedence over
-inherited values. Other settings, such as the idempotency key and base URL,
-apply only to the call that sets them. To use a different client configuration,
-call the service method on that client.
+Options passed to an instance method override the values kept from the original
+request. Other settings, such as the idempotency key and base URL, apply only
+to the call that sets them. To use a different client configuration, call the
+service method on that client.
 
 ### Suppressing Stripe notices
 

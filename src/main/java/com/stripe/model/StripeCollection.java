@@ -42,7 +42,7 @@ public class StripeCollection<T extends HasId> extends StripeObject
 
   @Getter(lombok.AccessLevel.NONE)
   @Setter(lombok.AccessLevel.NONE)
-  private transient RequestOptions inheritedRequestOptions;
+  private transient RequestOptions defaultRequestOptions;
 
   String object;
 
@@ -93,8 +93,8 @@ public class StripeCollection<T extends HasId> extends StripeObject
   }
 
   @Override
-  public void setInheritedRequestOptions(RequestOptions options) {
-    this.inheritedRequestOptions = options;
+  public void setDefaultRequestOptions(RequestOptions options) {
+    this.defaultRequestOptions = options;
   }
 
   protected ApiRequest buildApiRequest(
@@ -103,7 +103,7 @@ public class StripeCollection<T extends HasId> extends StripeObject
       String path,
       Map<String, Object> params,
       RequestOptions options) {
-    return new ApiRequest(baseAddress, method, path, params, options, inheritedRequestOptions);
+    return new ApiRequest(baseAddress, method, path, params, options, defaultRequestOptions);
   }
 
   @Override

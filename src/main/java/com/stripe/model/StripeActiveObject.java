@@ -20,8 +20,8 @@ public interface StripeActiveObject {
     forEachActiveChild(child -> child.setResponseGetter(responseGetter));
   }
 
-  /** Sets request defaults inherited from the enclosing response. For internal SDK use. */
-  default void setInheritedRequestOptions(RequestOptions options) {}
+  /** Sets request defaults from the request that returned this object. For internal SDK use. */
+  default void setDefaultRequestOptions(RequestOptions options) {}
 
   /** Visits request-capable children of this object. For internal SDK use. */
   default void forEachActiveChild(Consumer<StripeActiveObject> visitor) {}

@@ -63,19 +63,19 @@ public class EventDataObjectDeserializer {
   private StripeObject object;
 
   private final StripeResponseGetter responseGetter;
-  private final transient RequestOptions inheritedRequestOptions;
+  private final transient RequestOptions requestOptions;
 
   EventDataObjectDeserializer(
       String apiVersion,
       String eventType,
       JsonObject rawJsonObject,
       StripeResponseGetter responseGetter,
-      RequestOptions inheritedRequestOptions) {
+      RequestOptions requestOptions) {
     this.apiVersion = apiVersion;
     this.rawJsonObject = rawJsonObject;
     this.eventType = eventType;
     this.responseGetter = responseGetter;
-    this.inheritedRequestOptions = inheritedRequestOptions;
+    this.requestOptions = requestOptions;
   }
 
   /**
@@ -200,7 +200,7 @@ public class EventDataObjectDeserializer {
   private StripeObject deserialize(JsonObject payload) {
     StripeObject resource =
         StripeObject.deserializeStripeObject(payload, responseGetter, ApiMode.V1);
-    ApiResource.retainRequestOptions(resource, inheritedRequestOptions);
+    ApiResource.retainRequestOptions(resource, requestOptions);
     return resource;
   }
 

@@ -370,7 +370,7 @@ public class Event extends ApiResource implements HasId {
    */
   public EventDataObjectDeserializer getDataObjectDeserializer() {
     return new EventDataObjectDeserializer(
-        apiVersion, type, data.object, getResponseGetter(), data.inheritedRequestOptions);
+        apiVersion, type, data.object, getResponseGetter(), data.requestOptions);
   }
 
   /**
@@ -401,7 +401,7 @@ public class Event extends ApiResource implements HasId {
 
     @Getter(lombok.AccessLevel.NONE)
     @Setter(lombok.AccessLevel.NONE)
-    private transient com.stripe.net.RequestOptions inheritedRequestOptions;
+    private transient com.stripe.net.RequestOptions requestOptions;
 
     /**
      * @deprecated Deprecated in favor of getting {@code StripeObject} from {@link
@@ -414,7 +414,7 @@ public class Event extends ApiResource implements HasId {
     public StripeObject getObject() {
       StripeObject resource =
           StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
-      ApiResource.retainRequestOptions(resource, inheritedRequestOptions);
+      ApiResource.retainRequestOptions(resource, requestOptions);
       return resource;
     }
 
@@ -424,8 +424,8 @@ public class Event extends ApiResource implements HasId {
     }
 
     @Override
-    public void setInheritedRequestOptions(com.stripe.net.RequestOptions options) {
-      this.inheritedRequestOptions = options;
+    public void setDefaultRequestOptions(com.stripe.net.RequestOptions options) {
+      this.requestOptions = options;
     }
   }
 

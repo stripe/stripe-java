@@ -19,7 +19,7 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
   private static StripeResponseGetter globalResponseGetter = new LiveStripeResponseGetter();
 
   private transient StripeResponseGetter responseGetter;
-  private transient RequestOptions inheritedRequestOptions;
+  private transient RequestOptions requestOptions;
 
   public static final Gson INTERNAL_GSON = createGson(false);
   public static final Gson GSON = createGson(true);
@@ -57,18 +57,18 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
       String path,
       Map<String, Object> params,
       RequestOptions options) {
-    return new ApiRequest(baseAddress, method, path, params, options, inheritedRequestOptions);
+    return new ApiRequest(baseAddress, method, path, params, options, requestOptions);
   }
 
   @Override
-  public void setInheritedRequestOptions(RequestOptions options) {
-    this.inheritedRequestOptions = RequestOptions.inheritedDefaults(options);
+  public void setDefaultRequestOptions(RequestOptions options) {
+    this.requestOptions = RequestOptions.credentialAndRoutingOptions(options);
   }
 
   /** Attaches the request's credential and routing defaults. For internal SDK use. */
   public static void retainRequestOptions(StripeObject resource, RequestOptions options) {
     if (resource instanceof StripeActiveObject) {
-      RequestOptions defaults = RequestOptions.inheritedDefaults(options);
+      RequestOptions defaults = RequestOptions.credentialAndRoutingOptions(options);
       if (defaults != null) {
         retainRequestOptions((StripeActiveObject) resource, defaults, false);
       }
@@ -77,7 +77,7 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
 
   private static void retainRequestOptions(
       StripeActiveObject resource, RequestOptions defaults, boolean nested) {
-    resource.setInheritedRequestOptions(defaults);
+    resource.setDefaultRequestOptions(defaults);
     // A nested collection was not fetched separately, so its default pagination needs the
     // enclosing resource's options. Top-level collections already have their own paging options.
     if (nested && resource instanceof StripeCollectionInterface<?>) {

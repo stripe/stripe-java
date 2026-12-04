@@ -121,7 +121,7 @@ public class ContextScopedStripeResponseGetterTest {
   }
 
   @Test
-  public void customerDeleteInheritsRoutingOptionsAndAcceptsExplicitOverrides()
+  public void customerDeleteUsesOriginalRoutingOptionsAndAcceptsExplicitOverrides()
       throws StripeException {
     when(httpClient.requestWithRetries(any()))
         .thenReturn(response("{\"id\":\"cus_123\",\"object\":\"customer\"}"));
@@ -150,12 +150,12 @@ public class ContextScopedStripeResponseGetterTest {
     ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
     verify(httpClient, times(3)).requestWithRetries(requests.capture());
     StripeRequest retrieve = requests.getAllValues().get(0);
-    StripeRequest inherited = requests.getAllValues().get(1);
+    StripeRequest followUp = requests.getAllValues().get(1);
     StripeRequest explicit = requests.getAllValues().get(2);
-    assertScope(inherited, "ctx_retrieve", "acct_retrieve");
-    assertEquals("Bearer sk_test_retrieve", inherited.headers().firstValue("Authorization").get());
+    assertScope(followUp, "ctx_retrieve", "acct_retrieve");
+    assertEquals("Bearer sk_test_retrieve", followUp.headers().firstValue("Authorization").get());
     assertEquals("idem_retrieve", retrieve.options().getIdempotencyKey());
-    assertNull(inherited.options().getIdempotencyKey());
+    assertNull(followUp.options().getIdempotencyKey());
     assertScope(explicit, null, "acct_explicit");
     assertEquals("Bearer sk_test_explicit", explicit.headers().firstValue("Authorization").get());
     assertFalse(customer.toJson().contains("sk_test_retrieve"));
@@ -164,7 +164,7 @@ public class ContextScopedStripeResponseGetterTest {
 
   @Test
   @SuppressWarnings("deprecation")
-  public void lazilyDeserializedEventPayloadInheritsRequestDefaults() throws StripeException {
+  public void lazilyDeserializedEventPayloadUsesOriginalRequestOptions() throws StripeException {
     String customerJson = "{\"id\":\"cus_123\",\"object\":\"customer\"}";
     when(httpClient.requestWithRetries(any()))
         .thenReturn(
@@ -583,7 +583,7 @@ public class ContextScopedStripeResponseGetterTest {
   }
 
   @Test
-  public void clearingUnscopedRequestOptionsStillInheritsDefaults() throws StripeException {
+  public void clearingUnscopedRequestOptionsStillUsesDefaults() throws StripeException {
     client
         .v1()
         .products()

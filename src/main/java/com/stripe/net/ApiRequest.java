@@ -31,20 +31,20 @@ public class ApiRequest extends BaseApiRequest {
     this(baseAddress, method, path, options, null, params);
   }
 
-  /** Builds an instance request with inherited credential and routing defaults. For SDK use. */
+  /** Builds an instance request with credential and routing defaults. For SDK use. */
   public ApiRequest(
       BaseAddress baseAddress,
       ApiResource.RequestMethod method,
       String path,
       Map<String, Object> params,
       RequestOptions options,
-      RequestOptions inheritedOptions) {
+      RequestOptions defaultRequestOptions) {
     this(
         baseAddress,
         method,
         path,
         params,
-        RequestOptions.withInheritedDefaults(options, inheritedOptions));
+        RequestOptions.withDefaults(options, defaultRequestOptions));
   }
 
   ApiRequest withOptions(RequestOptions options) {
