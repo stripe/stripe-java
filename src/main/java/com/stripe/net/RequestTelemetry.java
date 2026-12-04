@@ -6,6 +6,7 @@ import com.stripe.Stripe;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import lombok.Data;
 
@@ -54,19 +55,26 @@ class RequestTelemetry {
 
   /**
    * If telemetry is enabled and the queue is not full, then enqueue a new metrics item; otherwise,
-   * do nothing.
+   * do nothing. Telemetry must never change the result of the API request, so any failure to build
+   * the metrics item is swallowed.
    *
-   * @param response the Stripe response
+   * @param requestId the request ID returned by Stripe, if any
+   * @param httpStatus the HTTP status code of the response, if one was received
+   * @param error the terminal client-side error classification, or {@code null} on success
+   * @param requestStartMs the request start time, in milliseconds since the epoch
+   * @param retryCount the number of times the request was retried
    * @param duration the request duration
    * @param usage a list of tracked features used by the corresponding request
    */
   public void maybeEnqueueMetrics(
-      AbstractStripeResponse<?> response, Duration duration, List<String> usage) {
+      String requestId,
+      Integer httpStatus,
+      ClientRequestError error,
+      long requestStartMs,
+      int retryCount,
+      Duration duration,
+      List<String> usage) {
     if (!Stripe.enableTelemetry) {
-      return;
-    }
-
-    if (response.requestId() == null) {
       return;
     }
 
@@ -74,12 +82,43 @@ class RequestTelemetry {
       return;
     }
 
-    if (usage != null && usage.size() == 0) {
+    String requestMetricId;
+    try {
+      requestMetricId = UUID.randomUUID().toString();
+    } catch (RuntimeException e) {
+      return;
+    }
+
+    if (requestId != null && requestId.isEmpty()) {
+      requestId = null;
+    }
+
+    if (usage != null && usage.isEmpty()) {
       usage = null;
     }
 
-    RequestMetrics metrics = new RequestMetrics(response.requestId(), duration.toMillis(), usage);
-    prevRequestMetrics.add(metrics);
+    prevRequestMetrics.add(
+        new RequestMetrics(
+            requestId,
+            httpStatus,
+            error,
+            requestStartMs,
+            retryCount,
+            duration.toMillis(),
+            requestMetricId,
+            usage));
+  }
+
+  /** The terminal client-side outcome of a request that did not succeed. */
+  enum ClientRequestError {
+    @SerializedName("timeout")
+    TIMEOUT,
+    @SerializedName("connection_error")
+    CONNECTION_ERROR,
+    @SerializedName("invalid_response")
+    INVALID_RESPONSE,
+    @SerializedName("api_error")
+    API_ERROR
   }
 
   @Data
@@ -93,8 +132,23 @@ class RequestTelemetry {
     @SerializedName("request_id")
     private final String requestId;
 
+    @SerializedName("http_status")
+    private final Integer httpStatus;
+
+    @SerializedName("error")
+    private final ClientRequestError error;
+
+    @SerializedName("request_start_ms")
+    private final long requestStartMs;
+
+    @SerializedName("retry_count")
+    private final int retryCount;
+
     @SerializedName("request_duration_ms")
     private final long requestDurationMs;
+
+    @SerializedName("request_metric_id")
+    private final String requestMetricId;
 
     @SerializedName("usage")
     private final List<String> usage;

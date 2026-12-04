@@ -26,6 +26,12 @@ public abstract class HttpClient {
   /** A value indicating whether the client should sleep between automatic request retries. */
   boolean networkRetriesSleep = true;
 
+  /**
+   * The retry count of the most recent {@link #sendWithRetries} call on this thread. Telemetry
+   * reads it because a terminal failure is thrown as an exception that cannot carry the count.
+   */
+  private static final ThreadLocal<Integer> lastRetryCount = new ThreadLocal<>();
+
   /** Initializes a new instance of the {@link HttpClient} class. */
   protected HttpClient() {}
 
@@ -104,6 +110,8 @@ public abstract class HttpClient {
       }
     }
 
+    lastRetryCount.set(retry);
+
     if (requestException != null) {
       throw requestException;
     }
@@ -136,6 +144,20 @@ public abstract class HttpClient {
   public StripeResponseStream requestStreamWithRetries(StripeRequest request)
       throws StripeException {
     return sendWithRetries(request, (r) -> this.requestStream(r));
+  }
+
+  /** Clears the retry count recorded by the last {@link #sendWithRetries} call on this thread. */
+  static void clearLastRetryCount() {
+    lastRetryCount.remove();
+  }
+
+  /**
+   * Returns the retry count recorded by the last {@link #sendWithRetries} call on this thread, or 0
+   * if there was none since {@link #clearLastRetryCount()}.
+   */
+  static int lastRetryCount() {
+    Integer count = lastRetryCount.get();
+    return count == null ? 0 : count;
   }
 
   static String detectAIAgent() {
