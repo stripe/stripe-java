@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.CapabilityUpdateParams;
 import java.util.List;
 import java.util.Map;
@@ -104,7 +103,7 @@ public class Capability extends ApiResource implements HasId {
             "/v1/accounts/%s/capabilities/%s",
             ApiResource.urlEncodeId(this.getAccount()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Capability.class);
   }
 
@@ -128,7 +127,7 @@ public class Capability extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getAccount()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -518,8 +517,8 @@ public class Capability extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(account, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(account, visitor);
   }
 }

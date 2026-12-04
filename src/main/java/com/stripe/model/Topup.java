@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.TopupCancelParams;
 import com.stripe.param.TopupCreateParams;
 import com.stripe.param.TopupListParams;
@@ -208,7 +207,7 @@ public class Topup extends ApiResource implements MetadataStore<Topup>, BalanceT
   public Topup cancel(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/topups/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Topup.class);
   }
 
@@ -222,7 +221,7 @@ public class Topup extends ApiResource implements MetadataStore<Topup>, BalanceT
     String path = String.format("/v1/topups/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -360,7 +359,7 @@ public class Topup extends ApiResource implements MetadataStore<Topup>, BalanceT
   public Topup update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/topups/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Topup.class);
   }
 
@@ -374,7 +373,7 @@ public class Topup extends ApiResource implements MetadataStore<Topup>, BalanceT
     String path = String.format("/v1/topups/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -417,10 +416,10 @@ public class Topup extends ApiResource implements MetadataStore<Topup>, BalanceT
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(source, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(source, visitor);
   }
 }

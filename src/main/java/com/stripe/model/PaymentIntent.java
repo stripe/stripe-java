@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PaymentIntentApplyCustomerBalanceParams;
 import com.stripe.param.PaymentIntentCancelParams;
 import com.stripe.param.PaymentIntentCaptureParams;
@@ -590,7 +589,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         String.format(
             "/v1/payment_intents/%s/apply_customer_balance", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -609,7 +608,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
             "/v1/payment_intents/%s/apply_customer_balance", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -691,7 +690,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     String path =
         String.format("/v1/payment_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -733,7 +732,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         String.format("/v1/payment_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -799,7 +798,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     String path =
         String.format("/v1/payment_intents/%s/capture", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -833,7 +832,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         String.format("/v1/payment_intents/%s/capture", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -975,7 +974,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     String path =
         String.format("/v1/payment_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -1047,7 +1046,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         String.format("/v1/payment_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1207,7 +1206,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
             "/v1/payment_intents/%s/increment_authorization",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -1283,7 +1282,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1491,7 +1490,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       throws StripeException {
     String path = String.format("/v1/payment_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -1522,7 +1521,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     String path = String.format("/v1/payment_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1553,7 +1552,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         String.format(
             "/v1/payment_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentIntent.class);
   }
 
@@ -1572,7 +1571,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
             "/v1/payment_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1706,8 +1705,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(lineItems, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(lineItems, visitor);
     }
   }
 
@@ -2135,9 +2135,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String routingNumber;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
@@ -2172,9 +2173,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String iban;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
@@ -2202,9 +2204,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String sortCode;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
@@ -2236,9 +2239,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String clabe;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
@@ -2274,9 +2278,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String swiftCode;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
@@ -2320,27 +2325,30 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
           String branchName;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(accountHolderAddress, responseGetter);
-            trySetResponseGetter(bankAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(accountHolderAddress, visitor);
+            visitActiveChild(bankAddress, visitor);
           }
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(aba, responseGetter);
-          trySetResponseGetter(iban, responseGetter);
-          trySetResponseGetter(sortCode, responseGetter);
-          trySetResponseGetter(spei, responseGetter);
-          trySetResponseGetter(swift, responseGetter);
-          trySetResponseGetter(zengin, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(aba, visitor);
+          visitActiveChild(iban, visitor);
+          visitActiveChild(sortCode, visitor);
+          visitActiveChild(spei, visitor);
+          visitActiveChild(swift, visitor);
+          visitActiveChild(zengin, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (financialAddresses != null) {
-          financialAddresses.forEach(x -> trySetResponseGetter(x, responseGetter));
+          financialAddresses.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
@@ -2871,8 +2879,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(displayBankTransferInstructions, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(displayBankTransferInstructions, visitor);
     }
   }
 
@@ -3071,8 +3080,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         Long time;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(address, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(address, visitor);
         }
       }
 
@@ -3126,8 +3136,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         Long time;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(address, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(address, visitor);
         }
       }
 
@@ -3303,9 +3314,10 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(dropOff, responseGetter);
-        trySetResponseGetter(pickup, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(dropOff, visitor);
+        visitActiveChild(pickup, visitor);
       }
     }
 
@@ -3485,8 +3497,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         Long registeredAt;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(address, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(address, visitor);
         }
       }
 
@@ -3632,18 +3645,20 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(host, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(host, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
       if (carRentalData != null) {
-        carRentalData.forEach(x -> trySetResponseGetter(x, responseGetter));
+        carRentalData.forEach(x -> visitActiveChild(x, visitor));
       }
       if (lodgingData != null) {
-        lodgingData.forEach(x -> trySetResponseGetter(x, responseGetter));
+        lodgingData.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -6854,27 +6869,28 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(destination, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(destination, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(amountDetails, responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(lastPaymentError, responseGetter);
-    trySetResponseGetter(latestCharge, responseGetter);
-    trySetResponseGetter(nextAction, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(paymentDetails, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(paymentRecord, responseGetter);
-    trySetResponseGetter(review, responseGetter);
-    trySetResponseGetter(shipping, responseGetter);
-    trySetResponseGetter(source, responseGetter);
-    trySetResponseGetter(transferData, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(amountDetails, visitor);
+    visitActiveChild(application, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(lastPaymentError, visitor);
+    visitActiveChild(latestCharge, visitor);
+    visitActiveChild(nextAction, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(paymentDetails, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(paymentRecord, visitor);
+    visitActiveChild(review, visitor);
+    visitActiveChild(shipping, visitor);
+    visitActiveChild(source, visitor);
+    visitActiveChild(transferData, visitor);
   }
 }

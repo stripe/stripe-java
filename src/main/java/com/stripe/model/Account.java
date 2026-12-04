@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.AccountCapabilitiesParams;
 import com.stripe.param.AccountCreateParams;
 import com.stripe.param.AccountListParams;
@@ -210,7 +209,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     String path =
         String.format("/v1/accounts/%s/capabilities", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, CapabilityCollection.class);
   }
 
@@ -233,7 +232,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
         String.format("/v1/accounts/%s/capabilities", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -387,7 +386,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   public Account delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/accounts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Account.class);
   }
 
@@ -465,7 +464,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
       throws StripeException {
     String path = String.format("/v1/accounts/%s/persons", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, PersonCollection.class);
   }
 
@@ -486,7 +485,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     String path = String.format("/v1/accounts/%s/persons", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -516,7 +515,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   public Account reject(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/accounts/%s/reject", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Account.class);
   }
 
@@ -542,7 +541,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     String path = String.format("/v1/accounts/%s/reject", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -675,7 +674,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
       throws StripeException {
     String path = String.format("/v1/accounts/%s/unreject", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Account.class);
   }
 
@@ -708,7 +707,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     String path = String.format("/v1/accounts/%s/unreject", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -768,7 +767,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   public Account update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/accounts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Account.class);
   }
 
@@ -822,7 +821,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     String path = String.format("/v1/accounts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -959,8 +958,9 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(supportAddress, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(supportAddress, visitor);
     }
   }
 
@@ -2040,25 +2040,28 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(back, responseGetter);
-          trySetResponseGetter(front, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(back, visitor);
+          visitActiveChild(front, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(document, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(document, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
-      trySetResponseGetter(administrativeAddress, responseGetter);
-      trySetResponseGetter(physicalAddress, responseGetter);
-      trySetResponseGetter(principalPlaceOfBusiness, responseGetter);
-      trySetResponseGetter(verification, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
+      visitActiveChild(administrativeAddress, visitor);
+      visitActiveChild(physicalAddress, visitor);
+      visitActiveChild(principalPlaceOfBusiness, visitor);
+      visitActiveChild(verification, visitor);
     }
   }
 
@@ -2700,9 +2703,10 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(icon, responseGetter);
-        trySetResponseGetter(logo, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(icon, visitor);
+        visitActiveChild(logo, visitor);
       }
     }
 
@@ -2906,9 +2910,10 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (defaultAccountTaxIds != null) {
-          defaultAccountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
+          defaultAccountTaxIds.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
@@ -3187,9 +3192,10 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(branding, responseGetter);
-      trySetResponseGetter(invoices, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(branding, visitor);
+      visitActiveChild(invoices, visitor);
     }
   }
 
@@ -3224,12 +3230,12 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(businessProfile, responseGetter);
-    trySetResponseGetter(company, responseGetter);
-    trySetResponseGetter(externalAccounts, responseGetter);
-    trySetResponseGetter(individual, responseGetter);
-    trySetResponseGetter(settings, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(businessProfile, visitor);
+    visitActiveChild(company, visitor);
+    visitActiveChild(externalAccounts, visitor);
+    visitActiveChild(individual, visitor);
+    visitActiveChild(settings, visitor);
   }
 }

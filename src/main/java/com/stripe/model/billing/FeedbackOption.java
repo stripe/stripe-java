@@ -134,7 +134,7 @@ public class FeedbackOption extends ApiResource implements HasId {
         String.format(
             "/v1/billing/feedback_options/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FeedbackOption.class);
   }
 
@@ -157,7 +157,7 @@ public class FeedbackOption extends ApiResource implements HasId {
             "/v1/billing/feedback_options/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -247,7 +247,7 @@ public class FeedbackOption extends ApiResource implements HasId {
     String path =
         String.format("/v1/billing/feedback_options/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FeedbackOption.class);
   }
 
@@ -263,7 +263,7 @@ public class FeedbackOption extends ApiResource implements HasId {
         String.format("/v1/billing/feedback_options/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

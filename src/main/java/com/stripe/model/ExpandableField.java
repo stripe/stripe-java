@@ -1,6 +1,6 @@
 package com.stripe.model;
 
-import com.stripe.net.StripeResponseGetter;
+import java.util.function.Consumer;
 
 // This class is meant to be used for expandable fields in the Stripe API.
 // For example, ExpandableField<BalanceTransaction> in Charge.
@@ -36,7 +36,7 @@ public class ExpandableField<T extends HasId> implements StripeActiveObject {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(expandedObject, responseGetter);
+  public void forEachActiveChild(Consumer<StripeActiveObject> visitor) {
+    visitActiveChild(expandedObject, visitor);
   }
 }

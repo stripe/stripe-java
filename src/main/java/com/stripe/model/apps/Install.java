@@ -330,7 +330,7 @@ public class Install extends ApiResource implements HasId {
     String path =
         String.format("/v1/apps/installs/%s/uninstall", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Install.class);
   }
 
@@ -346,7 +346,7 @@ public class Install extends ApiResource implements HasId {
         String.format("/v1/apps/installs/%s/uninstall", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -382,7 +382,7 @@ public class Install extends ApiResource implements HasId {
   public Install update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/apps/installs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Install.class);
   }
 
@@ -414,7 +414,7 @@ public class Install extends ApiResource implements HasId {
     String path = String.format("/v1/apps/installs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

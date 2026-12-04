@@ -369,7 +369,8 @@ public class Event extends ApiResource implements HasId {
    * {@link EventDataObjectDeserializer#deserializeUnsafe()}.
    */
   public EventDataObjectDeserializer getDataObjectDeserializer() {
-    return new EventDataObjectDeserializer(apiVersion, type, data.object, getResponseGetter());
+    return new EventDataObjectDeserializer(
+        apiVersion, type, data.object, getResponseGetter(), data.inheritedRequestOptions);
   }
 
   /**
@@ -398,6 +399,10 @@ public class Event extends ApiResource implements HasId {
 
     private transient StripeResponseGetter responseGetter;
 
+    @Getter(lombok.AccessLevel.NONE)
+    @Setter(lombok.AccessLevel.NONE)
+    private transient com.stripe.net.RequestOptions inheritedRequestOptions;
+
     /**
      * @deprecated Deprecated in favor of getting {@code StripeObject} from {@link
      *     Event#getDataObjectDeserializer()} and {@link EventDataObjectDeserializer#getObject()}.
@@ -407,12 +412,20 @@ public class Event extends ApiResource implements HasId {
      */
     @Deprecated
     public StripeObject getObject() {
-      return StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
+      StripeObject resource =
+          StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
+      ApiResource.retainRequestOptions(resource, inheritedRequestOptions);
+      return resource;
     }
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {
       this.responseGetter = responseGetter;
+    }
+
+    @Override
+    public void setInheritedRequestOptions(com.stripe.net.RequestOptions options) {
+      this.inheritedRequestOptions = options;
     }
   }
 
@@ -442,8 +455,8 @@ public class Event extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(data, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(data, visitor);
   }
 }

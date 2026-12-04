@@ -131,7 +131,7 @@ public class ValueListItem extends ApiResource implements HasId {
     String path =
         String.format("/v1/radar/value_list_items/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, ValueListItem.class);
   }
 

@@ -161,7 +161,7 @@ public class Location extends ApiResource implements HasId, MetadataStore<Locati
       throws StripeException {
     String path = String.format("/v1/terminal/locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Location.class);
   }
 
@@ -252,7 +252,7 @@ public class Location extends ApiResource implements HasId, MetadataStore<Locati
       throws StripeException {
     String path = String.format("/v1/terminal/locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Location.class);
   }
 
@@ -273,7 +273,7 @@ public class Location extends ApiResource implements HasId, MetadataStore<Locati
     String path = String.format("/v1/terminal/locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

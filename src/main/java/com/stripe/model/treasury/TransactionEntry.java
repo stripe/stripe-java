@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.TransactionEntryListParams;
 import com.stripe.param.treasury.TransactionEntryRetrieveParams;
 import java.util.Map;
@@ -389,22 +388,23 @@ public class TransactionEntry extends ApiResource implements HasId {
     String type;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditReversal, responseGetter);
-      trySetResponseGetter(debitReversal, responseGetter);
-      trySetResponseGetter(inboundTransfer, responseGetter);
-      trySetResponseGetter(issuingAuthorization, responseGetter);
-      trySetResponseGetter(outboundPayment, responseGetter);
-      trySetResponseGetter(outboundTransfer, responseGetter);
-      trySetResponseGetter(receivedCredit, responseGetter);
-      trySetResponseGetter(receivedDebit, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditReversal, visitor);
+      visitActiveChild(debitReversal, visitor);
+      visitActiveChild(inboundTransfer, visitor);
+      visitActiveChild(issuingAuthorization, visitor);
+      visitActiveChild(outboundPayment, visitor);
+      visitActiveChild(outboundTransfer, visitor);
+      visitActiveChild(receivedCredit, visitor);
+      visitActiveChild(receivedDebit, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(flowDetails, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(flowDetails, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }

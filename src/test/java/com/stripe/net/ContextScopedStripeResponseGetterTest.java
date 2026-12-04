@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import com.google.gson.reflect.TypeToken;
+import com.stripe.Stripe;
 import com.stripe.StripeClient;
 import com.stripe.StripeContext;
 import com.stripe.events.V1ProductUpdatedEvent;
@@ -159,6 +160,43 @@ public class ContextScopedStripeResponseGetterTest {
     assertEquals("Bearer sk_test_explicit", explicit.headers().firstValue("Authorization").get());
     assertFalse(customer.toJson().contains("sk_test_retrieve"));
     assertFalse(customer.toString().contains("sk_test_retrieve"));
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  public void lazilyDeserializedEventPayloadInheritsRequestDefaults() throws StripeException {
+    String customerJson = "{\"id\":\"cus_123\",\"object\":\"customer\"}";
+    when(httpClient.requestWithRetries(any()))
+        .thenReturn(
+            response(
+                "{\"id\":\"evt_123\",\"object\":\"event\",\"type\":\"customer.updated\",\"api_version\":\""
+                    + Stripe.API_VERSION
+                    + "\",\"data\":{\"object\":"
+                    + customerJson
+                    + "}}"),
+            response(customerJson));
+
+    com.stripe.model.Event event =
+        client
+            .v1()
+            .events()
+            .retrieve(
+                "evt_123",
+                RequestOptions.builder()
+                    .setApiKey("sk_test_event_payload")
+                    .setStripeAccount("acct_event_payload")
+                    .build());
+    ((Customer) event.getDataObjectDeserializer().getObject().orElseThrow(AssertionError::new))
+        .delete();
+    ((Customer) event.getData().getObject()).delete();
+
+    ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
+    verify(httpClient, times(3)).requestWithRetries(requests.capture());
+    for (StripeRequest request : requests.getAllValues()) {
+      assertScope(request, "ctx_platform", "acct_event_payload");
+      assertEquals(
+          "Bearer sk_test_event_payload", request.headers().firstValue("Authorization").get());
+    }
   }
 
   @Test
@@ -452,12 +490,18 @@ public class ContextScopedStripeResponseGetterTest {
             .withStripeContext(StripeContext.parse("acct_child"))
             .v1()
             .products()
-            .retrieve("prod_123");
+            .retrieve(
+                "prod_123",
+                RequestOptions.builder()
+                    .setApiKey("sk_test_expanded")
+                    .setStripeContext("ctx_expanded")
+                    .build());
     product.getDefaultPriceObject().update(Collections.singletonMap("active", false));
     ArgumentCaptor<StripeRequest> requests = ArgumentCaptor.forClass(StripeRequest.class);
     verify(httpClient, times(2)).requestWithRetries(requests.capture());
     for (StripeRequest request : requests.getAllValues()) {
-      assertScope(request, "acct_child", null);
+      assertScope(request, "ctx_expanded", null);
+      assertEquals("Bearer sk_test_expanded", request.headers().firstValue("Authorization").get());
     }
   }
 

@@ -212,7 +212,7 @@ public class Registration extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/tax/registrations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Registration.class);
   }
 
@@ -237,7 +237,7 @@ public class Registration extends ApiResource implements HasId {
     String path = String.format("/v1/tax/registrations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

@@ -5,6 +5,8 @@ import com.google.gson.JsonParseException;
 import com.stripe.Stripe;
 import com.stripe.exception.EventDataObjectDeserializationException;
 import com.stripe.net.ApiMode;
+import com.stripe.net.ApiResource;
+import com.stripe.net.RequestOptions;
 import com.stripe.net.StripeResponseGetter;
 import java.util.Map;
 import java.util.Optional;
@@ -61,16 +63,19 @@ public class EventDataObjectDeserializer {
   private StripeObject object;
 
   private final StripeResponseGetter responseGetter;
+  private final transient RequestOptions inheritedRequestOptions;
 
   EventDataObjectDeserializer(
       String apiVersion,
       String eventType,
       JsonObject rawJsonObject,
-      StripeResponseGetter responseGetter) {
+      StripeResponseGetter responseGetter,
+      RequestOptions inheritedRequestOptions) {
     this.apiVersion = apiVersion;
     this.rawJsonObject = rawJsonObject;
     this.eventType = eventType;
     this.responseGetter = responseGetter;
+    this.inheritedRequestOptions = inheritedRequestOptions;
   }
 
   /**
@@ -122,8 +127,7 @@ public class EventDataObjectDeserializer {
       return true;
     } else {
       try {
-        object =
-            StripeObject.deserializeStripeObject(rawJsonObject, this.responseGetter, ApiMode.V1);
+        object = deserialize(rawJsonObject);
         return true;
       } catch (JsonParseException e) {
         // intentionally ignore exception to fulfill simply whether deserialization succeeds
@@ -148,7 +152,7 @@ public class EventDataObjectDeserializer {
    */
   public StripeObject deserializeUnsafe() throws EventDataObjectDeserializationException {
     try {
-      return StripeObject.deserializeStripeObject(rawJsonObject, this.responseGetter, ApiMode.V1);
+      return deserialize(rawJsonObject);
     } catch (JsonParseException e) {
       String errorMessage;
       if (!apiVersionMatch()) {
@@ -190,10 +194,14 @@ public class EventDataObjectDeserializer {
    * @return deserialized {@code StripeObject} from user-supplied compatible JSON.
    */
   public StripeObject deserializeUnsafeWith(CompatibilityTransformer transformer) {
-    return StripeObject.deserializeStripeObject(
-        transformer.transform(rawJsonObject.deepCopy(), apiVersion, eventType),
-        this.responseGetter,
-        ApiMode.V1);
+    return deserialize(transformer.transform(rawJsonObject.deepCopy(), apiVersion, eventType));
+  }
+
+  private StripeObject deserialize(JsonObject payload) {
+    StripeObject resource =
+        StripeObject.deserializeStripeObject(payload, responseGetter, ApiMode.V1);
+    ApiResource.retainRequestOptions(resource, inheritedRequestOptions);
+    return resource;
   }
 
   private boolean apiVersionMatch() {

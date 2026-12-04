@@ -57,18 +57,10 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
   }
 
   private <T extends StripeObject> T retainScope(T resource, RequestOptions options) {
-    if (!(resource instanceof StripeActiveObject)) {
-      return resource;
+    if (resource instanceof StripeActiveObject) {
+      ((StripeActiveObject) resource).setResponseGetter(this);
+      ApiResource.retainRequestOptions(resource, options);
     }
-    StripeResponseGetter getter = this;
-    if (delegate instanceof RequestScopedStripeResponseGetter) {
-      RequestScopedStripeResponseGetter requestScoped =
-          (RequestScopedStripeResponseGetter) delegate;
-      options = requestScoped.inherit(options);
-      getter = withStripeContext(requestScoped.getDelegate(), stripeContext);
-    }
-    ((StripeActiveObject) resource).setResponseGetter(getter);
-    RequestScopedStripeResponseGetter.bind(resource, getter, options);
     return resource;
   }
 
