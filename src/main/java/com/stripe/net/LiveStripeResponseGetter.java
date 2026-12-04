@@ -14,12 +14,9 @@ import com.stripe.exception.oauth.UnsupportedGrantTypeException;
 import com.stripe.exception.oauth.UnsupportedResponseTypeException;
 import com.stripe.model.*;
 import com.stripe.model.oauth.OAuthError;
-import com.stripe.util.Stopwatch;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
-import java.net.SocketTimeoutException;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -35,84 +32,6 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   private final StripeResponseGetterOptions options;
 
   private final RequestTelemetry requestTelemetry = new RequestTelemetry();
-
-  @FunctionalInterface
-  private interface RequestSendFunction<R> {
-    R apply(StripeRequest request) throws StripeException;
-  }
-
-  /**
-   * Tracks a single API request so that its terminal outcome can be reported to telemetry exactly
-   * once, whether it succeeded or failed.
-   */
-  private final class TelemetryRecorder {
-    private final List<String> usage;
-    private final long requestStartMs = System.currentTimeMillis();
-    private final Stopwatch stopwatch = Stopwatch.startNew();
-    private int retryCount;
-
-    TelemetryRecorder(List<String> usage) {
-      this.usage = usage;
-    }
-
-    <T extends AbstractStripeResponse<?>> T send(StripeRequest request, RequestSendFunction<T> send)
-        throws StripeException {
-      HttpClient.clearLastRetryCount();
-      try {
-        T response = send.apply(request);
-        stopwatch.stop();
-        retryCount = HttpClient.lastRetryCount();
-        return response;
-      } catch (StripeException | RuntimeException e) {
-        stopwatch.stop();
-        retryCount = HttpClient.lastRetryCount();
-        if (!(e instanceof UnsupportedOperationException)) {
-          record(null, null, classifyConnectionError(e.getCause()));
-        }
-        throw e;
-      }
-    }
-
-    void record(String requestId, Integer httpStatus, RequestTelemetry.ClientRequestError error) {
-      try {
-        requestTelemetry.maybeEnqueueMetrics(
-            requestId,
-            httpStatus,
-            error,
-            requestStartMs,
-            retryCount,
-            stopwatch.getElapsed(),
-            usage);
-      } catch (RuntimeException ignored) {
-        // Telemetry must not change the result of the API request.
-      }
-    }
-
-    void recordResponseFailure(AbstractStripeResponse<?> response, StripeException e) {
-      record(
-          response.requestId(),
-          response.code(),
-          e instanceof InvalidResponseException
-              ? RequestTelemetry.ClientRequestError.INVALID_RESPONSE
-              : RequestTelemetry.ClientRequestError.API_ERROR);
-    }
-  }
-
-  private static RequestTelemetry.ClientRequestError classifyConnectionError(Throwable cause) {
-    return cause instanceof SocketTimeoutException
-        ? RequestTelemetry.ClientRequestError.TIMEOUT
-        : RequestTelemetry.ClientRequestError.CONNECTION_ERROR;
-  }
-
-  /** Thrown when the response body cannot be interpreted as a Stripe API response. */
-  private static final class InvalidResponseException extends ApiException {
-    private static final long serialVersionUID = 1L;
-
-    InvalidResponseException(
-        String message, String requestId, String code, Integer statusCode, Throwable throwable) {
-      super(message, requestId, code, statusCode, throwable);
-    }
-  }
 
   /**
    * Initializes a new instance of the {@link LiveStripeResponseGetter} class with default
@@ -214,7 +133,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     }
 
     StripeRequest request = toStripeRequest(apiRequest, mergedOptions);
-    TelemetryRecorder telemetry = new TelemetryRecorder(apiRequest.getUsage());
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
     StripeResponse response = telemetry.send(request, r -> httpClient.requestWithRetries(r));
 
     maybeEmitStripeNotice(response.headers());
@@ -275,7 +194,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     }
 
     StripeRequest request = toStripeRequest(apiRequest, mergedOptions);
-    TelemetryRecorder telemetry = new TelemetryRecorder(apiRequest.getUsage());
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
     StripeResponseStream responseStream =
         telemetry.send(request, r -> httpClient.requestStreamWithRetries(r));
 
@@ -288,7 +207,8 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       try {
         response = responseStream.unstream();
       } catch (IOException e) {
-        telemetry.record(responseStream.requestId(), responseCode, classifyConnectionError(e));
+        telemetry.record(
+            responseStream.requestId(), responseCode, TelemetryRecorder.classifyConnectionError(e));
         throw new ApiConnectionException(
             String.format(
                 "IOException during API request to Stripe (%s): %s "
@@ -326,7 +246,7 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       }
     }
 
-    TelemetryRecorder telemetry = new TelemetryRecorder(apiRequest.getUsage());
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
     StripeResponse response = telemetry.send(request, r -> httpClient.requestWithRetries(r));
 
     int responseCode = response.code();
