@@ -282,6 +282,9 @@ public class FinancialAddressCreateParams extends ApiRequestParams {
       @SerializedName("cad")
       CAD("cad"),
 
+      @SerializedName("chf")
+      CHF("chf"),
+
       @SerializedName("cop")
       COP("cop"),
 

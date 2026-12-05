@@ -253,6 +253,10 @@ public final class V1Services extends ApiService {
     return new com.stripe.service.PriceService(this.getResponseGetter());
   }
 
+  public com.stripe.service.PricingExperimentService pricingExperiments() {
+    return new com.stripe.service.PricingExperimentService(this.getResponseGetter());
+  }
+
   public com.stripe.service.PrivacyService privacy() {
     return new com.stripe.service.PrivacyService(this.getResponseGetter());
   }

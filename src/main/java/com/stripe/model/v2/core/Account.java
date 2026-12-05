@@ -2585,6 +2585,12 @@ public class Account extends StripeObject implements HasId {
         @SerializedName("payco_payments")
         PaycoPayments paycoPayments;
 
+        /**
+         * Allows an eligible account to perform Billing operations that facilitate money movement.
+         */
+        @SerializedName("payment_instruction")
+        PaymentInstruction paymentInstruction;
+
         /** Allow the merchant to process PayNow payments. */
         @SerializedName("paynow_payments")
         PaynowPayments paynowPayments;
@@ -6466,6 +6472,107 @@ public class Account extends StripeObject implements HasId {
            */
           @SerializedName("status_details")
           List<Account.Configuration.Merchant.Capabilities.PaycoPayments.StatusDetail>
+              statusDetails;
+
+          /**
+           * Protections applied to this capability, keyed by protection type (e.g.
+           * &quot;psp_migration&quot;).
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Protections extends StripeObject {
+            /** Protection details for PSP migration. */
+            @SerializedName("psp_migration")
+            PspMigration pspMigration;
+
+            /** Protection details for PSP migration. */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class PspMigration extends StripeObject {
+              /** The time until which the protection will expire, as a Unix timestamp. */
+              @SerializedName("expires_at")
+              @JsonAdapter(StringInt64TypeAdapter.class)
+              Long expiresAt;
+
+              /** The time at which the protection was requested, as a Unix timestamp. */
+              @SerializedName("requested_at")
+              @JsonAdapter(StringInt64TypeAdapter.class)
+              Long requestedAt;
+
+              /**
+               * The current status of the protection.
+               *
+               * <p>One of {@code active}, {@code disrupted}, {@code expired}, or {@code inactive}.
+               */
+              @SerializedName("status")
+              String status;
+            }
+          }
+
+          /**
+           * For more details about StatusDetail, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class StatusDetail extends StripeObject {
+            /**
+             * Machine-readable code explaining the reason for the Capability to be in its current
+             * status.
+             *
+             * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+             * rejected_incomplete_verification}, {@code rejected_listed}, {@code rejected_other},
+             * {@code rejected_platform_fraud}, {@code rejected_platform_other}, {@code
+             * rejected_platform_terms_of_service}, {@code rejected_terms_of_service}, {@code
+             * requirements_past_due}, {@code requirements_pending_verification}, {@code
+             * restricted_other}, {@code unsupported_business}, {@code unsupported_country}, or
+             * {@code unsupported_entity_type}.
+             */
+            @SerializedName("code")
+            String code;
+
+            /**
+             * Machine-readable code explaining how to make the Capability active.
+             *
+             * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+             */
+            @SerializedName("resolution")
+            String resolution;
+          }
+        }
+
+        /**
+         * Allows an eligible account to perform Billing operations that facilitate money movement.
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class PaymentInstruction extends StripeObject {
+          /**
+           * Protections applied to this capability, keyed by protection type (e.g.
+           * &quot;psp_migration&quot;).
+           */
+          @SerializedName("protections")
+          Protections protections;
+
+          /**
+           * The status of the Capability.
+           *
+           * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+           * {@code unsupported}.
+           */
+          @SerializedName("status")
+          String status;
+
+          /**
+           * Additional details about the capability's status. This value is empty when {@code
+           * status} is {@code active}.
+           */
+          @SerializedName("status_details")
+          List<Account.Configuration.Merchant.Capabilities.PaymentInstruction.StatusDetail>
               statusDetails;
 
           /**
@@ -13854,6 +13961,14 @@ public class Account extends StripeObject implements HasId {
           @Setter
           @EqualsAndHashCode(callSuper = false)
           public static class Inbound extends StripeObject {
+            /** Can receive consumer storage-type funds on Stripe in EUR. */
+            @SerializedName("eur")
+            Eur eur;
+
+            /** Can receive consumer storage-type funds on Stripe in GBP. */
+            @SerializedName("gbp")
+            Gbp gbp;
+
             /** Can receive consumer storage-type funds on Stripe in USD. */
             @SerializedName("usd")
             Usd usd;
@@ -13861,6 +13976,212 @@ public class Account extends StripeObject implements HasId {
             /** Can receive consumer storage-type funds on Stripe in USDC. */
             @SerializedName("usdc")
             Usdc usdc;
+
+            /** Can receive consumer storage-type funds on Stripe in EUR. */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class Eur extends StripeObject {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @SerializedName("protections")
+              Protections protections;
+
+              /**
+               * The status of the Capability.
+               *
+               * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+               * {@code unsupported}.
+               */
+              @SerializedName("status")
+              String status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when {@code
+               * status} is {@code active}.
+               */
+              @SerializedName("status_details")
+              List<
+                      Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur
+                          .StatusDetail>
+                  statusDetails;
+
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class Protections extends StripeObject {
+                /** Protection details for PSP migration. */
+                @SerializedName("psp_migration")
+                PspMigration pspMigration;
+
+                /** Protection details for PSP migration. */
+                @Getter
+                @Setter
+                @EqualsAndHashCode(callSuper = false)
+                public static class PspMigration extends StripeObject {
+                  /** The time until which the protection will expire, as a Unix timestamp. */
+                  @SerializedName("expires_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long expiresAt;
+
+                  /** The time at which the protection was requested, as a Unix timestamp. */
+                  @SerializedName("requested_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long requestedAt;
+
+                  /**
+                   * The current status of the protection.
+                   *
+                   * <p>One of {@code active}, {@code disrupted}, {@code expired}, or {@code
+                   * inactive}.
+                   */
+                  @SerializedName("status")
+                  String status;
+                }
+              }
+
+              /**
+               * For more details about StatusDetail, please refer to the <a
+               * href="https://docs.stripe.com/api">API Reference.</a>
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class StatusDetail extends StripeObject {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its
+                 * current status.
+                 *
+                 * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+                 * rejected_incomplete_verification}, {@code rejected_listed}, {@code
+                 * rejected_other}, {@code rejected_platform_fraud}, {@code
+                 * rejected_platform_other}, {@code rejected_platform_terms_of_service}, {@code
+                 * rejected_terms_of_service}, {@code requirements_past_due}, {@code
+                 * requirements_pending_verification}, {@code restricted_other}, {@code
+                 * unsupported_business}, {@code unsupported_country}, or {@code
+                 * unsupported_entity_type}.
+                 */
+                @SerializedName("code")
+                String code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 *
+                 * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+                 */
+                @SerializedName("resolution")
+                String resolution;
+              }
+            }
+
+            /** Can receive consumer storage-type funds on Stripe in GBP. */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class Gbp extends StripeObject {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @SerializedName("protections")
+              Protections protections;
+
+              /**
+               * The status of the Capability.
+               *
+               * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+               * {@code unsupported}.
+               */
+              @SerializedName("status")
+              String status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when {@code
+               * status} is {@code active}.
+               */
+              @SerializedName("status_details")
+              List<
+                      Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp
+                          .StatusDetail>
+                  statusDetails;
+
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class Protections extends StripeObject {
+                /** Protection details for PSP migration. */
+                @SerializedName("psp_migration")
+                PspMigration pspMigration;
+
+                /** Protection details for PSP migration. */
+                @Getter
+                @Setter
+                @EqualsAndHashCode(callSuper = false)
+                public static class PspMigration extends StripeObject {
+                  /** The time until which the protection will expire, as a Unix timestamp. */
+                  @SerializedName("expires_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long expiresAt;
+
+                  /** The time at which the protection was requested, as a Unix timestamp. */
+                  @SerializedName("requested_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long requestedAt;
+
+                  /**
+                   * The current status of the protection.
+                   *
+                   * <p>One of {@code active}, {@code disrupted}, {@code expired}, or {@code
+                   * inactive}.
+                   */
+                  @SerializedName("status")
+                  String status;
+                }
+              }
+
+              /**
+               * For more details about StatusDetail, please refer to the <a
+               * href="https://docs.stripe.com/api">API Reference.</a>
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class StatusDetail extends StripeObject {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its
+                 * current status.
+                 *
+                 * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+                 * rejected_incomplete_verification}, {@code rejected_listed}, {@code
+                 * rejected_other}, {@code rejected_platform_fraud}, {@code
+                 * rejected_platform_other}, {@code rejected_platform_terms_of_service}, {@code
+                 * rejected_terms_of_service}, {@code requirements_past_due}, {@code
+                 * requirements_pending_verification}, {@code restricted_other}, {@code
+                 * unsupported_business}, {@code unsupported_country}, or {@code
+                 * unsupported_entity_type}.
+                 */
+                @SerializedName("code")
+                String code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 *
+                 * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+                 */
+                @SerializedName("resolution")
+                String resolution;
+              }
+            }
 
             /** Can receive consumer storage-type funds on Stripe in USD. */
             @Getter
@@ -14074,6 +14395,14 @@ public class Account extends StripeObject implements HasId {
           @Setter
           @EqualsAndHashCode(callSuper = false)
           public static class Outbound extends StripeObject {
+            /** Can send consumer storage-type funds on Stripe in EUR. */
+            @SerializedName("eur")
+            Eur eur;
+
+            /** Can send consumer storage-type funds on Stripe in GBP. */
+            @SerializedName("gbp")
+            Gbp gbp;
+
             /** Can send consumer storage-type funds on Stripe in USD. */
             @SerializedName("usd")
             Usd usd;
@@ -14081,6 +14410,212 @@ public class Account extends StripeObject implements HasId {
             /** Can send consumer storage-type funds on Stripe in USDC. */
             @SerializedName("usdc")
             Usdc usdc;
+
+            /** Can send consumer storage-type funds on Stripe in EUR. */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class Eur extends StripeObject {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @SerializedName("protections")
+              Protections protections;
+
+              /**
+               * The status of the Capability.
+               *
+               * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+               * {@code unsupported}.
+               */
+              @SerializedName("status")
+              String status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when {@code
+               * status} is {@code active}.
+               */
+              @SerializedName("status_details")
+              List<
+                      Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur
+                          .StatusDetail>
+                  statusDetails;
+
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class Protections extends StripeObject {
+                /** Protection details for PSP migration. */
+                @SerializedName("psp_migration")
+                PspMigration pspMigration;
+
+                /** Protection details for PSP migration. */
+                @Getter
+                @Setter
+                @EqualsAndHashCode(callSuper = false)
+                public static class PspMigration extends StripeObject {
+                  /** The time until which the protection will expire, as a Unix timestamp. */
+                  @SerializedName("expires_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long expiresAt;
+
+                  /** The time at which the protection was requested, as a Unix timestamp. */
+                  @SerializedName("requested_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long requestedAt;
+
+                  /**
+                   * The current status of the protection.
+                   *
+                   * <p>One of {@code active}, {@code disrupted}, {@code expired}, or {@code
+                   * inactive}.
+                   */
+                  @SerializedName("status")
+                  String status;
+                }
+              }
+
+              /**
+               * For more details about StatusDetail, please refer to the <a
+               * href="https://docs.stripe.com/api">API Reference.</a>
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class StatusDetail extends StripeObject {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its
+                 * current status.
+                 *
+                 * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+                 * rejected_incomplete_verification}, {@code rejected_listed}, {@code
+                 * rejected_other}, {@code rejected_platform_fraud}, {@code
+                 * rejected_platform_other}, {@code rejected_platform_terms_of_service}, {@code
+                 * rejected_terms_of_service}, {@code requirements_past_due}, {@code
+                 * requirements_pending_verification}, {@code restricted_other}, {@code
+                 * unsupported_business}, {@code unsupported_country}, or {@code
+                 * unsupported_entity_type}.
+                 */
+                @SerializedName("code")
+                String code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 *
+                 * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+                 */
+                @SerializedName("resolution")
+                String resolution;
+              }
+            }
+
+            /** Can send consumer storage-type funds on Stripe in GBP. */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class Gbp extends StripeObject {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @SerializedName("protections")
+              Protections protections;
+
+              /**
+               * The status of the Capability.
+               *
+               * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+               * {@code unsupported}.
+               */
+              @SerializedName("status")
+              String status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when {@code
+               * status} is {@code active}.
+               */
+              @SerializedName("status_details")
+              List<
+                      Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp
+                          .StatusDetail>
+                  statusDetails;
+
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g.
+               * &quot;psp_migration&quot;).
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class Protections extends StripeObject {
+                /** Protection details for PSP migration. */
+                @SerializedName("psp_migration")
+                PspMigration pspMigration;
+
+                /** Protection details for PSP migration. */
+                @Getter
+                @Setter
+                @EqualsAndHashCode(callSuper = false)
+                public static class PspMigration extends StripeObject {
+                  /** The time until which the protection will expire, as a Unix timestamp. */
+                  @SerializedName("expires_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long expiresAt;
+
+                  /** The time at which the protection was requested, as a Unix timestamp. */
+                  @SerializedName("requested_at")
+                  @JsonAdapter(StringInt64TypeAdapter.class)
+                  Long requestedAt;
+
+                  /**
+                   * The current status of the protection.
+                   *
+                   * <p>One of {@code active}, {@code disrupted}, {@code expired}, or {@code
+                   * inactive}.
+                   */
+                  @SerializedName("status")
+                  String status;
+                }
+              }
+
+              /**
+               * For more details about StatusDetail, please refer to the <a
+               * href="https://docs.stripe.com/api">API Reference.</a>
+               */
+              @Getter
+              @Setter
+              @EqualsAndHashCode(callSuper = false)
+              public static class StatusDetail extends StripeObject {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its
+                 * current status.
+                 *
+                 * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+                 * rejected_incomplete_verification}, {@code rejected_listed}, {@code
+                 * rejected_other}, {@code rejected_platform_fraud}, {@code
+                 * rejected_platform_other}, {@code rejected_platform_terms_of_service}, {@code
+                 * rejected_terms_of_service}, {@code requirements_past_due}, {@code
+                 * requirements_pending_verification}, {@code restricted_other}, {@code
+                 * unsupported_business}, {@code unsupported_country}, or {@code
+                 * unsupported_entity_type}.
+                 */
+                @SerializedName("code")
+                String code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 *
+                 * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+                 */
+                @SerializedName("resolution")
+                String resolution;
+              }
+            }
 
             /** Can send consumer storage-type funds on Stripe in USD. */
             @Getter
@@ -22603,7 +23138,9 @@ public class Account extends StripeObject implements HasId {
            * commercial.stripe.prepaid_card}, {@code commercial.stripe.spend_card}, {@code
            * consumer.celtic.revolving_credit_card}, {@code consumer.cross_river_bank.prepaid_card},
            * {@code consumer.holds_currencies.usd}, {@code consumer.lead.debit_card}, {@code
-           * consumer.lead.prepaid_card}, {@code consumer_storage.inbound.usd}, {@code
+           * consumer.lead.prepaid_card}, {@code consumer_storage.inbound.eur}, {@code
+           * consumer_storage.inbound.gbp}, {@code consumer_storage.inbound.usd}, {@code
+           * consumer_storage.outbound.eur}, {@code consumer_storage.outbound.gbp}, {@code
            * consumer_storage.outbound.usd}, {@code crypto_wallets}, {@code eps_payments}, {@code
            * financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
            * gb_bank_transfer_payments}, {@code grabpay_payments}, {@code holds_currencies.eur},
@@ -22617,13 +23154,13 @@ public class Account extends StripeObject implements HasId {
            * {@code outbound_payments.cards}, {@code outbound_payments.financial_accounts}, {@code
            * outbound_payments.paper_checks}, {@code outbound_transfers.bank_accounts}, {@code
            * outbound_transfers.financial_accounts}, {@code oxxo_payments}, {@code p24_payments},
-           * {@code paper_checks}, {@code payco_payments}, {@code paynow_payments}, {@code
-           * paypay_payments}, {@code pay_by_bank_payments}, {@code pix}, {@code pix_payments},
-           * {@code projects}, {@code promptpay_payments}, {@code received_credits.bank_accounts},
-           * {@code received_debits.bank_accounts}, {@code revolut_pay_payments}, {@code
-           * samsung_pay_payments}, {@code satispay_payments}, {@code scalapay_payments}, {@code
-           * sepa_bank_transfer_payments}, {@code sepa_debit_payments}, {@code
-           * stripe_balance.payouts}, {@code stripe_balance.stablecoin_custodial}, {@code
+           * {@code paper_checks}, {@code payco_payments}, {@code payment_instruction}, {@code
+           * paynow_payments}, {@code paypay_payments}, {@code pay_by_bank_payments}, {@code pix},
+           * {@code pix_payments}, {@code projects}, {@code promptpay_payments}, {@code
+           * received_credits.bank_accounts}, {@code received_debits.bank_accounts}, {@code
+           * revolut_pay_payments}, {@code samsung_pay_payments}, {@code satispay_payments}, {@code
+           * scalapay_payments}, {@code sepa_bank_transfer_payments}, {@code sepa_debit_payments},
+           * {@code stripe_balance.payouts}, {@code stripe_balance.stablecoin_custodial}, {@code
            * stripe_balance.stripe_transfers}, {@code swish_payments}, {@code touch_n_go_payments},
            * {@code truemoney_payments}, {@code twint_payments}, {@code upi_payments}, {@code
            * us_bank_transfer_payments}, {@code vipps_payments}, {@code
@@ -22897,7 +23434,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s directors have been provided. Set this Boolean to true after
          * creating all the company’s directors with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
          */
         @SerializedName("directors")
         Boolean directors;
@@ -22905,7 +23442,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s executives have been provided. Set this Boolean to true after
          * creating all the company’s executives with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
          */
         @SerializedName("executives")
         Boolean executives;
@@ -22913,7 +23450,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s owners have been provided. Set this Boolean to true after creating
          * all the company’s owners with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
          */
         @SerializedName("owners")
         Boolean owners;
@@ -27078,7 +27615,9 @@ public class Account extends StripeObject implements HasId {
            * commercial.stripe.prepaid_card}, {@code commercial.stripe.spend_card}, {@code
            * consumer.celtic.revolving_credit_card}, {@code consumer.cross_river_bank.prepaid_card},
            * {@code consumer.holds_currencies.usd}, {@code consumer.lead.debit_card}, {@code
-           * consumer.lead.prepaid_card}, {@code consumer_storage.inbound.usd}, {@code
+           * consumer.lead.prepaid_card}, {@code consumer_storage.inbound.eur}, {@code
+           * consumer_storage.inbound.gbp}, {@code consumer_storage.inbound.usd}, {@code
+           * consumer_storage.outbound.eur}, {@code consumer_storage.outbound.gbp}, {@code
            * consumer_storage.outbound.usd}, {@code crypto_wallets}, {@code eps_payments}, {@code
            * financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
            * gb_bank_transfer_payments}, {@code grabpay_payments}, {@code holds_currencies.eur},
@@ -27092,13 +27631,13 @@ public class Account extends StripeObject implements HasId {
            * {@code outbound_payments.cards}, {@code outbound_payments.financial_accounts}, {@code
            * outbound_payments.paper_checks}, {@code outbound_transfers.bank_accounts}, {@code
            * outbound_transfers.financial_accounts}, {@code oxxo_payments}, {@code p24_payments},
-           * {@code paper_checks}, {@code payco_payments}, {@code paynow_payments}, {@code
-           * paypay_payments}, {@code pay_by_bank_payments}, {@code pix}, {@code pix_payments},
-           * {@code projects}, {@code promptpay_payments}, {@code received_credits.bank_accounts},
-           * {@code received_debits.bank_accounts}, {@code revolut_pay_payments}, {@code
-           * samsung_pay_payments}, {@code satispay_payments}, {@code scalapay_payments}, {@code
-           * sepa_bank_transfer_payments}, {@code sepa_debit_payments}, {@code
-           * stripe_balance.payouts}, {@code stripe_balance.stablecoin_custodial}, {@code
+           * {@code paper_checks}, {@code payco_payments}, {@code payment_instruction}, {@code
+           * paynow_payments}, {@code paypay_payments}, {@code pay_by_bank_payments}, {@code pix},
+           * {@code pix_payments}, {@code projects}, {@code promptpay_payments}, {@code
+           * received_credits.bank_accounts}, {@code received_debits.bank_accounts}, {@code
+           * revolut_pay_payments}, {@code samsung_pay_payments}, {@code satispay_payments}, {@code
+           * scalapay_payments}, {@code sepa_bank_transfer_payments}, {@code sepa_debit_payments},
+           * {@code stripe_balance.payouts}, {@code stripe_balance.stablecoin_custodial}, {@code
            * stripe_balance.stripe_transfers}, {@code swish_payments}, {@code touch_n_go_payments},
            * {@code truemoney_payments}, {@code twint_payments}, {@code upi_payments}, {@code
            * us_bank_transfer_payments}, {@code vipps_payments}, {@code

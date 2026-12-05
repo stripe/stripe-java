@@ -87,6 +87,9 @@ public final class EventDataClassLookup {
     classLookup.put("person", com.stripe.model.Person.class);
     classLookup.put("plan", com.stripe.model.Plan.class);
     classLookup.put("price", com.stripe.model.Price.class);
+    classLookup.put("pricing_experiment", com.stripe.model.PricingExperiment.class);
+    classLookup.put(
+        "pricing_experiment_assignment", com.stripe.model.PricingExperimentAssignment.class);
     classLookup.put("product", com.stripe.model.Product.class);
     classLookup.put("product_feature", com.stripe.model.ProductFeature.class);
     classLookup.put("profile", com.stripe.model.Profile.class);

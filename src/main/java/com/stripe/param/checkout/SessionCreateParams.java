@@ -300,7 +300,7 @@ public class SessionCreateParams extends ApiRequestParams {
   ManagedPayments managedPayments;
 
   /**
-   * Advertising attribution information for this Checkout Session. Only one attribution is
+   * Advertising attribution information for this Checkout Session. Up to 10 attributions are
    * supported.
    */
   @SerializedName("marketing_attributions")
@@ -10086,19 +10086,28 @@ public class SessionCreateParams extends ApiRequestParams {
         @SerializedName("quantity")
         Long quantity;
 
+        /**
+         * The <a href="https://docs.stripe.com/api/tax_rates">tax rates</a> which apply to this
+         * line item.
+         */
+        @SerializedName("tax_rates")
+        List<String> taxRates;
+
         private InnerItem(
             AdjustableQuantity adjustableQuantity,
             CurrentTrial currentTrial,
             Map<String, Object> extraParams,
             String price,
             PriceData priceData,
-            Long quantity) {
+            Long quantity,
+            List<String> taxRates) {
           this.adjustableQuantity = adjustableQuantity;
           this.currentTrial = currentTrial;
           this.extraParams = extraParams;
           this.price = price;
           this.priceData = priceData;
           this.quantity = quantity;
+          this.taxRates = taxRates;
         }
 
         public static Builder builder() {
@@ -10118,6 +10127,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
           private Long quantity;
 
+          private List<String> taxRates;
+
           /** Finalize and obtain parameter instance from this builder. */
           public SessionCreateParams.Item.Subscription.InnerItem build() {
             return new SessionCreateParams.Item.Subscription.InnerItem(
@@ -10126,7 +10137,8 @@ public class SessionCreateParams extends ApiRequestParams {
                 this.extraParams,
                 this.price,
                 this.priceData,
-                this.quantity);
+                this.quantity,
+                this.taxRates);
           }
 
           /**
@@ -10203,6 +10215,32 @@ public class SessionCreateParams extends ApiRequestParams {
           /** Quantity for this item. */
           public Builder setQuantity(Long quantity) {
             this.quantity = quantity;
+            return this;
+          }
+
+          /**
+           * Add an element to `taxRates` list. A list is initialized for the first `add/addAll`
+           * call, and subsequent calls adds additional elements to the original list. See {@link
+           * SessionCreateParams.Item.Subscription.InnerItem#taxRates} for the field documentation.
+           */
+          public Builder addTaxRate(String element) {
+            if (this.taxRates == null) {
+              this.taxRates = new ArrayList<>();
+            }
+            this.taxRates.add(element);
+            return this;
+          }
+
+          /**
+           * Add all elements to `taxRates` list. A list is initialized for the first `add/addAll`
+           * call, and subsequent calls adds additional elements to the original list. See {@link
+           * SessionCreateParams.Item.Subscription.InnerItem#taxRates} for the field documentation.
+           */
+          public Builder addAllTaxRate(List<String> elements) {
+            if (this.taxRates == null) {
+              this.taxRates = new ArrayList<>();
+            }
+            this.taxRates.addAll(elements);
             return this;
           }
         }
@@ -31331,6 +31369,9 @@ public class SessionCreateParams extends ApiRequestParams {
     @SerializedName("card")
     CARD("card"),
 
+    @SerializedName("carecredit")
+    CARECREDIT("carecredit"),
+
     @SerializedName("cashapp")
     CASHAPP("cashapp"),
 
@@ -31348,6 +31389,9 @@ public class SessionCreateParams extends ApiRequestParams {
 
     @SerializedName("fpx")
     FPX("fpx"),
+
+    @SerializedName("getflex")
+    GETFLEX("getflex"),
 
     @SerializedName("giropay")
     GIROPAY("giropay"),
@@ -31450,6 +31494,9 @@ public class SessionCreateParams extends ApiRequestParams {
 
     @SerializedName("sequra")
     SEQURA("sequra"),
+
+    @SerializedName("sezzle")
+    SEZZLE("sezzle"),
 
     @SerializedName("shopeepay")
     SHOPEEPAY("shopeepay"),
@@ -31586,6 +31633,9 @@ public class SessionCreateParams extends ApiRequestParams {
     @SerializedName("card")
     CARD("card"),
 
+    @SerializedName("carecredit")
+    CARECREDIT("carecredit"),
+
     @SerializedName("cashapp")
     CASHAPP("cashapp"),
 
@@ -31603,6 +31653,9 @@ public class SessionCreateParams extends ApiRequestParams {
 
     @SerializedName("fpx")
     FPX("fpx"),
+
+    @SerializedName("getflex")
+    GETFLEX("getflex"),
 
     @SerializedName("giropay")
     GIROPAY("giropay"),
@@ -31702,6 +31755,9 @@ public class SessionCreateParams extends ApiRequestParams {
 
     @SerializedName("sequra")
     SEQURA("sequra"),
+
+    @SerializedName("sezzle")
+    SEZZLE("sezzle"),
 
     @SerializedName("shopeepay")
     SHOPEEPAY("shopeepay"),

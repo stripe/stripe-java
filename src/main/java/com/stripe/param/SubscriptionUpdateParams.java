@@ -2661,9 +2661,9 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
     Map<String, Object> extraParams;
 
     /**
-     * A Unix timestamp within the inclusive bounds of the subscription's current billing period.
-     * For subscriptions with multiple items, it must fall within the intersection of their current
-     * billing periods. Only valid when {@code type} is {@code timestamp}.
+     * A Unix timestamp within one price interval of the current time. For subscriptions with
+     * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+     * when {@code type} is {@code timestamp}.
      */
     @SerializedName("timestamp")
     Long timestamp;
@@ -2726,9 +2726,9 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
       }
 
       /**
-       * A Unix timestamp within the inclusive bounds of the subscription's current billing period.
-       * For subscriptions with multiple items, it must fall within the intersection of their
-       * current billing periods. Only valid when {@code type} is {@code timestamp}.
+       * A Unix timestamp within one price interval of the current time. For subscriptions with
+       * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+       * when {@code type} is {@code timestamp}.
        */
       public Builder setTimestamp(Long timestamp) {
         this.timestamp = timestamp;
@@ -11294,6 +11294,9 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
 
       @SerializedName("swish")
       SWISH("swish"),
+
+      @SerializedName("toss_pay")
+      TOSS_PAY("toss_pay"),
 
       @SerializedName("touch_n_go")
       TOUCH_N_GO("touch_n_go"),

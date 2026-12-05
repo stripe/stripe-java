@@ -913,6 +913,18 @@ public class StripeClient {
   }
 
   /**
+   * @deprecated StripeClient.pricingExperiments() is deprecated, use
+   *     StripeClient.v1().pricingExperiments() instead. All functionality under it has been copied
+   *     over to StripeClient.v1().pricingExperiments(). See <a
+   *     href="https://github.com/stripe/stripe-java/wiki/v1-namespace-in-StripeClient">migration
+   *     guide</a> for more on this and tips on migrating to the new v1 namespace.
+   */
+  @Deprecated
+  public com.stripe.service.PricingExperimentService pricingExperiments() {
+    return new com.stripe.service.PricingExperimentService(this.getResponseGetter());
+  }
+
+  /**
    * @deprecated StripeClient.privacy() is deprecated, use StripeClient.v1().privacy() instead. All
    *     functionality under it has been copied over to StripeClient.v1().privacy(). See <a
    *     href="https://github.com/stripe/stripe-java/wiki/v1-namespace-in-StripeClient">migration

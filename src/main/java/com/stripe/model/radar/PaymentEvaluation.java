@@ -34,6 +34,9 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class PaymentEvaluation extends ApiResource implements HasId {
+  @SerializedName("additional_details")
+  AdditionalDetails additionalDetails;
+
   /** Client device metadata attached to this payment evaluation. */
   @SerializedName("client_device_metadata_details")
   ClientDeviceMetadataDetails clientDeviceMetadataDetails;
@@ -59,8 +62,8 @@ public class PaymentEvaluation extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -159,6 +162,36 @@ public class PaymentEvaluation extends ApiResource implements HasId {
             ApiRequestParams.paramsToMap(params),
             options);
     return getGlobalResponseGetter().request(request, PaymentEvaluation.class);
+  }
+
+  /**
+   * For more details about AdditionalDetails, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class AdditionalDetails extends StripeObject {
+    @SerializedName("name_verification")
+    NameVerification nameVerification;
+
+    /**
+     * For more details about NameVerification, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NameVerification extends StripeObject {
+      /**
+       * The name verification result.
+       *
+       * <p>One of {@code fail}, {@code not_provided}, {@code partial_match}, {@code pass}, or
+       * {@code unavailable}.
+       */
+      @SerializedName("outcome")
+      String outcome;
+    }
   }
 
   /** Client device metadata attached to this payment evaluation. */

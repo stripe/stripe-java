@@ -27892,6 +27892,33 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
+  public void testV2CoreAccountPost6Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/id_123/update_tax_information_requirements",
+        null,
+        null,
+        com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult.class,
+        "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.AccountUpdateTaxInformationRequirementsParams params =
+        com.stripe.param.v2.core.AccountUpdateTaxInformationRequirementsParams.builder().build();
+
+    com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult
+        accountTaxInformationRequirementsUpdateResult =
+            client.v2().core().accounts().updateTaxInformationRequirements("id_123", params);
+    assertNotNull(accountTaxInformationRequirementsUpdateResult);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/id_123/update_tax_information_requirements",
+        params.toMap(),
+        null);
+  }
+
+  @Test
   public void testV2CoreAccountsPersonGetServices() throws StripeException {
     stubRequest(
         BaseAddress.API,

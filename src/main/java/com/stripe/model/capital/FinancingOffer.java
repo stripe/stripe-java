@@ -53,6 +53,13 @@ public class FinancingOffer extends ApiResource implements HasId {
   @SerializedName("charged_off_at")
   Long chargedOffAt;
 
+  /**
+   * Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer
+   * was created.
+   */
+  @SerializedName("country")
+  String country;
+
   /** Time at which the offer was created. Given in seconds since unix epoch. */
   @SerializedName("created")
   Long created;
@@ -91,8 +98,8 @@ public class FinancingOffer extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

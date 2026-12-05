@@ -42,7 +42,7 @@ public class PaymentIntentSimulateCryptoDepositParams extends ApiRequestParams {
   TokenCurrency tokenCurrency;
 
   /**
-   * <strong>Required.</strong> A testmode transaction hash that determines the outcome of the
+   * <strong>Required.</strong> A sandbox transaction hash that determines the outcome of the
    * simulated deposit.
    */
   @SerializedName("transaction_hash")
@@ -166,7 +166,7 @@ public class PaymentIntentSimulateCryptoDepositParams extends ApiRequestParams {
     }
 
     /**
-     * <strong>Required.</strong> A testmode transaction hash that determines the outcome of the
+     * <strong>Required.</strong> A sandbox transaction hash that determines the outcome of the
      * simulated deposit.
      */
     public Builder setTransactionHash(String transactionHash) {

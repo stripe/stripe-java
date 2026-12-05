@@ -163,6 +163,9 @@ public final class EventDataClassLookup {
     classLookup.put(
         "v2.core.account_person_token", com.stripe.model.v2.core.AccountPersonToken.class);
     classLookup.put("v2.core.account_session", com.stripe.model.v2.core.AccountSession.class);
+    classLookup.put(
+        "v2.core.account_tax_information_requirements_update_result",
+        com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult.class);
     classLookup.put("v2.core.account_token", com.stripe.model.v2.core.AccountToken.class);
     classLookup.put("v2.core.approval_request", com.stripe.model.v2.core.ApprovalRequest.class);
     classLookup.put("v2.core.batch_job", com.stripe.model.v2.core.BatchJob.class);

@@ -116,8 +116,8 @@ public class Transaction extends ApiResource
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1320,22 +1320,22 @@ public class Transaction extends ApiResource
       this.resource = resource;
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund() throws StripeException {
       return refund((Map<String, Object>) null, (RequestOptions) null);
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund(RequestOptions options) throws StripeException {
       return refund((Map<String, Object>) null, options);
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund(Map<String, Object> params) throws StripeException {
       return refund(params, (RequestOptions) null);
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1347,12 +1347,12 @@ public class Transaction extends ApiResource
       return resource.getResponseGetter().request(request, Transaction.class);
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund(TransactionRefundParams params) throws StripeException {
       return refund(params, (RequestOptions) null);
     }
 
-    /** Refund a test-mode Transaction. */
+    /** Refund a Transaction in a sandbox. */
     public Transaction refund(TransactionRefundParams params, RequestOptions options)
         throws StripeException {
       String path =

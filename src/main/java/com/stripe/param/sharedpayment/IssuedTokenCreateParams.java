@@ -27,10 +27,11 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /**
-   * <strong>Required.</strong> The PaymentMethod that is going to be shared by the
-   * SharedPaymentIssuedToken.
-   */
+  /** The ID of an Issuing card ({@code ic_...}) associated with this SharedPaymentToken. */
+  @SerializedName("issuing_card")
+  String issuingCard;
+
+  /** The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken. */
   @SerializedName("payment_method")
   String paymentMethod;
 
@@ -75,6 +76,7 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
   private IssuedTokenCreateParams(
       List<String> expand,
       Map<String, Object> extraParams,
+      String issuingCard,
       String paymentMethod,
       ReferralFeeDetails referralFeeDetails,
       String returnUrl,
@@ -85,6 +87,7 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       Boolean useStripeSdk) {
     this.expand = expand;
     this.extraParams = extraParams;
+    this.issuingCard = issuingCard;
     this.paymentMethod = paymentMethod;
     this.referralFeeDetails = referralFeeDetails;
     this.returnUrl = returnUrl;
@@ -103,6 +106,8 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
     private List<String> expand;
 
     private Map<String, Object> extraParams;
+
+    private String issuingCard;
 
     private String paymentMethod;
 
@@ -125,6 +130,7 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       return new IssuedTokenCreateParams(
           this.expand,
           this.extraParams,
+          this.issuingCard,
           this.paymentMethod,
           this.referralFeeDetails,
           this.returnUrl,
@@ -187,10 +193,13 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /**
-     * <strong>Required.</strong> The PaymentMethod that is going to be shared by the
-     * SharedPaymentIssuedToken.
-     */
+    /** The ID of an Issuing card ({@code ic_...}) associated with this SharedPaymentToken. */
+    public Builder setIssuingCard(String issuingCard) {
+      this.issuingCard = issuingCard;
+      return this;
+    }
+
+    /** The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken. */
     public Builder setPaymentMethod(String paymentMethod) {
       this.paymentMethod = paymentMethod;
       return this;
