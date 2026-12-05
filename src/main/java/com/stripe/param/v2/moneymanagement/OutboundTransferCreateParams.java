@@ -14,7 +14,7 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class OutboundTransferCreateParams extends ApiRequestParams {
-  /** <strong>Required.</strong> The &quot;presentment amount&quot; for the OutboundPayment. */
+  /** <strong>Required.</strong> The &quot;presentment amount&quot; for the OutboundTransfer. */
   @SerializedName("amount")
   Amount amount;
 
@@ -22,7 +22,11 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
   @SerializedName("delivery_options")
   DeliveryOptions deliveryOptions;
 
-  /** An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. */
+  /**
+   * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The
+   * description can not be longer than 100 characters and can only contain basic Latin characters
+   * and spaces. The following special characters are not allowed: '&quot;* .
+   */
   @SerializedName("description")
   String description;
 
@@ -48,8 +52,8 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
 
   /**
    * The description that appears on the receiving end for an OutboundTransfer (for example, on a
-   * bank statement). Must be between 3 and 22 characters long for most destinations (500 for
-   * FinancialAccount destinations), and not contain profanity.
+   * bank statement). Must be between 3 and 22 characters long for most payout methods (500 for
+   * FinancialAccount payout methods), and not contain profanity.
    */
   @SerializedName("statement_descriptor")
   String statementDescriptor;
@@ -111,7 +115,7 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
           this.to);
     }
 
-    /** <strong>Required.</strong> The &quot;presentment amount&quot; for the OutboundPayment. */
+    /** <strong>Required.</strong> The &quot;presentment amount&quot; for the OutboundTransfer. */
     public Builder setAmount(Amount amount) {
       this.amount = amount;
       return this;
@@ -126,6 +130,8 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
 
     /**
      * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+     * The description can not be longer than 100 characters and can only contain basic Latin
+     * characters and spaces. The following special characters are not allowed: '&quot;* .
      */
     public Builder setDescription(String description) {
       this.description = description;
@@ -192,8 +198,8 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
 
     /**
      * The description that appears on the receiving end for an OutboundTransfer (for example, on a
-     * bank statement). Must be between 3 and 22 characters long for most destinations (500 for
-     * FinancialAccount destinations), and not contain profanity.
+     * bank statement). Must be between 3 and 22 characters long for most payout methods (500 for
+     * FinancialAccount payout methods), and not contain profanity.
      */
     public Builder setStatementDescriptor(String statementDescriptor) {
       this.statementDescriptor = statementDescriptor;
@@ -384,10 +390,10 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
   public static class To {
     /**
      * Describes the currency to send to the recipient. If included, this currency must match a
-     * currency supported by the destination. Can be omitted in the following cases: - destination
-     * only supports one currency - destination supports multiple currencies and one of the
-     * currencies matches the FA currency - destination supports multiple currencies and one of the
-     * currencies matches the presentment currency Note - when both FA currency and presentment
+     * currency supported by the payout method. Can be omitted in the following cases: - payout
+     * method only supports one currency - payout method supports multiple currencies and one of the
+     * currencies matches the FA currency - payout method supports multiple currencies and one of
+     * the currencies matches the presentment currency Note - when both FA currency and presentment
      * currency are supported, we pick the FA currency to minimize FX.
      */
     @SerializedName("currency")
@@ -444,10 +450,10 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
 
       /**
        * Describes the currency to send to the recipient. If included, this currency must match a
-       * currency supported by the destination. Can be omitted in the following cases: - destination
-       * only supports one currency - destination supports multiple currencies and one of the
-       * currencies matches the FA currency - destination supports multiple currencies and one of
-       * the currencies matches the presentment currency Note - when both FA currency and
+       * currency supported by the payout method. Can be omitted in the following cases: - payout
+       * method only supports one currency - payout method supports multiple currencies and one of
+       * the currencies matches the FA currency - payout method supports multiple currencies and one
+       * of the currencies matches the presentment currency Note - when both FA currency and
        * presentment currency are supported, we pick the FA currency to minimize FX.
        */
       public Builder setCurrency(String currency) {
@@ -851,6 +857,9 @@ public class OutboundTransferCreateParams extends ApiRequestParams {
 
           @SerializedName("sepa")
           SEPA("sepa"),
+
+          @SerializedName("sepa_instant")
+          SEPA_INSTANT("sepa_instant"),
 
           @SerializedName("swift")
           SWIFT("swift");

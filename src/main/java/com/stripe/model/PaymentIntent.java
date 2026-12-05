@@ -240,8 +240,8 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
   ExpandableField<Charge> latestCharge;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -5495,8 +5495,14 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       MandateOptions mandateOptions;
 
       /**
-       * Selected network to process this payment intent on. Depends on the available networks of
-       * the card attached to the payment intent. Can be only set confirm-time.
+       * Requested network to process this payment intent on. Depends on the available networks of
+       * the card attached to the payment intent. Can only be set at confirm-time. Adhered on a
+       * best-effort basis and doesn’t guarantee that the payment will process on the requested
+       * network.
+       *
+       * <p>One of {@code amex}, {@code cartes_bancaires}, {@code diners}, {@code discover}, {@code
+       * eftpos_au}, {@code girocard}, {@code interac}, {@code jcb}, {@code link}, {@code
+       * mastercard}, {@code unionpay}, {@code unknown}, or {@code visa}.
        */
       @SerializedName("network")
       String network;

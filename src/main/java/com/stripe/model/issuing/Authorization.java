@@ -138,8 +138,8 @@ public class Authorization extends ApiResource
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1332,12 +1332,12 @@ public class Authorization extends ApiResource
       this.resource = resource;
     }
 
-    /** Create a test-mode authorization. */
+    /** Create an Authorization in a sandbox. */
     public static Authorization create(Map<String, Object> params) throws StripeException {
       return create(params, (RequestOptions) null);
     }
 
-    /** Create a test-mode authorization. */
+    /** Create an Authorization in a sandbox. */
     public static Authorization create(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path = "/v1/test_helpers/issuing/authorizations";
@@ -1346,12 +1346,12 @@ public class Authorization extends ApiResource
       return getGlobalResponseGetter().request(request, Authorization.class);
     }
 
-    /** Create a test-mode authorization. */
+    /** Create an Authorization in a sandbox. */
     public static Authorization create(AuthorizationCreateParams params) throws StripeException {
       return create(params, (RequestOptions) null);
     }
 
-    /** Create a test-mode authorization. */
+    /** Create an Authorization in a sandbox. */
     public static Authorization create(AuthorizationCreateParams params, RequestOptions options)
         throws StripeException {
       String path = "/v1/test_helpers/issuing/authorizations";
@@ -1366,22 +1366,22 @@ public class Authorization extends ApiResource
       return getGlobalResponseGetter().request(request, Authorization.class);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture() throws StripeException {
       return capture((Map<String, Object>) null, (RequestOptions) null);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture(RequestOptions options) throws StripeException {
       return capture((Map<String, Object>) null, options);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture(Map<String, Object> params) throws StripeException {
       return capture(params, (RequestOptions) null);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1393,12 +1393,12 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture(AuthorizationCaptureParams params) throws StripeException {
       return capture(params, (RequestOptions) null);
     }
 
-    /** Capture a test-mode authorization. */
+    /** Capture an Authorization in a sandbox. */
     public Authorization capture(AuthorizationCaptureParams params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1416,22 +1416,22 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire() throws StripeException {
       return expire((Map<String, Object>) null, (RequestOptions) null);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire(RequestOptions options) throws StripeException {
       return expire((Map<String, Object>) null, options);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire(Map<String, Object> params) throws StripeException {
       return expire(params, (RequestOptions) null);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1443,12 +1443,12 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire(AuthorizationExpireParams params) throws StripeException {
       return expire(params, (RequestOptions) null);
     }
 
-    /** Expire a test-mode Authorization. */
+    /** Expire an Authorization in a sandbox. */
     public Authorization expire(AuthorizationExpireParams params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1520,7 +1520,7 @@ public class Authorization extends ApiResource
     }
 
     /**
-     * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
+     * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a
      * confirmation of fraud or a correction of legitimacy.
      */
     public Authorization respond(Map<String, Object> params) throws StripeException {
@@ -1528,7 +1528,7 @@ public class Authorization extends ApiResource
     }
 
     /**
-     * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
+     * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a
      * confirmation of fraud or a correction of legitimacy.
      */
     public Authorization respond(Map<String, Object> params, RequestOptions options)
@@ -1543,7 +1543,7 @@ public class Authorization extends ApiResource
     }
 
     /**
-     * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
+     * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a
      * confirmation of fraud or a correction of legitimacy.
      */
     public Authorization respond(AuthorizationRespondParams params) throws StripeException {
@@ -1551,7 +1551,7 @@ public class Authorization extends ApiResource
     }
 
     /**
-     * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
+     * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a
      * confirmation of fraud or a correction of legitimacy.
      */
     public Authorization respond(AuthorizationRespondParams params, RequestOptions options)
@@ -1571,12 +1571,12 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Increment a test-mode Authorization. */
+    /** Increment an Authorization in a sandbox. */
     public Authorization increment(Map<String, Object> params) throws StripeException {
       return increment(params, (RequestOptions) null);
     }
 
-    /** Increment a test-mode Authorization. */
+    /** Increment an Authorization in a sandbox. */
     public Authorization increment(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1588,12 +1588,12 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Increment a test-mode Authorization. */
+    /** Increment an Authorization in a sandbox. */
     public Authorization increment(AuthorizationIncrementParams params) throws StripeException {
       return increment(params, (RequestOptions) null);
     }
 
-    /** Increment a test-mode Authorization. */
+    /** Increment an Authorization in a sandbox. */
     public Authorization increment(AuthorizationIncrementParams params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1611,22 +1611,22 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse() throws StripeException {
       return reverse((Map<String, Object>) null, (RequestOptions) null);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse(RequestOptions options) throws StripeException {
       return reverse((Map<String, Object>) null, options);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse(Map<String, Object> params) throws StripeException {
       return reverse(params, (RequestOptions) null);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path =
@@ -1638,12 +1638,12 @@ public class Authorization extends ApiResource
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse(AuthorizationReverseParams params) throws StripeException {
       return reverse(params, (RequestOptions) null);
     }
 
-    /** Reverse a test-mode Authorization. */
+    /** Reverse an Authorization in a sandbox. */
     public Authorization reverse(AuthorizationReverseParams params, RequestOptions options)
         throws StripeException {
       String path =

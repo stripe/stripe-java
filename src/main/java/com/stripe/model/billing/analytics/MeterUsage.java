@@ -16,7 +16,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A billing meter usage event represents an aggregated view of a customer’s billing meter events
+ * A billing meter usage object represents an aggregated view of a customer’s billing meter events
  * within a specified timeframe.
  */
 @Getter
@@ -24,8 +24,8 @@ import lombok.Setter;
 @EqualsAndHashCode(callSuper = false)
 public class MeterUsage extends ApiResource {
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

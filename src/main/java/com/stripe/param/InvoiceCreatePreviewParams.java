@@ -15608,8 +15608,11 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
       Map<String, Object> extraParams;
 
       /**
-       * A timestamp to use as the subscription's billing cycle anchor. Only valid when {@code type}
-       * is {@code timestamp}.
+       * A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a
+       * new subscription, the timestamp must be in the future. For an existing subscription, the
+       * timestamp must be within one price interval of the current time. If the existing
+       * subscription has multiple items, Stripe considers the smallest interval among the recurring
+       * prices in the preview. Only valid when {@code type} is {@code timestamp}.
        */
       @SerializedName("timestamp")
       Long timestamp;
@@ -15675,8 +15678,11 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
         }
 
         /**
-         * A timestamp to use as the subscription's billing cycle anchor. Only valid when {@code
-         * type} is {@code timestamp}.
+         * A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a
+         * new subscription, the timestamp must be in the future. For an existing subscription, the
+         * timestamp must be within one price interval of the current time. If the existing
+         * subscription has multiple items, Stripe considers the smallest interval among the
+         * recurring prices in the preview. Only valid when {@code type} is {@code timestamp}.
          */
         public Builder setTimestamp(Long timestamp) {
           this.timestamp = timestamp;

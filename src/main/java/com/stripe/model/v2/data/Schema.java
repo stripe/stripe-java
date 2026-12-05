@@ -22,14 +22,6 @@ public class Schema extends StripeObject implements HasId {
   @SerializedName("columns")
   List<Schema.Column> columns;
 
-  /**
-   * The dataset the table belongs to.
-   *
-   * <p>Equal to {@code analytical}.
-   */
-  @SerializedName("dataset")
-  String dataset;
-
   /** A description of the table. */
   @SerializedName("description")
   String description;

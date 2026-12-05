@@ -183,7 +183,7 @@ public class PayoutIntent extends StripeObject implements HasId {
        * The network associated with the fee.
        *
        * <p>One of {@code ach}, {@code fedwire}, {@code fps}, {@code local}, {@code rtp}, {@code
-       * sepa}, or {@code swift}.
+       * sepa}, {@code sepa_instant}, or {@code swift}.
        */
       @SerializedName("network")
       String network;

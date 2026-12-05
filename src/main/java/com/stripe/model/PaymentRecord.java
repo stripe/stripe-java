@@ -97,8 +97,8 @@ public class PaymentRecord extends ApiResource implements HasId {
   String latestPaymentAttemptRecord;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1859,7 +1859,14 @@ public class PaymentRecord extends ApiResource implements HasId {
         @Getter
         @Setter
         @EqualsAndHashCode(callSuper = false)
-        public static class Link extends StripeObject {}
+        public static class Link extends StripeObject {
+          /**
+           * The <a href="https://docs.stripe.com/payments/link/link-payment-methods">funding source
+           * group code</a> applied to this Link payment at confirmation time.
+           */
+          @SerializedName("funding_source_group")
+          String fundingSourceGroup;
+        }
       }
     }
 
@@ -2901,6 +2908,226 @@ public class PaymentRecord extends ApiResource implements HasId {
        */
       @SerializedName("funding_source_group")
       String fundingSourceGroup;
+
+      /** The underlying funding sources used to fund the Link payment. */
+      @SerializedName("funding_sources")
+      List<PaymentRecord.PaymentMethodDetails.Link.FundingSource> fundingSources;
+
+      /**
+       * For more details about FundingSource, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class FundingSource extends StripeObject {
+        @SerializedName("card")
+        Card card;
+
+        /**
+         * The type of the underlying funding source.
+         *
+         * <p>Equal to {@code card}.
+         */
+        @SerializedName("type")
+        String type;
+
+        /**
+         * For more details about Card, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class Card extends StripeObject {
+          /** The authorization code of the payment. */
+          @SerializedName("authorization_code")
+          String authorizationCode;
+
+          /**
+           * Card brand. Can be {@code amex}, {@code cartes_bancaires}, {@code diners}, {@code
+           * discover}, {@code eftpos_au}, {@code jcb}, {@code link}, {@code mastercard}, {@code
+           * unionpay}, {@code visa} or {@code unknown}.
+           */
+          @SerializedName("brand")
+          String brand;
+
+          /** Check results by Card networks on Card address and CVC at time of payment. */
+          @SerializedName("checks")
+          Checks checks;
+
+          /**
+           * Two-letter ISO code representing the country of the card. You could use this attribute
+           * to get a sense of the international breakdown of cards you've collected.
+           */
+          @SerializedName("country")
+          String country;
+
+          /** Two-digit number representing the card's expiration month. */
+          @SerializedName("exp_month")
+          Long expMonth;
+
+          /** Four-digit number representing the card's expiration year. */
+          @SerializedName("exp_year")
+          Long expYear;
+
+          /**
+           * Uniquely identifies this particular card number. You can use this attribute to check
+           * whether two customers who’ve signed up with you are using the same card number, for
+           * example. For payment methods that tokenize card information (Apple Pay, Google Pay),
+           * the tokenized number might be provided instead of the underlying card number.
+           *
+           * <p><em>As of May 1, 2021, card fingerprint in India for Connect changed to allow two
+           * fingerprints for the same card---one for India and one for the rest of the world.</em>
+           */
+          @SerializedName("fingerprint")
+          String fingerprint;
+
+          /**
+           * Card funding type. Can be {@code credit}, {@code debit}, {@code prepaid}, or {@code
+           * unknown}.
+           */
+          @SerializedName("funding")
+          String funding;
+
+          /** The last four digits of the card. */
+          @SerializedName("last4")
+          String last4;
+
+          /**
+           * Identifies which network this charge was processed on. Can be {@code amex}, {@code
+           * cartes_bancaires}, {@code diners}, {@code discover}, {@code eftpos_au}, {@code
+           * interac}, {@code jcb}, {@code link}, {@code mastercard}, {@code unionpay}, {@code
+           * visa}, or {@code unknown}.
+           */
+          @SerializedName("network")
+          String network;
+
+          /** Advice code from the card network for the failed payment. */
+          @SerializedName("network_advice_code")
+          String networkAdviceCode;
+
+          /** Decline code from the card network for the failed payment. */
+          @SerializedName("network_decline_code")
+          String networkDeclineCode;
+
+          /**
+           * This is used by the financial networks to identify a transaction. Visa calls this the
+           * Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the
+           * Acquirer Reference Data. This value will be present if it is returned by the financial
+           * network in the authorization response, and null otherwise.
+           */
+          @SerializedName("network_transaction_id")
+          String networkTransactionId;
+
+          /** Populated if this transaction used 3D Secure authentication. */
+          @SerializedName("three_d_secure")
+          ThreeDSecure threeDSecure;
+
+          /**
+           * For more details about Checks, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Checks extends StripeObject {
+            /**
+             * If you provide a value for {@code address.line1}, the check result is one of {@code
+             * pass}, {@code fail}, {@code unavailable}, or {@code unchecked}.
+             */
+            @SerializedName("address_line1_check")
+            String addressLine1Check;
+
+            /**
+             * If you provide an address postal code, the check result is one of {@code pass},
+             * {@code fail}, {@code unavailable}, or {@code unchecked}.
+             */
+            @SerializedName("address_postal_code_check")
+            String addressPostalCodeCheck;
+
+            /**
+             * If you provide a CVC, the check results is one of {@code pass}, {@code fail}, {@code
+             * unavailable}, or {@code unchecked}.
+             */
+            @SerializedName("cvc_check")
+            String cvcCheck;
+          }
+
+          /**
+           * For more details about ThreeDSecure, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class ThreeDSecure extends StripeObject {
+            /**
+             * For authenticated transactions: Indicates how the issuing bank authenticated the
+             * customer.
+             *
+             * <p>One of {@code challenge}, or {@code frictionless}.
+             */
+            @SerializedName("authentication_flow")
+            String authenticationFlow;
+
+            /**
+             * The Electronic Commerce Indicator (ECI). A protocol-level field indicating what
+             * degree of authentication was performed.
+             *
+             * <p>One of {@code 01}, {@code 02}, {@code 03}, {@code 04}, {@code 05}, {@code 06}, or
+             * {@code 07}.
+             */
+            @SerializedName("electronic_commerce_indicator")
+            String electronicCommerceIndicator;
+
+            /**
+             * The exemption requested via 3DS and accepted by the issuer at authentication time.
+             *
+             * <p>One of {@code low_risk}, or {@code none}.
+             */
+            @SerializedName("exemption_indicator")
+            String exemptionIndicator;
+
+            /**
+             * Whether Stripe requested the value of {@code exemption_indicator} in the transaction.
+             * This will depend on the outcome of Stripe's internal risk assessment.
+             */
+            @SerializedName("exemption_indicator_applied")
+            Boolean exemptionIndicatorApplied;
+
+            /**
+             * Indicates the outcome of 3D Secure authentication.
+             *
+             * <p>One of {@code attempt_acknowledged}, {@code authenticated}, {@code
+             * data_share_only}, {@code exempted}, {@code failed}, {@code not_supported}, or {@code
+             * processing_error}.
+             */
+            @SerializedName("result")
+            String result;
+
+            /**
+             * Additional information about why 3D Secure succeeded or failed, based on the {@code
+             * result}.
+             *
+             * <p>One of {@code abandoned}, {@code bypassed}, {@code canceled}, {@code
+             * card_not_enrolled}, {@code network_not_supported}, {@code protocol_error}, or {@code
+             * rejected}.
+             */
+            @SerializedName("result_reason")
+            String resultReason;
+
+            /**
+             * The version of 3D Secure that was used.
+             *
+             * <p>One of {@code 1.0.2}, {@code 2.1.0}, {@code 2.2.0}, {@code 2.3.0}, or {@code
+             * 2.3.1}.
+             */
+            @SerializedName("version")
+            String version;
+          }
+        }
+      }
     }
 
     /**
@@ -3923,10 +4150,14 @@ public class PaymentRecord extends ApiResource implements HasId {
     @SerializedName("custom")
     Custom custom;
 
+    /** Represents the Stripe processor. This resource consists of details specific to Stripe. */
+    @SerializedName("stripe")
+    com.stripe.model.PaymentRecord.ProcessorDetails.Stripe stripe;
+
     /**
      * The processor used for this payment attempt.
      *
-     * <p>Equal to {@code custom}.
+     * <p>One of {@code custom}, or {@code stripe}.
      */
     @SerializedName("type")
     String type;
@@ -3945,6 +4176,20 @@ public class PaymentRecord extends ApiResource implements HasId {
        */
       @SerializedName("payment_reference")
       String paymentReference;
+    }
+
+    /** Represents the Stripe processor. This resource consists of details specific to Stripe. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Stripe extends StripeObject {
+      /**
+       * Stripe balance transactions associated with this attempt, in no guaranteed order.
+       * References can appear at submission or after success. On a PaymentRecord, these references
+       * follow the latest attempt.
+       */
+      @SerializedName("derived_balance_transactions")
+      List<String> derivedBalanceTransactions;
     }
   }
 

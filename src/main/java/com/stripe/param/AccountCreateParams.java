@@ -12247,6 +12247,13 @@ public class AccountCreateParams extends ApiRequestParams {
     @SerializedName("proof_of_business_presence")
     ProofOfBusinessPresence proofOfBusinessPresence;
 
+    /**
+     * One or more documents showing the company’s proof of registration with the national business
+     * registry.
+     */
+    @SerializedName("proof_of_registration")
+    ProofOfRegistration proofOfRegistration;
+
     /** One or more documents that demonstrate proof of ultimate beneficial ownership. */
     @SerializedName("proof_of_ultimate_beneficial_ownership")
     ProofOfUltimateBeneficialOwnership proofOfUltimateBeneficialOwnership;
@@ -12261,6 +12268,7 @@ public class AccountCreateParams extends ApiRequestParams {
         Map<String, Object> extraParams,
         ProofOfAddress proofOfAddress,
         ProofOfBusinessPresence proofOfBusinessPresence,
+        ProofOfRegistration proofOfRegistration,
         ProofOfUltimateBeneficialOwnership proofOfUltimateBeneficialOwnership) {
       this.bankAccountOwnershipVerification = bankAccountOwnershipVerification;
       this.companyLicense = companyLicense;
@@ -12271,6 +12279,7 @@ public class AccountCreateParams extends ApiRequestParams {
       this.extraParams = extraParams;
       this.proofOfAddress = proofOfAddress;
       this.proofOfBusinessPresence = proofOfBusinessPresence;
+      this.proofOfRegistration = proofOfRegistration;
       this.proofOfUltimateBeneficialOwnership = proofOfUltimateBeneficialOwnership;
     }
 
@@ -12297,6 +12306,8 @@ public class AccountCreateParams extends ApiRequestParams {
 
       private ProofOfBusinessPresence proofOfBusinessPresence;
 
+      private ProofOfRegistration proofOfRegistration;
+
       private ProofOfUltimateBeneficialOwnership proofOfUltimateBeneficialOwnership;
 
       /** Finalize and obtain parameter instance from this builder. */
@@ -12311,6 +12322,7 @@ public class AccountCreateParams extends ApiRequestParams {
             this.extraParams,
             this.proofOfAddress,
             this.proofOfBusinessPresence,
+            this.proofOfRegistration,
             this.proofOfUltimateBeneficialOwnership);
       }
 
@@ -12411,6 +12423,16 @@ public class AccountCreateParams extends ApiRequestParams {
       public Builder setProofOfBusinessPresence(
           AccountCreateParams.Documents.ProofOfBusinessPresence proofOfBusinessPresence) {
         this.proofOfBusinessPresence = proofOfBusinessPresence;
+        return this;
+      }
+
+      /**
+       * One or more documents showing the company’s proof of registration with the national
+       * business registry.
+       */
+      public Builder setProofOfRegistration(
+          AccountCreateParams.Documents.ProofOfRegistration proofOfRegistration) {
+        this.proofOfRegistration = proofOfRegistration;
         return this;
       }
 
@@ -13200,6 +13222,189 @@ public class AccountCreateParams extends ApiRequestParams {
           }
           this.files.addAll(elements);
           return this;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ProofOfRegistration {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * One or more document ids returned by a <a
+       * href="https://docs.stripe.com/api#create_file">file upload</a> with a {@code purpose} value
+       * of {@code account_requirement}.
+       */
+      @SerializedName("files")
+      List<String> files;
+
+      /** Information regarding the person signing the document if applicable. */
+      @SerializedName("signer")
+      Signer signer;
+
+      private ProofOfRegistration(
+          Map<String, Object> extraParams, List<String> files, Signer signer) {
+        this.extraParams = extraParams;
+        this.files = files;
+        this.signer = signer;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private List<String> files;
+
+        private Signer signer;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public AccountCreateParams.Documents.ProofOfRegistration build() {
+          return new AccountCreateParams.Documents.ProofOfRegistration(
+              this.extraParams, this.files, this.signer);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link AccountCreateParams.Documents.ProofOfRegistration#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link AccountCreateParams.Documents.ProofOfRegistration#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * Add an element to `files` list. A list is initialized for the first `add/addAll` call,
+         * and subsequent calls adds additional elements to the original list. See {@link
+         * AccountCreateParams.Documents.ProofOfRegistration#files} for the field documentation.
+         */
+        public Builder addFile(String element) {
+          if (this.files == null) {
+            this.files = new ArrayList<>();
+          }
+          this.files.add(element);
+          return this;
+        }
+
+        /**
+         * Add all elements to `files` list. A list is initialized for the first `add/addAll` call,
+         * and subsequent calls adds additional elements to the original list. See {@link
+         * AccountCreateParams.Documents.ProofOfRegistration#files} for the field documentation.
+         */
+        public Builder addAllFile(List<String> elements) {
+          if (this.files == null) {
+            this.files = new ArrayList<>();
+          }
+          this.files.addAll(elements);
+          return this;
+        }
+
+        /** Information regarding the person signing the document if applicable. */
+        public Builder setSigner(AccountCreateParams.Documents.ProofOfRegistration.Signer signer) {
+          this.signer = signer;
+          return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Signer {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** The token of the person signing the document, if applicable. */
+        @SerializedName("person")
+        String person;
+
+        private Signer(Map<String, Object> extraParams, String person) {
+          this.extraParams = extraParams;
+          this.person = person;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private String person;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public AccountCreateParams.Documents.ProofOfRegistration.Signer build() {
+            return new AccountCreateParams.Documents.ProofOfRegistration.Signer(
+                this.extraParams, this.person);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link AccountCreateParams.Documents.ProofOfRegistration.Signer#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link AccountCreateParams.Documents.ProofOfRegistration.Signer#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** The token of the person signing the document, if applicable. */
+          public Builder setPerson(String person) {
+            this.person = person;
+            return this;
+          }
         }
       }
     }

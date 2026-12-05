@@ -92,8 +92,8 @@ public class VerificationSession extends ApiResource
   ExpandableField<VerificationReport> lastVerificationReport;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -287,8 +287,8 @@ public class VerificationSession extends ApiResource
    * <p>After the VerificationSession is created, display a verification modal using the session
    * {@code client_secret} or send your users to the session’s {@code url}.
    *
-   * <p>If your API key is in test mode, verification checks won’t actually process, though
-   * everything else will occur as if in live mode.
+   * <p>If you use a sandbox API key, verification checks don’t process, though everything else
+   * occurs as if in live mode.
    *
    * <p>Related guide: <a href="https://stripe.com/docs/identity/verify-identity-documents">Verify
    * your users’ identity documents</a>.
@@ -303,8 +303,8 @@ public class VerificationSession extends ApiResource
    * <p>After the VerificationSession is created, display a verification modal using the session
    * {@code client_secret} or send your users to the session’s {@code url}.
    *
-   * <p>If your API key is in test mode, verification checks won’t actually process, though
-   * everything else will occur as if in live mode.
+   * <p>If you use a sandbox API key, verification checks don’t process, though everything else
+   * occurs as if in live mode.
    *
    * <p>Related guide: <a href="https://stripe.com/docs/identity/verify-identity-documents">Verify
    * your users’ identity documents</a>.
@@ -323,8 +323,8 @@ public class VerificationSession extends ApiResource
    * <p>After the VerificationSession is created, display a verification modal using the session
    * {@code client_secret} or send your users to the session’s {@code url}.
    *
-   * <p>If your API key is in test mode, verification checks won’t actually process, though
-   * everything else will occur as if in live mode.
+   * <p>If you use a sandbox API key, verification checks don’t process, though everything else
+   * occurs as if in live mode.
    *
    * <p>Related guide: <a href="https://stripe.com/docs/identity/verify-identity-documents">Verify
    * your users’ identity documents</a>.
@@ -340,8 +340,8 @@ public class VerificationSession extends ApiResource
    * <p>After the VerificationSession is created, display a verification modal using the session
    * {@code client_secret} or send your users to the session’s {@code url}.
    *
-   * <p>If your API key is in test mode, verification checks won’t actually process, though
-   * everything else will occur as if in live mode.
+   * <p>If you use a sandbox API key, verification checks don’t process, though everything else
+   * occurs as if in live mode.
    *
    * <p>Related guide: <a href="https://stripe.com/docs/identity/verify-identity-documents">Verify
    * your users’ identity documents</a>.
