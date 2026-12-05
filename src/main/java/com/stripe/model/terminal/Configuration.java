@@ -57,8 +57,8 @@ public class Configuration extends ApiResource implements HasId {
   Boolean isAccountDefault;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1335,7 +1335,11 @@ public class Configuration extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class EnterpriseEapPeap extends StripeObject {
-      /** A File ID representing a PEM file containing the server certificate. */
+      /**
+       * A File ID representing a PEM file containing the server certificate. The certificate is not
+       * currently used to validate the identity of the server, but will be used in a future device
+       * update.
+       */
       @SerializedName("ca_certificate_file")
       String caCertificateFile;
 

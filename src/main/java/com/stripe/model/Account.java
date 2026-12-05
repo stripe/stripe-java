@@ -30,8 +30,8 @@ import lombok.Setter;
  * /v1/customers to represent a user.
  *
  * <p>This is an object representing a Stripe account. You can retrieve it to see properties on the
- * account like its current requirements or if the account is enabled to make live charges or
- * receive payouts.
+ * account like whether the account is enabled to make live charges or receive payouts. Connect
+ * platforms can also retrieve a connected account to see its current requirements.
  *
  * <p>For accounts where <a
  * href="https://stripe.com/api/accounts/object#account_object-controller-requirement_collection">controller.requirement_collection</a>
@@ -319,7 +319,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   /**
    * With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you manage.
    *
-   * <p>Test-mode accounts can be deleted at any time.
+   * <p>Sandbox accounts can be deleted at any time.
    *
    * <p>Live-mode accounts that have access to the standard dashboard and Stripe is responsible for
    * negative account balances cannot be deleted, which includes Standard accounts. All other
@@ -337,7 +337,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   /**
    * With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you manage.
    *
-   * <p>Test-mode accounts can be deleted at any time.
+   * <p>Sandbox accounts can be deleted at any time.
    *
    * <p>Live-mode accounts that have access to the standard dashboard and Stripe is responsible for
    * negative account balances cannot be deleted, which includes Standard accounts. All other
@@ -355,7 +355,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   /**
    * With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you manage.
    *
-   * <p>Test-mode accounts can be deleted at any time.
+   * <p>Sandbox accounts can be deleted at any time.
    *
    * <p>Live-mode accounts that have access to the standard dashboard and Stripe is responsible for
    * negative account balances cannot be deleted, which includes Standard accounts. All other
@@ -373,7 +373,7 @@ public class Account extends ApiResource implements MetadataStore<Account>, Paym
   /**
    * With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you manage.
    *
-   * <p>Test-mode accounts can be deleted at any time.
+   * <p>Sandbox accounts can be deleted at any time.
    *
    * <p>Live-mode accounts that have access to the standard dashboard and Stripe is responsible for
    * negative account balances cannot be deleted, which includes Standard accounts. All other

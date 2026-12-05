@@ -517,7 +517,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice, InvoiceSendInvoiceParams params)
@@ -531,7 +531,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice, RequestOptions options) throws StripeException {
@@ -544,7 +544,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice) throws StripeException {
@@ -557,7 +557,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(

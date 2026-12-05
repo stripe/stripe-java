@@ -61,8 +61,8 @@ public class PersonalizationDesign extends ApiResource
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -400,32 +400,32 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate() throws StripeException {
       return activate((Map<String, Object>) null, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(RequestOptions options) throws StripeException {
       return activate((Map<String, Object>) null, options);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(Map<String, Object> params) throws StripeException {
       return activate(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -439,8 +439,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(PersonalizationDesignActivateParams params)
         throws StripeException {
@@ -448,8 +448,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(
         PersonalizationDesignActivateParams params, RequestOptions options) throws StripeException {
@@ -469,32 +469,32 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate() throws StripeException {
       return deactivate((Map<String, Object>) null, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(RequestOptions options) throws StripeException {
       return deactivate((Map<String, Object>) null, options);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(Map<String, Object> params) throws StripeException {
       return deactivate(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -508,8 +508,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(PersonalizationDesignDeactivateParams params)
         throws StripeException {
@@ -517,8 +517,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(
         PersonalizationDesignDeactivateParams params, RequestOptions options)
@@ -539,16 +539,16 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(Map<String, Object> params) throws StripeException {
       return reject(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -562,8 +562,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(PersonalizationDesignRejectParams params)
         throws StripeException {
@@ -571,8 +571,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(
         PersonalizationDesignRejectParams params, RequestOptions options) throws StripeException {

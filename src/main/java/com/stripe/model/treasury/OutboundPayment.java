@@ -43,8 +43,8 @@ import lombok.Setter;
  * href="https://docs.stripe.com/api#outbound_transfers">OutboundTransfer</a>.
  *
  * <p>Simulate OutboundPayment state changes with the {@code
- * /v1/test_helpers/treasury/outbound_payments} endpoints. These methods can only be called on test
- * mode objects.
+ * /v1/test_helpers/treasury/outbound_payments} endpoints. These methods can only be called on
+ * objects in a sandbox.
  *
  * <p>Related guide: <a
  * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments">Moving
@@ -121,8 +121,8 @@ public class OutboundPayment extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

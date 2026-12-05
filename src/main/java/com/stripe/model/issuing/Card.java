@@ -122,8 +122,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
   LifecycleControls lifecycleControls;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -508,7 +508,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     /**
      * The delivery company that shipped a card.
      *
-     * <p>One of {@code correos}, {@code dhl}, {@code fedex}, {@code royal_mail}, or {@code usps}.
+     * <p>One of {@code australia_post}, {@code correos}, {@code dhl}, {@code fedex}, {@code
+     * royal_mail}, or {@code usps}.
      */
     @SerializedName("carrier")
     String carrier;

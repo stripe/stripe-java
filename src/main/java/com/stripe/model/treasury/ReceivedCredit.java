@@ -91,8 +91,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
   LinkedFlows linkedFlows;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -434,7 +434,7 @@ public class ReceivedCredit extends ApiResource implements HasId {
        *
        * <p>Simulate OutboundPayment state changes with the {@code
        * /v1/test_helpers/treasury/outbound_payments} endpoints. These methods can only be called on
-       * test mode objects.
+       * objects in a sandbox.
        *
        * <p>Related guide: <a
        * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments">Moving
@@ -461,7 +461,7 @@ public class ReceivedCredit extends ApiResource implements HasId {
        *
        * <p>Simulate OutboundTransfer state changes with the {@code
        * /v1/test_helpers/treasury/outbound_transfers} endpoints. These methods can only be called
-       * on test mode objects.
+       * on objects in a sandbox.
        *
        * <p>Related guide: <a
        * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers">Moving
