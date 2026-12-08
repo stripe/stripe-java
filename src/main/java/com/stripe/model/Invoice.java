@@ -427,8 +427,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   InvoiceLineItemCollection lines;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1803,7 +1803,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice() throws StripeException {
@@ -1817,7 +1817,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(RequestOptions options) throws StripeException {
@@ -1831,7 +1831,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params) throws StripeException {
@@ -1845,7 +1845,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params, RequestOptions options)
@@ -1863,7 +1863,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params) throws StripeException {
@@ -1877,7 +1877,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params, RequestOptions options)
@@ -2528,6 +2528,10 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     @SerializedName("billing_group_details")
     BillingGroupDetails billingGroupDetails;
 
+    /** Details about the contract that generated this invoice. */
+    @SerializedName("contract_details")
+    ContractDetails contractDetails;
+
     /** Details about the quote that generated this invoice. */
     @SerializedName("quote_details")
     QuoteDetails quoteDetails;
@@ -2543,8 +2547,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     /**
      * The type of parent that generated this invoice
      *
-     * <p>One of {@code billing_group_details}, {@code quote_details}, {@code schedule_details}, or
-     * {@code subscription_details}.
+     * <p>One of {@code billing_group_details}, {@code contract_details}, {@code quote_details},
+     * {@code schedule_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
@@ -2560,6 +2564,27 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       /** The billing group that generated this invoice. */
       @SerializedName("billing_group")
       String billingGroup;
+    }
+
+    /**
+     * For more details about ContractDetails, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ContractDetails extends StripeObject {
+      /**
+       * The reason the contract generated this invoice.
+       *
+       * <p>One of {@code activate}, {@code cancel}, {@code cycle}, or {@code update}.
+       */
+      @SerializedName("billing_reason")
+      String billingReason;
+
+      /** The contract that generated this invoice. */
+      @SerializedName("contract")
+      String contract;
     }
 
     /**

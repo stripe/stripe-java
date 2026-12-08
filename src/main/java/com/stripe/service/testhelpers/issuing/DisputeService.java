@@ -21,11 +21,11 @@ public final class DisputeService extends ApiService {
     super(responseGetter);
   }
 
-  /** Test helper: closes a test-mode Issuing dispute as won or lost. */
+  /** Test helper: closes an Issuing dispute in a sandbox as won or lost. */
   public Dispute close(String dispute, DisputeCloseParams params) throws StripeException {
     return close(dispute, params, (RequestOptions) null);
   }
-  /** Test helper: closes a test-mode Issuing dispute as won or lost. */
+  /** Test helper: closes an Issuing dispute in a sandbox as won or lost. */
   public Dispute close(String dispute, DisputeCloseParams params, RequestOptions options)
       throws StripeException {
     String path =
@@ -41,34 +41,34 @@ public final class DisputeService extends ApiService {
     return this.request(request, Dispute.class);
   }
   /**
-   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on a
-   * test-mode Issuing dispute’s provisional credit, allowing tests to simulate timer-driven status
-   * transitions without waiting for real regulatory deadlines to pass.
+   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on an
+   * Issuing dispute’s provisional credit in a sandbox, allowing tests to simulate timer-driven
+   * status transitions without waiting for real regulatory deadlines to pass.
    */
   public Dispute provisionalCredit(String dispute, DisputeProvisionalCreditParams params)
       throws StripeException {
     return provisionalCredit(dispute, params, (RequestOptions) null);
   }
   /**
-   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on a
-   * test-mode Issuing dispute’s provisional credit, allowing tests to simulate timer-driven status
-   * transitions without waiting for real regulatory deadlines to pass.
+   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on an
+   * Issuing dispute’s provisional credit in a sandbox, allowing tests to simulate timer-driven
+   * status transitions without waiting for real regulatory deadlines to pass.
    */
   public Dispute provisionalCredit(String dispute, RequestOptions options) throws StripeException {
     return provisionalCredit(dispute, (DisputeProvisionalCreditParams) null, options);
   }
   /**
-   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on a
-   * test-mode Issuing dispute’s provisional credit, allowing tests to simulate timer-driven status
-   * transitions without waiting for real regulatory deadlines to pass.
+   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on an
+   * Issuing dispute’s provisional credit in a sandbox, allowing tests to simulate timer-driven
+   * status transitions without waiting for real regulatory deadlines to pass.
    */
   public Dispute provisionalCredit(String dispute) throws StripeException {
     return provisionalCredit(dispute, (DisputeProvisionalCreditParams) null, (RequestOptions) null);
   }
   /**
-   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on a
-   * test-mode Issuing dispute’s provisional credit, allowing tests to simulate timer-driven status
-   * transitions without waiting for real regulatory deadlines to pass.
+   * Test helper: overrides the {@code grant_deadline} and {@code revocable_after} timestamps on an
+   * Issuing dispute’s provisional credit in a sandbox, allowing tests to simulate timer-driven
+   * status transitions without waiting for real regulatory deadlines to pass.
    */
   public Dispute provisionalCredit(
       String dispute, DisputeProvisionalCreditParams params, RequestOptions options)
@@ -87,8 +87,8 @@ public final class DisputeService extends ApiService {
     return this.request(request, Dispute.class);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.dispute_response} on a test-mode Visa Issuing
-   * Dispute using placeholder file tokens. Only supported for Visa disputes.
+   * Test helper: populates {@code network_lifecycle.dispute_response} on a Visa Issuing Dispute in
+   * a sandbox using placeholder file tokens. Only supported for Visa disputes.
    */
   public Dispute simulateNetworkLifecycleDisputeResponse(
       String dispute, DisputeSimulateNetworkLifecycleDisputeResponseParams params)
@@ -96,8 +96,8 @@ public final class DisputeService extends ApiService {
     return simulateNetworkLifecycleDisputeResponse(dispute, params, (RequestOptions) null);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.dispute_response} on a test-mode Visa Issuing
-   * Dispute using placeholder file tokens. Only supported for Visa disputes.
+   * Test helper: populates {@code network_lifecycle.dispute_response} on a Visa Issuing Dispute in
+   * a sandbox using placeholder file tokens. Only supported for Visa disputes.
    */
   public Dispute simulateNetworkLifecycleDisputeResponse(
       String dispute,
@@ -118,8 +118,8 @@ public final class DisputeService extends ApiService {
     return this.request(request, Dispute.class);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.pre_arbitration_response} on a test-mode Visa
-   * Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the
+   * Test helper: populates {@code network_lifecycle.pre_arbitration_response} on a Visa Issuing
+   * Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the
    * collaboration flow.
    */
   public Dispute simulateNetworkLifecyclePreArbitrationResponse(
@@ -128,8 +128,8 @@ public final class DisputeService extends ApiService {
     return simulateNetworkLifecyclePreArbitrationResponse(dispute, params, (RequestOptions) null);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.pre_arbitration_response} on a test-mode Visa
-   * Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the
+   * Test helper: populates {@code network_lifecycle.pre_arbitration_response} on a Visa Issuing
+   * Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the
    * collaboration flow.
    */
   public Dispute simulateNetworkLifecyclePreArbitrationResponse(
@@ -151,8 +151,8 @@ public final class DisputeService extends ApiService {
     return this.request(request, Dispute.class);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.pre_arbitration_submission} on a test-mode Visa
-   * Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+   * Test helper: populates {@code network_lifecycle.pre_arbitration_submission} on a Visa Issuing
+   * Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
    */
   public Dispute simulateNetworkLifecyclePreArbitrationSubmission(
       String dispute, DisputeSimulateNetworkLifecyclePreArbitrationSubmissionParams params)
@@ -160,8 +160,8 @@ public final class DisputeService extends ApiService {
     return simulateNetworkLifecyclePreArbitrationSubmission(dispute, params, (RequestOptions) null);
   }
   /**
-   * Test helper: populates {@code network_lifecycle.pre_arbitration_submission} on a test-mode Visa
-   * Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+   * Test helper: populates {@code network_lifecycle.pre_arbitration_submission} on a Visa Issuing
+   * Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
    */
   public Dispute simulateNetworkLifecyclePreArbitrationSubmission(
       String dispute,

@@ -72,8 +72,8 @@ public class VerificationReport extends ApiResource implements HasId {
   IdNumber idNumber;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -433,6 +433,10 @@ public class VerificationReport extends ApiResource implements HasId {
     @SerializedName("observed_email_tenure_days")
     BigDecimal observedEmailTenureDays;
 
+    /** Whether ownership of the email address has been verified. */
+    @SerializedName("ownership_verified")
+    Boolean ownershipVerified;
+
     /**
      * Confidence that the provided phone matches the email records.
      *
@@ -668,6 +672,10 @@ public class VerificationReport extends ApiResource implements HasId {
     /** The observed number of days the person has owned the phone number. */
     @SerializedName("observed_phone_tenure_days")
     BigDecimal observedPhoneTenureDays;
+
+    /** Whether ownership of the phone number has been verified. */
+    @SerializedName("ownership_verified")
+    Boolean ownershipVerified;
 
     /** Phone to be verified. */
     @SerializedName("phone")

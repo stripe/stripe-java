@@ -17,6 +17,10 @@ public final class VaultService extends ApiService {
     return new com.stripe.service.v2.core.vault.NetworkTokenService(this.getResponseGetter());
   }
 
+  public com.stripe.service.v2.core.vault.OutboundRouteService outboundRoutes() {
+    return new com.stripe.service.v2.core.vault.OutboundRouteService(this.getResponseGetter());
+  }
+
   public com.stripe.service.v2.core.vault.UsBankAccountService usBankAccounts() {
     return new com.stripe.service.v2.core.vault.UsBankAccountService(this.getResponseGetter());
   }

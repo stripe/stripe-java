@@ -345,6 +345,12 @@ import com.stripe.events.V2CoreAccountIncludingFutureRequirementsUpdatedEventNot
 import com.stripe.events.V2CoreAccountIncludingIdentityUpdatedEventNotification;
 import com.stripe.events.V2CoreAccountIncludingRequirementsUpdatedEventNotification;
 import com.stripe.events.V2CoreAccountLinkReturnedEventNotification;
+import com.stripe.events.V2CoreAccountMergeCreatedEventNotification;
+import com.stripe.events.V2CoreAccountMergeFailedEventNotification;
+import com.stripe.events.V2CoreAccountMergePendingEventNotification;
+import com.stripe.events.V2CoreAccountMergeRevertedEventNotification;
+import com.stripe.events.V2CoreAccountMergeSucceededEventNotification;
+import com.stripe.events.V2CoreAccountMergeUpdatedEventNotification;
 import com.stripe.events.V2CoreAccountPersonCreatedEventNotification;
 import com.stripe.events.V2CoreAccountPersonDeletedEventNotification;
 import com.stripe.events.V2CoreAccountPersonUpdatedEventNotification;
@@ -408,6 +414,9 @@ import com.stripe.events.V2CoreVaultNetworkTokenAuthorizationRequirementsChanged
 import com.stripe.events.V2CoreVaultNetworkTokenDeactivatedEventNotification;
 import com.stripe.events.V2CoreVaultNetworkTokenDetailsUpdatedEventNotification;
 import com.stripe.events.V2CoreVaultNetworkTokenSuspendedEventNotification;
+import com.stripe.events.V2CoreVaultOutboundRouteCreatedEventNotification;
+import com.stripe.events.V2CoreVaultOutboundRouteDeletedEventNotification;
+import com.stripe.events.V2CoreVaultOutboundRouteUpdatedEventNotification;
 import com.stripe.events.V2DataQueryRunCreatedEventNotification;
 import com.stripe.events.V2DataQueryRunFailedEventNotification;
 import com.stripe.events.V2DataQueryRunSucceededEventNotification;
@@ -2815,6 +2824,42 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV2CoreAccountMergeCreated(
+      EventNotificationCallback<V2CoreAccountMergeCreatedEventNotification> callback) {
+    this.register("v2.core.account_merge.created", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountMergeFailed(
+      EventNotificationCallback<V2CoreAccountMergeFailedEventNotification> callback) {
+    this.register("v2.core.account_merge.failed", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountMergePending(
+      EventNotificationCallback<V2CoreAccountMergePendingEventNotification> callback) {
+    this.register("v2.core.account_merge.pending", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountMergeReverted(
+      EventNotificationCallback<V2CoreAccountMergeRevertedEventNotification> callback) {
+    this.register("v2.core.account_merge.reverted", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountMergeSucceeded(
+      EventNotificationCallback<V2CoreAccountMergeSucceededEventNotification> callback) {
+    this.register("v2.core.account_merge.succeeded", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountMergeUpdated(
+      EventNotificationCallback<V2CoreAccountMergeUpdatedEventNotification> callback) {
+    this.register("v2.core.account_merge.updated", callback);
+    return self();
+  }
+
   public T onV2CoreAccountPersonCreated(
       EventNotificationCallback<V2CoreAccountPersonCreatedEventNotification> callback) {
     this.register("v2.core.account_person.created", callback);
@@ -3207,6 +3252,24 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV2CoreVaultNetworkTokenSuspended(
       EventNotificationCallback<V2CoreVaultNetworkTokenSuspendedEventNotification> callback) {
     this.register("v2.core.vault.network_token.suspended", callback);
+    return self();
+  }
+
+  public T onV2CoreVaultOutboundRouteCreated(
+      EventNotificationCallback<V2CoreVaultOutboundRouteCreatedEventNotification> callback) {
+    this.register("v2.core.vault.outbound_route.created", callback);
+    return self();
+  }
+
+  public T onV2CoreVaultOutboundRouteDeleted(
+      EventNotificationCallback<V2CoreVaultOutboundRouteDeletedEventNotification> callback) {
+    this.register("v2.core.vault.outbound_route.deleted", callback);
+    return self();
+  }
+
+  public T onV2CoreVaultOutboundRouteUpdated(
+      EventNotificationCallback<V2CoreVaultOutboundRouteUpdatedEventNotification> callback) {
+    this.register("v2.core.vault.outbound_route.updated", callback);
     return self();
   }
 

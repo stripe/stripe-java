@@ -261,8 +261,8 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
   String latestPaymentAttemptRecord;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -10142,7 +10142,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
      * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
      * determines whether the simulated deposit succeeds or fails. Learn more about <a
      * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing
@@ -10153,7 +10153,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
      * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
      * determines whether the simulated deposit succeeds or fails. Learn more about <a
      * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing
@@ -10171,7 +10171,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
      * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
      * determines whether the simulated deposit succeeds or fails. Learn more about <a
      * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing
@@ -10183,7 +10183,7 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
      * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
      * determines whether the simulated deposit succeeds or fails. Learn more about <a
      * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing

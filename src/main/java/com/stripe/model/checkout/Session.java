@@ -299,8 +299,8 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   LineItemCollection lineItems;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -467,6 +467,10 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
 
   @SerializedName("presentment_details")
   PresentmentDetails presentmentDetails;
+
+  /** The ID of the pricing experiment assignment used to create this Checkout Session. */
+  @SerializedName("pricing_experiment_assignment")
+  String pricingExperimentAssignment;
 
   /** The ID of the original expired Checkout Session that triggered the recovery flow. */
   @SerializedName("recovered_from")
@@ -3325,6 +3329,13 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         /** The quantity for this subscription item. */
         @SerializedName("quantity")
         Long quantity;
+
+        /**
+         * The <a href="https://docs.stripe.com/api/tax_rates">tax rates</a> which apply to this
+         * line item.
+         */
+        @SerializedName("tax_rates")
+        List<String> taxRates;
 
         /** Get ID of expandable {@code price} object. */
         public String getPrice() {

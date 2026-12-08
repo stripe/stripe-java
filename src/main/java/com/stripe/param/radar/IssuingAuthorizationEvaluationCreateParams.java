@@ -316,8 +316,8 @@ public class IssuingAuthorizationEvaluationCreateParams extends ApiRequestParams
     String pointOfSaleConditionRawCode;
 
     /**
-     * <strong>Required.</strong> User's specified unique ID for this authorization attempt (e.g.,
-     * RRN or internal reference).
+     * <strong>Required.</strong> Unique ID you provide for this authorization attempt (for example,
+     * an RRN or an internal reference).
      */
     @SerializedName("reference")
     String reference;
@@ -477,8 +477,8 @@ public class IssuingAuthorizationEvaluationCreateParams extends ApiRequestParams
       }
 
       /**
-       * <strong>Required.</strong> User's specified unique ID for this authorization attempt (e.g.,
-       * RRN or internal reference).
+       * <strong>Required.</strong> Unique ID you provide for this authorization attempt (for
+       * example, an RRN or an internal reference).
        */
       public Builder setReference(String reference) {
         this.reference = reference;

@@ -353,7 +353,7 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
       public static class Ach {
         /**
          * Whether ACH received debits are enabled. Omit to preserve the current setting, which
-         * defaults to true. Other restrictions still apply.
+         * defaults to true.
          */
         @SerializedName("enabled")
         Boolean enabled;
@@ -369,7 +369,9 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
         Map<String, Object> extraParams;
 
         /**
-         * Controls whether ACH debits without a matching active mandate are allowed or rejected.
+         * Whether ACH debits need a matching active SpendingMandate. If {@code required}, every
+         * non-micro deposit ACH debit without an active SpendingMandate is rejected. If {@code
+         * optional}, ACH debits are allowed with or without one.
          */
         @SerializedName("mandate_behavior")
         MandateBehavior mandateBehavior;
@@ -410,7 +412,7 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
 
           /**
            * Whether ACH received debits are enabled. Omit to preserve the current setting, which
-           * defaults to true. Other restrictions still apply.
+           * defaults to true.
            */
           public Builder setEnabled(Boolean enabled) {
             this.enabled = enabled;
@@ -448,7 +450,9 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
           }
 
           /**
-           * Controls whether ACH debits without a matching active mandate are allowed or rejected.
+           * Whether ACH debits need a matching active SpendingMandate. If {@code required}, every
+           * non-micro deposit ACH debit without an active SpendingMandate is rejected. If {@code
+           * optional}, ACH debits are allowed with or without one.
            */
           public Builder setMandateBehavior(
               FinancialAccountUpdateParams.FlowSettings.ReceivedDebits.Ach.MandateBehavior

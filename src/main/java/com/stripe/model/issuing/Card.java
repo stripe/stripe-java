@@ -133,8 +133,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
   LifecycleControls lifecycleControls;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -639,7 +639,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     /**
      * The delivery company that shipped a card.
      *
-     * <p>One of {@code correos}, {@code dhl}, {@code fedex}, {@code royal_mail}, or {@code usps}.
+     * <p>One of {@code australia_post}, {@code correos}, {@code dhl}, {@code fedex}, {@code
+     * royal_mail}, or {@code usps}.
      */
     @SerializedName("carrier")
     String carrier;
@@ -658,6 +659,13 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     /** A unix timestamp representing a best estimate of when the card will be delivered. */
     @SerializedName("eta")
     Long eta;
+
+    /**
+     * The most recent tracking event the carrier reported for the current shipment. Tracking events
+     * are observations reported by the carrier and do not change {@code status}.
+     */
+    @SerializedName("latest_tracking_event")
+    LatestTrackingEvent latestTrackingEvent;
 
     /** Recipient name. */
     @SerializedName("name")
@@ -774,6 +782,65 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
        */
       @SerializedName("eori_number")
       String eoriNumber;
+    }
+
+    /**
+     * For more details about LatestTrackingEvent, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class LatestTrackingEvent extends StripeObject {
+      /**
+       * What the carrier reported.
+       *
+       * <p>One of {@code arrived_at_facility}, {@code delivery_inferred}, {@code
+       * departed_facility}, {@code out_for_delivery}, {@code processing}, or {@code received}.
+       */
+      @SerializedName("event_type")
+      String eventType;
+
+      /** Where the carrier reports the event occurred, when known. */
+      @SerializedName("location")
+      Location location;
+
+      /** Time at which the carrier reports the event occurred. */
+      @SerializedName("occurred_at")
+      Long occurredAt;
+
+      /**
+       * For more details about Location, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Location extends StripeObject {
+        /** City of the carrier facility, when the carrier reports one. */
+        @SerializedName("city")
+        String city;
+
+        /**
+         * Two-letter country code (<a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO
+         * 3166-1 alpha-2</a>).
+         */
+        @SerializedName("country")
+        String country;
+
+        /**
+         * ZIP or postal code of the carrier facility. For {@code delivery_inferred}, the
+         * destination postal code.
+         */
+        @SerializedName("postal_code")
+        String postalCode;
+
+        /**
+         * State, county, province, or region of the carrier facility, when the carrier reports one.
+         */
+        @SerializedName("state")
+        String state;
+      }
     }
 
     @Override

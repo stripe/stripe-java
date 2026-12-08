@@ -18,7 +18,7 @@ public final class PaymentIntentService extends ApiService {
   }
 
   /**
-   * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+   * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
    * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
    * determines whether the simulated deposit succeeds or fails. Learn more about <a
    * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing
@@ -29,7 +29,7 @@ public final class PaymentIntentService extends ApiService {
     return simulateCryptoDeposit(intent, params, (RequestOptions) null);
   }
   /**
-   * Simulate an incoming crypto deposit for a testmode PaymentIntent with {@code
+   * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with {@code
    * payment_method_options[crypto][mode]=deposit}. The {@code transaction_hash} parameter
    * determines whether the simulated deposit succeeds or fails. Learn more about <a
    * href="https://stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration">testing

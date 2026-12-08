@@ -102,8 +102,8 @@ public class Dispute extends ApiResource
   Boolean isChargeRefundable;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -137,6 +137,15 @@ public class Dispute extends ApiResource
 
   @SerializedName("payment_method_details")
   PaymentMethodDetails paymentMethodDetails;
+
+  /**
+   * The PaymentRecord corresponding to the charge that is disputed. This field is populated only
+   * for payments with a corresponding PaymentRecord. Otherwise, it is null.
+   */
+  @SerializedName("payment_record")
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  ExpandableField<PaymentRecord> paymentRecord;
 
   /**
    * Reason given by cardholder for dispute. Possible values are {@code bank_cannot_process}, {@code
@@ -201,6 +210,25 @@ public class Dispute extends ApiResource
   public void setPaymentIntentObject(PaymentIntent expandableObject) {
     this.paymentIntent =
         new ExpandableField<PaymentIntent>(expandableObject.getId(), expandableObject);
+  }
+
+  /** Get ID of expandable {@code paymentRecord} object. */
+  public String getPaymentRecord() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getId() : null;
+  }
+
+  public void setPaymentRecord(String id) {
+    this.paymentRecord = ApiResource.setExpandableFieldId(id, this.paymentRecord);
+  }
+
+  /** Get expanded {@code paymentRecord}. */
+  public PaymentRecord getPaymentRecordObject() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getExpanded() : null;
+  }
+
+  public void setPaymentRecordObject(PaymentRecord expandableObject) {
+    this.paymentRecord =
+        new ExpandableField<PaymentRecord>(expandableObject.getId(), expandableObject);
   }
 
   /**
@@ -1396,5 +1424,6 @@ public class Dispute extends ApiResource
     trySetResponseGetter(charge, responseGetter);
     trySetResponseGetter(evidence, responseGetter);
     trySetResponseGetter(paymentIntent, responseGetter);
+    trySetResponseGetter(paymentRecord, responseGetter);
   }
 }

@@ -77,14 +77,14 @@ public final class CertificateService extends ApiService {
   }
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public StripeCollection<Certificate> list(CertificateListParams params) throws StripeException {
     return list(params, (RequestOptions) null);
   }
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public StripeCollection<Certificate> list(CertificateListParams params, RequestOptions options)
       throws StripeException {
@@ -101,7 +101,12 @@ public final class CertificateService extends ApiService {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public Certificate create(CertificateCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -109,7 +114,12 @@ public final class CertificateService extends ApiService {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public Certificate create(CertificateCreateParams params, RequestOptions options)
       throws StripeException {

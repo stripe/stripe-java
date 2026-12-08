@@ -1435,7 +1435,7 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
     /**
      * Optional. A test value to populate network_data.acquirer_reference_number on the resulting
      * Issuing Transaction. Must contain only digits and be at most 23 characters long. This value
-     * is intended only for integration validation in testmode and does not need to correspond to a
+     * is intended only for integration validation in a sandbox and doesn't need to correspond to a
      * real network-assigned acquirer reference number.
      */
     @SerializedName("acquirer_reference_number")
@@ -1473,7 +1473,7 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
       /**
        * Optional. A test value to populate network_data.acquirer_reference_number on the resulting
        * Issuing Transaction. Must contain only digits and be at most 23 characters long. This value
-       * is intended only for integration validation in testmode and does not need to correspond to
+       * is intended only for integration validation in a sandbox and doesn't need to correspond to
        * a real network-assigned acquirer reference number.
        */
       public Builder setAcquirerReferenceNumber(String acquirerReferenceNumber) {

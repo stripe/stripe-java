@@ -27127,7 +27127,7 @@ public class PaymentIntentCreateParams extends ApiRequestParams {
 
     /**
      * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-     * ShopeePay payment method options.
+     * ShopeePay / SPayLater payment method options.
      */
     @SerializedName("shopeepay")
     Object shopeepay;
@@ -28779,7 +28779,7 @@ public class PaymentIntentCreateParams extends ApiRequestParams {
 
       /**
        * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-       * ShopeePay payment method options.
+       * ShopeePay / SPayLater payment method options.
        */
       public Builder setShopeepay(
           PaymentIntentCreateParams.PaymentMethodOptions.Shopeepay shopeepay) {
@@ -28789,7 +28789,7 @@ public class PaymentIntentCreateParams extends ApiRequestParams {
 
       /**
        * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-       * ShopeePay payment method options.
+       * ShopeePay / SPayLater payment method options.
        */
       public Builder setShopeepay(EmptyParam shopeepay) {
         this.shopeepay = shopeepay;

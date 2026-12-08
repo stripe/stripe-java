@@ -159,10 +159,14 @@ public final class EventDataClassLookup {
     classLookup.put("v2.core.account", com.stripe.model.v2.core.Account.class);
     classLookup.put("v2.core.account_evaluation", com.stripe.model.v2.core.AccountEvaluation.class);
     classLookup.put("v2.core.account_link", com.stripe.model.v2.core.AccountLink.class);
+    classLookup.put("v2.core.account_merge", com.stripe.model.v2.core.AccountMerge.class);
     classLookup.put("v2.core.account_person", com.stripe.model.v2.core.AccountPerson.class);
     classLookup.put(
         "v2.core.account_person_token", com.stripe.model.v2.core.AccountPersonToken.class);
     classLookup.put("v2.core.account_session", com.stripe.model.v2.core.AccountSession.class);
+    classLookup.put(
+        "v2.core.account_tax_information_requirements_update_result",
+        com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult.class);
     classLookup.put("v2.core.account_token", com.stripe.model.v2.core.AccountToken.class);
     classLookup.put("v2.core.approval_request", com.stripe.model.v2.core.ApprovalRequest.class);
     classLookup.put("v2.core.batch_job", com.stripe.model.v2.core.BatchJob.class);
@@ -182,6 +186,8 @@ public final class EventDataClassLookup {
         "v2.core.vault.gb_bank_account", com.stripe.model.v2.core.vault.GbBankAccount.class);
     classLookup.put(
         "v2.core.vault.network_token", com.stripe.model.v2.core.vault.NetworkToken.class);
+    classLookup.put(
+        "v2.core.vault.outbound_route", com.stripe.model.v2.core.vault.OutboundRoute.class);
     classLookup.put(
         "v2.core.vault.us_bank_account", com.stripe.model.v2.core.vault.UsBankAccount.class);
 
@@ -1187,6 +1193,19 @@ public final class EventDataClassLookup {
     eventClassLookup.put(
         "v2.core.account_link.returned", com.stripe.events.V2CoreAccountLinkReturnedEvent.class);
     eventClassLookup.put(
+        "v2.core.account_merge.created", com.stripe.events.V2CoreAccountMergeCreatedEvent.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.failed", com.stripe.events.V2CoreAccountMergeFailedEvent.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.pending", com.stripe.events.V2CoreAccountMergePendingEvent.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.reverted", com.stripe.events.V2CoreAccountMergeRevertedEvent.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.succeeded",
+        com.stripe.events.V2CoreAccountMergeSucceededEvent.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.updated", com.stripe.events.V2CoreAccountMergeUpdatedEvent.class);
+    eventClassLookup.put(
         "v2.core.account_person.created", com.stripe.events.V2CoreAccountPersonCreatedEvent.class);
     eventClassLookup.put(
         "v2.core.account_person.deleted", com.stripe.events.V2CoreAccountPersonDeletedEvent.class);
@@ -1360,6 +1379,15 @@ public final class EventDataClassLookup {
     eventClassLookup.put(
         "v2.core.vault.network_token.suspended",
         com.stripe.events.V2CoreVaultNetworkTokenSuspendedEvent.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.created",
+        com.stripe.events.V2CoreVaultOutboundRouteCreatedEvent.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.deleted",
+        com.stripe.events.V2CoreVaultOutboundRouteDeletedEvent.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.updated",
+        com.stripe.events.V2CoreVaultOutboundRouteUpdatedEvent.class);
     eventClassLookup.put(
         "v2.data.query_run.created", com.stripe.events.V2DataQueryRunCreatedEvent.class);
     eventClassLookup.put(

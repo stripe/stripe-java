@@ -978,6 +978,24 @@ public final class EventNotificationClassLookup {
         "v2.core.account_link.returned",
         com.stripe.events.V2CoreAccountLinkReturnedEventNotification.class);
     eventClassLookup.put(
+        "v2.core.account_merge.created",
+        com.stripe.events.V2CoreAccountMergeCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.failed",
+        com.stripe.events.V2CoreAccountMergeFailedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.pending",
+        com.stripe.events.V2CoreAccountMergePendingEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.reverted",
+        com.stripe.events.V2CoreAccountMergeRevertedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.succeeded",
+        com.stripe.events.V2CoreAccountMergeSucceededEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account_merge.updated",
+        com.stripe.events.V2CoreAccountMergeUpdatedEventNotification.class);
+    eventClassLookup.put(
         "v2.core.account_person.created",
         com.stripe.events.V2CoreAccountPersonCreatedEventNotification.class);
     eventClassLookup.put(
@@ -1170,6 +1188,15 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v2.core.vault.network_token.suspended",
         com.stripe.events.V2CoreVaultNetworkTokenSuspendedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.created",
+        com.stripe.events.V2CoreVaultOutboundRouteCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.deleted",
+        com.stripe.events.V2CoreVaultOutboundRouteDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.vault.outbound_route.updated",
+        com.stripe.events.V2CoreVaultOutboundRouteUpdatedEventNotification.class);
     eventClassLookup.put(
         "v2.data.query_run.created",
         com.stripe.events.V2DataQueryRunCreatedEventNotification.class);

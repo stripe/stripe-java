@@ -72,8 +72,8 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
   String invoice;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -419,6 +419,10 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Parent extends StripeObject {
+    /** Details about the contract that generated this line item. */
+    @SerializedName("contract_details")
+    ContractDetails contractDetails;
+
     /** Details about the invoice item that generated this line item. */
     @SerializedName("invoice_item_details")
     InvoiceItemDetails invoiceItemDetails;
@@ -442,12 +446,57 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
     /**
      * The type of parent that generated this line item
      *
-     * <p>One of {@code invoice_item_details}, {@code pricing_plan_subscription_details}, {@code
-     * rate_card_subscription_details}, {@code schedule_details}, or {@code
-     * subscription_item_details}.
+     * <p>One of {@code contract_details}, {@code invoice_item_details}, {@code
+     * pricing_plan_subscription_details}, {@code rate_card_subscription_details}, {@code
+     * schedule_details}, or {@code subscription_item_details}.
      */
     @SerializedName("type")
     String type;
+
+    /**
+     * For more details about ContractDetails, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ContractDetails extends StripeObject {
+      /** The contract that generated this line item. */
+      @SerializedName("contract")
+      String contract;
+
+      /** The invoice item that generated this line item. */
+      @SerializedName("invoice_item")
+      String invoiceItem;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not
+       * recorded.
+       */
+      @SerializedName("terms")
+      List<InvoiceLineItem.Parent.ContractDetails.Term> terms;
+
+      /**
+       * For more details about Term, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Term extends StripeObject {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         *
+         * <p>One of {@code override}, or {@code source}.
+         */
+        @SerializedName("role")
+        String role;
+
+        /** The contract term applied to this item. */
+        @SerializedName("term")
+        String term;
+      }
+    }
 
     /**
      * For more details about InvoiceItemDetails, please refer to the <a

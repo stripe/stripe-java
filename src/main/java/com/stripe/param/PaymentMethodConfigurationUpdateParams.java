@@ -594,11 +594,12 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
   Sezzle sezzle;
 
   /**
-   * ShopeePay is a <a href="https://docs.stripe.com/payments/payment-methods#usage">single use</a>
-   * digital wallet payment method popular in Indonesia. When paying with GoPay, customers
-   * authenticate and approve payments using the Shopee app. Desktop checkout is performed by
-   * scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to
-   * confirm payment.
+   * The payment method displayed as ShopeePay / SPayLater supports <a
+   * href="https://docs.stripe.com/payments/payment-methods#usage">single use</a> payments through
+   * the ShopeePay digital wallet popular in Indonesia. When paying with this payment method,
+   * customers authenticate and approve payments using the Shopee app. Desktop checkout is performed
+   * by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app
+   * to confirm payment.
    */
   @SerializedName("shopeepay")
   Shopeepay shopeepay;
@@ -1874,11 +1875,12 @@ public class PaymentMethodConfigurationUpdateParams extends ApiRequestParams {
     }
 
     /**
-     * ShopeePay is a <a href="https://docs.stripe.com/payments/payment-methods#usage">single
-     * use</a> digital wallet payment method popular in Indonesia. When paying with GoPay, customers
-     * authenticate and approve payments using the Shopee app. Desktop checkout is performed by
-     * scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app
-     * to confirm payment.
+     * The payment method displayed as ShopeePay / SPayLater supports <a
+     * href="https://docs.stripe.com/payments/payment-methods#usage">single use</a> payments through
+     * the ShopeePay digital wallet popular in Indonesia. When paying with this payment method,
+     * customers authenticate and approve payments using the Shopee app. Desktop checkout is
+     * performed by scanning a QR code. When checking out on mobile, customers are redirected to the
+     * Shopee app to confirm payment.
      */
     public Builder setShopeepay(PaymentMethodConfigurationUpdateParams.Shopeepay shopeepay) {
       this.shopeepay = shopeepay;
