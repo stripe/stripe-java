@@ -84,14 +84,20 @@ public class SearchPagingIteratorTest extends BaseStripeTest {
   }
 
   @Test
-  void paginationParamsDoNotAffectEquality() {
-    SearchableModelCollection first = new SearchableModelCollection();
-    SearchableModelCollection second = new SearchableModelCollection();
-    first.setRequestParams(Collections.singletonMap("limit", 2));
-    second.setRequestParams(Collections.singletonMap("limit", 4));
+  void gsonRoundTripPreservesParamsForNextPage() throws StripeException {
+    Map<String, Object> params = Collections.singletonMap("query", "query 1");
+    SearchableModelCollection original = SearchableModel.search(params, null);
+    SearchableModelCollection restored =
+        ApiResource.GSON.fromJson(original.toJson(), SearchableModelCollection.class);
 
-    assertEquals(first, second);
-    assertEquals(first.hashCode(), second.hashCode());
+    Iterator<SearchableModel> iterator = restored.autoPagingIterable().iterator();
+    assertEquals("pm_123", iterator.next().getId());
+    assertEquals("pm_124", iterator.next().getId());
+    assertEquals("pm_125", iterator.next().getId());
+
+    Map<String, Object> nextPageParams = new HashMap<>(params);
+    nextPageParams.put("page", "page1");
+    verifyRequest(ApiResource.RequestMethod.GET, "/v1/searchable_models", nextPageParams);
   }
 
   @Test

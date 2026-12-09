@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
-import com.google.gson.JsonParser;
 import java.lang.reflect.Modifier;
 import java.util.Collections;
 import java.util.Set;
@@ -30,7 +29,7 @@ class ModelSerializationTest {
   }
 
   @Test
-  void v1PaginationParamsStayOutOfSerializedPages() {
+  void v1PaginationParamsStayOutOfJacksonJson() {
     StripeCollection<Invoice> collection = new StripeCollection<>();
     collection.setObject("list");
     collection.setRequestParams(Collections.singletonMap("limit", 2));
@@ -76,9 +75,6 @@ class ModelSerializationTest {
     JsonNode jackson = mapper.valueToTree(page);
     assertEquals(objectType, jackson.path("object").asText());
     assertFalse(jackson.has("requestParams"));
-    com.google.gson.JsonObject gson = JsonParser.parseString(page.toJson()).getAsJsonObject();
-    assertEquals(objectType, gson.get("object").getAsString());
-    assertFalse(gson.has("request_params"));
   }
 
   private void assertProperties(Class<?> type, String wireField, String... internalFields) {

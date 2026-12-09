@@ -58,7 +58,7 @@ public class StripeCollection<T extends HasId> extends StripeObject
 
   @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
-  private transient Map<String, Object> requestParams;
+  private Map<String, Object> requestParams;
 
   @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
