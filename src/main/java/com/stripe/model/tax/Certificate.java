@@ -23,8 +23,9 @@ import lombok.Setter;
 
 /**
  * A Tax Certificate associates an uploaded exemption or resale certificate file with a customer's
- * tax exemption. A tax exemption can have multiple certificates. Deleting a tax exemption also
- * deletes its certificates, but retains their uploaded files.
+ * tax exemption. A tax exemption can have at most one certificate with {@code deleted} set to
+ * {@code false}. Deleting a tax exemption also deletes its certificates, but retains their uploaded
+ * files.
  */
 @Getter
 @Setter
@@ -52,8 +53,8 @@ public class Certificate extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -115,7 +116,12 @@ public class Certificate extends ApiResource implements HasId {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public static Certificate create(Map<String, Object> params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -124,7 +130,12 @@ public class Certificate extends ApiResource implements HasId {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public static Certificate create(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -137,7 +148,12 @@ public class Certificate extends ApiResource implements HasId {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public static Certificate create(CertificateCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -146,7 +162,12 @@ public class Certificate extends ApiResource implements HasId {
   /**
    * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, <a
    * href="https://stripe.com/api/files/create">upload a file</a> with purpose {@code
-   * tax_certificate}.
+   * tax_certificate}. A tax exemption can have at most one certificate with {@code deleted} set to
+   * {@code false}. Creating another certificate returns a {@code
+   * tax_exemption_already_has_certificate} error. To replace a certificate, upload the new file,
+   * delete the existing certificate, then create a new certificate. If creation fails after
+   * deletion, the exemption has no certificate until a create succeeds. Removing or replacing a
+   * certificate doesn’t change the exemption or its tax treatment.
    */
   public static Certificate create(CertificateCreateParams params, RequestOptions options)
       throws StripeException {
@@ -200,7 +221,7 @@ public class Certificate extends ApiResource implements HasId {
 
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public static CertificateCollection list(Map<String, Object> params) throws StripeException {
     return list(params, (RequestOptions) null);
@@ -208,7 +229,7 @@ public class Certificate extends ApiResource implements HasId {
 
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public static CertificateCollection list(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -220,7 +241,7 @@ public class Certificate extends ApiResource implements HasId {
 
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public static CertificateCollection list(CertificateListParams params) throws StripeException {
     return list(params, (RequestOptions) null);
@@ -228,7 +249,7 @@ public class Certificate extends ApiResource implements HasId {
 
   /**
    * Lists a tax exemption’s certificates, ordered from newest to oldest. The list excludes deleted
-   * certificates.
+   * certificates. The paginated list contains zero or one certificate.
    */
   public static CertificateCollection list(CertificateListParams params, RequestOptions options)
       throws StripeException {

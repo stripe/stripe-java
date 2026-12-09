@@ -24,9 +24,9 @@ import lombok.Setter;
  * href="https://docs.stripe.com/reporting/statements/api">API Access to Reports documentation</a>
  * for those Report Type IDs, along with required and optional parameters.
  *
- * <p>Note that certain report types can only be run based on your live-mode data (not test-mode
- * data), and will error when queried without a <a
- * href="https://docs.stripe.com/keys#test-live-modes">live-mode API key</a>.
+ * <p>Certain report types can only be run based on your live-mode data (not sandbox data), and will
+ * error when queried without a <a href="https://docs.stripe.com/keys#test-live-modes">live-mode API
+ * key</a>.
  */
 @Getter
 @Setter
@@ -62,8 +62,8 @@ public class ReportType extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

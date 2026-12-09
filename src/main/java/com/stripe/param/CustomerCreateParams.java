@@ -81,7 +81,7 @@ public class CustomerCreateParams extends ApiRequestParams {
   @SerializedName("invoice_settings")
   InvoiceSettings invoiceSettings;
 
-  /** Advertising attribution information for this customer. Only one attribution is supported. */
+  /** Advertising attribution information for this customer. Up to 10 attributions are supported. */
   @SerializedName("marketing_attributions")
   List<CustomerCreateParams.MarketingAttribution> marketingAttributions;
 

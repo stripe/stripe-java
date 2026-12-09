@@ -19,20 +19,20 @@ public final class TransactionService extends ApiService {
     super(responseGetter);
   }
 
-  /** Refund a test-mode Transaction. */
+  /** Refund a Transaction in a sandbox. */
   public Transaction refund(String transaction, TransactionRefundParams params)
       throws StripeException {
     return refund(transaction, params, (RequestOptions) null);
   }
-  /** Refund a test-mode Transaction. */
+  /** Refund a Transaction in a sandbox. */
   public Transaction refund(String transaction, RequestOptions options) throws StripeException {
     return refund(transaction, (TransactionRefundParams) null, options);
   }
-  /** Refund a test-mode Transaction. */
+  /** Refund a Transaction in a sandbox. */
   public Transaction refund(String transaction) throws StripeException {
     return refund(transaction, (TransactionRefundParams) null, (RequestOptions) null);
   }
-  /** Refund a test-mode Transaction. */
+  /** Refund a Transaction in a sandbox. */
   public Transaction refund(
       String transaction, TransactionRefundParams params, RequestOptions options)
       throws StripeException {

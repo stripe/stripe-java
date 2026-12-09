@@ -51,8 +51,8 @@ public class CustomerEvaluation extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -248,6 +248,9 @@ public class CustomerEvaluation extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class AccountSharing extends StripeObject {
+      @SerializedName("additional_details")
+      AdditionalDetails additionalDetails;
+
       /** Time at which the signal was evaluated. Measured in seconds since the Unix epoch. */
       @SerializedName("evaluated_at")
       Long evaluatedAt;
@@ -264,6 +267,19 @@ public class CustomerEvaluation extends ApiResource implements HasId {
       /** Score for this signal (between 0.0 and 100.0). */
       @SerializedName("score")
       BigDecimal score;
+
+      /**
+       * For more details about AdditionalDetails, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class AdditionalDetails extends StripeObject {
+        /** Whether the email address is disposable. */
+        @SerializedName("is_disposable_email")
+        Boolean isDisposableEmail;
+      }
     }
 
     /**
@@ -274,6 +290,9 @@ public class CustomerEvaluation extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class MultiAccounting extends StripeObject {
+      @SerializedName("additional_details")
+      AdditionalDetails additionalDetails;
+
       /** Time at which the signal was evaluated. Measured in seconds since the Unix epoch. */
       @SerializedName("evaluated_at")
       Long evaluatedAt;
@@ -290,6 +309,31 @@ public class CustomerEvaluation extends ApiResource implements HasId {
       /** Score for this signal (between 0.0 and 100.0). */
       @SerializedName("score")
       BigDecimal score;
+
+      /**
+       * For more details about AdditionalDetails, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class AdditionalDetails extends StripeObject {
+        /** Whether the device fingerprint is reused. */
+        @SerializedName("is_device_fingerprint_reuse")
+        Boolean isDeviceFingerprintReuse;
+
+        /** Whether the email address is disposable. */
+        @SerializedName("is_disposable_email")
+        Boolean isDisposableEmail;
+
+        /** Whether the email address is reused. */
+        @SerializedName("is_email_reuse")
+        Boolean isEmailReuse;
+
+        /** Whether the IP address is reused. */
+        @SerializedName("is_ip_reuse")
+        Boolean isIpReuse;
+      }
     }
   }
 }

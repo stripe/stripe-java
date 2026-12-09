@@ -6182,6 +6182,9 @@ public class InvoiceCreateParams extends ApiRequestParams {
       @SerializedName("swish")
       SWISH("swish"),
 
+      @SerializedName("toss_pay")
+      TOSS_PAY("toss_pay"),
+
       @SerializedName("touch_n_go")
       TOUCH_N_GO("touch_n_go"),
 

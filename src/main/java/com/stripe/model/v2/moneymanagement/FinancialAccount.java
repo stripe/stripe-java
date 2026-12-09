@@ -267,16 +267,14 @@ public class FinancialAccount extends StripeObject implements HasId {
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class Ach extends StripeObject {
-        /**
-         * Whether ACH received debits are enabled. Defaults to true. Other restrictions still
-         * apply.
-         */
+        /** Whether ACH received debits are enabled. Defaults to true. */
         @SerializedName("enabled")
         Boolean enabled;
 
         /**
-         * Controls whether ACH debits without a matching active SpendingMandate are allowed or
-         * rejected Defaults to {@code optional}. Other restrictions still apply.
+         * Whether ACH debits need a matching active SpendingMandate. If {@code required}, every
+         * non-micro deposit ACH debit without an active SpendingMandate is rejected. If {@code
+         * optional}, ACH debits are allowed with or without one. Defaults to {@code optional}.
          *
          * <p>One of {@code optional}, or {@code required}.
          */

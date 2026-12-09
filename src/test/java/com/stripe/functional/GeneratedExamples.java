@@ -27892,6 +27892,89 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
+  public void testV2CoreAccountPost6Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/id_123/update_tax_information_requirements",
+        null,
+        null,
+        com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult.class,
+        "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.AccountUpdateTaxInformationRequirementsParams params =
+        com.stripe.param.v2.core.AccountUpdateTaxInformationRequirementsParams.builder().build();
+
+    com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult
+        accountTaxInformationRequirementsUpdateResult =
+            client.v2().core().accounts().updateTaxInformationRequirements("id_123", params);
+    assertNotNull(accountTaxInformationRequirementsUpdateResult);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/id_123/update_tax_information_requirements",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2CoreAccountsMergePostServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/account_id_123/merges",
+        null,
+        null,
+        com.stripe.model.v2.core.AccountMerge.class,
+        "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.accounts.MergeCreateParams params =
+        com.stripe.param.v2.core.accounts.MergeCreateParams.builder()
+            .setSource(
+                com.stripe.param.v2.core.accounts.MergeCreateParams.Source.builder()
+                    .setCustomer("customer")
+                    .setType(
+                        com.stripe.param.v2.core.accounts.MergeCreateParams.Source.Type.CUSTOMER)
+                    .build())
+            .build();
+
+    com.stripe.model.v2.core.AccountMerge accountMerge =
+        client.v2().core().accounts().merges().create("account_id_123", params);
+    assertNotNull(accountMerge);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/accounts/account_id_123/merges",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2CoreAccountsMergeGetServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/accounts/account_id_123/merges/id_123",
+        null,
+        null,
+        com.stripe.model.v2.core.AccountMerge.class,
+        "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.model.v2.core.AccountMerge accountMerge =
+        client.v2().core().accounts().merges().retrieve("account_id_123", "id_123");
+    assertNotNull(accountMerge);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/accounts/account_id_123/merges/id_123",
+        null,
+        null);
+  }
+
+  @Test
   public void testV2CoreAccountsPersonGetServices() throws StripeException {
     stubRequest(
         BaseAddress.API,
@@ -29449,6 +29532,144 @@ class GeneratedExamples extends BaseStripeTest {
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
         "/v2/core/vault/network_tokens/id_123/generate_cryptogram",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2CoreVaultOutboundRouteGetServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/vault/outbound_routes",
+        null,
+        null,
+        new TypeToken<
+            com.stripe.model.v2.StripeCollection<
+                com.stripe.model.v2.core.vault.OutboundRoute>>() {}.getType(),
+        "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.vault.OutboundRouteListParams params =
+        com.stripe.param.v2.core.vault.OutboundRouteListParams.builder().build();
+
+    com.stripe.model.v2.StripeCollection<com.stripe.model.v2.core.vault.OutboundRoute>
+        stripeCollection = client.v2().core().vault().outboundRoutes().list(params);
+    assertNotNull(stripeCollection);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/vault/outbound_routes",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2CoreVaultOutboundRoutePostServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/vault/outbound_routes",
+        null,
+        null,
+        com.stripe.model.v2.core.vault.OutboundRoute.class,
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.vault.OutboundRouteCreateParams params =
+        com.stripe.param.v2.core.vault.OutboundRouteCreateParams.builder()
+            .setContentType(
+                com.stripe.param.v2.core.vault.OutboundRouteCreateParams.ContentType
+                    .FORM_URLENCODED)
+            .setHost("host")
+            .setName("name")
+            .setOperation(
+                com.stripe.param.v2.core.vault.OutboundRouteCreateParams.Operation.builder()
+                    .setType(
+                        com.stripe.param.v2.core.vault.OutboundRouteCreateParams.Operation.Type
+                            .POST)
+                    .build())
+            .build();
+
+    com.stripe.model.v2.core.vault.OutboundRoute outboundRoute =
+        client.v2().core().vault().outboundRoutes().create(params);
+    assertNotNull(outboundRoute);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/vault/outbound_routes",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2CoreVaultOutboundRouteDeleteServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.DELETE,
+        "/v2/core/vault/outbound_routes/id_123",
+        null,
+        null,
+        com.stripe.model.v2.DeletedObject.class,
+        "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.model.v2.DeletedObject deletedObject =
+        client.v2().core().vault().outboundRoutes().delete("id_123");
+    assertNotNull(deletedObject);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.DELETE,
+        "/v2/core/vault/outbound_routes/id_123",
+        null,
+        null);
+  }
+
+  @Test
+  public void testV2CoreVaultOutboundRouteGet2Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/vault/outbound_routes/id_123",
+        null,
+        null,
+        com.stripe.model.v2.core.vault.OutboundRoute.class,
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.model.v2.core.vault.OutboundRoute outboundRoute =
+        client.v2().core().vault().outboundRoutes().retrieve("id_123");
+    assertNotNull(outboundRoute);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/core/vault/outbound_routes/id_123",
+        null,
+        null);
+  }
+
+  @Test
+  public void testV2CoreVaultOutboundRoutePost2Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/vault/outbound_routes/id_123",
+        null,
+        null,
+        com.stripe.model.v2.core.vault.OutboundRoute.class,
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.core.vault.OutboundRouteUpdateParams params =
+        com.stripe.param.v2.core.vault.OutboundRouteUpdateParams.builder().build();
+
+    com.stripe.model.v2.core.vault.OutboundRoute outboundRoute =
+        client.v2().core().vault().outboundRoutes().update("id_123", params);
+    assertNotNull(outboundRoute);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/core/vault/outbound_routes/id_123",
         params.toMap(),
         null);
   }

@@ -36,6 +36,13 @@ public class InboundTransferCreateParams extends ApiRequestParams {
   @SerializedName("from")
   From from;
 
+  /**
+   * Set of key-value pairs that you can attach to an object. This can be useful for storing
+   * additional information about the object in a structured format.
+   */
+  @SerializedName("metadata")
+  Map<String, String> metadata;
+
   /** Network-specific details for the InboundTransfer. */
   @SerializedName("network_details")
   NetworkDetails networkDetails;
@@ -59,6 +66,7 @@ public class InboundTransferCreateParams extends ApiRequestParams {
       String description,
       Map<String, Object> extraParams,
       From from,
+      Map<String, String> metadata,
       NetworkDetails networkDetails,
       String statementDescriptor,
       To to) {
@@ -66,6 +74,7 @@ public class InboundTransferCreateParams extends ApiRequestParams {
     this.description = description;
     this.extraParams = extraParams;
     this.from = from;
+    this.metadata = metadata;
     this.networkDetails = networkDetails;
     this.statementDescriptor = statementDescriptor;
     this.to = to;
@@ -84,6 +93,8 @@ public class InboundTransferCreateParams extends ApiRequestParams {
 
     private From from;
 
+    private Map<String, String> metadata;
+
     private NetworkDetails networkDetails;
 
     private String statementDescriptor;
@@ -97,6 +108,7 @@ public class InboundTransferCreateParams extends ApiRequestParams {
           this.description,
           this.extraParams,
           this.from,
+          this.metadata,
           this.networkDetails,
           this.statementDescriptor,
           this.to);
@@ -146,6 +158,32 @@ public class InboundTransferCreateParams extends ApiRequestParams {
      */
     public Builder setFrom(InboundTransferCreateParams.From from) {
       this.from = from;
+      return this;
+    }
+
+    /**
+     * Add a key/value pair to `metadata` map. A map is initialized for the first `put/putAll` call,
+     * and subsequent calls add additional key/value pairs to the original map. See {@link
+     * InboundTransferCreateParams#metadata} for the field documentation.
+     */
+    public Builder putMetadata(String key, String value) {
+      if (this.metadata == null) {
+        this.metadata = new HashMap<>();
+      }
+      this.metadata.put(key, value);
+      return this;
+    }
+
+    /**
+     * Add all map key/value pairs to `metadata` map. A map is initialized for the first
+     * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+     * See {@link InboundTransferCreateParams#metadata} for the field documentation.
+     */
+    public Builder putAllMetadata(Map<String, String> map) {
+      if (this.metadata == null) {
+        this.metadata = new HashMap<>();
+      }
+      this.metadata.putAll(map);
       return this;
     }
 

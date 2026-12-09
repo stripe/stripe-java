@@ -51,7 +51,8 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
 
   /**
    * The signals to return in the Payment Evaluation response. Must include {@code
-   * fraudulent_payment}. If omitted, only {@code fraudulent_payment} is returned.
+   * fraudulent_payment}. If omitted for a tokenized card payment, the default signals are {@code
+   * fraudulent_payment}, {@code fraudulent_dispute}, and {@code early_fraud_warning}.
    */
   @SerializedName("requested_signals")
   List<PaymentEvaluationCreateParams.RequestedSignal> requestedSignals;
@@ -2220,6 +2221,9 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
   public enum RequestedSignal implements ApiRequestParams.EnumParam {
     @SerializedName("bank_initiated_return")
     BANK_INITIATED_RETURN("bank_initiated_return"),
+
+    @SerializedName("bot")
+    BOT("bot"),
 
     @SerializedName("card_testing")
     CARD_TESTING("card_testing"),

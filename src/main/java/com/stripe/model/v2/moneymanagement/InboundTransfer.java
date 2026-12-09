@@ -7,6 +7,7 @@ import com.stripe.model.StripeObject;
 import com.stripe.v2.Amount;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -49,6 +50,13 @@ public class InboundTransfer extends StripeObject implements HasId {
    */
   @SerializedName("livemode")
   Boolean livemode;
+
+  /**
+   * Set of key-value pairs that you can attach to an object. This can be useful for storing
+   * additional information about the object in a structured format.
+   */
+  @SerializedName("metadata")
+  Map<String, String> metadata;
 
   /** Network-specific details for the InboundTransfer. Present only when supplied at creation. */
   @SerializedName("network_details")

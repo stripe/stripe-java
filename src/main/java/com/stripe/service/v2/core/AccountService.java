@@ -6,6 +6,7 @@ import com.stripe.exception.RateLimitException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.v2.StripeCollection;
 import com.stripe.model.v2.core.Account;
+import com.stripe.model.v2.core.AccountTaxInformationRequirementsUpdateResult;
 import com.stripe.net.ApiRequest;
 import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
@@ -20,6 +21,7 @@ import com.stripe.param.v2.core.AccountRejectParams;
 import com.stripe.param.v2.core.AccountRetrieveParams;
 import com.stripe.param.v2.core.AccountUnrejectParams;
 import com.stripe.param.v2.core.AccountUpdateParams;
+import com.stripe.param.v2.core.AccountUpdateTaxInformationRequirementsParams;
 
 public final class AccountService extends ApiService {
   public AccountService(StripeResponseGetter responseGetter) {
@@ -251,6 +253,57 @@ public final class AccountService extends ApiService {
             ApiRequestParams.paramsToMap(params),
             options);
     return this.request(request, Account.class);
+  }
+  /**
+   * Updates W-8/W-9 collection enrollment for an Account with a recipient configuration. Requesting
+   * collection is not supported for Accounts with a merchant configuration.
+   */
+  public AccountTaxInformationRequirementsUpdateResult updateTaxInformationRequirements(
+      String id, AccountUpdateTaxInformationRequirementsParams params)
+      throws StripeException, RateLimitException {
+    return updateTaxInformationRequirements(id, params, (RequestOptions) null);
+  }
+  /**
+   * Updates W-8/W-9 collection enrollment for an Account with a recipient configuration. Requesting
+   * collection is not supported for Accounts with a merchant configuration.
+   */
+  public AccountTaxInformationRequirementsUpdateResult updateTaxInformationRequirements(
+      String id, RequestOptions options) throws StripeException, RateLimitException {
+    return updateTaxInformationRequirements(
+        id, (AccountUpdateTaxInformationRequirementsParams) null, options);
+  }
+  /**
+   * Updates W-8/W-9 collection enrollment for an Account with a recipient configuration. Requesting
+   * collection is not supported for Accounts with a merchant configuration.
+   */
+  public AccountTaxInformationRequirementsUpdateResult updateTaxInformationRequirements(String id)
+      throws StripeException, RateLimitException {
+    return updateTaxInformationRequirements(
+        id, (AccountUpdateTaxInformationRequirementsParams) null, (RequestOptions) null);
+  }
+  /**
+   * Updates W-8/W-9 collection enrollment for an Account with a recipient configuration. Requesting
+   * collection is not supported for Accounts with a merchant configuration.
+   */
+  public AccountTaxInformationRequirementsUpdateResult updateTaxInformationRequirements(
+      String id, AccountUpdateTaxInformationRequirementsParams params, RequestOptions options)
+      throws StripeException, RateLimitException {
+    String path =
+        String.format(
+            "/v2/core/accounts/%s/update_tax_information_requirements",
+            ApiResource.urlEncodeId(id));
+    ApiRequest request =
+        new ApiRequest(
+            BaseAddress.API,
+            ApiResource.RequestMethod.POST,
+            path,
+            ApiRequestParams.paramsToMap(params),
+            options);
+    return this.request(request, AccountTaxInformationRequirementsUpdateResult.class);
+  }
+
+  public com.stripe.service.v2.core.accounts.MergeService merges() {
+    return new com.stripe.service.v2.core.accounts.MergeService(this.getResponseGetter());
   }
 
   public com.stripe.service.v2.core.accounts.PersonTokenService personTokens() {
