@@ -126,6 +126,17 @@ public class PagingIteratorTest extends BaseStripeTest {
   }
 
   @Test
+  void paginationParamsDoNotAffectEquality() {
+    PageableModelCollection first = new PageableModelCollection();
+    PageableModelCollection second = new PageableModelCollection();
+    first.setRequestParams(Collections.singletonMap("limit", 2));
+    second.setRequestParams(Collections.singletonMap("limit", 4));
+
+    assertEquals(first, second);
+    assertEquals(first.hashCode(), second.hashCode());
+  }
+
+  @Test
   void testAutoPaginationFromReferencedCollection() throws StripeException, IOException {
     Mockito.doAnswer(
             (Answer<StripeResponse>)
@@ -143,7 +154,7 @@ public class PagingIteratorTest extends BaseStripeTest {
 
     // The RequestOptions DOES NOT flow from a request
     // to collection properties on the response
-    assertEquals(model.getPages().getRequestOptions(), null);
+    assertEquals(model.getPages().paginationRequestOptions(), null);
     setUpMockPages();
 
     final List<PageableModel> models = new ArrayList<>();
@@ -210,7 +221,7 @@ public class PagingIteratorTest extends BaseStripeTest {
 
     // RequestOptions DO flow from a list method to the
     // collection that is the response.
-    assertEquals(collection.getRequestOptions(), ro);
+    assertEquals(collection.paginationRequestOptions(), ro);
 
     final List<PageableModel> models = new ArrayList<>();
     for (PageableModel model : collection.autoPagingIterable()) {
@@ -345,7 +356,7 @@ public class PagingIteratorTest extends BaseStripeTest {
         PageableModel.list(page0Params, RequestOptions.builder().setApiKey("sk_test_xyz").build());
     assertEquals(
         new BearerTokenAuthenticator("sk_test_xyz"),
-        collection.getRequestOptions().getAuthenticator());
+        collection.paginationRequestOptions().getAuthenticator());
     final List<PageableModel> models = new ArrayList<>();
 
     for (PageableModel model : collection.autoPagingIterable()) {

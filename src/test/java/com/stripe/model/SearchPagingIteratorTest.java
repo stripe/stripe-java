@@ -84,6 +84,17 @@ public class SearchPagingIteratorTest extends BaseStripeTest {
   }
 
   @Test
+  void paginationParamsDoNotAffectEquality() {
+    SearchableModelCollection first = new SearchableModelCollection();
+    SearchableModelCollection second = new SearchableModelCollection();
+    first.setRequestParams(Collections.singletonMap("limit", 2));
+    second.setRequestParams(Collections.singletonMap("limit", 4));
+
+    assertEquals(first, second);
+    assertEquals(first.hashCode(), second.hashCode());
+  }
+
+  @Test
   public void testAutoPagination() throws StripeException {
     // set some arbitrary parameters so that we can verify that they're
     // used for requests on ALL pages
@@ -237,7 +248,7 @@ public class SearchPagingIteratorTest extends BaseStripeTest {
             page0Params, RequestOptions.builder().setApiKey("sk_test_xyz").build());
     assertEquals(
         new BearerTokenAuthenticator("sk_test_xyz"),
-        collection.getRequestOptions().getAuthenticator());
+        collection.paginationRequestOptions().getAuthenticator());
     final List<SearchableModel> models = new ArrayList<>();
 
     for (SearchableModel model : collection.autoPagingIterable()) {
