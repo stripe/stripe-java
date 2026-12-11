@@ -154,6 +154,10 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
           makeMalformedJsonError(responseBody, responseCode, requestId, e);
       telemetry.recordResponseFailure(response, invalidResponse);
       throw invalidResponse;
+    } catch (RuntimeException e) {
+      telemetry.record(
+          requestId, responseCode, RequestTelemetry.ClientRequestError.INVALID_RESPONSE);
+      throw e;
     }
     if (resource == null) {
       ApiException invalidResponse =

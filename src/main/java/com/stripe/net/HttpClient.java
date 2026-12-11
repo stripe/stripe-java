@@ -90,6 +90,7 @@ public abstract class HttpClient {
 
     while (true) {
       requestException = null;
+      lastRetryCount.set(retry);
 
       try {
         response = send.apply(request);
@@ -109,8 +110,6 @@ public abstract class HttpClient {
         Thread.currentThread().interrupt();
       }
     }
-
-    lastRetryCount.set(retry);
 
     if (requestException != null) {
       throw requestException;

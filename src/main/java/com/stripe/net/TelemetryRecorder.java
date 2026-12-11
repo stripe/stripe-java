@@ -41,6 +41,8 @@ final class TelemetryRecorder {
         record(null, null, classifyConnectionError(e.getCause()));
       }
       throw e;
+    } finally {
+      HttpClient.clearLastRetryCount();
     }
   }
 
