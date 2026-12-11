@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.stripe.Stripe;
 import com.stripe.exception.ApiConnectionException;
@@ -14,6 +15,7 @@ import com.stripe.exception.ApiException;
 import com.stripe.exception.InvalidRequestException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Balance;
+import com.stripe.model.v2.billing.MeterEvent;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -329,6 +331,52 @@ public class ClientRequestOutcomeTelemetryTest {
     assertEquals(failure, assertThrows(IllegalStateException.class, this::retrieveBalance));
 
     assertEquals("connection_error", pollMetrics().get("error").getAsString());
+  }
+
+  @Test
+  public void testRetryCountIsKeptWhenRetryThrowsUnexpectedException() throws StripeException {
+    Mockito.doThrow(timeout(), new IllegalStateException("boom"))
+        .when(httpClient)
+        .request(Mockito.any());
+
+    assertThrows(IllegalStateException.class, () -> getter.request(apiRequest(2), Balance.class));
+
+    assertEquals(1, pollMetrics().get("retry_count").getAsInt());
+  }
+
+  @Test
+  public void testRetryCountIsClearedAfterRequest() throws StripeException {
+    Mockito.doThrow(timeout())
+        .doReturn(new StripeResponse(200, headers(REQUEST_ID), "{}"))
+        .when(httpClient)
+        .request(Mockito.any());
+
+    getter.request(apiRequest(1), Balance.class);
+
+    assertEquals(0, HttpClient.lastRetryCount());
+  }
+
+  @Test
+  public void testRetryCountIsClearedAfterFailedRequest() throws StripeException {
+    Mockito.doThrow(timeout()).when(httpClient).request(Mockito.any());
+
+    assertThrows(ApiConnectionException.class, () -> getter.request(apiRequest(1), Balance.class));
+
+    assertEquals(0, HttpClient.lastRetryCount());
+  }
+
+  @Test
+  public void testNonSyntaxDeserializationFailureIsInvalidResponse() throws StripeException {
+    Mockito.doReturn(new StripeResponse(200, headers(REQUEST_ID), "{\"created\": 123}"))
+        .when(httpClient)
+        .request(Mockito.any());
+
+    assertThrows(JsonParseException.class, () -> getter.request(apiRequest(0), MeterEvent.class));
+
+    JsonObject metrics = pollMetrics();
+    assertEquals("invalid_response", metrics.get("error").getAsString());
+    assertEquals(200, metrics.get("http_status").getAsInt());
+    assertEquals(REQUEST_ID, metrics.get("request_id").getAsString());
   }
 
   @Test
