@@ -4,7 +4,8 @@ semver_level: major
 ---
 
 - Removes lombok getters for `requestOptions` and `requestParams` and replaces them with `paginationRequestOptions` and `paginationRequestParams` on v1 collections.
-- Removes `rawJson()` from `EphemeralKey`.
-- Removes `getResponseGetters` from v1 Event objects.
+- Removes `getRawJson()` from `EphemeralKey` and replaces it with `rawJson()`.
+- Removes `getResponseGetter` from v1 Event objects.
+- Removes `getResponseOptions` and `getResponseParams` public methods from v2 collections.
 
 
