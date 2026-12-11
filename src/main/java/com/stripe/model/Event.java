@@ -396,6 +396,7 @@ public class Event extends ApiResource implements HasId {
     @SerializedName("object")
     JsonObject object;
 
+    @Getter(lombok.AccessLevel.NONE)
     private transient StripeResponseGetter responseGetter;
 
     /**

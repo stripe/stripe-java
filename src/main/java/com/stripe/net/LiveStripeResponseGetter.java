@@ -172,9 +172,20 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       ((StripeCollectionInterface<?>) resource).setRequestParams(apiRequest.getParams());
     }
 
+    if (resource instanceof com.stripe.model.v2.core.Event) {
+      ((com.stripe.model.v2.core.Event) resource).setRequestOptions(apiRequest.getOptions());
+    }
     if (resource instanceof com.stripe.model.v2.StripeCollection<?>) {
-      ((com.stripe.model.v2.StripeCollection<?>) resource)
-          .setRequestOptions(apiRequest.getOptions());
+      com.stripe.model.v2.StripeCollection<?> collection =
+          (com.stripe.model.v2.StripeCollection<?>) resource;
+      collection.setRequestOptions(apiRequest.getOptions());
+      if (collection.getData() != null) {
+        for (StripeObjectInterface item : collection.getData()) {
+          if (item instanceof com.stripe.model.v2.core.Event) {
+            ((com.stripe.model.v2.core.Event) item).setRequestOptions(apiRequest.getOptions());
+          }
+        }
+      }
     }
     if (resource instanceof com.stripe.model.v2.StripeSearchResult<?>) {
       ((com.stripe.model.v2.StripeSearchResult<?>) resource)
