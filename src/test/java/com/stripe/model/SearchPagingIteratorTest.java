@@ -84,6 +84,23 @@ public class SearchPagingIteratorTest extends BaseStripeTest {
   }
 
   @Test
+  void gsonRoundTripPreservesParamsForNextPage() throws StripeException {
+    Map<String, Object> params = Collections.singletonMap("query", "query 1");
+    SearchableModelCollection original = SearchableModel.search(params, null);
+    SearchableModelCollection restored =
+        ApiResource.GSON.fromJson(original.toJson(), SearchableModelCollection.class);
+
+    Iterator<SearchableModel> iterator = restored.autoPagingIterable().iterator();
+    assertEquals("pm_123", iterator.next().getId());
+    assertEquals("pm_124", iterator.next().getId());
+    assertEquals("pm_125", iterator.next().getId());
+
+    Map<String, Object> nextPageParams = new HashMap<>(params);
+    nextPageParams.put("page", "page1");
+    verifyRequest(ApiResource.RequestMethod.GET, "/v1/searchable_models", nextPageParams);
+  }
+
+  @Test
   public void testAutoPagination() throws StripeException {
     // set some arbitrary parameters so that we can verify that they're
     // used for requests on ALL pages
@@ -237,7 +254,7 @@ public class SearchPagingIteratorTest extends BaseStripeTest {
             page0Params, RequestOptions.builder().setApiKey("sk_test_xyz").build());
     assertEquals(
         new BearerTokenAuthenticator("sk_test_xyz"),
-        collection.getRequestOptions().getAuthenticator());
+        collection.paginationRequestOptions().getAuthenticator());
     final List<SearchableModel> models = new ArrayList<>();
 
     for (SearchableModel model : collection.autoPagingIterable()) {
