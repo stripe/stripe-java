@@ -15,7 +15,7 @@ public class StripeSearchResult<T extends StripeObjectInterface> extends StripeC
   @SerializedName("total_count")
   Long totalCount;
 
-  @Getter private transient Map<String, Object> requestParams = new HashMap<>();
+  private transient Map<String, Object> requestParams = new HashMap<>();
 
   public void setRequestParams(Map<String, Object> requestParams) {
     this.requestParams = copyMap(requestParams);
