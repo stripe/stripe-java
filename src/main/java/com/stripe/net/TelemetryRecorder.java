@@ -28,7 +28,6 @@ final class TelemetryRecorder {
 
   <T extends AbstractStripeResponse<?>> T send(StripeRequest request, RequestSendFunction<T> send)
       throws StripeException {
-    HttpClient.clearLastRetryCount();
     try {
       T response = send.apply(request);
       stopwatch.stop();
