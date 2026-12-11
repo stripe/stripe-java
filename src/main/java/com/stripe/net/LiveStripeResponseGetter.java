@@ -14,11 +14,10 @@ import com.stripe.exception.oauth.UnsupportedGrantTypeException;
 import com.stripe.exception.oauth.UnsupportedResponseTypeException;
 import com.stripe.model.*;
 import com.stripe.model.oauth.OAuthError;
-import com.stripe.util.Stopwatch;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
-import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -33,26 +32,6 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   private final StripeResponseGetterOptions options;
 
   private final RequestTelemetry requestTelemetry = new RequestTelemetry();
-
-  @FunctionalInterface
-  private interface RequestSendFunction<R> {
-    R apply(StripeRequest request) throws StripeException;
-  }
-
-  private <T extends AbstractStripeResponse<?>> T sendWithTelemetry(
-      StripeRequest request, List<String> usage, RequestSendFunction<T> send)
-      throws StripeException {
-
-    Stopwatch stopwatch = Stopwatch.startNew();
-
-    T response = send.apply(request);
-
-    stopwatch.stop();
-
-    requestTelemetry.maybeEnqueueMetrics(response, stopwatch.getElapsed(), usage);
-
-    return response;
-  }
 
   /**
    * Initializes a new instance of the {@link LiveStripeResponseGetter} class with default
@@ -153,8 +132,8 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     }
 
     StripeRequest request = toStripeRequest(apiRequest, mergedOptions);
-    StripeResponse response =
-        sendWithTelemetry(request, apiRequest.getUsage(), r -> httpClient.requestWithRetries(r));
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
+    StripeResponse response = telemetry.send(request, r -> httpClient.requestWithRetries(r));
 
     maybeEmitStripeNotice(response.headers());
 
@@ -163,24 +142,49 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     String requestId = response.requestId();
 
     if (responseCode < 200 || responseCode >= 300) {
-      handleError(response, apiRequest.getApiMode());
+      handleError(response, apiRequest.getApiMode(), telemetry);
     }
 
     T resource = null;
     try {
       resource = (T) ApiResource.deserializeStripeObject(responseBody, typeToken, this);
     } catch (JsonSyntaxException e) {
-      throw makeMalformedJsonError(responseBody, responseCode, requestId, e);
+      ApiException invalidResponse =
+          makeMalformedJsonError(responseBody, responseCode, requestId, e);
+      telemetry.recordResponseFailure(response, invalidResponse);
+      throw invalidResponse;
+    } catch (RuntimeException e) {
+      telemetry.record(
+          requestId, responseCode, RequestTelemetry.ClientRequestError.INVALID_RESPONSE);
+      throw e;
     }
+    if (resource == null) {
+      ApiException invalidResponse =
+          makeMalformedJsonError(responseBody, responseCode, requestId, null);
+      telemetry.recordResponseFailure(response, invalidResponse);
+      throw invalidResponse;
+    }
+    telemetry.record(requestId, responseCode, null);
 
     if (resource instanceof StripeCollectionInterface<?>) {
       ((StripeCollectionInterface<?>) resource).setRequestOptions(apiRequest.getOptions());
       ((StripeCollectionInterface<?>) resource).setRequestParams(apiRequest.getParams());
     }
 
+    if (resource instanceof com.stripe.model.v2.core.Event) {
+      ((com.stripe.model.v2.core.Event) resource).setRequestOptions(apiRequest.getOptions());
+    }
     if (resource instanceof com.stripe.model.v2.StripeCollection<?>) {
-      ((com.stripe.model.v2.StripeCollection<?>) resource)
-          .setRequestOptions(apiRequest.getOptions());
+      com.stripe.model.v2.StripeCollection<?> collection =
+          (com.stripe.model.v2.StripeCollection<?>) resource;
+      collection.setRequestOptions(apiRequest.getOptions());
+      if (collection.getData() != null) {
+        for (StripeObjectInterface item : collection.getData()) {
+          if (item instanceof com.stripe.model.v2.core.Event) {
+            ((com.stripe.model.v2.core.Event) item).setRequestOptions(apiRequest.getOptions());
+          }
+        }
+      }
     }
     if (resource instanceof com.stripe.model.v2.StripeSearchResult<?>) {
       ((com.stripe.model.v2.StripeSearchResult<?>) resource)
@@ -204,9 +208,9 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
     }
 
     StripeRequest request = toStripeRequest(apiRequest, mergedOptions);
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
     StripeResponseStream responseStream =
-        sendWithTelemetry(
-            request, apiRequest.getUsage(), r -> httpClient.requestStreamWithRetries(r));
+        telemetry.send(request, r -> httpClient.requestStreamWithRetries(r));
 
     maybeEmitStripeNotice(responseStream.headers());
 
@@ -217,6 +221,8 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       try {
         response = responseStream.unstream();
       } catch (IOException e) {
+        telemetry.record(
+            responseStream.requestId(), responseCode, TelemetryRecorder.classifyConnectionError(e));
         throw new ApiConnectionException(
             String.format(
                 "IOException during API request to Stripe (%s): %s "
@@ -226,8 +232,10 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
                 Stripe.getApiBase(), e.getMessage()),
             e);
       }
-      handleError(response, apiRequest.getApiMode());
+      handleError(response, apiRequest.getApiMode(), telemetry);
     }
+
+    telemetry.record(responseStream.requestId(), responseCode, null);
 
     return responseStream.body();
   }
@@ -252,14 +260,16 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       }
     }
 
-    StripeResponse response =
-        sendWithTelemetry(request, apiRequest.getUsage(), r -> httpClient.requestWithRetries(r));
+    TelemetryRecorder telemetry = new TelemetryRecorder(requestTelemetry, apiRequest.getUsage());
+    StripeResponse response = telemetry.send(request, r -> httpClient.requestWithRetries(r));
 
     int responseCode = response.code();
 
     if (responseCode < 200 || responseCode >= 300) {
-      handleError(response, apiRequest.getApiMode());
+      handleError(response, apiRequest.getApiMode(), telemetry);
     }
+
+    telemetry.record(response.requestId(), responseCode, null);
 
     return response;
   }
@@ -317,9 +327,9 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
   }
 
   private static ApiException makeMalformedJsonError(
-      String responseBody, int responseCode, String requestId, Throwable e) throws ApiException {
+      String responseBody, int responseCode, String requestId, Throwable e) {
     String details = e == null ? "none" : e.getMessage();
-    throw new ApiException(
+    return new InvalidResponseException(
         String.format(
             "Invalid response object from API: %s. (HTTP response code was %d). Additional details: %s.",
             responseBody, responseCode, details),
@@ -342,6 +352,23 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
       throw makeMalformedJsonError(body, code, requestId, e);
     }
     throw makeMalformedJsonError(body, code, requestId, null);
+  }
+
+  private void handleError(StripeResponse response, ApiMode apiMode, TelemetryRecorder telemetry)
+      throws StripeException {
+    try {
+      handleError(response, apiMode);
+    } catch (StripeException | RuntimeException e) {
+      if (e instanceof StripeException) {
+        telemetry.recordResponseFailure(response, (StripeException) e);
+      } else {
+        telemetry.record(
+            response.requestId(),
+            response.code(),
+            RequestTelemetry.ClientRequestError.INVALID_RESPONSE);
+      }
+      throw e;
+    }
   }
 
   private void handleError(StripeResponse response, ApiMode apiMode) throws StripeException {
@@ -514,11 +541,30 @@ public class LiveStripeResponseGetter implements StripeResponseGetter {
    * <p>So, we require that a path starts with a leading slash. Deliberately not using {@link
    * java.net.URI} to parse -- it enforces RFC 2396 strictly and would reject paths containing
    * characters that callers have always been able to send.
+   *
+   * <p>We also reject {@code "."} and {@code ".."} segments, which an ID of {@code "."} or {@code
+   * ".."} produces because {@link ApiResource#urlEncodeId} leaves dots alone. {@link
+   * HttpURLConnectionClient} sends these segments literally, but a custom {@link HttpClient}, a
+   * proxy, or a server may remove them, some after decoding {@code "%2E"}, so the request would
+   * reach a different endpoint. An encoded slash ({@code "%2F"}) also counts as a separator for
+   * this check, because a proxy that decodes the path before normalizing it (nginx's {@code
+   * proxy_pass}, for example) turns it into a real one.
    */
   static void validatePath(String path) {
     if (path == null || !path.startsWith("/") || path.startsWith("//")) {
       throw new IllegalArgumentException(
           "Request path must begin with a single \"/\", got: " + path);
+    }
+
+    String pathOnly = path.split("[?#]", 2)[0];
+    for (String segment : pathOnly.split("/|%2[fF]", -1)) {
+      String decoded = segment.toLowerCase(Locale.ROOT).replace("%2e", ".");
+      if (decoded.equals(".") || decoded.equals("..")) {
+        // The message leaves out the query string, which can carry secrets such as a
+        // client_secret.
+        throw new IllegalArgumentException(
+            "Request path may not contain a \".\" or \"..\" segment, got: " + pathOnly);
+      }
     }
   }
 

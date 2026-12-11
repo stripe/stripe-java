@@ -126,6 +126,23 @@ public class PagingIteratorTest extends BaseStripeTest {
   }
 
   @Test
+  void gsonRoundTripPreservesParamsForNextPage() throws StripeException {
+    Map<String, Object> params = Collections.singletonMap("foo", "bar");
+    PageableModelCollection original = PageableModel.list(params, null);
+    PageableModelCollection restored =
+        ApiResource.GSON.fromJson(original.toJson(), PageableModelCollection.class);
+
+    Iterator<PageableModel> iterator = restored.autoPagingIterable().iterator();
+    assertEquals("pm_123", iterator.next().getId());
+    assertEquals("pm_124", iterator.next().getId());
+    assertEquals("pm_125", iterator.next().getId());
+
+    Map<String, Object> nextPageParams = new HashMap<>(params);
+    nextPageParams.put("starting_after", "pm_124");
+    verifyRequest(ApiResource.RequestMethod.GET, "/v1/pageable_models", nextPageParams);
+  }
+
+  @Test
   void testAutoPaginationFromReferencedCollection() throws StripeException, IOException {
     Mockito.doAnswer(
             (Answer<StripeResponse>)
@@ -143,7 +160,7 @@ public class PagingIteratorTest extends BaseStripeTest {
 
     // The RequestOptions DOES NOT flow from a request
     // to collection properties on the response
-    assertEquals(model.getPages().getRequestOptions(), null);
+    assertEquals(model.getPages().paginationRequestOptions(), null);
     setUpMockPages();
 
     final List<PageableModel> models = new ArrayList<>();
@@ -210,7 +227,7 @@ public class PagingIteratorTest extends BaseStripeTest {
 
     // RequestOptions DO flow from a list method to the
     // collection that is the response.
-    assertEquals(collection.getRequestOptions(), ro);
+    assertEquals(collection.paginationRequestOptions(), ro);
 
     final List<PageableModel> models = new ArrayList<>();
     for (PageableModel model : collection.autoPagingIterable()) {
@@ -345,7 +362,7 @@ public class PagingIteratorTest extends BaseStripeTest {
         PageableModel.list(page0Params, RequestOptions.builder().setApiKey("sk_test_xyz").build());
     assertEquals(
         new BearerTokenAuthenticator("sk_test_xyz"),
-        collection.getRequestOptions().getAuthenticator());
+        collection.paginationRequestOptions().getAuthenticator());
     final List<PageableModel> models = new ArrayList<>();
 
     for (PageableModel model : collection.autoPagingIterable()) {

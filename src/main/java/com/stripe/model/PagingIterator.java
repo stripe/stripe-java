@@ -44,7 +44,7 @@ public class PagingIterator<T extends HasId> extends ApiResource implements Iter
         Map<String, Object> params = new HashMap<>();
 
         // copy all the parameters from the initial request
-        Map<String, Object> initialParams = currentCollection.getRequestParams();
+        Map<String, Object> initialParams = currentCollection.paginationRequestParams();
         if (initialParams != null) {
           params.putAll(initialParams);
         }
@@ -52,7 +52,7 @@ public class PagingIterator<T extends HasId> extends ApiResource implements Iter
         // then put our new page start in
         params.put("starting_after", lastId);
 
-        this.currentCollection = list(params, currentCollection.getRequestOptions());
+        this.currentCollection = list(params, currentCollection.paginationRequestOptions());
 
         this.currentDataIterator = currentCollection.getData().iterator();
       } catch (final Exception e) {

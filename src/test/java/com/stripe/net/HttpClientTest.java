@@ -16,10 +16,13 @@ import com.stripe.exception.StripeException;
 import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
 public class HttpClientTest extends BaseStripeTest {
@@ -185,6 +188,91 @@ public class HttpClientTest extends BaseStripeTest {
     assertNotNull(response);
     assertEquals(200, response.code());
     assertEquals(1, response.numRetries());
+  }
+
+  private List<String> stubRetryableFailuresThenSuccessRecordingKeys(int failures)
+      throws StripeException {
+    List<String> keys = new ArrayList<>();
+    Mockito.when(this.client.request(ArgumentMatchers.any(StripeRequest.class)))
+        .thenAnswer(
+            invocation -> {
+              StripeRequest sent = invocation.getArgument(0);
+              keys.add(sent.headers().firstValue("Idempotency-Key").orElse(null));
+              if (keys.size() <= failures) {
+                return new StripeResponse(500, emptyHeaders, "{}");
+              }
+              return new StripeResponse(200, emptyHeaders, "{}");
+            });
+    return keys;
+  }
+
+  private void assertSameKeyOnAllAttempts(List<String> keys, String expectedKey) {
+    assertEquals(3, keys.size());
+    assertNotNull(keys.get(0));
+    assertFalse(keys.get(0).isEmpty());
+    if (expectedKey != null) {
+      assertEquals(expectedKey, keys.get(0));
+    }
+    assertEquals(keys.get(0), keys.get(1));
+    assertEquals(keys.get(0), keys.get(2));
+  }
+
+  @Test
+  public void testRequestWithRetriesReusesGeneratedIdempotencyKeyV1Post() throws StripeException {
+    StripeRequest postRequest =
+        StripeRequest.create(
+            ApiResource.RequestMethod.POST,
+            "http://example.com/post",
+            ImmutableMap.of("foo", "bar"),
+            RequestOptions.builder().setApiKey("sk_test_123").setMaxNetworkRetries(2).build(),
+            ApiMode.V1);
+    List<String> keys = stubRetryableFailuresThenSuccessRecordingKeys(2);
+
+    StripeResponse response = this.client.requestWithRetries(postRequest);
+
+    assertEquals(200, response.code());
+    assertEquals(2, response.numRetries());
+    assertSameKeyOnAllAttempts(keys, null);
+  }
+
+  @Test
+  public void testRequestWithRetriesReusesGeneratedIdempotencyKeyV2Post() throws StripeException {
+    StripeRequest postRequest =
+        StripeRequest.create(
+            ApiResource.RequestMethod.POST,
+            "http://example.com/v2/post",
+            ImmutableMap.of("foo", "bar"),
+            RequestOptions.builder().setApiKey("sk_test_123").setMaxNetworkRetries(2).build(),
+            ApiMode.V2);
+    List<String> keys = stubRetryableFailuresThenSuccessRecordingKeys(2);
+
+    StripeResponse response = this.client.requestWithRetries(postRequest);
+
+    assertEquals(200, response.code());
+    assertEquals(2, response.numRetries());
+    assertSameKeyOnAllAttempts(keys, null);
+  }
+
+  @Test
+  public void testRequestWithRetriesReusesCallerSuppliedIdempotencyKey() throws StripeException {
+    StripeRequest postRequest =
+        StripeRequest.create(
+            ApiResource.RequestMethod.POST,
+            "http://example.com/post",
+            ImmutableMap.of("foo", "bar"),
+            RequestOptions.builder()
+                .setApiKey("sk_test_123")
+                .setMaxNetworkRetries(2)
+                .setIdempotencyKey("caller-key-123")
+                .build(),
+            ApiMode.V1);
+    List<String> keys = stubRetryableFailuresThenSuccessRecordingKeys(2);
+
+    StripeResponse response = this.client.requestWithRetries(postRequest);
+
+    assertEquals(200, response.code());
+    assertEquals(2, response.numRetries());
+    assertSameKeyOnAllAttempts(keys, "caller-key-123");
   }
 
   @Test
