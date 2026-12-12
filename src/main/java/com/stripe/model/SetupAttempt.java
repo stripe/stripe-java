@@ -84,8 +84,8 @@ public class SetupAttempt extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -624,6 +624,13 @@ public class SetupAttempt extends ApiResource implements HasId {
       @SerializedName("network")
       String network;
 
+      /**
+       * If this card has network token credentials, this contains the details of the network token
+       * credentials.
+       */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** Populated if this authorization used 3D Secure authentication. */
       @SerializedName("three_d_secure")
       ThreeDSecure threeDSecure;
@@ -660,6 +667,38 @@ public class SetupAttempt extends ApiResource implements HasId {
          */
         @SerializedName("cvc_check")
         String cvcCheck;
+      }
+
+      /**
+       * For more details about NetworkToken, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
+        /**
+         * Indicates if Stripe used a network token, either user provided or Stripe managed when
+         * processing the transaction.
+         */
+        @SerializedName("used")
+        Boolean used;
       }
 
       /**

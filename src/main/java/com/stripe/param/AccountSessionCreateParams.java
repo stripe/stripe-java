@@ -172,7 +172,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
     /**
      * Configuration for the <a
-     * href="https://stripe.com/connect/supported-embedded-components/financial-reports#balance-report">balance
+     * href="https://stripe.com/connect/supported-embedded-components/balance-report/">balance
      * report</a> embedded component.
      */
     @SerializedName("balance_report")
@@ -309,7 +309,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
     /**
      * Configuration for the <a
-     * href="https://stripe.com/connect/supported-embedded-components/payment-disputes/">payment
+     * href="https://stripe.com/connect/supported-embedded-components/disputes-for-a-payment/">payment
      * disputes</a> embedded component.
      */
     @SerializedName("payment_disputes")
@@ -341,7 +341,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
     /**
      * Configuration for the <a
-     * href="https://stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report">payout
+     * href="https://stripe.com/connect/supported-embedded-components/payout-reconciliation-report/">payout
      * reconciliation report</a> embedded component.
      */
     @SerializedName("payout_reconciliation_report")
@@ -664,7 +664,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
       /**
        * Configuration for the <a
-       * href="https://stripe.com/connect/supported-embedded-components/financial-reports#balance-report">balance
+       * href="https://stripe.com/connect/supported-embedded-components/balance-report/">balance
        * report</a> embedded component.
        */
       public Builder setBalanceReport(
@@ -866,7 +866,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
       /**
        * Configuration for the <a
-       * href="https://stripe.com/connect/supported-embedded-components/payment-disputes/">payment
+       * href="https://stripe.com/connect/supported-embedded-components/disputes-for-a-payment/">payment
        * disputes</a> embedded component.
        */
       public Builder setPaymentDisputes(
@@ -909,7 +909,7 @@ public class AccountSessionCreateParams extends ApiRequestParams {
 
       /**
        * Configuration for the <a
-       * href="https://stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report">payout
+       * href="https://stripe.com/connect/supported-embedded-components/payout-reconciliation-report/">payout
        * reconciliation report</a> embedded component.
        */
       public Builder setPayoutReconciliationReport(

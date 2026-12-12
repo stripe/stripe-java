@@ -122,8 +122,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
   LifecycleControls lifecycleControls;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -529,7 +529,8 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
     /**
      * The delivery company that shipped a card.
      *
-     * <p>One of {@code correos}, {@code dhl}, {@code fedex}, {@code royal_mail}, or {@code usps}.
+     * <p>One of {@code australia_post}, {@code correos}, {@code dhl}, {@code fedex}, {@code
+     * royal_mail}, or {@code usps}.
      */
     @SerializedName("carrier")
     String carrier;
@@ -564,8 +565,9 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
 
     /**
      * Whether a signature is required for card delivery. This feature is only supported for US
-     * users. Standard shipping service does not support signature on delivery. The default value
-     * for standard shipping service is false and for express and priority services is true.
+     * users. Standard shipping service does not support signature on delivery. Defaults to {@code
+     * false} for {@code standard}, {@code express}, and {@code priority} shipping; set it to {@code
+     * true} to require a signature for {@code express} or {@code priority} shipments.
      */
     @SerializedName("require_signature")
     Boolean requireSignature;

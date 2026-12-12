@@ -66,8 +66,8 @@ public class CustomerSession extends ApiResource {
   Long expiresAt;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -339,9 +339,11 @@ public class CustomerSession extends ApiResource {
         String paymentMethodSave;
 
         /**
-         * Allows overriding the value of allow_override when saving a new payment method when
-         * payment_method_save is set to disabled. Use values: &quot;always&quot;,
-         * &quot;limited&quot;, or &quot;unspecified&quot;.
+         * Allows overriding the value of <a
+         * href="https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay">{@code
+         * allow_redisplay}</a> when saving a new payment method when payment_method_save is set to
+         * disabled. Use values: &quot;always&quot;, &quot;limited&quot;, or
+         * &quot;unspecified&quot;.
          *
          * <p>If not specified, defaults to {@code nil} (no override value).
          *

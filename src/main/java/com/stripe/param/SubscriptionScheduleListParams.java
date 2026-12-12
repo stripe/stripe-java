@@ -13,7 +13,7 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class SubscriptionScheduleListParams extends ApiRequestParams {
-  /** Only return subscription schedules that were created canceled the given date interval. */
+  /** Only return subscription schedules that were canceled during the given date interval. */
   @SerializedName("canceled_at")
   Object canceledAt;
 
@@ -155,13 +155,13 @@ public class SubscriptionScheduleListParams extends ApiRequestParams {
           this.startingAfter);
     }
 
-    /** Only return subscription schedules that were created canceled the given date interval. */
+    /** Only return subscription schedules that were canceled during the given date interval. */
     public Builder setCanceledAt(SubscriptionScheduleListParams.CanceledAt canceledAt) {
       this.canceledAt = canceledAt;
       return this;
     }
 
-    /** Only return subscription schedules that were created canceled the given date interval. */
+    /** Only return subscription schedules that were canceled during the given date interval. */
     public Builder setCanceledAt(Long canceledAt) {
       this.canceledAt = canceledAt;
       return this;

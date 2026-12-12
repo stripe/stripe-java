@@ -48,6 +48,10 @@ public class FinancialAccount extends StripeObject implements HasId {
   @SerializedName("display_name")
   String displayName;
 
+  /** Settings that control behavior for money movement flows. */
+  @SerializedName("flow_settings")
+  FlowSettings flowSettings;
+
   /** Unique identifier for the object. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
@@ -135,6 +139,50 @@ public class FinancialAccount extends StripeObject implements HasId {
     /** Balance of funds being used for pending outbound money movements. */
     @SerializedName("outbound_pending")
     Map<String, Amount> outboundPending;
+  }
+
+  /** Settings that control behavior for money movement flows. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class FlowSettings extends StripeObject {
+    /** Settings for received debit flows. */
+    @SerializedName("received_debits")
+    ReceivedDebits receivedDebits;
+
+    /** Settings for received debit flows. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ReceivedDebits extends StripeObject {
+      /** Settings for ACH received debits. */
+      @SerializedName("ach")
+      Ach ach;
+
+      /** Settings for ACH received debits. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Ach extends StripeObject {
+        /** Whether ACH received debits are enabled. Defaults to true. */
+        @SerializedName("enabled")
+        Boolean enabled;
+
+        /**
+         * Whether ACH debits need a matching active SpendingMandate. If {@code required}, every
+         * non-micro deposit ACH debit without an active SpendingMandate is rejected. If {@code
+         * optional}, ACH debits are allowed with or without one. Defaults to {@code optional}.
+         *
+         * <p>One of {@code optional}, or {@code required}.
+         */
+        @SerializedName("mandate_behavior")
+        String mandateBehavior;
+
+        /** Account-level per-debit limit. Set to null to clear the limit. */
+        @SerializedName("transaction_limit")
+        Amount transactionLimit;
+      }
+    }
   }
 
   /**

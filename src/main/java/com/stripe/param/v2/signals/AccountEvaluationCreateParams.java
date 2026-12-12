@@ -244,11 +244,7 @@ public class AccountEvaluationCreateParams extends ApiRequestParams {
       @SerializedName("registration_attempt")
       RegistrationAttempt registrationAttempt;
 
-      /**
-       * <strong>Required.</strong> The type of activity. Supports registration_attempt,
-       * login_attempt, mfa_addition, mfa_removal, credential_change, account_takeover_report,
-       * account_takeover_confirmation, or account_takeover_mitigation.
-       */
+      /** <strong>Required.</strong> The type of activity reported inline. */
       @SerializedName("type")
       Type type;
 
@@ -341,11 +337,7 @@ public class AccountEvaluationCreateParams extends ApiRequestParams {
           return this;
         }
 
-        /**
-         * <strong>Required.</strong> The type of activity. Supports registration_attempt,
-         * login_attempt, mfa_addition, mfa_removal, credential_change, account_takeover_report,
-         * account_takeover_confirmation, or account_takeover_mitigation.
-         */
+        /** <strong>Required.</strong> The type of activity reported inline. */
         public Builder setType(
             AccountEvaluationCreateParams.AccountActivityDetails.Data.Type type) {
           this.type = type;
@@ -912,14 +904,8 @@ public class AccountEvaluationCreateParams extends ApiRequestParams {
         @SerializedName("login_attempt")
         LOGIN_ATTEMPT("login_attempt"),
 
-        @SerializedName("login_decision")
-        LOGIN_DECISION("login_decision"),
-
         @SerializedName("registration_attempt")
-        REGISTRATION_ATTEMPT("registration_attempt"),
-
-        @SerializedName("registration_decision")
-        REGISTRATION_DECISION("registration_decision");
+        REGISTRATION_ATTEMPT("registration_attempt");
 
         @Getter(onMethod_ = {@Override})
         private final String value;

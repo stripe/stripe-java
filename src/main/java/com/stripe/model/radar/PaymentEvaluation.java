@@ -33,6 +33,9 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class PaymentEvaluation extends ApiResource implements HasId {
+  @SerializedName("additional_details")
+  AdditionalDetails additionalDetails;
+
   /** Client device metadata attached to this payment evaluation. */
   @SerializedName("client_device_metadata_details")
   ClientDeviceMetadataDetails clientDeviceMetadataDetails;
@@ -58,8 +61,8 @@ public class PaymentEvaluation extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -145,6 +148,36 @@ public class PaymentEvaluation extends ApiResource implements HasId {
             ApiRequestParams.paramsToMap(params),
             options);
     return getGlobalResponseGetter().request(request, PaymentEvaluation.class);
+  }
+
+  /**
+   * For more details about AdditionalDetails, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class AdditionalDetails extends StripeObject {
+    @SerializedName("name_verification")
+    NameVerification nameVerification;
+
+    /**
+     * For more details about NameVerification, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NameVerification extends StripeObject {
+      /**
+       * The name verification result.
+       *
+       * <p>One of {@code fail}, {@code not_provided}, {@code partial_match}, {@code pass}, or
+       * {@code unavailable}.
+       */
+      @SerializedName("outcome")
+      String outcome;
+    }
   }
 
   /** Client device metadata attached to this payment evaluation. */
@@ -688,6 +721,17 @@ public class PaymentEvaluation extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Signals extends StripeObject {
+    /**
+     * The likelihood that a bot, agent, or automated process is responsible for this {@code
+     * PaymentEvaluation}.
+     */
+    @SerializedName("bot")
+    Bot bot;
+
+    /** The likelihood that this {@code PaymentEvaluation} is part of a card testing attack. */
+    @SerializedName("card_testing")
+    CardTesting cardTesting;
+
     /** The likelihood that this {@code PaymentEvaluation} results in an early fraud warning. */
     @SerializedName("early_fraud_warning")
     EarlyFraudWarning earlyFraudWarning;
@@ -702,6 +746,60 @@ public class PaymentEvaluation extends ApiResource implements HasId {
     /** A payment evaluation signal with evaluated_at, risk_level, and score fields. */
     @SerializedName("fraudulent_payment")
     FraudulentPayment fraudulentPayment;
+
+    /** A payment evaluation signal with evaluated_at, risk_level, and score fields. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Bot extends StripeObject {
+      /** The time when this signal was evaluated. */
+      @SerializedName("evaluated_at")
+      Long evaluatedAt;
+
+      /**
+       * Risk level of this signal, based on the score.
+       *
+       * <p>One of {@code elevated}, {@code highest}, {@code low}, {@code normal}, {@code
+       * not_assessed}, or {@code unknown}.
+       */
+      @SerializedName("risk_level")
+      String riskLevel;
+
+      /**
+       * Numeric score for this signal, returned with two decimal places. Possible values for
+       * evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood
+       * of the signal being true.
+       */
+      @SerializedName("score")
+      BigDecimal score;
+    }
+
+    /** A payment evaluation signal with evaluated_at, risk_level, and score fields. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class CardTesting extends StripeObject {
+      /** The time when this signal was evaluated. */
+      @SerializedName("evaluated_at")
+      Long evaluatedAt;
+
+      /**
+       * Risk level of this signal, based on the score.
+       *
+       * <p>One of {@code elevated}, {@code highest}, {@code low}, {@code normal}, {@code
+       * not_assessed}, or {@code unknown}.
+       */
+      @SerializedName("risk_level")
+      String riskLevel;
+
+      /**
+       * Numeric score for this signal, returned with two decimal places. Possible values for
+       * evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood
+       * of the signal being true.
+       */
+      @SerializedName("score")
+      BigDecimal score;
+    }
 
     /** A payment evaluation signal with evaluated_at, risk_level, and score fields. */
     @Getter

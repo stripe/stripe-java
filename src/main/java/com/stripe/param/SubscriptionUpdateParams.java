@@ -27,8 +27,7 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
    * percentage of the subscription invoice total that will be transferred to the application
    * owner's Stripe account. The request must be made by a platform account on a connected account
    * in order to set an application fee percentage. For more information, see the application fees
-   * <a
-   * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+   * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
    */
   @SerializedName("application_fee_percent")
   Object applicationFeePercent;
@@ -491,8 +490,7 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
       this.applicationFeePercent = applicationFeePercent;
@@ -504,8 +502,7 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     public Builder setApplicationFeePercent(EmptyParam applicationFeePercent) {
       this.applicationFeePercent = applicationFeePercent;
@@ -2592,14 +2589,23 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
     Map<String, Object> extraParams;
 
     /**
+     * A Unix timestamp within one price interval of the current time. For subscriptions with
+     * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+     * when {@code type} is {@code timestamp}.
+     */
+    @SerializedName("timestamp")
+    Long timestamp;
+
+    /**
      * <strong>Required.</strong> Determines how the billing cycle anchor changes when the
      * subscription is updated.
      */
     @SerializedName("type")
     Type type;
 
-    private BillingCycleAnchor(Map<String, Object> extraParams, Type type) {
+    private BillingCycleAnchor(Map<String, Object> extraParams, Long timestamp, Type type) {
       this.extraParams = extraParams;
+      this.timestamp = timestamp;
       this.type = type;
     }
 
@@ -2610,11 +2616,14 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
     public static class Builder {
       private Map<String, Object> extraParams;
 
+      private Long timestamp;
+
       private Type type;
 
       /** Finalize and obtain parameter instance from this builder. */
       public SubscriptionUpdateParams.BillingCycleAnchor build() {
-        return new SubscriptionUpdateParams.BillingCycleAnchor(this.extraParams, this.type);
+        return new SubscriptionUpdateParams.BillingCycleAnchor(
+            this.extraParams, this.timestamp, this.type);
       }
 
       /**
@@ -2645,6 +2654,16 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
       }
 
       /**
+       * A Unix timestamp within one price interval of the current time. For subscriptions with
+       * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+       * when {@code type} is {@code timestamp}.
+       */
+      public Builder setTimestamp(Long timestamp) {
+        this.timestamp = timestamp;
+        return this;
+      }
+
+      /**
        * <strong>Required.</strong> Determines how the billing cycle anchor changes when the
        * subscription is updated.
        */
@@ -2657,6 +2676,9 @@ public class SubscriptionUpdateParams extends ApiRequestParams {
     public enum Type implements ApiRequestParams.EnumParam {
       @SerializedName("now")
       NOW("now"),
+
+      @SerializedName("timestamp")
+      TIMESTAMP("timestamp"),
 
       @SerializedName("unchanged")
       UNCHANGED("unchanged");

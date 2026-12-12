@@ -9,7 +9,10 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-/** Account Activity resource for the Signals API. */
+/**
+ * Account Activity resource for the Signals API. Account activities are available through the API
+ * for 180 days after creation.
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)
@@ -89,11 +92,11 @@ public class AccountActivity extends StripeObject implements HasId {
     @SerializedName("customer")
     String customer;
 
-    /** Inline account data to evaluate without creating a v2 account. */
+    /** Inline account data for the activity. */
     @SerializedName("data")
     Data data;
 
-    /** Inline account data to evaluate without creating a v2 account. */
+    /** Inline account data for the activity. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
@@ -105,10 +108,6 @@ public class AccountActivity extends StripeObject implements HasId {
       /** Default account settings. */
       @SerializedName("defaults")
       Defaults defaults;
-
-      /** Identity data. */
-      @SerializedName("identity")
-      Identity identity;
 
       /** Default account settings. */
       @Getter
@@ -135,26 +134,6 @@ public class AccountActivity extends StripeObject implements HasId {
           /** Description of the account's product or service. */
           @SerializedName("product_description")
           String productDescription;
-        }
-      }
-
-      /** Identity data. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class Identity extends StripeObject {
-        /** Business details for identity data. */
-        @SerializedName("business_details")
-        BusinessDetails businessDetails;
-
-        /** Business details for identity data. */
-        @Getter
-        @Setter
-        @EqualsAndHashCode(callSuper = false)
-        public static class BusinessDetails extends StripeObject {
-          /** Registered business name. */
-          @SerializedName("registered_name")
-          String registeredName;
         }
       }
     }

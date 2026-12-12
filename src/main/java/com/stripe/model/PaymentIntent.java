@@ -240,8 +240,8 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
   ExpandableField<Charge> latestCharge;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -3157,6 +3157,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     @SerializedName("lodging_data")
     List<PaymentIntent.PaymentDetails.LodgingDatum> lodgingData;
 
+    @SerializedName("money_services")
+    MoneyServices moneyServices;
+
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3
      * rates.
@@ -4549,6 +4552,220 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     }
 
     /**
+     * For more details about MoneyServices, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class MoneyServices extends StripeObject {
+      @SerializedName("account_funding")
+      AccountFunding accountFunding;
+
+      @SerializedName("beneficiary_details")
+      BeneficiaryDetails beneficiaryDetails;
+
+      /**
+       * The type of money services transaction.
+       *
+       * <p>Equal to {@code account_funding}.
+       */
+      @SerializedName("transaction_type")
+      String transactionType;
+
+      /**
+       * For more details about AccountFunding, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class AccountFunding extends StripeObject {
+        @SerializedName("sender_details")
+        SenderDetails senderDetails;
+
+        /**
+         * For more details about SenderDetails, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class SenderDetails extends StripeObject {
+          @SerializedName("address")
+          com.stripe.model.PaymentIntent.PaymentDetails.MoneyServices.AccountFunding.SenderDetails
+                  .Address
+              address;
+
+          @SerializedName("date_of_birth")
+          DateOfBirth dateOfBirth;
+
+          /** Email address. */
+          @SerializedName("email")
+          String email;
+
+          /** Given name (first name). */
+          @SerializedName("given_name")
+          String givenName;
+
+          /** Phone number. */
+          @SerializedName("phone")
+          String phone;
+
+          /** Surname (last name). */
+          @SerializedName("surname")
+          String surname;
+
+          /**
+           * For more details about Address, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Address extends StripeObject {
+            /** City, district, suburb, town, or village. */
+            @SerializedName("city")
+            String city;
+
+            /**
+             * Two-letter country code (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+             */
+            @SerializedName("country")
+            String country;
+
+            /** Address line 1 (e.g., street, PO Box, or company name). */
+            @SerializedName("line1")
+            String line1;
+
+            /** Address line 2 (e.g., apartment, suite, unit, or building). */
+            @SerializedName("line2")
+            String line2;
+
+            /** ZIP or postal code. */
+            @SerializedName("postal_code")
+            String postalCode;
+
+            /** State, county, province, or region. */
+            @SerializedName("state")
+            String state;
+          }
+
+          /**
+           * For more details about DateOfBirth, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class DateOfBirth extends StripeObject {
+            /** Day of birth, between 1 and 31. */
+            @SerializedName("day")
+            Long day;
+
+            /** Month of birth, between 1 and 12. */
+            @SerializedName("month")
+            Long month;
+
+            /** Four-digit year of birth. */
+            @SerializedName("year")
+            Long year;
+          }
+        }
+      }
+
+      /**
+       * For more details about BeneficiaryDetails, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class BeneficiaryDetails extends StripeObject {
+        @SerializedName("address")
+        com.stripe.model.PaymentIntent.PaymentDetails.MoneyServices.BeneficiaryDetails.Address
+            address;
+
+        @SerializedName("date_of_birth")
+        DateOfBirth dateOfBirth;
+
+        /** Email address. */
+        @SerializedName("email")
+        String email;
+
+        /** Given name (first name). */
+        @SerializedName("given_name")
+        String givenName;
+
+        /** Phone number. */
+        @SerializedName("phone")
+        String phone;
+
+        /** Surname (last name). */
+        @SerializedName("surname")
+        String surname;
+
+        /**
+         * For more details about Address, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class Address extends StripeObject {
+          /** City, district, suburb, town, or village. */
+          @SerializedName("city")
+          String city;
+
+          /**
+           * Two-letter country code (<a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO
+           * 3166-1 alpha-2</a>).
+           */
+          @SerializedName("country")
+          String country;
+
+          /** Address line 1 (e.g., street, PO Box, or company name). */
+          @SerializedName("line1")
+          String line1;
+
+          /** Address line 2 (e.g., apartment, suite, unit, or building). */
+          @SerializedName("line2")
+          String line2;
+
+          /** ZIP or postal code. */
+          @SerializedName("postal_code")
+          String postalCode;
+
+          /** State, county, province, or region. */
+          @SerializedName("state")
+          String state;
+        }
+
+        /**
+         * For more details about DateOfBirth, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class DateOfBirth extends StripeObject {
+          /** Day of birth, between 1 and 31. */
+          @SerializedName("day")
+          Long day;
+
+          /** Month of birth, between 1 and 12. */
+          @SerializedName("month")
+          Long month;
+
+          /** Four-digit year of birth. */
+          @SerializedName("year")
+          Long year;
+        }
+      }
+    }
+
+    /**
      * For more details about Subscription, please refer to the <a
      * href="https://docs.stripe.com/api">API Reference.</a>
      */
@@ -4841,6 +5058,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     @SerializedName("wechat_pay")
     WechatPay wechatPay;
@@ -5495,11 +5715,20 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       MandateOptions mandateOptions;
 
       /**
-       * Selected network to process this payment intent on. Depends on the available networks of
-       * the card attached to the payment intent. Can be only set confirm-time.
+       * Requested network to process this payment intent on. Depends on the available networks of
+       * the card attached to the payment intent. Can only be set at confirm-time. Adhered on a
+       * best-effort basis and doesn’t guarantee that the payment will process on the requested
+       * network.
+       *
+       * <p>One of {@code amex}, {@code cartes_bancaires}, {@code diners}, {@code discover}, {@code
+       * eftpos_au}, {@code girocard}, {@code interac}, {@code jcb}, {@code link}, {@code
+       * mastercard}, {@code unionpay}, {@code unknown}, or {@code visa}.
        */
       @SerializedName("network")
       String network;
+
+      @SerializedName("payment_details")
+      PaymentDetails paymentDetails;
 
       /**
        * Request ability to <a
@@ -5791,6 +6020,49 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       }
 
       /**
+       * For more details about PaymentDetails, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class PaymentDetails extends StripeObject {
+        @SerializedName("money_services")
+        MoneyServices moneyServices;
+
+        /**
+         * For more details about MoneyServices, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class MoneyServices extends StripeObject {
+          @SerializedName("account_funding")
+          AccountFunding accountFunding;
+
+          /**
+           * For more details about AccountFunding, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class AccountFunding extends StripeObject {
+            /**
+             * The category of digital asset being acquired through this account funding
+             * transaction.
+             *
+             * <p>One of {@code blockchain_native}, {@code nft}, {@code other_non_fiat}, or {@code
+             * stablecoin}.
+             */
+            @SerializedName("digital_asset_category")
+            String digitalAssetCategory;
+          }
+        }
+      }
+
+      /**
        * For more details about StatementDetails, please refer to the <a
        * href="https://docs.stripe.com/api">API Reference.</a>
        */
@@ -5862,6 +6134,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       @SerializedName("capture_method")
       String captureMethod;
 
+      @SerializedName("payment_details")
+      PaymentDetails paymentDetails;
+
       /**
        * Request ability to capture this payment beyond the standard <a
        * href="https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity">authorization
@@ -5883,6 +6158,49 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
 
       @SerializedName("routing")
       Routing routing;
+
+      /**
+       * For more details about PaymentDetails, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class PaymentDetails extends StripeObject {
+        @SerializedName("money_services")
+        MoneyServices moneyServices;
+
+        /**
+         * For more details about MoneyServices, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class MoneyServices extends StripeObject {
+          @SerializedName("account_funding")
+          AccountFunding accountFunding;
+
+          /**
+           * For more details about AccountFunding, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class AccountFunding extends StripeObject {
+            /**
+             * The category of digital asset being acquired through this account funding
+             * transaction.
+             *
+             * <p>One of {@code blockchain_native}, {@code nft}, {@code other_non_fiat}, or {@code
+             * stablecoin}.
+             */
+            @SerializedName("digital_asset_category")
+            String digitalAssetCategory;
+          }
+        }
+      }
 
       /**
        * For more details about Routing, please refer to the <a
@@ -7997,6 +8315,47 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         @SerializedName("collection_method")
         String collectionMethod;
       }
+    }
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /**
+       * Controls when the funds will be captured from the customer's account.
+       *
+       * <p>Equal to {@code manual}.
+       */
+      @SerializedName("capture_method")
+      String captureMethod;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+       * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to the
+       * Customer after the PaymentIntent is confirmed and the customer completes any required
+       * actions. If you don't provide a Customer, you can still <a
+       * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+       * Customer after the transaction completes.
+       *
+       * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe creates
+       * and attaches a <a
+       * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+       * payment method representing the card to the Customer instead.
+       *
+       * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you comply
+       * with regional legislation and network rules, such as <a
+       * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+       *
+       * <p>Equal to {@code none}.
+       */
+      @SerializedName("setup_future_usage")
+      String setupFutureUsage;
     }
 
     /**

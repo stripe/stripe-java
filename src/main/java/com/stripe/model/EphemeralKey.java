@@ -40,8 +40,8 @@ public class EphemeralKey extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -58,7 +58,8 @@ public class EphemeralKey extends ApiResource implements HasId {
   @SerializedName("secret")
   String secret;
 
-  transient String rawJson;
+  @Getter(lombok.AccessLevel.NONE)
+  private transient String rawJson;
 
   /** Creates a short-lived API key for a given resource. */
   public static EphemeralKey create(Map<String, Object> params) throws StripeException {
@@ -164,5 +165,10 @@ public class EphemeralKey extends ApiResource implements HasId {
             ApiRequestParams.paramsToMap(params),
             options);
     return getResponseGetter().request(request, EphemeralKey.class);
+  }
+
+  /** Returns the original ephemeral key response as JSON. */
+  public String rawJson() {
+    return this.rawJson;
   }
 }

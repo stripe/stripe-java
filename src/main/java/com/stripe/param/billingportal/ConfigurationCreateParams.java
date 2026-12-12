@@ -46,7 +46,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
 
   /**
    * The hosted login page for this configuration. Learn more about the portal login page in our <a
-   * href="https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share">integration
+   * href="https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share">integration
    * docs</a>.
    */
   @SerializedName("login_page")
@@ -207,7 +207,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
     /**
      * The hosted login page for this configuration. Learn more about the portal login page in our
      * <a
-     * href="https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share">integration
+     * href="https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share">integration
      * docs</a>.
      */
     public Builder setLoginPage(ConfigurationCreateParams.LoginPage loginPage) {
@@ -364,6 +364,10 @@ public class ConfigurationCreateParams extends ApiRequestParams {
   @Getter
   @EqualsAndHashCode(callSuper = false)
   public static class Features {
+    /** Information about binding new portal sessions to their first browser. */
+    @SerializedName("browser_binding")
+    BrowserBinding browserBinding;
+
     /** Information about updating the customer details in the portal. */
     @SerializedName("customer_update")
     CustomerUpdate customerUpdate;
@@ -398,6 +402,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
     SubscriptionUpdate subscriptionUpdate;
 
     private Features(
+        BrowserBinding browserBinding,
         CustomerUpdate customerUpdate,
         Map<String, Object> extraParams,
         InvoiceHistory invoiceHistory,
@@ -405,6 +410,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
         SubscriptionCancel subscriptionCancel,
         SubscriptionPause subscriptionPause,
         SubscriptionUpdate subscriptionUpdate) {
+      this.browserBinding = browserBinding;
       this.customerUpdate = customerUpdate;
       this.extraParams = extraParams;
       this.invoiceHistory = invoiceHistory;
@@ -419,6 +425,8 @@ public class ConfigurationCreateParams extends ApiRequestParams {
     }
 
     public static class Builder {
+      private BrowserBinding browserBinding;
+
       private CustomerUpdate customerUpdate;
 
       private Map<String, Object> extraParams;
@@ -436,6 +444,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
       /** Finalize and obtain parameter instance from this builder. */
       public ConfigurationCreateParams.Features build() {
         return new ConfigurationCreateParams.Features(
+            this.browserBinding,
             this.customerUpdate,
             this.extraParams,
             this.invoiceHistory,
@@ -443,6 +452,13 @@ public class ConfigurationCreateParams extends ApiRequestParams {
             this.subscriptionCancel,
             this.subscriptionPause,
             this.subscriptionUpdate);
+      }
+
+      /** Information about binding new portal sessions to their first browser. */
+      public Builder setBrowserBinding(
+          ConfigurationCreateParams.Features.BrowserBinding browserBinding) {
+        this.browserBinding = browserBinding;
+        return this;
       }
 
       /** Information about updating the customer details in the portal. */
@@ -511,6 +527,78 @@ public class ConfigurationCreateParams extends ApiRequestParams {
           ConfigurationCreateParams.Features.SubscriptionUpdate subscriptionUpdate) {
         this.subscriptionUpdate = subscriptionUpdate;
         return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class BrowserBinding {
+      /** <strong>Required.</strong> Whether the feature is enabled. */
+      @SerializedName("enabled")
+      Boolean enabled;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      private BrowserBinding(Boolean enabled, Map<String, Object> extraParams) {
+        this.enabled = enabled;
+        this.extraParams = extraParams;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Boolean enabled;
+
+        private Map<String, Object> extraParams;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public ConfigurationCreateParams.Features.BrowserBinding build() {
+          return new ConfigurationCreateParams.Features.BrowserBinding(
+              this.enabled, this.extraParams);
+        }
+
+        /** <strong>Required.</strong> Whether the feature is enabled. */
+        public Builder setEnabled(Boolean enabled) {
+          this.enabled = enabled;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link ConfigurationCreateParams.Features.BrowserBinding#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link ConfigurationCreateParams.Features.BrowserBinding#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
       }
     }
 
@@ -2106,8 +2194,8 @@ public class ConfigurationCreateParams extends ApiRequestParams {
         @EqualsAndHashCode(callSuper = false)
         public static class AdjustableQuantity {
           /**
-           * <strong>Required.</strong> Set to true if the quantity can be adjusted to any
-           * non-negative integer.
+           * <strong>Required.</strong> Set to true if the quantity can be adjusted within the
+           * {@code minimum} and {@code maximum} bounds.
            */
           @SerializedName("enabled")
           Boolean enabled;
@@ -2159,8 +2247,8 @@ public class ConfigurationCreateParams extends ApiRequestParams {
             }
 
             /**
-             * <strong>Required.</strong> Set to true if the quantity can be adjusted to any
-             * non-negative integer.
+             * <strong>Required.</strong> Set to true if the quantity can be adjusted within the
+             * {@code minimum} and {@code maximum} bounds.
              */
             public Builder setEnabled(Boolean enabled) {
               this.enabled = enabled;

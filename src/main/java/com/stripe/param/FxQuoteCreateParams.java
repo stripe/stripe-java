@@ -37,7 +37,7 @@ public class FxQuoteCreateParams extends ApiRequestParams {
 
   /**
    * <strong>Required.</strong> The duration that you wish the quote to be locked for. The quote
-   * will be usable for the duration specified. The default is {@code none}. The maximum is 1 day.
+   * will be usable for the duration specified. The maximum is 1 day.
    */
   @SerializedName("lock_duration")
   LockDuration lockDuration;
@@ -178,7 +178,7 @@ public class FxQuoteCreateParams extends ApiRequestParams {
 
     /**
      * <strong>Required.</strong> The duration that you wish the quote to be locked for. The quote
-     * will be usable for the duration specified. The default is {@code none}. The maximum is 1 day.
+     * will be usable for the duration specified. The maximum is 1 day.
      */
     public Builder setLockDuration(FxQuoteCreateParams.LockDuration lockDuration) {
       this.lockDuration = lockDuration;
@@ -486,6 +486,9 @@ public class FxQuoteCreateParams extends ApiRequestParams {
     }
 
     public enum Type implements ApiRequestParams.EnumParam {
+      @SerializedName("currency_conversion")
+      CURRENCY_CONVERSION("currency_conversion"),
+
       @SerializedName("payment")
       PAYMENT("payment"),
 

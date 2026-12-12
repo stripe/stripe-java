@@ -68,7 +68,12 @@ public class Workflow extends StripeObject implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Trigger extends StripeObject {
-    /** The Workflow can be launched when Stripe emits a certain event. */
+    /**
+     * The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+     * snapshot of the event's object when the Workflow fired. To use the object's current state,
+     * such as after a wait step, or an object referenced only by ID, add an api step that retrieves
+     * it (for example, {@code stripe.v1.customers.retrieve}) and read that step's output.
+     */
     @SerializedName("event_trigger")
     EventTrigger eventTrigger;
 
@@ -87,7 +92,12 @@ public class Workflow extends StripeObject implements HasId {
     @SerializedName("type")
     String type;
 
-    /** The Workflow can be launched when Stripe emits a certain event. */
+    /**
+     * The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+     * snapshot of the event's object when the Workflow fired. To use the object's current state,
+     * such as after a wait step, or an object referenced only by ID, add an api step that retrieves
+     * it (for example, {@code stripe.v1.customers.retrieve}) and read that step's output.
+     */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)

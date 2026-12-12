@@ -79,8 +79,8 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
   Boolean isDefault;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -310,6 +310,9 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Features extends StripeObject implements StripeActiveObject {
+    @SerializedName("browser_binding")
+    BrowserBinding browserBinding;
+
     @SerializedName("customer_update")
     CustomerUpdate customerUpdate;
 
@@ -327,6 +330,19 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
 
     @SerializedName("subscription_update")
     SubscriptionUpdate subscriptionUpdate;
+
+    /**
+     * For more details about BrowserBinding, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class BrowserBinding extends StripeObject {
+      /** Whether the feature is enabled. */
+      @SerializedName("enabled")
+      Boolean enabled;
+    }
 
     /**
      * For more details about CustomerUpdate, please refer to the <a
@@ -639,7 +655,10 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
         @Setter
         @EqualsAndHashCode(callSuper = false)
         public static class AdjustableQuantity extends StripeObject {
-          /** If true, the quantity can be adjusted to any non-negative integer. */
+          /**
+           * If true, the quantity can be adjusted to any integer between {@code minimum} and {@code
+           * maximum}.
+           */
           @SerializedName("enabled")
           Boolean enabled;
 

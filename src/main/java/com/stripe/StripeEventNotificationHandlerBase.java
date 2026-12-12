@@ -6,19 +6,34 @@ package com.stripe;
 // - as do these comments, explaining the whole thing
 import com.stripe.events.V1AccountApplicationAuthorizedEventNotification;
 import com.stripe.events.V1AccountApplicationDeauthorizedEventNotification;
+import com.stripe.events.V1AccountBusinessTypeChangedEventNotification;
+import com.stripe.events.V1AccountDetailsSubmittedEventNotification;
 import com.stripe.events.V1AccountExternalAccountCreatedEventNotification;
+import com.stripe.events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification;
 import com.stripe.events.V1AccountExternalAccountDeletedEventNotification;
+import com.stripe.events.V1AccountExternalAccountErroredEventNotification;
+import com.stripe.events.V1AccountExternalAccountPayoutMethodAddedEventNotification;
+import com.stripe.events.V1AccountExternalAccountPayoutMethodRemovedEventNotification;
+import com.stripe.events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification;
 import com.stripe.events.V1AccountExternalAccountUpdatedEventNotification;
+import com.stripe.events.V1AccountExternalAccountVerificationFailedEventNotification;
+import com.stripe.events.V1AccountRequirementsChangedEventNotification;
+import com.stripe.events.V1AccountTosAcceptanceChangedEventNotification;
 import com.stripe.events.V1AccountUpdatedEventNotification;
 import com.stripe.events.V1ApplicationFeeCreatedEventNotification;
 import com.stripe.events.V1ApplicationFeeRefundUpdatedEventNotification;
 import com.stripe.events.V1ApplicationFeeRefundedEventNotification;
+import com.stripe.events.V1AppsInstallCreatedEventNotification;
+import com.stripe.events.V1AppsInstallDeletedEventNotification;
+import com.stripe.events.V1AppsInstallUpdatedEventNotification;
 import com.stripe.events.V1BalanceAvailableEventNotification;
 import com.stripe.events.V1BalanceSettingsUpdatedEventNotification;
 import com.stripe.events.V1BillingAlertTriggeredEventNotification;
 import com.stripe.events.V1BillingCreditBalanceTransactionCreatedEventNotification;
 import com.stripe.events.V1BillingCreditGrantCreatedEventNotification;
+import com.stripe.events.V1BillingCreditGrantExpiresAtChangedEventNotification;
 import com.stripe.events.V1BillingCreditGrantUpdatedEventNotification;
+import com.stripe.events.V1BillingCreditGrantVoidedEventNotification;
 import com.stripe.events.V1BillingMeterCreatedEventNotification;
 import com.stripe.events.V1BillingMeterDeactivatedEventNotification;
 import com.stripe.events.V1BillingMeterErrorReportTriggeredEventNotification;
@@ -26,19 +41,46 @@ import com.stripe.events.V1BillingMeterNoMeterFoundEventNotification;
 import com.stripe.events.V1BillingMeterReactivatedEventNotification;
 import com.stripe.events.V1BillingMeterUpdatedEventNotification;
 import com.stripe.events.V1BillingPortalConfigurationCreatedEventNotification;
+import com.stripe.events.V1BillingPortalConfigurationDeactivatedEventNotification;
+import com.stripe.events.V1BillingPortalConfigurationFeaturesChangedEventNotification;
+import com.stripe.events.V1BillingPortalConfigurationReactivatedEventNotification;
 import com.stripe.events.V1BillingPortalConfigurationUpdatedEventNotification;
 import com.stripe.events.V1BillingPortalSessionCreatedEventNotification;
+import com.stripe.events.V1CapabilityActiveEventNotification;
+import com.stripe.events.V1CapabilityInactiveEventNotification;
+import com.stripe.events.V1CapabilityRequirementsChangedEventNotification;
+import com.stripe.events.V1CapabilityUnrequestedEventNotification;
 import com.stripe.events.V1CapabilityUpdatedEventNotification;
 import com.stripe.events.V1CashBalanceFundsAvailableEventNotification;
+import com.stripe.events.V1ChargeBalanceTransactionCreatedEventNotification;
 import com.stripe.events.V1ChargeCapturedEventNotification;
+import com.stripe.events.V1ChargeDisputeAppealNeedsResponseEventNotification;
+import com.stripe.events.V1ChargeDisputeAppealUnderReviewEventNotification;
 import com.stripe.events.V1ChargeDisputeClosedEventNotification;
 import com.stripe.events.V1ChargeDisputeCreatedEventNotification;
+import com.stripe.events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification;
+import com.stripe.events.V1ChargeDisputeEvidenceDueByChangedEventNotification;
 import com.stripe.events.V1ChargeDisputeFundsReinstatedEventNotification;
 import com.stripe.events.V1ChargeDisputeFundsWithdrawnEventNotification;
+import com.stripe.events.V1ChargeDisputeLostEventNotification;
+import com.stripe.events.V1ChargeDisputeNeedsResponseEventNotification;
+import com.stripe.events.V1ChargeDisputePreventedEventNotification;
+import com.stripe.events.V1ChargeDisputeSmartDisputesAvailableEventNotification;
+import com.stripe.events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification;
+import com.stripe.events.V1ChargeDisputeSmartDisputesUnavailableEventNotification;
+import com.stripe.events.V1ChargeDisputeUnderReviewEventNotification;
 import com.stripe.events.V1ChargeDisputeUpdatedEventNotification;
+import com.stripe.events.V1ChargeDisputeWarningClosedEventNotification;
+import com.stripe.events.V1ChargeDisputeWarningNeedsResponseEventNotification;
+import com.stripe.events.V1ChargeDisputeWarningUnderReviewEventNotification;
+import com.stripe.events.V1ChargeDisputeWonEventNotification;
+import com.stripe.events.V1ChargeDisputedEventNotification;
 import com.stripe.events.V1ChargeExpiredEventNotification;
 import com.stripe.events.V1ChargeFailedEventNotification;
+import com.stripe.events.V1ChargeFraudDetailsUpdatedEventNotification;
 import com.stripe.events.V1ChargePendingEventNotification;
+import com.stripe.events.V1ChargeReauthorizationFailedEventNotification;
+import com.stripe.events.V1ChargeReauthorizationSucceededEventNotification;
 import com.stripe.events.V1ChargeRefundUpdatedEventNotification;
 import com.stripe.events.V1ChargeRefundedEventNotification;
 import com.stripe.events.V1ChargeSucceededEventNotification;
@@ -46,6 +88,7 @@ import com.stripe.events.V1ChargeUpdatedEventNotification;
 import com.stripe.events.V1CheckoutSessionAsyncPaymentFailedEventNotification;
 import com.stripe.events.V1CheckoutSessionAsyncPaymentSucceededEventNotification;
 import com.stripe.events.V1CheckoutSessionCompletedEventNotification;
+import com.stripe.events.V1CheckoutSessionCreatedEventNotification;
 import com.stripe.events.V1CheckoutSessionExpiredEventNotification;
 import com.stripe.events.V1ClimateOrderCanceledEventNotification;
 import com.stripe.events.V1ClimateOrderCreatedEventNotification;
@@ -60,13 +103,25 @@ import com.stripe.events.V1CouponUpdatedEventNotification;
 import com.stripe.events.V1CreditNoteCreatedEventNotification;
 import com.stripe.events.V1CreditNoteUpdatedEventNotification;
 import com.stripe.events.V1CreditNoteVoidedEventNotification;
+import com.stripe.events.V1CustomerAddressChangedEventNotification;
 import com.stripe.events.V1CustomerCashBalanceTransactionCreatedEventNotification;
 import com.stripe.events.V1CustomerCreatedEventNotification;
+import com.stripe.events.V1CustomerDefaultSourceChangedEventNotification;
 import com.stripe.events.V1CustomerDeletedEventNotification;
+import com.stripe.events.V1CustomerDelinquentEventNotification;
 import com.stripe.events.V1CustomerDiscountCreatedEventNotification;
 import com.stripe.events.V1CustomerDiscountDeletedEventNotification;
 import com.stripe.events.V1CustomerDiscountSourceChangedEventNotification;
 import com.stripe.events.V1CustomerDiscountUpdatedEventNotification;
+import com.stripe.events.V1CustomerInvoiceSettingsChangedEventNotification;
+import com.stripe.events.V1CustomerNoLongerDelinquentEventNotification;
+import com.stripe.events.V1CustomerNoLongerTaxExemptEventNotification;
+import com.stripe.events.V1CustomerSourceErroredEventNotification;
+import com.stripe.events.V1CustomerSourceExpirationChangedEventNotification;
+import com.stripe.events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification;
+import com.stripe.events.V1CustomerSourceValidatedEventNotification;
+import com.stripe.events.V1CustomerSourceVerificationFailedEventNotification;
+import com.stripe.events.V1CustomerSourceVerifiedEventNotification;
 import com.stripe.events.V1CustomerSubscriptionActiveEventNotification;
 import com.stripe.events.V1CustomerSubscriptionCancelAtChangedEventNotification;
 import com.stripe.events.V1CustomerSubscriptionCreatedEventNotification;
@@ -84,13 +139,19 @@ import com.stripe.events.V1CustomerSubscriptionPausedEventNotification;
 import com.stripe.events.V1CustomerSubscriptionPendingUpdateAppliedEventNotification;
 import com.stripe.events.V1CustomerSubscriptionPendingUpdateExpiredEventNotification;
 import com.stripe.events.V1CustomerSubscriptionResumedEventNotification;
+import com.stripe.events.V1CustomerSubscriptionTrialEndChangedEventNotification;
 import com.stripe.events.V1CustomerSubscriptionTrialWillEndEventNotification;
 import com.stripe.events.V1CustomerSubscriptionTrialingEventNotification;
 import com.stripe.events.V1CustomerSubscriptionUnpaidEventNotification;
 import com.stripe.events.V1CustomerSubscriptionUpdatedEventNotification;
+import com.stripe.events.V1CustomerTaxExemptEventNotification;
+import com.stripe.events.V1CustomerTaxExemptReverseEventNotification;
 import com.stripe.events.V1CustomerTaxIdCreatedEventNotification;
 import com.stripe.events.V1CustomerTaxIdDeletedEventNotification;
+import com.stripe.events.V1CustomerTaxIdUnavailableEventNotification;
+import com.stripe.events.V1CustomerTaxIdUnverifiedEventNotification;
 import com.stripe.events.V1CustomerTaxIdUpdatedEventNotification;
+import com.stripe.events.V1CustomerTaxIdVerifiedEventNotification;
 import com.stripe.events.V1CustomerUpdatedEventNotification;
 import com.stripe.events.V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification;
 import com.stripe.events.V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification;
@@ -155,29 +216,74 @@ import com.stripe.events.V1InvoiceitemCreatedEventNotification;
 import com.stripe.events.V1InvoiceitemDeletedEventNotification;
 import com.stripe.events.V1InvoiceitemDiscountAddedEventNotification;
 import com.stripe.events.V1InvoiceitemDiscountRemovedEventNotification;
+import com.stripe.events.V1IssuingAuthorizationClosedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationCreatedEventNotification;
-import com.stripe.events.V1IssuingAuthorizationRequestEventNotification;
+import com.stripe.events.V1IssuingAuthorizationExpiredEventNotification;
+import com.stripe.events.V1IssuingAuthorizationReversedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationUpdatedEventNotification;
+import com.stripe.events.V1IssuingCardActivatedEventNotification;
+import com.stripe.events.V1IssuingCardCanceledEventNotification;
+import com.stripe.events.V1IssuingCardCardDeliveredEventNotification;
+import com.stripe.events.V1IssuingCardCardDeliveryFailedEventNotification;
+import com.stripe.events.V1IssuingCardCardReturnedEventNotification;
+import com.stripe.events.V1IssuingCardCardShippedEventNotification;
 import com.stripe.events.V1IssuingCardCreatedEventNotification;
+import com.stripe.events.V1IssuingCardDeactivatedEventNotification;
+import com.stripe.events.V1IssuingCardOfflinePinActiveEventNotification;
+import com.stripe.events.V1IssuingCardOfflinePinBlockedEventNotification;
+import com.stripe.events.V1IssuingCardOfflinePinUpdatingEventNotification;
+import com.stripe.events.V1IssuingCardOnlinePinActiveEventNotification;
+import com.stripe.events.V1IssuingCardOnlinePinBlockedEventNotification;
+import com.stripe.events.V1IssuingCardReplacedEventNotification;
 import com.stripe.events.V1IssuingCardUpdatedEventNotification;
+import com.stripe.events.V1IssuingCardholderActivatedEventNotification;
+import com.stripe.events.V1IssuingCardholderBillingAddressChangedEventNotification;
+import com.stripe.events.V1IssuingCardholderBlockedEventNotification;
 import com.stripe.events.V1IssuingCardholderCreatedEventNotification;
+import com.stripe.events.V1IssuingCardholderDeactivatedEventNotification;
+import com.stripe.events.V1IssuingCardholderRequirementsChangedEventNotification;
+import com.stripe.events.V1IssuingCardholderSpendingControlsChangedEventNotification;
 import com.stripe.events.V1IssuingCardholderUpdatedEventNotification;
 import com.stripe.events.V1IssuingDisputeClosedEventNotification;
 import com.stripe.events.V1IssuingDisputeCreatedEventNotification;
+import com.stripe.events.V1IssuingDisputeExpiredEventNotification;
 import com.stripe.events.V1IssuingDisputeFundsReinstatedEventNotification;
 import com.stripe.events.V1IssuingDisputeFundsRescindedEventNotification;
+import com.stripe.events.V1IssuingDisputeLostEventNotification;
 import com.stripe.events.V1IssuingDisputeSubmittedEventNotification;
 import com.stripe.events.V1IssuingDisputeUpdatedEventNotification;
+import com.stripe.events.V1IssuingDisputeWonEventNotification;
 import com.stripe.events.V1IssuingPersonalizationDesignActivatedEventNotification;
+import com.stripe.events.V1IssuingPersonalizationDesignCreatedEventNotification;
 import com.stripe.events.V1IssuingPersonalizationDesignDeactivatedEventNotification;
 import com.stripe.events.V1IssuingPersonalizationDesignRejectedEventNotification;
 import com.stripe.events.V1IssuingPersonalizationDesignUpdatedEventNotification;
+import com.stripe.events.V1IssuingTokenActivatedEventNotification;
 import com.stripe.events.V1IssuingTokenCreatedEventNotification;
+import com.stripe.events.V1IssuingTokenDeletedEventNotification;
+import com.stripe.events.V1IssuingTokenMigratedEventNotification;
+import com.stripe.events.V1IssuingTokenSuspendedEventNotification;
 import com.stripe.events.V1IssuingTokenUpdatedEventNotification;
 import com.stripe.events.V1IssuingTransactionCreatedEventNotification;
+import com.stripe.events.V1IssuingTransactionDisputeLinkedEventNotification;
 import com.stripe.events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification;
 import com.stripe.events.V1IssuingTransactionUpdatedEventNotification;
+import com.stripe.events.V1MandateActiveEventNotification;
+import com.stripe.events.V1MandateInactiveEventNotification;
+import com.stripe.events.V1MandatePendingEventNotification;
 import com.stripe.events.V1MandateUpdatedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryAuthorizedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryCanceledEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryFailedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryGuaranteedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryInitiatedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryRefundFailedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification;
+import com.stripe.events.V1PaymentAttemptRecordEntryRefundedEventNotification;
 import com.stripe.events.V1PaymentIntentAmountCapturableUpdatedEventNotification;
 import com.stripe.events.V1PaymentIntentCanceledEventNotification;
 import com.stripe.events.V1PaymentIntentCreatedEventNotification;
@@ -185,21 +291,32 @@ import com.stripe.events.V1PaymentIntentPartiallyFundedEventNotification;
 import com.stripe.events.V1PaymentIntentPaymentFailedEventNotification;
 import com.stripe.events.V1PaymentIntentProcessingEventNotification;
 import com.stripe.events.V1PaymentIntentRequiresActionEventNotification;
+import com.stripe.events.V1PaymentIntentRequiresCaptureEventNotification;
+import com.stripe.events.V1PaymentIntentRequiresReauthorizationEventNotification;
 import com.stripe.events.V1PaymentIntentSucceededEventNotification;
+import com.stripe.events.V1PaymentLinkActivatedEventNotification;
 import com.stripe.events.V1PaymentLinkCreatedEventNotification;
+import com.stripe.events.V1PaymentLinkDeactivatedEventNotification;
 import com.stripe.events.V1PaymentLinkUpdatedEventNotification;
+import com.stripe.events.V1PaymentMethodAllowRedisplayChangedEventNotification;
 import com.stripe.events.V1PaymentMethodAttachedEventNotification;
 import com.stripe.events.V1PaymentMethodAutomaticallyUpdatedEventNotification;
+import com.stripe.events.V1PaymentMethodCreatedEventNotification;
 import com.stripe.events.V1PaymentMethodDetachedEventNotification;
 import com.stripe.events.V1PaymentMethodUpdatedEventNotification;
 import com.stripe.events.V1PayoutCanceledEventNotification;
 import com.stripe.events.V1PayoutCreatedEventNotification;
 import com.stripe.events.V1PayoutFailedEventNotification;
+import com.stripe.events.V1PayoutInTransitEventNotification;
 import com.stripe.events.V1PayoutPaidEventNotification;
 import com.stripe.events.V1PayoutReconciliationCompletedEventNotification;
 import com.stripe.events.V1PayoutUpdatedEventNotification;
+import com.stripe.events.V1PersonAddressChangedEventNotification;
 import com.stripe.events.V1PersonCreatedEventNotification;
 import com.stripe.events.V1PersonDeletedEventNotification;
+import com.stripe.events.V1PersonIdNumberChangedEventNotification;
+import com.stripe.events.V1PersonRelationshipChangedEventNotification;
+import com.stripe.events.V1PersonRequirementsChangedEventNotification;
 import com.stripe.events.V1PersonUpdatedEventNotification;
 import com.stripe.events.V1PlanCreatedEventNotification;
 import com.stripe.events.V1PlanDeletedEventNotification;
@@ -225,23 +342,43 @@ import com.stripe.events.V1QuoteAcceptedEventNotification;
 import com.stripe.events.V1QuoteCanceledEventNotification;
 import com.stripe.events.V1QuoteCreatedEventNotification;
 import com.stripe.events.V1QuoteFinalizedEventNotification;
+import com.stripe.events.V1RadarEarlyFraudWarningActionableChangedEventNotification;
 import com.stripe.events.V1RadarEarlyFraudWarningCreatedEventNotification;
 import com.stripe.events.V1RadarEarlyFraudWarningUpdatedEventNotification;
+import com.stripe.events.V1RefundCanceledEventNotification;
 import com.stripe.events.V1RefundCreatedEventNotification;
 import com.stripe.events.V1RefundFailedEventNotification;
+import com.stripe.events.V1RefundPendingEventNotification;
+import com.stripe.events.V1RefundRequiresActionEventNotification;
+import com.stripe.events.V1RefundSucceededEventNotification;
 import com.stripe.events.V1RefundUpdatedEventNotification;
+import com.stripe.events.V1ReportingReportTypeDataAvailableEventNotification;
+import com.stripe.events.V1ReserveHoldReleaseScheduleChangedEventNotification;
+import com.stripe.events.V1ReservePlanPercentChangedEventNotification;
+import com.stripe.events.V1ReviewApprovedEventNotification;
 import com.stripe.events.V1ReviewClosedEventNotification;
 import com.stripe.events.V1ReviewOpenedEventNotification;
 import com.stripe.events.V1SetupIntentCanceledEventNotification;
 import com.stripe.events.V1SetupIntentCreatedEventNotification;
+import com.stripe.events.V1SetupIntentProcessingEventNotification;
 import com.stripe.events.V1SetupIntentRequiresActionEventNotification;
+import com.stripe.events.V1SetupIntentRequiresConfirmationEventNotification;
+import com.stripe.events.V1SetupIntentRequiresPaymentMethodEventNotification;
 import com.stripe.events.V1SetupIntentSetupFailedEventNotification;
 import com.stripe.events.V1SetupIntentSucceededEventNotification;
 import com.stripe.events.V1SigmaScheduledQueryRunCreatedEventNotification;
 import com.stripe.events.V1SourceCanceledEventNotification;
 import com.stripe.events.V1SourceChargeableEventNotification;
+import com.stripe.events.V1SourceConsumedEventNotification;
 import com.stripe.events.V1SourceFailedEventNotification;
+import com.stripe.events.V1SourceMandateNotificationPendingEventNotification;
+import com.stripe.events.V1SourceMandateNotificationSubmittedEventNotification;
+import com.stripe.events.V1SourceMandateRevokedEventNotification;
+import com.stripe.events.V1SourcePendingEventNotification;
 import com.stripe.events.V1SourceRefundAttributesRequiredEventNotification;
+import com.stripe.events.V1SourceTransactionFailedEventNotification;
+import com.stripe.events.V1SourceTransactionPendingEventNotification;
+import com.stripe.events.V1SourceTransactionSucceededEventNotification;
 import com.stripe.events.V1SubscriptionScheduleAbortedEventNotification;
 import com.stripe.events.V1SubscriptionScheduleCanceledEventNotification;
 import com.stripe.events.V1SubscriptionScheduleCompletedEventNotification;
@@ -251,11 +388,16 @@ import com.stripe.events.V1SubscriptionSchedulePhaseAddedEventNotification;
 import com.stripe.events.V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification;
 import com.stripe.events.V1SubscriptionSchedulePhaseEndDateChangedEventNotification;
 import com.stripe.events.V1SubscriptionSchedulePhaseRemovedEventNotification;
+import com.stripe.events.V1SubscriptionSchedulePhaseStartedEventNotification;
 import com.stripe.events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification;
 import com.stripe.events.V1SubscriptionScheduleReleasedEventNotification;
 import com.stripe.events.V1SubscriptionScheduleUpdatedEventNotification;
+import com.stripe.events.V1TaxRateActivatedEventNotification;
 import com.stripe.events.V1TaxRateCreatedEventNotification;
+import com.stripe.events.V1TaxRateDeactivatedEventNotification;
 import com.stripe.events.V1TaxRateUpdatedEventNotification;
+import com.stripe.events.V1TaxSettingsActiveEventNotification;
+import com.stripe.events.V1TaxSettingsPendingEventNotification;
 import com.stripe.events.V1TaxSettingsUpdatedEventNotification;
 import com.stripe.events.V1TerminalReaderActionFailedEventNotification;
 import com.stripe.events.V1TerminalReaderActionSucceededEventNotification;
@@ -273,12 +415,39 @@ import com.stripe.events.V1TopupSucceededEventNotification;
 import com.stripe.events.V1TransferCreatedEventNotification;
 import com.stripe.events.V1TransferReversedEventNotification;
 import com.stripe.events.V1TransferUpdatedEventNotification;
+import com.stripe.events.V1TreasuryReceivedDebitFailedEventNotification;
+import com.stripe.events.V1TreasuryReceivedDebitSucceededEventNotification;
+import com.stripe.events.V2BillingContractActivatedEventNotification;
+import com.stripe.events.V2BillingContractCanceledEventNotification;
+import com.stripe.events.V2BillingContractCancellationScheduledEventNotification;
+import com.stripe.events.V2BillingContractCancellationUnscheduledEventNotification;
+import com.stripe.events.V2BillingContractCollectionBlockedEventNotification;
+import com.stripe.events.V2BillingContractCollectionCurrentEventNotification;
+import com.stripe.events.V2BillingContractCollectionPastDueEventNotification;
+import com.stripe.events.V2BillingContractCollectionUnpaidEventNotification;
+import com.stripe.events.V2BillingContractCreatedEventNotification;
+import com.stripe.events.V2BillingContractEndedEventNotification;
+import com.stripe.events.V2BillingContractTermCreatedEventNotification;
+import com.stripe.events.V2BillingContractTermDeletedEventNotification;
+import com.stripe.events.V2BillingContractTermPricingOverrideEndedEventNotification;
+import com.stripe.events.V2BillingContractTermPricingOverrideStartedEventNotification;
+import com.stripe.events.V2BillingContractTermRecurringPriceEndedEventNotification;
+import com.stripe.events.V2BillingContractTermRecurringPriceStartedEventNotification;
+import com.stripe.events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification;
+import com.stripe.events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentEndedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentRenewedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentStartedEventNotification;
+import com.stripe.events.V2BillingContractTermUpdatedEventNotification;
+import com.stripe.events.V2BillingContractUpdatedEventNotification;
 import com.stripe.events.V2CommerceProductCatalogImportsFailedEventNotification;
 import com.stripe.events.V2CommerceProductCatalogImportsProcessingEventNotification;
 import com.stripe.events.V2CommerceProductCatalogImportsSucceededEventNotification;
 import com.stripe.events.V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification;
 import com.stripe.events.V2CoreAccountClosedEventNotification;
+import com.stripe.events.V2CoreAccountConnectedEventNotification;
 import com.stripe.events.V2CoreAccountCreatedEventNotification;
+import com.stripe.events.V2CoreAccountDisconnectedEventNotification;
 import com.stripe.events.V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification;
 import com.stripe.events.V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification;
 import com.stripe.events.V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification;
@@ -380,12 +549,23 @@ import com.stripe.events.V2MoneyManagementReceivedDebitSucceededEventNotificatio
 import com.stripe.events.V2MoneyManagementReceivedDebitUpdatedEventNotification;
 import com.stripe.events.V2MoneyManagementRecipientVerificationCreatedEventNotification;
 import com.stripe.events.V2MoneyManagementRecipientVerificationUpdatedEventNotification;
+import com.stripe.events.V2MoneyManagementSpendingMandateCanceledEventNotification;
+import com.stripe.events.V2MoneyManagementSpendingMandateCreatedEventNotification;
+import com.stripe.events.V2MoneyManagementSpendingMandateUpdatedEventNotification;
 import com.stripe.events.V2MoneyManagementTransactionCreatedEventNotification;
 import com.stripe.events.V2MoneyManagementTransactionUpdatedEventNotification;
 import com.stripe.events.V2OrchestratedCommerceAgreementConfirmedEventNotification;
 import com.stripe.events.V2OrchestratedCommerceAgreementCreatedEventNotification;
 import com.stripe.events.V2OrchestratedCommerceAgreementPartiallyConfirmedEventNotification;
 import com.stripe.events.V2OrchestratedCommerceAgreementTerminatedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentCanceledEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentCreatedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentFailedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentPausedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentResumedEventNotification;
+import com.stripe.events.V2PaymentsOffSessionPaymentSucceededEventNotification;
 import com.stripe.events.V2SignalsAccountEvaluationCompleteEventNotification;
 import com.stripe.events.V2SignalsAccountSignalFraudulentMerchantReadyEventNotification;
 import com.stripe.events.V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification;
@@ -516,9 +696,28 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1AccountBusinessTypeChanged(
+      EventNotificationCallback<V1AccountBusinessTypeChangedEventNotification> callback) {
+    this.register("v1.account.business_type_changed", callback);
+    return self();
+  }
+
+  public T onV1AccountDetailsSubmitted(
+      EventNotificationCallback<V1AccountDetailsSubmittedEventNotification> callback) {
+    this.register("v1.account.details_submitted", callback);
+    return self();
+  }
+
   public T onV1AccountExternalAccountCreated(
       EventNotificationCallback<V1AccountExternalAccountCreatedEventNotification> callback) {
     this.register("v1.account.external_account.created", callback);
+    return self();
+  }
+
+  public T onV1AccountExternalAccountDefaultForCurrencyChanged(
+      EventNotificationCallback<V1AccountExternalAccountDefaultForCurrencyChangedEventNotification>
+          callback) {
+    this.register("v1.account.external_account.default_for_currency_changed", callback);
     return self();
   }
 
@@ -528,9 +727,56 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1AccountExternalAccountErrored(
+      EventNotificationCallback<V1AccountExternalAccountErroredEventNotification> callback) {
+    this.register("v1.account.external_account.errored", callback);
+    return self();
+  }
+
+  public T onV1AccountExternalAccountPayoutMethodAdded(
+      EventNotificationCallback<V1AccountExternalAccountPayoutMethodAddedEventNotification>
+          callback) {
+    this.register("v1.account.external_account.payout_method_added", callback);
+    return self();
+  }
+
+  public T onV1AccountExternalAccountPayoutMethodRemoved(
+      EventNotificationCallback<V1AccountExternalAccountPayoutMethodRemovedEventNotification>
+          callback) {
+    this.register("v1.account.external_account.payout_method_removed", callback);
+    return self();
+  }
+
+  public T onV1AccountExternalAccountTokenizedAccountNumberDeactivated(
+      EventNotificationCallback<
+              V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification>
+          callback) {
+    this.register("v1.account.external_account.tokenized_account_number_deactivated", callback);
+    return self();
+  }
+
   public T onV1AccountExternalAccountUpdated(
       EventNotificationCallback<V1AccountExternalAccountUpdatedEventNotification> callback) {
     this.register("v1.account.external_account.updated", callback);
+    return self();
+  }
+
+  public T onV1AccountExternalAccountVerificationFailed(
+      EventNotificationCallback<V1AccountExternalAccountVerificationFailedEventNotification>
+          callback) {
+    this.register("v1.account.external_account.verification_failed", callback);
+    return self();
+  }
+
+  public T onV1AccountRequirementsChanged(
+      EventNotificationCallback<V1AccountRequirementsChangedEventNotification> callback) {
+    this.register("v1.account.requirements_changed", callback);
+    return self();
+  }
+
+  public T onV1AccountTosAcceptanceChanged(
+      EventNotificationCallback<V1AccountTosAcceptanceChangedEventNotification> callback) {
+    this.register("v1.account.tos_acceptance_changed", callback);
     return self();
   }
 
@@ -555,6 +801,24 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1ApplicationFeeRefunded(
       EventNotificationCallback<V1ApplicationFeeRefundedEventNotification> callback) {
     this.register("v1.application_fee.refunded", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallCreated(
+      EventNotificationCallback<V1AppsInstallCreatedEventNotification> callback) {
+    this.register("v1.apps.install.created", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallDeleted(
+      EventNotificationCallback<V1AppsInstallDeletedEventNotification> callback) {
+    this.register("v1.apps.install.deleted", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallUpdated(
+      EventNotificationCallback<V1AppsInstallUpdatedEventNotification> callback) {
+    this.register("v1.apps.install.updated", callback);
     return self();
   }
 
@@ -589,9 +853,21 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1BillingCreditGrantExpiresAtChanged(
+      EventNotificationCallback<V1BillingCreditGrantExpiresAtChangedEventNotification> callback) {
+    this.register("v1.billing.credit_grant.expires_at_changed", callback);
+    return self();
+  }
+
   public T onV1BillingCreditGrantUpdated(
       EventNotificationCallback<V1BillingCreditGrantUpdatedEventNotification> callback) {
     this.register("v1.billing.credit_grant.updated", callback);
+    return self();
+  }
+
+  public T onV1BillingCreditGrantVoided(
+      EventNotificationCallback<V1BillingCreditGrantVoidedEventNotification> callback) {
+    this.register("v1.billing.credit_grant.voided", callback);
     return self();
   }
 
@@ -637,6 +913,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1BillingPortalConfigurationDeactivated(
+      EventNotificationCallback<V1BillingPortalConfigurationDeactivatedEventNotification>
+          callback) {
+    this.register("v1.billing_portal.configuration.deactivated", callback);
+    return self();
+  }
+
+  public T onV1BillingPortalConfigurationFeaturesChanged(
+      EventNotificationCallback<V1BillingPortalConfigurationFeaturesChangedEventNotification>
+          callback) {
+    this.register("v1.billing_portal.configuration.features_changed", callback);
+    return self();
+  }
+
+  public T onV1BillingPortalConfigurationReactivated(
+      EventNotificationCallback<V1BillingPortalConfigurationReactivatedEventNotification>
+          callback) {
+    this.register("v1.billing_portal.configuration.reactivated", callback);
+    return self();
+  }
+
   public T onV1BillingPortalConfigurationUpdated(
       EventNotificationCallback<V1BillingPortalConfigurationUpdatedEventNotification> callback) {
     this.register("v1.billing_portal.configuration.updated", callback);
@@ -646,6 +943,30 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1BillingPortalSessionCreated(
       EventNotificationCallback<V1BillingPortalSessionCreatedEventNotification> callback) {
     this.register("v1.billing_portal.session.created", callback);
+    return self();
+  }
+
+  public T onV1CapabilityActive(
+      EventNotificationCallback<V1CapabilityActiveEventNotification> callback) {
+    this.register("v1.capability.active", callback);
+    return self();
+  }
+
+  public T onV1CapabilityInactive(
+      EventNotificationCallback<V1CapabilityInactiveEventNotification> callback) {
+    this.register("v1.capability.inactive", callback);
+    return self();
+  }
+
+  public T onV1CapabilityRequirementsChanged(
+      EventNotificationCallback<V1CapabilityRequirementsChangedEventNotification> callback) {
+    this.register("v1.capability.requirements_changed", callback);
+    return self();
+  }
+
+  public T onV1CapabilityUnrequested(
+      EventNotificationCallback<V1CapabilityUnrequestedEventNotification> callback) {
+    this.register("v1.capability.unrequested", callback);
     return self();
   }
 
@@ -661,9 +982,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1ChargeBalanceTransactionCreated(
+      EventNotificationCallback<V1ChargeBalanceTransactionCreatedEventNotification> callback) {
+    this.register("v1.charge.balance_transaction_created", callback);
+    return self();
+  }
+
   public T onV1ChargeCaptured(
       EventNotificationCallback<V1ChargeCapturedEventNotification> callback) {
     this.register("v1.charge.captured", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeAppealNeedsResponse(
+      EventNotificationCallback<V1ChargeDisputeAppealNeedsResponseEventNotification> callback) {
+    this.register("v1.charge.dispute.appeal_needs_response", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeAppealUnderReview(
+      EventNotificationCallback<V1ChargeDisputeAppealUnderReviewEventNotification> callback) {
+    this.register("v1.charge.dispute.appeal_under_review", callback);
     return self();
   }
 
@@ -679,6 +1018,19 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1ChargeDisputeEnhancedEligibilityChanged(
+      EventNotificationCallback<V1ChargeDisputeEnhancedEligibilityChangedEventNotification>
+          callback) {
+    this.register("v1.charge.dispute.enhanced_eligibility_changed", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeEvidenceDueByChanged(
+      EventNotificationCallback<V1ChargeDisputeEvidenceDueByChangedEventNotification> callback) {
+    this.register("v1.charge.dispute.evidence_due_by_changed", callback);
+    return self();
+  }
+
   public T onV1ChargeDisputeFundsReinstated(
       EventNotificationCallback<V1ChargeDisputeFundsReinstatedEventNotification> callback) {
     this.register("v1.charge.dispute.funds_reinstated", callback);
@@ -691,9 +1043,83 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1ChargeDisputeLost(
+      EventNotificationCallback<V1ChargeDisputeLostEventNotification> callback) {
+    this.register("v1.charge.dispute.lost", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeNeedsResponse(
+      EventNotificationCallback<V1ChargeDisputeNeedsResponseEventNotification> callback) {
+    this.register("v1.charge.dispute.needs_response", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputePrevented(
+      EventNotificationCallback<V1ChargeDisputePreventedEventNotification> callback) {
+    this.register("v1.charge.dispute.prevented", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeSmartDisputesAvailable(
+      EventNotificationCallback<V1ChargeDisputeSmartDisputesAvailableEventNotification> callback) {
+    this.register("v1.charge.dispute.smart_disputes_available", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeSmartDisputesRequiresEvidence(
+      EventNotificationCallback<V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification>
+          callback) {
+    this.register("v1.charge.dispute.smart_disputes_requires_evidence", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeSmartDisputesUnavailable(
+      EventNotificationCallback<V1ChargeDisputeSmartDisputesUnavailableEventNotification>
+          callback) {
+    this.register("v1.charge.dispute.smart_disputes_unavailable", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeUnderReview(
+      EventNotificationCallback<V1ChargeDisputeUnderReviewEventNotification> callback) {
+    this.register("v1.charge.dispute.under_review", callback);
+    return self();
+  }
+
   public T onV1ChargeDisputeUpdated(
       EventNotificationCallback<V1ChargeDisputeUpdatedEventNotification> callback) {
     this.register("v1.charge.dispute.updated", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeWarningClosed(
+      EventNotificationCallback<V1ChargeDisputeWarningClosedEventNotification> callback) {
+    this.register("v1.charge.dispute.warning_closed", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeWarningNeedsResponse(
+      EventNotificationCallback<V1ChargeDisputeWarningNeedsResponseEventNotification> callback) {
+    this.register("v1.charge.dispute.warning_needs_response", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeWarningUnderReview(
+      EventNotificationCallback<V1ChargeDisputeWarningUnderReviewEventNotification> callback) {
+    this.register("v1.charge.dispute.warning_under_review", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputeWon(
+      EventNotificationCallback<V1ChargeDisputeWonEventNotification> callback) {
+    this.register("v1.charge.dispute.won", callback);
+    return self();
+  }
+
+  public T onV1ChargeDisputed(
+      EventNotificationCallback<V1ChargeDisputedEventNotification> callback) {
+    this.register("v1.charge.disputed", callback);
     return self();
   }
 
@@ -707,8 +1133,26 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1ChargeFraudDetailsUpdated(
+      EventNotificationCallback<V1ChargeFraudDetailsUpdatedEventNotification> callback) {
+    this.register("v1.charge.fraud_details_updated", callback);
+    return self();
+  }
+
   public T onV1ChargePending(EventNotificationCallback<V1ChargePendingEventNotification> callback) {
     this.register("v1.charge.pending", callback);
+    return self();
+  }
+
+  public T onV1ChargeReauthorizationFailed(
+      EventNotificationCallback<V1ChargeReauthorizationFailedEventNotification> callback) {
+    this.register("v1.charge.reauthorization_failed", callback);
+    return self();
+  }
+
+  public T onV1ChargeReauthorizationSucceeded(
+      EventNotificationCallback<V1ChargeReauthorizationSucceededEventNotification> callback) {
+    this.register("v1.charge.reauthorization_succeeded", callback);
     return self();
   }
 
@@ -750,6 +1194,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1CheckoutSessionCompleted(
       EventNotificationCallback<V1CheckoutSessionCompletedEventNotification> callback) {
     this.register("v1.checkout.session.completed", callback);
+    return self();
+  }
+
+  public T onV1CheckoutSessionCreated(
+      EventNotificationCallback<V1CheckoutSessionCreatedEventNotification> callback) {
+    this.register("v1.checkout.session.created", callback);
     return self();
   }
 
@@ -834,15 +1284,33 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1CustomerAddressChanged(
+      EventNotificationCallback<V1CustomerAddressChangedEventNotification> callback) {
+    this.register("v1.customer.address_changed", callback);
+    return self();
+  }
+
   public T onV1CustomerCreated(
       EventNotificationCallback<V1CustomerCreatedEventNotification> callback) {
     this.register("v1.customer.created", callback);
     return self();
   }
 
+  public T onV1CustomerDefaultSourceChanged(
+      EventNotificationCallback<V1CustomerDefaultSourceChangedEventNotification> callback) {
+    this.register("v1.customer.default_source_changed", callback);
+    return self();
+  }
+
   public T onV1CustomerDeleted(
       EventNotificationCallback<V1CustomerDeletedEventNotification> callback) {
     this.register("v1.customer.deleted", callback);
+    return self();
+  }
+
+  public T onV1CustomerDelinquent(
+      EventNotificationCallback<V1CustomerDelinquentEventNotification> callback) {
+    this.register("v1.customer.delinquent", callback);
     return self();
   }
 
@@ -867,6 +1335,61 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1CustomerDiscountUpdated(
       EventNotificationCallback<V1CustomerDiscountUpdatedEventNotification> callback) {
     this.register("v1.customer.discount.updated", callback);
+    return self();
+  }
+
+  public T onV1CustomerInvoiceSettingsChanged(
+      EventNotificationCallback<V1CustomerInvoiceSettingsChangedEventNotification> callback) {
+    this.register("v1.customer.invoice_settings_changed", callback);
+    return self();
+  }
+
+  public T onV1CustomerNoLongerDelinquent(
+      EventNotificationCallback<V1CustomerNoLongerDelinquentEventNotification> callback) {
+    this.register("v1.customer.no_longer_delinquent", callback);
+    return self();
+  }
+
+  public T onV1CustomerNoLongerTaxExempt(
+      EventNotificationCallback<V1CustomerNoLongerTaxExemptEventNotification> callback) {
+    this.register("v1.customer.no_longer_tax_exempt", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceErrored(
+      EventNotificationCallback<V1CustomerSourceErroredEventNotification> callback) {
+    this.register("v1.customer.source.errored", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceExpirationChanged(
+      EventNotificationCallback<V1CustomerSourceExpirationChangedEventNotification> callback) {
+    this.register("v1.customer.source.expiration_changed", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceTokenizedAccountNumberDeactivated(
+      EventNotificationCallback<V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification>
+          callback) {
+    this.register("v1.customer.source.tokenized_account_number_deactivated", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceValidated(
+      EventNotificationCallback<V1CustomerSourceValidatedEventNotification> callback) {
+    this.register("v1.customer.source.validated", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceVerificationFailed(
+      EventNotificationCallback<V1CustomerSourceVerificationFailedEventNotification> callback) {
+    this.register("v1.customer.source.verification_failed", callback);
+    return self();
+  }
+
+  public T onV1CustomerSourceVerified(
+      EventNotificationCallback<V1CustomerSourceVerifiedEventNotification> callback) {
+    this.register("v1.customer.source.verified", callback);
     return self();
   }
 
@@ -978,6 +1501,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1CustomerSubscriptionTrialEndChanged(
+      EventNotificationCallback<V1CustomerSubscriptionTrialEndChangedEventNotification> callback) {
+    this.register("v1.customer.subscription.trial_end_changed", callback);
+    return self();
+  }
+
   public T onV1CustomerSubscriptionTrialWillEnd(
       EventNotificationCallback<V1CustomerSubscriptionTrialWillEndEventNotification> callback) {
     this.register("v1.customer.subscription.trial_will_end", callback);
@@ -1002,6 +1531,18 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1CustomerTaxExempt(
+      EventNotificationCallback<V1CustomerTaxExemptEventNotification> callback) {
+    this.register("v1.customer.tax_exempt", callback);
+    return self();
+  }
+
+  public T onV1CustomerTaxExemptReverse(
+      EventNotificationCallback<V1CustomerTaxExemptReverseEventNotification> callback) {
+    this.register("v1.customer.tax_exempt_reverse", callback);
+    return self();
+  }
+
   public T onV1CustomerTaxIdCreated(
       EventNotificationCallback<V1CustomerTaxIdCreatedEventNotification> callback) {
     this.register("v1.customer.tax_id.created", callback);
@@ -1014,9 +1555,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1CustomerTaxIdUnavailable(
+      EventNotificationCallback<V1CustomerTaxIdUnavailableEventNotification> callback) {
+    this.register("v1.customer.tax_id.unavailable", callback);
+    return self();
+  }
+
+  public T onV1CustomerTaxIdUnverified(
+      EventNotificationCallback<V1CustomerTaxIdUnverifiedEventNotification> callback) {
+    this.register("v1.customer.tax_id.unverified", callback);
+    return self();
+  }
+
   public T onV1CustomerTaxIdUpdated(
       EventNotificationCallback<V1CustomerTaxIdUpdatedEventNotification> callback) {
     this.register("v1.customer.tax_id.updated", callback);
+    return self();
+  }
+
+  public T onV1CustomerTaxIdVerified(
+      EventNotificationCallback<V1CustomerTaxIdVerifiedEventNotification> callback) {
+    this.register("v1.customer.tax_id.verified", callback);
     return self();
   }
 
@@ -1448,15 +2007,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingAuthorizationClosed(
+      EventNotificationCallback<V1IssuingAuthorizationClosedEventNotification> callback) {
+    this.register("v1.issuing_authorization.closed", callback);
+    return self();
+  }
+
   public T onV1IssuingAuthorizationCreated(
       EventNotificationCallback<V1IssuingAuthorizationCreatedEventNotification> callback) {
     this.register("v1.issuing_authorization.created", callback);
     return self();
   }
 
-  public T onV1IssuingAuthorizationRequest(
-      EventNotificationCallback<V1IssuingAuthorizationRequestEventNotification> callback) {
-    this.register("v1.issuing_authorization.request", callback);
+  public T onV1IssuingAuthorizationExpired(
+      EventNotificationCallback<V1IssuingAuthorizationExpiredEventNotification> callback) {
+    this.register("v1.issuing_authorization.expired", callback);
+    return self();
+  }
+
+  public T onV1IssuingAuthorizationReversed(
+      EventNotificationCallback<V1IssuingAuthorizationReversedEventNotification> callback) {
+    this.register("v1.issuing_authorization.reversed", callback);
     return self();
   }
 
@@ -1466,9 +2037,87 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingCardActivated(
+      EventNotificationCallback<V1IssuingCardActivatedEventNotification> callback) {
+    this.register("v1.issuing_card.activated", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardCanceled(
+      EventNotificationCallback<V1IssuingCardCanceledEventNotification> callback) {
+    this.register("v1.issuing_card.canceled", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardCardDelivered(
+      EventNotificationCallback<V1IssuingCardCardDeliveredEventNotification> callback) {
+    this.register("v1.issuing_card.card_delivered", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardCardDeliveryFailed(
+      EventNotificationCallback<V1IssuingCardCardDeliveryFailedEventNotification> callback) {
+    this.register("v1.issuing_card.card_delivery_failed", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardCardReturned(
+      EventNotificationCallback<V1IssuingCardCardReturnedEventNotification> callback) {
+    this.register("v1.issuing_card.card_returned", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardCardShipped(
+      EventNotificationCallback<V1IssuingCardCardShippedEventNotification> callback) {
+    this.register("v1.issuing_card.card_shipped", callback);
+    return self();
+  }
+
   public T onV1IssuingCardCreated(
       EventNotificationCallback<V1IssuingCardCreatedEventNotification> callback) {
     this.register("v1.issuing_card.created", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardDeactivated(
+      EventNotificationCallback<V1IssuingCardDeactivatedEventNotification> callback) {
+    this.register("v1.issuing_card.deactivated", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardOfflinePinActive(
+      EventNotificationCallback<V1IssuingCardOfflinePinActiveEventNotification> callback) {
+    this.register("v1.issuing_card.offline_pin_active", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardOfflinePinBlocked(
+      EventNotificationCallback<V1IssuingCardOfflinePinBlockedEventNotification> callback) {
+    this.register("v1.issuing_card.offline_pin_blocked", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardOfflinePinUpdating(
+      EventNotificationCallback<V1IssuingCardOfflinePinUpdatingEventNotification> callback) {
+    this.register("v1.issuing_card.offline_pin_updating", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardOnlinePinActive(
+      EventNotificationCallback<V1IssuingCardOnlinePinActiveEventNotification> callback) {
+    this.register("v1.issuing_card.online_pin_active", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardOnlinePinBlocked(
+      EventNotificationCallback<V1IssuingCardOnlinePinBlockedEventNotification> callback) {
+    this.register("v1.issuing_card.online_pin_blocked", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardReplaced(
+      EventNotificationCallback<V1IssuingCardReplacedEventNotification> callback) {
+    this.register("v1.issuing_card.replaced", callback);
     return self();
   }
 
@@ -1478,9 +2127,47 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingCardholderActivated(
+      EventNotificationCallback<V1IssuingCardholderActivatedEventNotification> callback) {
+    this.register("v1.issuing_cardholder.activated", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardholderBillingAddressChanged(
+      EventNotificationCallback<V1IssuingCardholderBillingAddressChangedEventNotification>
+          callback) {
+    this.register("v1.issuing_cardholder.billing_address_changed", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardholderBlocked(
+      EventNotificationCallback<V1IssuingCardholderBlockedEventNotification> callback) {
+    this.register("v1.issuing_cardholder.blocked", callback);
+    return self();
+  }
+
   public T onV1IssuingCardholderCreated(
       EventNotificationCallback<V1IssuingCardholderCreatedEventNotification> callback) {
     this.register("v1.issuing_cardholder.created", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardholderDeactivated(
+      EventNotificationCallback<V1IssuingCardholderDeactivatedEventNotification> callback) {
+    this.register("v1.issuing_cardholder.deactivated", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardholderRequirementsChanged(
+      EventNotificationCallback<V1IssuingCardholderRequirementsChangedEventNotification> callback) {
+    this.register("v1.issuing_cardholder.requirements_changed", callback);
+    return self();
+  }
+
+  public T onV1IssuingCardholderSpendingControlsChanged(
+      EventNotificationCallback<V1IssuingCardholderSpendingControlsChangedEventNotification>
+          callback) {
+    this.register("v1.issuing_cardholder.spending_controls_changed", callback);
     return self();
   }
 
@@ -1502,6 +2189,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingDisputeExpired(
+      EventNotificationCallback<V1IssuingDisputeExpiredEventNotification> callback) {
+    this.register("v1.issuing_dispute.expired", callback);
+    return self();
+  }
+
   public T onV1IssuingDisputeFundsReinstated(
       EventNotificationCallback<V1IssuingDisputeFundsReinstatedEventNotification> callback) {
     this.register("v1.issuing_dispute.funds_reinstated", callback);
@@ -1511,6 +2204,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1IssuingDisputeFundsRescinded(
       EventNotificationCallback<V1IssuingDisputeFundsRescindedEventNotification> callback) {
     this.register("v1.issuing_dispute.funds_rescinded", callback);
+    return self();
+  }
+
+  public T onV1IssuingDisputeLost(
+      EventNotificationCallback<V1IssuingDisputeLostEventNotification> callback) {
+    this.register("v1.issuing_dispute.lost", callback);
     return self();
   }
 
@@ -1526,10 +2225,22 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingDisputeWon(
+      EventNotificationCallback<V1IssuingDisputeWonEventNotification> callback) {
+    this.register("v1.issuing_dispute.won", callback);
+    return self();
+  }
+
   public T onV1IssuingPersonalizationDesignActivated(
       EventNotificationCallback<V1IssuingPersonalizationDesignActivatedEventNotification>
           callback) {
     this.register("v1.issuing_personalization_design.activated", callback);
+    return self();
+  }
+
+  public T onV1IssuingPersonalizationDesignCreated(
+      EventNotificationCallback<V1IssuingPersonalizationDesignCreatedEventNotification> callback) {
+    this.register("v1.issuing_personalization_design.created", callback);
     return self();
   }
 
@@ -1552,9 +2263,33 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1IssuingTokenActivated(
+      EventNotificationCallback<V1IssuingTokenActivatedEventNotification> callback) {
+    this.register("v1.issuing_token.activated", callback);
+    return self();
+  }
+
   public T onV1IssuingTokenCreated(
       EventNotificationCallback<V1IssuingTokenCreatedEventNotification> callback) {
     this.register("v1.issuing_token.created", callback);
+    return self();
+  }
+
+  public T onV1IssuingTokenDeleted(
+      EventNotificationCallback<V1IssuingTokenDeletedEventNotification> callback) {
+    this.register("v1.issuing_token.deleted", callback);
+    return self();
+  }
+
+  public T onV1IssuingTokenMigrated(
+      EventNotificationCallback<V1IssuingTokenMigratedEventNotification> callback) {
+    this.register("v1.issuing_token.migrated", callback);
+    return self();
+  }
+
+  public T onV1IssuingTokenSuspended(
+      EventNotificationCallback<V1IssuingTokenSuspendedEventNotification> callback) {
+    this.register("v1.issuing_token.suspended", callback);
     return self();
   }
 
@@ -1567,6 +2302,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1IssuingTransactionCreated(
       EventNotificationCallback<V1IssuingTransactionCreatedEventNotification> callback) {
     this.register("v1.issuing_transaction.created", callback);
+    return self();
+  }
+
+  public T onV1IssuingTransactionDisputeLinked(
+      EventNotificationCallback<V1IssuingTransactionDisputeLinkedEventNotification> callback) {
+    this.register("v1.issuing_transaction.dispute_linked", callback);
     return self();
   }
 
@@ -1583,9 +2324,104 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1MandateActive(EventNotificationCallback<V1MandateActiveEventNotification> callback) {
+    this.register("v1.mandate.active", callback);
+    return self();
+  }
+
+  public T onV1MandateInactive(
+      EventNotificationCallback<V1MandateInactiveEventNotification> callback) {
+    this.register("v1.mandate.inactive", callback);
+    return self();
+  }
+
+  public T onV1MandatePending(
+      EventNotificationCallback<V1MandatePendingEventNotification> callback) {
+    this.register("v1.mandate.pending", callback);
+    return self();
+  }
+
   public T onV1MandateUpdated(
       EventNotificationCallback<V1MandateUpdatedEventNotification> callback) {
     this.register("v1.mandate.updated", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryAnomalousGuaranteed(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.anomalous_guaranteed", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryAuthenticated(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryAuthenticatedEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.authenticated", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryAuthorized(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryAuthorizedEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.authorized", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryCanceled(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryCanceledEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.canceled", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryCaptureInitiated(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.capture_initiated", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryCaptureSettled(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryCaptureSettledEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.capture_settled", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryFailed(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryFailedEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.failed", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryGuaranteed(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryGuaranteedEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.guaranteed", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryInitiated(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryInitiatedEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.initiated", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryRefundFailed(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryRefundFailedEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.refund_failed", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryRefundInitiated(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryRefundInitiatedEventNotification>
+          callback) {
+    this.register("v1.payment_attempt_record_entry.refund_initiated", callback);
+    return self();
+  }
+
+  public T onV1PaymentAttemptRecordEntryRefunded(
+      EventNotificationCallback<V1PaymentAttemptRecordEntryRefundedEventNotification> callback) {
+    this.register("v1.payment_attempt_record_entry.refunded", callback);
     return self();
   }
 
@@ -1631,9 +2467,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1PaymentIntentRequiresCapture(
+      EventNotificationCallback<V1PaymentIntentRequiresCaptureEventNotification> callback) {
+    this.register("v1.payment_intent.requires_capture", callback);
+    return self();
+  }
+
+  public T onV1PaymentIntentRequiresReauthorization(
+      EventNotificationCallback<V1PaymentIntentRequiresReauthorizationEventNotification> callback) {
+    this.register("v1.payment_intent.requires_reauthorization", callback);
+    return self();
+  }
+
   public T onV1PaymentIntentSucceeded(
       EventNotificationCallback<V1PaymentIntentSucceededEventNotification> callback) {
     this.register("v1.payment_intent.succeeded", callback);
+    return self();
+  }
+
+  public T onV1PaymentLinkActivated(
+      EventNotificationCallback<V1PaymentLinkActivatedEventNotification> callback) {
+    this.register("v1.payment_link.activated", callback);
     return self();
   }
 
@@ -1643,9 +2497,21 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1PaymentLinkDeactivated(
+      EventNotificationCallback<V1PaymentLinkDeactivatedEventNotification> callback) {
+    this.register("v1.payment_link.deactivated", callback);
+    return self();
+  }
+
   public T onV1PaymentLinkUpdated(
       EventNotificationCallback<V1PaymentLinkUpdatedEventNotification> callback) {
     this.register("v1.payment_link.updated", callback);
+    return self();
+  }
+
+  public T onV1PaymentMethodAllowRedisplayChanged(
+      EventNotificationCallback<V1PaymentMethodAllowRedisplayChangedEventNotification> callback) {
+    this.register("v1.payment_method.allow_redisplay_changed", callback);
     return self();
   }
 
@@ -1658,6 +2524,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1PaymentMethodAutomaticallyUpdated(
       EventNotificationCallback<V1PaymentMethodAutomaticallyUpdatedEventNotification> callback) {
     this.register("v1.payment_method.automatically_updated", callback);
+    return self();
+  }
+
+  public T onV1PaymentMethodCreated(
+      EventNotificationCallback<V1PaymentMethodCreatedEventNotification> callback) {
+    this.register("v1.payment_method.created", callback);
     return self();
   }
 
@@ -1689,6 +2561,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1PayoutInTransit(
+      EventNotificationCallback<V1PayoutInTransitEventNotification> callback) {
+    this.register("v1.payout.in_transit", callback);
+    return self();
+  }
+
   public T onV1PayoutPaid(EventNotificationCallback<V1PayoutPaidEventNotification> callback) {
     this.register("v1.payout.paid", callback);
     return self();
@@ -1705,6 +2583,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1PersonAddressChanged(
+      EventNotificationCallback<V1PersonAddressChangedEventNotification> callback) {
+    this.register("v1.person.address_changed", callback);
+    return self();
+  }
+
   public T onV1PersonCreated(EventNotificationCallback<V1PersonCreatedEventNotification> callback) {
     this.register("v1.person.created", callback);
     return self();
@@ -1712,6 +2596,24 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
 
   public T onV1PersonDeleted(EventNotificationCallback<V1PersonDeletedEventNotification> callback) {
     this.register("v1.person.deleted", callback);
+    return self();
+  }
+
+  public T onV1PersonIdNumberChanged(
+      EventNotificationCallback<V1PersonIdNumberChangedEventNotification> callback) {
+    this.register("v1.person.id_number_changed", callback);
+    return self();
+  }
+
+  public T onV1PersonRelationshipChanged(
+      EventNotificationCallback<V1PersonRelationshipChangedEventNotification> callback) {
+    this.register("v1.person.relationship_changed", callback);
+    return self();
+  }
+
+  public T onV1PersonRequirementsChanged(
+      EventNotificationCallback<V1PersonRequirementsChangedEventNotification> callback) {
+    this.register("v1.person.requirements_changed", callback);
     return self();
   }
 
@@ -1855,6 +2757,13 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1RadarEarlyFraudWarningActionableChanged(
+      EventNotificationCallback<V1RadarEarlyFraudWarningActionableChangedEventNotification>
+          callback) {
+    this.register("v1.radar.early_fraud_warning.actionable_changed", callback);
+    return self();
+  }
+
   public T onV1RadarEarlyFraudWarningCreated(
       EventNotificationCallback<V1RadarEarlyFraudWarningCreatedEventNotification> callback) {
     this.register("v1.radar.early_fraud_warning.created", callback);
@@ -1864,6 +2773,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1RadarEarlyFraudWarningUpdated(
       EventNotificationCallback<V1RadarEarlyFraudWarningUpdatedEventNotification> callback) {
     this.register("v1.radar.early_fraud_warning.updated", callback);
+    return self();
+  }
+
+  public T onV1RefundCanceled(
+      EventNotificationCallback<V1RefundCanceledEventNotification> callback) {
+    this.register("v1.refund.canceled", callback);
     return self();
   }
 
@@ -1877,8 +2792,49 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1RefundPending(EventNotificationCallback<V1RefundPendingEventNotification> callback) {
+    this.register("v1.refund.pending", callback);
+    return self();
+  }
+
+  public T onV1RefundRequiresAction(
+      EventNotificationCallback<V1RefundRequiresActionEventNotification> callback) {
+    this.register("v1.refund.requires_action", callback);
+    return self();
+  }
+
+  public T onV1RefundSucceeded(
+      EventNotificationCallback<V1RefundSucceededEventNotification> callback) {
+    this.register("v1.refund.succeeded", callback);
+    return self();
+  }
+
   public T onV1RefundUpdated(EventNotificationCallback<V1RefundUpdatedEventNotification> callback) {
     this.register("v1.refund.updated", callback);
+    return self();
+  }
+
+  public T onV1ReportingReportTypeDataAvailable(
+      EventNotificationCallback<V1ReportingReportTypeDataAvailableEventNotification> callback) {
+    this.register("v1.reporting.report_type.data_available", callback);
+    return self();
+  }
+
+  public T onV1ReserveHoldReleaseScheduleChanged(
+      EventNotificationCallback<V1ReserveHoldReleaseScheduleChangedEventNotification> callback) {
+    this.register("v1.reserve.hold.release_schedule_changed", callback);
+    return self();
+  }
+
+  public T onV1ReservePlanPercentChanged(
+      EventNotificationCallback<V1ReservePlanPercentChangedEventNotification> callback) {
+    this.register("v1.reserve.plan.percent_changed", callback);
+    return self();
+  }
+
+  public T onV1ReviewApproved(
+      EventNotificationCallback<V1ReviewApprovedEventNotification> callback) {
+    this.register("v1.review.approved", callback);
     return self();
   }
 
@@ -1904,9 +2860,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1SetupIntentProcessing(
+      EventNotificationCallback<V1SetupIntentProcessingEventNotification> callback) {
+    this.register("v1.setup_intent.processing", callback);
+    return self();
+  }
+
   public T onV1SetupIntentRequiresAction(
       EventNotificationCallback<V1SetupIntentRequiresActionEventNotification> callback) {
     this.register("v1.setup_intent.requires_action", callback);
+    return self();
+  }
+
+  public T onV1SetupIntentRequiresConfirmation(
+      EventNotificationCallback<V1SetupIntentRequiresConfirmationEventNotification> callback) {
+    this.register("v1.setup_intent.requires_confirmation", callback);
+    return self();
+  }
+
+  public T onV1SetupIntentRequiresPaymentMethod(
+      EventNotificationCallback<V1SetupIntentRequiresPaymentMethodEventNotification> callback) {
+    this.register("v1.setup_intent.requires_payment_method", callback);
     return self();
   }
 
@@ -1940,14 +2914,61 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1SourceConsumed(
+      EventNotificationCallback<V1SourceConsumedEventNotification> callback) {
+    this.register("v1.source.consumed", callback);
+    return self();
+  }
+
   public T onV1SourceFailed(EventNotificationCallback<V1SourceFailedEventNotification> callback) {
     this.register("v1.source.failed", callback);
+    return self();
+  }
+
+  public T onV1SourceMandateNotificationPending(
+      EventNotificationCallback<V1SourceMandateNotificationPendingEventNotification> callback) {
+    this.register("v1.source.mandate_notification.pending", callback);
+    return self();
+  }
+
+  public T onV1SourceMandateNotificationSubmitted(
+      EventNotificationCallback<V1SourceMandateNotificationSubmittedEventNotification> callback) {
+    this.register("v1.source.mandate_notification.submitted", callback);
+    return self();
+  }
+
+  public T onV1SourceMandateRevoked(
+      EventNotificationCallback<V1SourceMandateRevokedEventNotification> callback) {
+    this.register("v1.source.mandate_revoked", callback);
+    return self();
+  }
+
+  public T onV1SourcePending(EventNotificationCallback<V1SourcePendingEventNotification> callback) {
+    this.register("v1.source.pending", callback);
     return self();
   }
 
   public T onV1SourceRefundAttributesRequired(
       EventNotificationCallback<V1SourceRefundAttributesRequiredEventNotification> callback) {
     this.register("v1.source.refund_attributes_required", callback);
+    return self();
+  }
+
+  public T onV1SourceTransactionFailed(
+      EventNotificationCallback<V1SourceTransactionFailedEventNotification> callback) {
+    this.register("v1.source.transaction.failed", callback);
+    return self();
+  }
+
+  public T onV1SourceTransactionPending(
+      EventNotificationCallback<V1SourceTransactionPendingEventNotification> callback) {
+    this.register("v1.source.transaction.pending", callback);
+    return self();
+  }
+
+  public T onV1SourceTransactionSucceeded(
+      EventNotificationCallback<V1SourceTransactionSucceededEventNotification> callback) {
+    this.register("v1.source.transaction.succeeded", callback);
     return self();
   }
 
@@ -2007,6 +3028,12 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1SubscriptionSchedulePhaseStarted(
+      EventNotificationCallback<V1SubscriptionSchedulePhaseStartedEventNotification> callback) {
+    this.register("v1.subscription_schedule.phase_started", callback);
+    return self();
+  }
+
   public T onV1SubscriptionSchedulePhaseTrialEndChanged(
       EventNotificationCallback<V1SubscriptionSchedulePhaseTrialEndChangedEventNotification>
           callback) {
@@ -2026,15 +3053,39 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1TaxSettingsActive(
+      EventNotificationCallback<V1TaxSettingsActiveEventNotification> callback) {
+    this.register("v1.tax.settings.active", callback);
+    return self();
+  }
+
+  public T onV1TaxSettingsPending(
+      EventNotificationCallback<V1TaxSettingsPendingEventNotification> callback) {
+    this.register("v1.tax.settings.pending", callback);
+    return self();
+  }
+
   public T onV1TaxSettingsUpdated(
       EventNotificationCallback<V1TaxSettingsUpdatedEventNotification> callback) {
     this.register("v1.tax.settings.updated", callback);
     return self();
   }
 
+  public T onV1TaxRateActivated(
+      EventNotificationCallback<V1TaxRateActivatedEventNotification> callback) {
+    this.register("v1.tax_rate.activated", callback);
+    return self();
+  }
+
   public T onV1TaxRateCreated(
       EventNotificationCallback<V1TaxRateCreatedEventNotification> callback) {
     this.register("v1.tax_rate.created", callback);
+    return self();
+  }
+
+  public T onV1TaxRateDeactivated(
+      EventNotificationCallback<V1TaxRateDeactivatedEventNotification> callback) {
+    this.register("v1.tax_rate.deactivated", callback);
     return self();
   }
 
@@ -2136,6 +3187,168 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV1TreasuryReceivedDebitFailed(
+      EventNotificationCallback<V1TreasuryReceivedDebitFailedEventNotification> callback) {
+    this.register("v1.treasury.received_debit.failed", callback);
+    return self();
+  }
+
+  public T onV1TreasuryReceivedDebitSucceeded(
+      EventNotificationCallback<V1TreasuryReceivedDebitSucceededEventNotification> callback) {
+    this.register("v1.treasury.received_debit.succeeded", callback);
+    return self();
+  }
+
+  public T onV2BillingContractActivated(
+      EventNotificationCallback<V2BillingContractActivatedEventNotification> callback) {
+    this.register("v2.billing.contract.activated", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCanceled(
+      EventNotificationCallback<V2BillingContractCanceledEventNotification> callback) {
+    this.register("v2.billing.contract.canceled", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCancellationScheduled(
+      EventNotificationCallback<V2BillingContractCancellationScheduledEventNotification> callback) {
+    this.register("v2.billing.contract.cancellation_scheduled", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCancellationUnscheduled(
+      EventNotificationCallback<V2BillingContractCancellationUnscheduledEventNotification>
+          callback) {
+    this.register("v2.billing.contract.cancellation_unscheduled", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCollectionBlocked(
+      EventNotificationCallback<V2BillingContractCollectionBlockedEventNotification> callback) {
+    this.register("v2.billing.contract.collection_blocked", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCollectionCurrent(
+      EventNotificationCallback<V2BillingContractCollectionCurrentEventNotification> callback) {
+    this.register("v2.billing.contract.collection_current", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCollectionPastDue(
+      EventNotificationCallback<V2BillingContractCollectionPastDueEventNotification> callback) {
+    this.register("v2.billing.contract.collection_past_due", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCollectionUnpaid(
+      EventNotificationCallback<V2BillingContractCollectionUnpaidEventNotification> callback) {
+    this.register("v2.billing.contract.collection_unpaid", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCreated(
+      EventNotificationCallback<V2BillingContractCreatedEventNotification> callback) {
+    this.register("v2.billing.contract.created", callback);
+    return self();
+  }
+
+  public T onV2BillingContractEnded(
+      EventNotificationCallback<V2BillingContractEndedEventNotification> callback) {
+    this.register("v2.billing.contract.ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractUpdated(
+      EventNotificationCallback<V2BillingContractUpdatedEventNotification> callback) {
+    this.register("v2.billing.contract.updated", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermCreated(
+      EventNotificationCallback<V2BillingContractTermCreatedEventNotification> callback) {
+    this.register("v2.billing.contract_term.created", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermDeleted(
+      EventNotificationCallback<V2BillingContractTermDeletedEventNotification> callback) {
+    this.register("v2.billing.contract_term.deleted", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermPricingOverrideEnded(
+      EventNotificationCallback<V2BillingContractTermPricingOverrideEndedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.pricing_override_ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermPricingOverrideStarted(
+      EventNotificationCallback<V2BillingContractTermPricingOverrideStartedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.pricing_override_started", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermRecurringPriceEnded(
+      EventNotificationCallback<V2BillingContractTermRecurringPriceEndedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.recurring_price_ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermRecurringPriceStarted(
+      EventNotificationCallback<V2BillingContractTermRecurringPriceStartedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.recurring_price_started", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermScheduledFeeServicePeriodEnded(
+      EventNotificationCallback<
+              V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.scheduled_fee_service_period_ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermScheduledFeeServicePeriodStarted(
+      EventNotificationCallback<
+              V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.scheduled_fee_service_period_started", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentEnded(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentEndedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentRenewed(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentRenewedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_renewed", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentStarted(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentStartedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_started", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermUpdated(
+      EventNotificationCallback<V2BillingContractTermUpdatedEventNotification> callback) {
+    this.register("v2.billing.contract_term.updated", callback);
+    return self();
+  }
+
   public T onV2CommerceProductCatalogImportsFailed(
       EventNotificationCallback<V2CommerceProductCatalogImportsFailedEventNotification> callback) {
     this.register("v2.commerce.product_catalog.imports.failed", callback);
@@ -2169,9 +3382,21 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV2CoreAccountConnected(
+      EventNotificationCallback<V2CoreAccountConnectedEventNotification> callback) {
+    this.register("v2.core.account.connected", callback);
+    return self();
+  }
+
   public T onV2CoreAccountCreated(
       EventNotificationCallback<V2CoreAccountCreatedEventNotification> callback) {
     this.register("v2.core.account.created", callback);
+    return self();
+  }
+
+  public T onV2CoreAccountDisconnected(
+      EventNotificationCallback<V2CoreAccountDisconnectedEventNotification> callback) {
+    this.register("v2.core.account.disconnected", callback);
     return self();
   }
 
@@ -2830,6 +4055,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV2MoneyManagementSpendingMandateCanceled(
+      EventNotificationCallback<V2MoneyManagementSpendingMandateCanceledEventNotification>
+          callback) {
+    this.register("v2.money_management.spending_mandate.canceled", callback);
+    return self();
+  }
+
+  public T onV2MoneyManagementSpendingMandateCreated(
+      EventNotificationCallback<V2MoneyManagementSpendingMandateCreatedEventNotification>
+          callback) {
+    this.register("v2.money_management.spending_mandate.created", callback);
+    return self();
+  }
+
+  public T onV2MoneyManagementSpendingMandateUpdated(
+      EventNotificationCallback<V2MoneyManagementSpendingMandateUpdatedEventNotification>
+          callback) {
+    this.register("v2.money_management.spending_mandate.updated", callback);
+    return self();
+  }
+
   public T onV2MoneyManagementTransactionCreated(
       EventNotificationCallback<V2MoneyManagementTransactionCreatedEventNotification> callback) {
     this.register("v2.money_management.transaction.created", callback);
@@ -2866,6 +4112,56 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
       EventNotificationCallback<V2OrchestratedCommerceAgreementTerminatedEventNotification>
           callback) {
     this.register("v2.orchestrated_commerce.agreement.terminated", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentAttemptFailed(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentAttemptFailedEventNotification>
+          callback) {
+    this.register("v2.payments.off_session_payment.attempt_failed", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentAttemptStarted(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentAttemptStartedEventNotification>
+          callback) {
+    this.register("v2.payments.off_session_payment.attempt_started", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentCanceled(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentCanceledEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.canceled", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentCreated(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentCreatedEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.created", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentFailed(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentFailedEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.failed", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentPaused(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentPausedEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.paused", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentResumed(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentResumedEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.resumed", callback);
+    return self();
+  }
+
+  public T onV2PaymentsOffSessionPaymentSucceeded(
+      EventNotificationCallback<V2PaymentsOffSessionPaymentSucceededEventNotification> callback) {
+    this.register("v2.payments.off_session_payment.succeeded", callback);
     return self();
   }
 

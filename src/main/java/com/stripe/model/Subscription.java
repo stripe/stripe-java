@@ -107,6 +107,10 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
   @SerializedName("cancellation_details")
   CancellationDetails cancellationDetails;
 
+  /** Details about collection issues that require attention on this subscription. */
+  @SerializedName("collection_details")
+  CollectionDetails collectionDetails;
+
   /**
    * Either {@code charge_automatically}, or {@code send_invoice}. When charging automatically,
    * Stripe will attempt to pay this subscription at the end of the cycle using the default source
@@ -226,8 +230,8 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
   ExpandableField<Invoice> latestInvoice;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1807,6 +1811,84 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
     }
   }
 
+  /** Details about collection issues on the subscription. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class CollectionDetails extends StripeObject implements StripeActiveObject {
+    /** Information about a collection issue requiring attention, if any. */
+    @SerializedName("requires_attention")
+    RequiresAttention requiresAttention;
+
+    /** The collection issue that requires attention. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class RequiresAttention extends StripeObject implements StripeActiveObject {
+      /** The invoice whose finalization failed and when it failed. */
+      @SerializedName("failed_invoice_finalization")
+      FailedInvoiceFinalization failedInvoiceFinalization;
+
+      /**
+       * Reason collection requires attention.
+       *
+       * <p>Equal to {@code failed_invoice_finalization}.
+       */
+      @SerializedName("reason")
+      String reason;
+
+      /** The invoice whose finalization failed and when it failed. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class FailedInvoiceFinalization extends StripeObject
+          implements StripeActiveObject {
+        /** Unix timestamp in seconds when the invoice failed finalization. */
+        @SerializedName("failed_at")
+        Long failedAt;
+
+        /** ID of the invoice that failed finalization. */
+        @SerializedName("invoice")
+        @Getter(lombok.AccessLevel.NONE)
+        @Setter(lombok.AccessLevel.NONE)
+        ExpandableField<Invoice> invoice;
+
+        /** Get ID of expandable {@code invoice} object. */
+        public String getInvoice() {
+          return (this.invoice != null) ? this.invoice.getId() : null;
+        }
+
+        public void setInvoice(String id) {
+          this.invoice = ApiResource.setExpandableFieldId(id, this.invoice);
+        }
+
+        /** Get expanded {@code invoice}. */
+        public Invoice getInvoiceObject() {
+          return (this.invoice != null) ? this.invoice.getExpanded() : null;
+        }
+
+        public void setInvoiceObject(Invoice expandableObject) {
+          this.invoice = new ExpandableField<Invoice>(expandableObject.getId(), expandableObject);
+        }
+
+        @Override
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(invoice, responseGetter);
+        }
+      }
+
+      @Override
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(failedInvoiceFinalization, responseGetter);
+      }
+    }
+
+    @Override
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(requiresAttention, responseGetter);
+    }
+  }
+
   /**
    * For more details about InvoiceSettings, please refer to the <a
    * href="https://docs.stripe.com/api">API Reference.</a>
@@ -3048,6 +3130,7 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
       billingSchedules.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     trySetResponseGetter(cancellationDetails, responseGetter);
+    trySetResponseGetter(collectionDetails, responseGetter);
     trySetResponseGetter(customer, responseGetter);
     trySetResponseGetter(defaultPaymentMethod, responseGetter);
     trySetResponseGetter(defaultSource, responseGetter);

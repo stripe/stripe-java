@@ -353,8 +353,8 @@ public class QuotePreviewInvoice extends ApiResource implements HasId {
   InvoiceLineItemCollection lines;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1216,6 +1216,10 @@ public class QuotePreviewInvoice extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Parent extends StripeObject implements StripeActiveObject {
+    /** Details about the contract that generated this invoice. */
+    @SerializedName("contract_details")
+    ContractDetails contractDetails;
+
     /** Details about the quote that generated this invoice. */
     @SerializedName("quote_details")
     QuoteDetails quoteDetails;
@@ -1227,10 +1231,31 @@ public class QuotePreviewInvoice extends ApiResource implements HasId {
     /**
      * The type of parent that generated this invoice
      *
-     * <p>One of {@code quote_details}, or {@code subscription_details}.
+     * <p>One of {@code contract_details}, {@code quote_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
+
+    /**
+     * For more details about ContractDetails, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ContractDetails extends StripeObject {
+      /**
+       * The reason the contract generated this invoice.
+       *
+       * <p>One of {@code activate}, {@code cancel}, {@code cycle}, or {@code update}.
+       */
+      @SerializedName("billing_reason")
+      String billingReason;
+
+      /** The contract that generated this invoice. */
+      @SerializedName("contract")
+      String contract;
+    }
 
     /**
      * For more details about QuoteDetails, please refer to the <a

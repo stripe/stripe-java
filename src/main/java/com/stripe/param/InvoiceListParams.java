@@ -20,6 +20,10 @@ public class InvoiceListParams extends ApiRequestParams {
   @SerializedName("collection_method")
   CollectionMethod collectionMethod;
 
+  /** Only return invoices for the contract specified by this contract ID. */
+  @SerializedName("contract")
+  String contract;
+
   /** Only return invoices that were created during the given date interval. */
   @SerializedName("created")
   Object created;
@@ -89,6 +93,7 @@ public class InvoiceListParams extends ApiRequestParams {
 
   private InvoiceListParams(
       CollectionMethod collectionMethod,
+      String contract,
       Object created,
       String customer,
       String customerAccount,
@@ -101,6 +106,7 @@ public class InvoiceListParams extends ApiRequestParams {
       Status status,
       String subscription) {
     this.collectionMethod = collectionMethod;
+    this.contract = contract;
     this.created = created;
     this.customer = customer;
     this.customerAccount = customerAccount;
@@ -120,6 +126,8 @@ public class InvoiceListParams extends ApiRequestParams {
 
   public static class Builder {
     private CollectionMethod collectionMethod;
+
+    private String contract;
 
     private Object created;
 
@@ -147,6 +155,7 @@ public class InvoiceListParams extends ApiRequestParams {
     public InvoiceListParams build() {
       return new InvoiceListParams(
           this.collectionMethod,
+          this.contract,
           this.created,
           this.customer,
           this.customerAccount,
@@ -166,6 +175,12 @@ public class InvoiceListParams extends ApiRequestParams {
      */
     public Builder setCollectionMethod(InvoiceListParams.CollectionMethod collectionMethod) {
       this.collectionMethod = collectionMethod;
+      return this;
+    }
+
+    /** Only return invoices for the contract specified by this contract ID. */
+    public Builder setContract(String contract) {
+      this.contract = contract;
       return this;
     }
 

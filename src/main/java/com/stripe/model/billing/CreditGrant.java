@@ -28,8 +28,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A credit grant is an API resource that documents the allocation of some billing credits to a
- * customer.
+ * A credit grant is an API resource that documents the allocation of billing credits to a customer
+ * you invoice for a metered subscription.
  *
  * <p>Related guide: <a
  * href="https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits">Billing
@@ -82,8 +82,8 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -436,7 +436,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
       @SerializedName("currency")
       String currency;
 
-      /** A positive integer representing the amount. */
+      /** A non-negative integer representing the amount. */
       @SerializedName("value")
       Long value;
     }

@@ -10,9 +10,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A Meter Event Adjustment is used to cancel or modify previously recorded meter events. Meter
- * Event Adjustments allow you to correct billing data by canceling individual events or event
- * ranges, with tracking of adjustment status and creation time.
+ * A Meter Event Adjustment cancels a previously recorded meter event. Meter Event Adjustments let
+ * you correct billing data by canceling individual events, with tracking of adjustment status and
+ * creation time.
  */
 @Getter
 @Setter

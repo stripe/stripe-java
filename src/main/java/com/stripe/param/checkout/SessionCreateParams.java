@@ -406,7 +406,9 @@ public class SessionCreateParams extends ApiRequestParams {
    * Describes the type of transaction being performed by Checkout in order to customize relevant
    * text on the page, such as the submit button. {@code submit_type} can only be specified on
    * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
-   * {@code pay} is used. You can't set this parameter if {@code ui_mode} is {@code elements}.
+   * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+   * subscription} mode sessions. You can't set this parameter if {@code ui_mode} is {@code
+   * elements}.
    */
   @SerializedName("submit_type")
   SubmitType submitType;
@@ -1355,7 +1357,9 @@ public class SessionCreateParams extends ApiRequestParams {
      * Describes the type of transaction being performed by Checkout in order to customize relevant
      * text on the page, such as the submit button. {@code submit_type} can only be specified on
      * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
-     * {@code pay} is used. You can't set this parameter if {@code ui_mode} is {@code elements}.
+     * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+     * subscription} mode sessions. You can't set this parameter if {@code ui_mode} is {@code
+     * elements}.
      */
     public Builder setSubmitType(SessionCreateParams.SubmitType submitType) {
       this.submitType = submitType;
@@ -5955,8 +5959,7 @@ public class SessionCreateParams extends ApiRequestParams {
           Map<String, Object> extraParams;
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           @SerializedName("performance_location")
@@ -6021,8 +6024,7 @@ public class SessionCreateParams extends ApiRequestParams {
             }
 
             /**
-             * A tax location ID. Depending on the <a
-             * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+             * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
              * code</a>, this is required, optional, or not supported.
              */
             public Builder setPerformanceLocation(String performanceLocation) {
@@ -10328,6 +10330,25 @@ public class SessionCreateParams extends ApiRequestParams {
       @SerializedName("mandate_options")
       MandateOptions mandateOptions;
 
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+       * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to the
+       * Customer after the PaymentIntent is confirmed and the customer completes any required
+       * actions. If you don't provide a Customer, you can still <a
+       * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+       * Customer after the transaction completes.
+       *
+       * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe creates
+       * and attaches a <a
+       * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+       * payment method representing the card to the Customer instead.
+       *
+       * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you comply
+       * with regional legislation and network rules, such as <a
+       * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+       */
       @SerializedName("setup_future_usage")
       ApiRequestParams.EnumParam setupFutureUsage;
 
@@ -10392,12 +10413,52 @@ public class SessionCreateParams extends ApiRequestParams {
           return this;
         }
 
+        /**
+         * Indicates that you intend to make future payments with this PaymentIntent's payment
+         * method.
+         *
+         * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+         * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to
+         * the Customer after the PaymentIntent is confirmed and the customer completes any required
+         * actions. If you don't provide a Customer, you can still <a
+         * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+         * Customer after the transaction completes.
+         *
+         * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe
+         * creates and attaches a <a
+         * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+         * payment method representing the card to the Customer instead.
+         *
+         * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you
+         * comply with regional legislation and network rules, such as <a
+         * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+         */
         public Builder setSetupFutureUsage(
             SessionCreateParams.PaymentMethodOptions.Blik.SetupFutureUsage setupFutureUsage) {
           this.setupFutureUsage = setupFutureUsage;
           return this;
         }
 
+        /**
+         * Indicates that you intend to make future payments with this PaymentIntent's payment
+         * method.
+         *
+         * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+         * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to
+         * the Customer after the PaymentIntent is confirmed and the customer completes any required
+         * actions. If you don't provide a Customer, you can still <a
+         * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+         * Customer after the transaction completes.
+         *
+         * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe
+         * creates and attaches a <a
+         * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+         * payment method representing the card to the Customer instead.
+         *
+         * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you
+         * comply with regional legislation and network rules, such as <a
+         * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+         */
         public Builder setSetupFutureUsage(EmptyParam setupFutureUsage) {
           this.setupFutureUsage = setupFutureUsage;
           return this;
@@ -21100,10 +21161,11 @@ public class SessionCreateParams extends ApiRequestParams {
     /**
      * A non-negative decimal between 0 and 100, with at most two decimal places. This represents
      * the percentage of the subscription invoice total that will be transferred to the application
-     * owner's Stripe account. To use an application fee percent, the request must be made on behalf
-     * of another account, using the {@code Stripe-Account} header or an OAuth key. For more
-     * information, see the application fees <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * owner's Stripe account. To use an application fee percent, the checkout session must be made
+     * on behalf of another account, using the {@code Stripe-Account} header or an OAuth key, or
+     * have {@code subscription_data.transfer_data.destination} set. For more information, see the
+     * application fees <a
+     * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     @SerializedName("application_fee_percent")
     BigDecimal applicationFeePercent;
@@ -21301,10 +21363,11 @@ public class SessionCreateParams extends ApiRequestParams {
       /**
        * A non-negative decimal between 0 and 100, with at most two decimal places. This represents
        * the percentage of the subscription invoice total that will be transferred to the
-       * application owner's Stripe account. To use an application fee percent, the request must be
-       * made on behalf of another account, using the {@code Stripe-Account} header or an OAuth key.
-       * For more information, see the application fees <a
-       * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+       * application owner's Stripe account. To use an application fee percent, the checkout session
+       * must be made on behalf of another account, using the {@code Stripe-Account} header or an
+       * OAuth key, or have {@code subscription_data.transfer_data.destination} set. For more
+       * information, see the application fees <a
+       * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
        */
       public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
         this.applicationFeePercent = applicationFeePercent;
@@ -23130,6 +23193,9 @@ public class SessionCreateParams extends ApiRequestParams {
     @SerializedName("us_bank_account")
     US_BANK_ACCOUNT("us_bank_account"),
 
+    @SerializedName("vipps")
+    VIPPS("vipps"),
+
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),
 
@@ -23349,6 +23415,9 @@ public class SessionCreateParams extends ApiRequestParams {
     @SerializedName("us_bank_account")
     US_BANK_ACCOUNT("us_bank_account"),
 
+    @SerializedName("vipps")
+    VIPPS("vipps"),
+
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),
 
@@ -23367,6 +23436,9 @@ public class SessionCreateParams extends ApiRequestParams {
   }
 
   public enum Locale implements ApiRequestParams.EnumParam {
+    @SerializedName("ar")
+    AR("ar"),
+
     @SerializedName("auto")
     AUTO("auto"),
 
@@ -23411,6 +23483,9 @@ public class SessionCreateParams extends ApiRequestParams {
 
     @SerializedName("fr-CA")
     FR_CA("fr-CA"),
+
+    @SerializedName("he")
+    HE("he"),
 
     @SerializedName("hi-IN")
     HI_IN("hi-IN"),

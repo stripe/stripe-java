@@ -163,6 +163,10 @@ public class ReaderCollectPaymentMethodParams extends ApiRequestParams {
     @SerializedName("skip_tipping")
     Boolean skipTipping;
 
+    /** Surcharge notice that will be displayed to the customer on the reader screen. */
+    @SerializedName("surcharge_notice")
+    String surchargeNotice;
+
     /** Tipping configuration for this transaction. */
     @SerializedName("tipping")
     Tipping tipping;
@@ -172,11 +176,13 @@ public class ReaderCollectPaymentMethodParams extends ApiRequestParams {
         Boolean enableCustomerCancellation,
         Map<String, Object> extraParams,
         Boolean skipTipping,
+        String surchargeNotice,
         Tipping tipping) {
       this.allowRedisplay = allowRedisplay;
       this.enableCustomerCancellation = enableCustomerCancellation;
       this.extraParams = extraParams;
       this.skipTipping = skipTipping;
+      this.surchargeNotice = surchargeNotice;
       this.tipping = tipping;
     }
 
@@ -193,6 +199,8 @@ public class ReaderCollectPaymentMethodParams extends ApiRequestParams {
 
       private Boolean skipTipping;
 
+      private String surchargeNotice;
+
       private Tipping tipping;
 
       /** Finalize and obtain parameter instance from this builder. */
@@ -202,6 +210,7 @@ public class ReaderCollectPaymentMethodParams extends ApiRequestParams {
             this.enableCustomerCancellation,
             this.extraParams,
             this.skipTipping,
+            this.surchargeNotice,
             this.tipping);
       }
 
@@ -252,6 +261,12 @@ public class ReaderCollectPaymentMethodParams extends ApiRequestParams {
       /** Override showing a tipping selection screen on this transaction. */
       public Builder setSkipTipping(Boolean skipTipping) {
         this.skipTipping = skipTipping;
+        return this;
+      }
+
+      /** Surcharge notice that will be displayed to the customer on the reader screen. */
+      public Builder setSurchargeNotice(String surchargeNotice) {
+        this.surchargeNotice = surchargeNotice;
         return this;
       }
 
