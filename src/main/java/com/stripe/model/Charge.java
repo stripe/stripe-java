@@ -173,8 +173,8 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
   Level3 level3;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -1312,11 +1312,17 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
 
+    @SerializedName("vipps")
+    Vipps vipps;
+
     @SerializedName("wechat")
     Wechat wechat;
 
     @SerializedName("wechat_pay")
     WechatPay wechatPay;
+
+    @SerializedName("wero")
+    Wero wero;
 
     @SerializedName("zip")
     Zip zip;
@@ -4883,6 +4889,52 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     }
 
     /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /** Internal card details. */
+      @SerializedName("card")
+      Card card;
+
+      /** The order reference that will be displayed to customers in the Vipps application. */
+      @SerializedName("reference")
+      String reference;
+
+      /**
+       * For more details about Card, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Card extends StripeObject {
+        /** Brand of the card used in the transaction. */
+        @SerializedName("brand")
+        String brand;
+
+        /** Two-letter ISO code representing the country of the card. */
+        @SerializedName("country")
+        String country;
+
+        /** Two digit number representing the card's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Two digit number representing the card's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** The last 4 digits of the card. */
+        @SerializedName("last4")
+        String last4;
+      }
+    }
+
+    /**
      * For more details about Wechat, please refer to the <a href="https://docs.stripe.com/api">API
      * Reference.</a>
      */
@@ -4924,6 +4976,15 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @SerializedName("transaction_id")
       String transactionId;
     }
+
+    /**
+     * For more details about Wero, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Wero extends StripeObject {}
 
     /**
      * For more details about Zip, please refer to the <a href="https://docs.stripe.com/api">API

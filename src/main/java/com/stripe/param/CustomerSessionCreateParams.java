@@ -964,9 +964,11 @@ public class CustomerSessionCreateParams extends ApiRequestParams {
         PaymentMethodSave paymentMethodSave;
 
         /**
-         * Allows overriding the value of allow_override when saving a new payment method when
-         * payment_method_save is set to disabled. Use values: &quot;always&quot;,
-         * &quot;limited&quot;, or &quot;unspecified&quot;.
+         * Allows overriding the value of <a
+         * href="https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay">{@code
+         * allow_redisplay}</a> when saving a new payment method when payment_method_save is set to
+         * disabled. Use values: &quot;always&quot;, &quot;limited&quot;, or
+         * &quot;unspecified&quot;.
          *
          * <p>If not specified, defaults to {@code nil} (no override value).
          */
@@ -1136,9 +1138,11 @@ public class CustomerSessionCreateParams extends ApiRequestParams {
           }
 
           /**
-           * Allows overriding the value of allow_override when saving a new payment method when
-           * payment_method_save is set to disabled. Use values: &quot;always&quot;,
-           * &quot;limited&quot;, or &quot;unspecified&quot;.
+           * Allows overriding the value of <a
+           * href="https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay">{@code
+           * allow_redisplay}</a> when saving a new payment method when payment_method_save is set
+           * to disabled. Use values: &quot;always&quot;, &quot;limited&quot;, or
+           * &quot;unspecified&quot;.
            *
            * <p>If not specified, defaults to {@code nil} (no override value).
            */

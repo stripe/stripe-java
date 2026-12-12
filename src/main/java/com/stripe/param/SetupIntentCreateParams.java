@@ -151,6 +151,10 @@ public class SetupIntentCreateParams extends ApiRequestParams {
   @SerializedName("payment_method_options")
   PaymentMethodOptions paymentMethodOptions;
 
+  /** Options to configure Radar. */
+  @SerializedName("radar_options")
+  RadarOptions radarOptions;
+
   /**
    * The URL to redirect your customer back to after they authenticate or cancel their payment on
    * the payment method's app or site. To redirect to a mobile application, you can alternatively
@@ -206,6 +210,7 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       String paymentMethodConfiguration,
       PaymentMethodData paymentMethodData,
       PaymentMethodOptions paymentMethodOptions,
+      RadarOptions radarOptions,
       String returnUrl,
       SingleUse singleUse,
       Usage usage,
@@ -229,6 +234,7 @@ public class SetupIntentCreateParams extends ApiRequestParams {
     this.paymentMethodConfiguration = paymentMethodConfiguration;
     this.paymentMethodData = paymentMethodData;
     this.paymentMethodOptions = paymentMethodOptions;
+    this.radarOptions = radarOptions;
     this.returnUrl = returnUrl;
     this.singleUse = singleUse;
     this.usage = usage;
@@ -278,6 +284,8 @@ public class SetupIntentCreateParams extends ApiRequestParams {
 
     private PaymentMethodOptions paymentMethodOptions;
 
+    private RadarOptions radarOptions;
+
     private String returnUrl;
 
     private SingleUse singleUse;
@@ -308,6 +316,7 @@ public class SetupIntentCreateParams extends ApiRequestParams {
           this.paymentMethodConfiguration,
           this.paymentMethodData,
           this.paymentMethodOptions,
+          this.radarOptions,
           this.returnUrl,
           this.singleUse,
           this.usage,
@@ -605,6 +614,12 @@ public class SetupIntentCreateParams extends ApiRequestParams {
     public Builder setPaymentMethodOptions(
         SetupIntentCreateParams.PaymentMethodOptions paymentMethodOptions) {
       this.paymentMethodOptions = paymentMethodOptions;
+      return this;
+    }
+
+    /** Options to configure Radar. */
+    public Builder setRadarOptions(SetupIntentCreateParams.RadarOptions radarOptions) {
+      this.radarOptions = radarOptions;
       return this;
     }
 
@@ -1587,11 +1602,24 @@ public class SetupIntentCreateParams extends ApiRequestParams {
     UsBankAccount usBankAccount;
 
     /**
+     * If this is a {@code vipps} PaymentMethod, this hash contains details about the Vipps payment
+     * method.
+     */
+    @SerializedName("vipps")
+    Vipps vipps;
+
+    /**
      * If this is an {@code wechat_pay} PaymentMethod, this hash contains details about the
      * wechat_pay payment method.
      */
     @SerializedName("wechat_pay")
     WechatPay wechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    @SerializedName("wero")
+    Wero wero;
 
     /**
      * If this is a {@code zip} PaymentMethod, this hash contains details about the Zip payment
@@ -1661,7 +1689,9 @@ public class SetupIntentCreateParams extends ApiRequestParams {
         Type type,
         Upi upi,
         UsBankAccount usBankAccount,
+        Vipps vipps,
         WechatPay wechatPay,
+        Wero wero,
         Zip zip) {
       this.acssDebit = acssDebit;
       this.affirm = affirm;
@@ -1723,7 +1753,9 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       this.type = type;
       this.upi = upi;
       this.usBankAccount = usBankAccount;
+      this.vipps = vipps;
       this.wechatPay = wechatPay;
+      this.wero = wero;
       this.zip = zip;
     }
 
@@ -1852,7 +1884,11 @@ public class SetupIntentCreateParams extends ApiRequestParams {
 
       private UsBankAccount usBankAccount;
 
+      private Vipps vipps;
+
       private WechatPay wechatPay;
+
+      private Wero wero;
 
       private Zip zip;
 
@@ -1919,7 +1955,9 @@ public class SetupIntentCreateParams extends ApiRequestParams {
             this.type,
             this.upi,
             this.usBankAccount,
+            this.vipps,
             this.wechatPay,
+            this.wero,
             this.zip);
       }
 
@@ -2514,11 +2552,28 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       }
 
       /**
+       * If this is a {@code vipps} PaymentMethod, this hash contains details about the Vipps
+       * payment method.
+       */
+      public Builder setVipps(SetupIntentCreateParams.PaymentMethodData.Vipps vipps) {
+        this.vipps = vipps;
+        return this;
+      }
+
+      /**
        * If this is an {@code wechat_pay} PaymentMethod, this hash contains details about the
        * wechat_pay payment method.
        */
       public Builder setWechatPay(SetupIntentCreateParams.PaymentMethodData.WechatPay wechatPay) {
         this.wechatPay = wechatPay;
+        return this;
+      }
+
+      /**
+       * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+       */
+      public Builder setWero(SetupIntentCreateParams.PaymentMethodData.Wero wero) {
+        this.wero = wero;
         return this;
       }
 
@@ -7093,19 +7148,28 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       @SerializedName("routing_number")
       String routingNumber;
 
+      /**
+       * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as
+       * a payment method.
+       */
+      @SerializedName("token")
+      String token;
+
       private UsBankAccount(
           AccountHolderType accountHolderType,
           String accountNumber,
           AccountType accountType,
           Map<String, Object> extraParams,
           String financialConnectionsAccount,
-          String routingNumber) {
+          String routingNumber,
+          String token) {
         this.accountHolderType = accountHolderType;
         this.accountNumber = accountNumber;
         this.accountType = accountType;
         this.extraParams = extraParams;
         this.financialConnectionsAccount = financialConnectionsAccount;
         this.routingNumber = routingNumber;
+        this.token = token;
       }
 
       public static Builder builder() {
@@ -7125,6 +7189,8 @@ public class SetupIntentCreateParams extends ApiRequestParams {
 
         private String routingNumber;
 
+        private String token;
+
         /** Finalize and obtain parameter instance from this builder. */
         public SetupIntentCreateParams.PaymentMethodData.UsBankAccount build() {
           return new SetupIntentCreateParams.PaymentMethodData.UsBankAccount(
@@ -7133,7 +7199,8 @@ public class SetupIntentCreateParams extends ApiRequestParams {
               this.accountType,
               this.extraParams,
               this.financialConnectionsAccount,
-              this.routingNumber);
+              this.routingNumber,
+              this.token);
         }
 
         /** Account holder type: individual or company. */
@@ -7196,6 +7263,15 @@ public class SetupIntentCreateParams extends ApiRequestParams {
           this.routingNumber = routingNumber;
           return this;
         }
+
+        /**
+         * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use
+         * as a payment method.
+         */
+        public Builder setToken(String token) {
+          this.token = token;
+          return this;
+        }
       }
 
       public enum AccountHolderType implements ApiRequestParams.EnumParam {
@@ -7225,6 +7301,64 @@ public class SetupIntentCreateParams extends ApiRequestParams {
 
         AccountType(String value) {
           this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      private Vipps(Map<String, Object> extraParams) {
+        this.extraParams = extraParams;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public SetupIntentCreateParams.PaymentMethodData.Vipps build() {
+          return new SetupIntentCreateParams.PaymentMethodData.Vipps(this.extraParams);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentCreateParams.PaymentMethodData.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentCreateParams.PaymentMethodData.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
         }
       }
     }
@@ -7276,6 +7410,64 @@ public class SetupIntentCreateParams extends ApiRequestParams {
          * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
          * map. See {@link SetupIntentCreateParams.PaymentMethodData.WechatPay#extraParams} for the
          * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Wero {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      private Wero(Map<String, Object> extraParams) {
+        this.extraParams = extraParams;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public SetupIntentCreateParams.PaymentMethodData.Wero build() {
+          return new SetupIntentCreateParams.PaymentMethodData.Wero(this.extraParams);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentCreateParams.PaymentMethodData.Wero#extraParams} for the field
+         * documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentCreateParams.PaymentMethodData.Wero#extraParams} for the field
+         * documentation.
          */
         public Builder putAllExtraParam(Map<String, Object> map) {
           if (this.extraParams == null) {
@@ -7523,8 +7715,14 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       @SerializedName("us_bank_account")
       US_BANK_ACCOUNT("us_bank_account"),
 
+      @SerializedName("vipps")
+      VIPPS("vipps"),
+
       @SerializedName("wechat_pay")
       WECHAT_PAY("wechat_pay"),
+
+      @SerializedName("wero")
+      WERO("wero"),
 
       @SerializedName("zip")
       ZIP("zip");
@@ -12870,6 +13068,83 @@ public class SetupIntentCreateParams extends ApiRequestParams {
 
   @Getter
   @EqualsAndHashCode(callSuper = false)
+  public static class RadarOptions {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    /**
+     * Whether this transaction starts a free trial. Set to {@code true} for a free trial or {@code
+     * false} otherwise. If omitted, retains the previously set value. If never set, Stripe uses
+     * Billing or metadata to determine trial status.
+     */
+    @SerializedName("is_free_trial")
+    Boolean isFreeTrial;
+
+    private RadarOptions(Map<String, Object> extraParams, Boolean isFreeTrial) {
+      this.extraParams = extraParams;
+      this.isFreeTrial = isFreeTrial;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      private Boolean isFreeTrial;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public SetupIntentCreateParams.RadarOptions build() {
+        return new SetupIntentCreateParams.RadarOptions(this.extraParams, this.isFreeTrial);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * SetupIntentCreateParams.RadarOptions#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link SetupIntentCreateParams.RadarOptions#extraParams} for the field documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+
+      /**
+       * Whether this transaction starts a free trial. Set to {@code true} for a free trial or
+       * {@code false} otherwise. If omitted, retains the previously set value. If never set, Stripe
+       * uses Billing or metadata to determine trial status.
+       */
+      public Builder setIsFreeTrial(Boolean isFreeTrial) {
+        this.isFreeTrial = isFreeTrial;
+        return this;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
   public static class SingleUse {
     /**
      * <strong>Required.</strong> Amount the customer is granting permission to collect later. A
@@ -13442,8 +13717,14 @@ public class SetupIntentCreateParams extends ApiRequestParams {
     @SerializedName("us_bank_account")
     US_BANK_ACCOUNT("us_bank_account"),
 
+    @SerializedName("vipps")
+    VIPPS("vipps"),
+
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),
+
+    @SerializedName("wero")
+    WERO("wero"),
 
     @SerializedName("zip")
     ZIP("zip");

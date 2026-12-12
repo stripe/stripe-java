@@ -81,8 +81,8 @@ public class FinancialAccount extends ApiResource
   Boolean isDefault;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -512,7 +512,10 @@ public class FinancialAccount extends ApiResource
       @SerializedName("account_holder_name")
       String accountHolderName;
 
-      /** The account number. */
+      /**
+       * The account number. If your request doesn't have permission to read full FinancialAccount
+       * credentials, we will redact the account number on read requests.
+       */
       @SerializedName("account_number")
       String accountNumber;
 
@@ -524,7 +527,10 @@ public class FinancialAccount extends ApiResource
       @SerializedName("bank_name")
       String bankName;
 
-      /** Routing number for the account. */
+      /**
+       * The routing number for the account. If your request doesn't have permission to read full
+       * FinancialAccount credentials, we will redact the routing number on read requests.
+       */
       @SerializedName("routing_number")
       String routingNumber;
     }

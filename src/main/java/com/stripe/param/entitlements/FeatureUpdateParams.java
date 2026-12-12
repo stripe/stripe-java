@@ -15,8 +15,8 @@ import lombok.Getter;
 @EqualsAndHashCode(callSuper = false)
 public class FeatureUpdateParams extends ApiRequestParams {
   /**
-   * Inactive features cannot be attached to new products and will not be returned from the features
-   * list endpoint.
+   * Inactive features cannot be attached to new products. The features list endpoint returns them
+   * unless you set {@code archived} to {@code false}.
    */
   @SerializedName("active")
   Boolean active;
@@ -80,8 +80,8 @@ public class FeatureUpdateParams extends ApiRequestParams {
     }
 
     /**
-     * Inactive features cannot be attached to new products and will not be returned from the
-     * features list endpoint.
+     * Inactive features cannot be attached to new products. The features list endpoint returns them
+     * unless you set {@code archived} to {@code false}.
      */
     public Builder setActive(Boolean active) {
       this.active = active;

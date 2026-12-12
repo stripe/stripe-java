@@ -2879,7 +2879,7 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
           @SerializedName("month")
           Long month;
 
-          /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+          /** <strong>Required.</strong> Year of birth (1900 or later). */
           @SerializedName("year")
           Long year;
 
@@ -2952,7 +2952,7 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
               return this;
             }
 
-            /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+            /** <strong>Required.</strong> Year of birth (1900 or later). */
             public Builder setYear(Long year) {
               this.year = year;
               return this;

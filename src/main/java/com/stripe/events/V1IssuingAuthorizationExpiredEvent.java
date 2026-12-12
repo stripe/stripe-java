@@ -4,12 +4,12 @@ package com.stripe.events;
 import com.google.gson.annotations.SerializedName;
 import com.stripe.exception.StripeException;
 import com.stripe.model.issuing.Authorization;
+import com.stripe.model.v2.core.Event;
 import com.stripe.model.v2.core.Event.RelatedObject;
-import com.stripe.model.v2.core.EventNotification;
 import lombok.Getter;
 
 @Getter
-public final class V1IssuingAuthorizationRequestEventNotification extends EventNotification {
+public final class V1IssuingAuthorizationExpiredEvent extends Event {
   @SerializedName("related_object")
 
   /** Object containing the reference to API resource relevant to the event. */
@@ -18,10 +18,5 @@ public final class V1IssuingAuthorizationRequestEventNotification extends EventN
   /** Retrieves the related object from the API. Make an API request on every call. */
   public Authorization fetchRelatedObject() throws StripeException {
     return (Authorization) super.fetchRelatedObject(this.relatedObject);
-  }
-  /** Retrieve the corresponding full event from the Stripe API. */
-  @Override
-  public V1IssuingAuthorizationRequestEvent fetchEvent() throws StripeException {
-    return (V1IssuingAuthorizationRequestEvent) super.fetchEvent();
   }
 }

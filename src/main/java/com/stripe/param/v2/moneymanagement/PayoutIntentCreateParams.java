@@ -1045,6 +1045,9 @@ public class PayoutIntentCreateParams extends ApiRequestParams {
           @SerializedName("sepa")
           SEPA("sepa"),
 
+          @SerializedName("sepa_instant")
+          SEPA_INSTANT("sepa_instant"),
+
           @SerializedName("swift")
           SWIFT("swift");
 

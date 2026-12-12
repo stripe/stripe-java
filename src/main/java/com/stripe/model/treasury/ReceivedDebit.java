@@ -90,8 +90,8 @@ public class ReceivedDebit extends ApiResource implements HasId {
   LinkedFlows linkedFlows;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -314,8 +314,8 @@ public class ReceivedDebit extends ApiResource implements HasId {
       String id;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
-       * {@code stripe}.
+       * The rails used to move the funds. A FinancialAccount can only move funds over {@code
+       * stripe}.
        *
        * <p>Equal to {@code stripe}.
        */
@@ -375,7 +375,7 @@ public class ReceivedDebit extends ApiResource implements HasId {
 
     /**
      * Set if the ReceivedDebit is also viewable as an <a
-     * href="https://docs.stripe.com/api#issuing_disputes">Issuing Dispute</a> object.
+     * href="https://docs.stripe.com/api#issuing_transactions">Issuing Transaction</a> object.
      */
     @SerializedName("issuing_transaction")
     String issuingTransaction;

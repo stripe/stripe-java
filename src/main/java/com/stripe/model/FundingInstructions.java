@@ -40,8 +40,8 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
   String fundingType;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -73,7 +73,8 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
     /**
      * The bank_transfer type
      *
-     * <p>One of {@code eu_bank_transfer}, or {@code jp_bank_transfer}.
+     * <p>One of {@code eu_bank_transfer}, {@code gb_bank_transfer}, {@code jp_bank_transfer},
+     * {@code mx_bank_transfer}, or {@code us_bank_transfer}.
      */
     @SerializedName("type")
     String type;

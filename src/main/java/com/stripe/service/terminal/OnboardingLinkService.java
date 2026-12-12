@@ -19,14 +19,14 @@ public final class OnboardingLinkService extends ApiService {
 
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public OnboardingLink create(OnboardingLinkCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
   }
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public OnboardingLink create(OnboardingLinkCreateParams params, RequestOptions options)
       throws StripeException {

@@ -39,13 +39,16 @@ public class OnboardingLink extends ApiResource {
   @SerializedName("on_behalf_of")
   String onBehalfOf;
 
-  /** The link passed back to the user for their onboarding. */
+  /**
+   * The link passed back to the user for their onboarding. This URL expires 30 minutes after
+   * creation. If it expires, create a new onboarding link.
+   */
   @SerializedName("redirect_url")
   String redirectUrl;
 
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public static OnboardingLink create(Map<String, Object> params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -53,7 +56,7 @@ public class OnboardingLink extends ApiResource {
 
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public static OnboardingLink create(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -65,7 +68,7 @@ public class OnboardingLink extends ApiResource {
 
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public static OnboardingLink create(OnboardingLinkCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -73,7 +76,7 @@ public class OnboardingLink extends ApiResource {
 
   /**
    * Creates a new {@code OnboardingLink} object that contains a redirect_url used for onboarding
-   * onto Tap to Pay on iPhone.
+   * onto Tap to Pay on iPhone. The returned URL expires 30 minutes after creation.
    */
   public static OnboardingLink create(OnboardingLinkCreateParams params, RequestOptions options)
       throws StripeException {

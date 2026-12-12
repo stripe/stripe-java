@@ -182,7 +182,7 @@ public class PayoutIntent extends StripeObject implements HasId {
        * The network associated with the fee.
        *
        * <p>One of {@code ach}, {@code fedwire}, {@code fps}, {@code local}, {@code rtp}, {@code
-       * sepa}, or {@code swift}.
+       * sepa}, {@code sepa_instant}, or {@code swift}.
        */
       @SerializedName("network")
       String network;
@@ -377,20 +377,28 @@ public class PayoutIntent extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class HandleFailure extends StripeObject {
       /**
+       * A human-readable message with more detail about the failure, such as the limit that was
+       * exceeded and how to resolve it.
+       */
+      @SerializedName("failure_message")
+      String failureMessage;
+
+      /**
        * Open Enum. The reason for the failure.
        *
        * <p>One of {@code account_not_configured_as_recipient}, {@code
        * fx_rate_drift_exceeded_after_review}, {@code insufficient_funds}, {@code
-       * payout_method_account_type_incorrect}, {@code payout_method_amount_limit_exceeded}, {@code
-       * payout_method_canceled_by_customer}, {@code payout_method_closed}, {@code
-       * payout_method_currency_unsupported}, {@code payout_method_declined}, {@code
-       * payout_method_does_not_exist}, {@code payout_method_expired}, {@code
-       * payout_method_holder_address_incorrect}, {@code payout_method_holder_details_incorrect},
-       * {@code payout_method_holder_name_incorrect}, {@code payout_method_invalid}, {@code
-       * payout_method_invalid_account_number}, {@code payout_method_restricted}, {@code
-       * payout_method_unsupported}, {@code payout_method_usage_frequency_limit_exceeded}, {@code
-       * recalled}, {@code recipient_capability_not_active}, {@code review_rejected}, or {@code
-       * unknown_failure}.
+       * network_not_supported_for_payout_method}, {@code payout_method_account_type_incorrect},
+       * {@code payout_method_amount_limit_exceeded}, {@code payout_method_canceled_by_customer},
+       * {@code payout_method_closed}, {@code payout_method_currency_unsupported}, {@code
+       * payout_method_declined}, {@code payout_method_does_not_exist}, {@code
+       * payout_method_expired}, {@code payout_method_holder_address_incorrect}, {@code
+       * payout_method_holder_details_incorrect}, {@code payout_method_holder_name_incorrect},
+       * {@code payout_method_invalid}, {@code payout_method_invalid_account_number}, {@code
+       * payout_method_restricted}, {@code payout_method_unsupported}, {@code
+       * payout_method_usage_frequency_limit_exceeded}, {@code recalled}, {@code
+       * recipient_capability_not_active}, {@code review_rejected}, {@code
+       * transaction_limit_exceeded}, or {@code unknown_failure}.
        */
       @SerializedName("failure_reason")
       String failureReason;

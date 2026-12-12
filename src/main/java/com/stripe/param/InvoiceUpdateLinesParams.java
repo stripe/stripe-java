@@ -1385,8 +1385,7 @@ public class InvoiceUpdateLinesParams extends ApiRequestParams {
           Map<String, Object> extraParams;
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           @SerializedName("performance_location")
@@ -1451,8 +1450,7 @@ public class InvoiceUpdateLinesParams extends ApiRequestParams {
             }
 
             /**
-             * A tax location ID. Depending on the <a
-             * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+             * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
              * code</a>, this is required, optional, or not supported.
              */
             public Builder setPerformanceLocation(String performanceLocation) {

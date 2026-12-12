@@ -944,6 +944,14 @@ public class WebhookEndpointUpdateParams extends ApiRequestParams {
     @SerializedName("tax_rate.updated")
     TAX_RATE__UPDATED("tax_rate.updated"),
 
+    @SerializedName("terminal.device_asset_version.app_review_approved")
+    TERMINAL__DEVICE_ASSET_VERSION__APP_REVIEW_APPROVED(
+        "terminal.device_asset_version.app_review_approved"),
+
+    @SerializedName("terminal.device_asset_version.app_review_rejected")
+    TERMINAL__DEVICE_ASSET_VERSION__APP_REVIEW_REJECTED(
+        "terminal.device_asset_version.app_review_rejected"),
+
     @SerializedName("terminal.reader.action_failed")
     TERMINAL__READER__ACTION_FAILED("terminal.reader.action_failed"),
 
@@ -952,6 +960,15 @@ public class WebhookEndpointUpdateParams extends ApiRequestParams {
 
     @SerializedName("terminal.reader.action_updated")
     TERMINAL__READER__ACTION_UPDATED("terminal.reader.action_updated"),
+
+    @SerializedName("terminal.reader.deployment_deferred")
+    TERMINAL__READER__DEPLOYMENT_DEFERRED("terminal.reader.deployment_deferred"),
+
+    @SerializedName("terminal.reader.deployment_failed")
+    TERMINAL__READER__DEPLOYMENT_FAILED("terminal.reader.deployment_failed"),
+
+    @SerializedName("terminal.reader.deployment_succeeded")
+    TERMINAL__READER__DEPLOYMENT_SUCCEEDED("terminal.reader.deployment_succeeded"),
 
     @SerializedName("test_helpers.test_clock.advancing")
     TEST_HELPERS__TEST_CLOCK__ADVANCING("test_helpers.test_clock.advancing"),

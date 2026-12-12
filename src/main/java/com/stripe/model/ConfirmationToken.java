@@ -22,6 +22,8 @@ import lombok.Setter;
  * confirming a PaymentIntent or SetupIntent. If the confirmation is successful, values present on
  * the ConfirmationToken are written onto the Intent.
  *
+ * <p>If unused, the ConfirmationToken expires 12 hours after creation.
+ *
  * <p>To learn more about how to use ConfirmationToken, visit the related guides: - <a
  * href="https://docs.stripe.com/payments/finalize-payments-on-the-server">Finalize payments on the
  * server</a> - <a href="https://docs.stripe.com/payments/build-a-two-step-confirmation">Build
@@ -37,7 +39,7 @@ public class ConfirmationToken extends ApiResource implements HasId {
 
   /**
    * Time at which this ConfirmationToken expires and can no longer be used to confirm a
-   * PaymentIntent or SetupIntent.
+   * PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
    */
   @SerializedName("expires_at")
   Long expiresAt;
@@ -48,8 +50,8 @@ public class ConfirmationToken extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -478,7 +480,8 @@ public class ConfirmationToken extends ApiResource implements HasId {
      * {@code paynow}, {@code paypal}, {@code paypay}, {@code payto}, {@code pix}, {@code
      * promptpay}, {@code revolut_pay}, {@code samsung_pay}, {@code satispay}, {@code scalapay},
      * {@code sepa_debit}, {@code sequra}, {@code sofort}, {@code sunbit}, {@code swish}, {@code
-     * twint}, {@code upi}, {@code us_bank_account}, {@code wechat_pay}, or {@code zip}.
+     * twint}, {@code upi}, {@code us_bank_account}, {@code vipps}, {@code wechat_pay}, {@code
+     * wero}, or {@code zip}.
      */
     @SerializedName("type")
     String type;
@@ -489,8 +492,14 @@ public class ConfirmationToken extends ApiResource implements HasId {
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
 
+    @SerializedName("vipps")
+    Vipps vipps;
+
     @SerializedName("wechat_pay")
     WechatPay wechatPay;
+
+    @SerializedName("wero")
+    Wero wero;
 
     @SerializedName("zip")
     Zip zip;
@@ -2548,6 +2557,15 @@ public class ConfirmationToken extends ApiResource implements HasId {
     }
 
     /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {}
+
+    /**
      * For more details about WechatPay, please refer to the <a
      * href="https://docs.stripe.com/api">API Reference.</a>
      */
@@ -2555,6 +2573,15 @@ public class ConfirmationToken extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class WechatPay extends StripeObject {}
+
+    /**
+     * For more details about Wero, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Wero extends StripeObject {}
 
     /**
      * For more details about Zip, please refer to the <a href="https://docs.stripe.com/api">API
@@ -2577,12 +2604,12 @@ public class ConfirmationToken extends ApiResource implements HasId {
   public static class TestHelpers {
     private TestHelpers() {}
 
-    /** Creates a test mode Confirmation Token server side for your integration tests. */
+    /** Creates a test Confirmation Token server side for your integration tests. */
     public static ConfirmationToken create(Map<String, Object> params) throws StripeException {
       return create(params, (RequestOptions) null);
     }
 
-    /** Creates a test mode Confirmation Token server side for your integration tests. */
+    /** Creates a test Confirmation Token server side for your integration tests. */
     public static ConfirmationToken create(Map<String, Object> params, RequestOptions options)
         throws StripeException {
       String path = "/v1/test_helpers/confirmation_tokens";
@@ -2591,13 +2618,13 @@ public class ConfirmationToken extends ApiResource implements HasId {
       return getGlobalResponseGetter().request(request, ConfirmationToken.class);
     }
 
-    /** Creates a test mode Confirmation Token server side for your integration tests. */
+    /** Creates a test Confirmation Token server side for your integration tests. */
     public static ConfirmationToken create(ConfirmationTokenCreateParams params)
         throws StripeException {
       return create(params, (RequestOptions) null);
     }
 
-    /** Creates a test mode Confirmation Token server side for your integration tests. */
+    /** Creates a test Confirmation Token server side for your integration tests. */
     public static ConfirmationToken create(
         ConfirmationTokenCreateParams params, RequestOptions options) throws StripeException {
       String path = "/v1/test_helpers/confirmation_tokens";

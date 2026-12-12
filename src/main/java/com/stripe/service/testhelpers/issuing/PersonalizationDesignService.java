@@ -20,8 +20,8 @@ public final class PersonalizationDesignService extends ApiService {
   }
 
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * active}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code active}.
    */
   public PersonalizationDesign activate(
       String personalizationDesign, PersonalizationDesignActivateParams params)
@@ -29,24 +29,24 @@ public final class PersonalizationDesignService extends ApiService {
     return activate(personalizationDesign, params, (RequestOptions) null);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * active}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code active}.
    */
   public PersonalizationDesign activate(String personalizationDesign, RequestOptions options)
       throws StripeException {
     return activate(personalizationDesign, (PersonalizationDesignActivateParams) null, options);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * active}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code active}.
    */
   public PersonalizationDesign activate(String personalizationDesign) throws StripeException {
     return activate(
         personalizationDesign, (PersonalizationDesignActivateParams) null, (RequestOptions) null);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * active}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code active}.
    */
   public PersonalizationDesign activate(
       String personalizationDesign,
@@ -67,8 +67,8 @@ public final class PersonalizationDesignService extends ApiService {
     return this.request(request, PersonalizationDesign.class);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * inactive}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code inactive}.
    */
   public PersonalizationDesign deactivate(
       String personalizationDesign, PersonalizationDesignDeactivateParams params)
@@ -76,24 +76,24 @@ public final class PersonalizationDesignService extends ApiService {
     return deactivate(personalizationDesign, params, (RequestOptions) null);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * inactive}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code inactive}.
    */
   public PersonalizationDesign deactivate(String personalizationDesign, RequestOptions options)
       throws StripeException {
     return deactivate(personalizationDesign, (PersonalizationDesignDeactivateParams) null, options);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * inactive}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code inactive}.
    */
   public PersonalizationDesign deactivate(String personalizationDesign) throws StripeException {
     return deactivate(
         personalizationDesign, (PersonalizationDesignDeactivateParams) null, (RequestOptions) null);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * inactive}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code inactive}.
    */
   public PersonalizationDesign deactivate(
       String personalizationDesign,
@@ -114,8 +114,8 @@ public final class PersonalizationDesignService extends ApiService {
     return this.request(request, PersonalizationDesign.class);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * rejected}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code rejected}.
    */
   public PersonalizationDesign reject(
       String personalizationDesign, PersonalizationDesignRejectParams params)
@@ -123,8 +123,8 @@ public final class PersonalizationDesignService extends ApiService {
     return reject(personalizationDesign, params, (RequestOptions) null);
   }
   /**
-   * Updates the {@code status} of the specified testmode personalization design object to {@code
-   * rejected}.
+   * Updates the {@code status} of the specified personalization design object in a sandbox to
+   * {@code rejected}.
    */
   public PersonalizationDesign reject(
       String personalizationDesign,

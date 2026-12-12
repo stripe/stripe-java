@@ -23,14 +23,45 @@ public final class EventNotificationClassLookup {
         "v1.account.application.deauthorized",
         com.stripe.events.V1AccountApplicationDeauthorizedEventNotification.class);
     eventClassLookup.put(
+        "v1.account.business_type_changed",
+        com.stripe.events.V1AccountBusinessTypeChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.details_submitted",
+        com.stripe.events.V1AccountDetailsSubmittedEventNotification.class);
+    eventClassLookup.put(
         "v1.account.external_account.created",
         com.stripe.events.V1AccountExternalAccountCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.external_account.default_for_currency_changed",
+        com.stripe.events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification.class);
     eventClassLookup.put(
         "v1.account.external_account.deleted",
         com.stripe.events.V1AccountExternalAccountDeletedEventNotification.class);
     eventClassLookup.put(
+        "v1.account.external_account.errored",
+        com.stripe.events.V1AccountExternalAccountErroredEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.external_account.payout_method_added",
+        com.stripe.events.V1AccountExternalAccountPayoutMethodAddedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.external_account.payout_method_removed",
+        com.stripe.events.V1AccountExternalAccountPayoutMethodRemovedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.external_account.tokenized_account_number_deactivated",
+        com.stripe.events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification
+            .class);
+    eventClassLookup.put(
         "v1.account.external_account.updated",
         com.stripe.events.V1AccountExternalAccountUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.external_account.verification_failed",
+        com.stripe.events.V1AccountExternalAccountVerificationFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.requirements_changed",
+        com.stripe.events.V1AccountRequirementsChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.account.tos_acceptance_changed",
+        com.stripe.events.V1AccountTosAcceptanceChangedEventNotification.class);
     eventClassLookup.put(
         "v1.account.updated", com.stripe.events.V1AccountUpdatedEventNotification.class);
     eventClassLookup.put(
@@ -42,6 +73,12 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.application_fee.refunded",
         com.stripe.events.V1ApplicationFeeRefundedEventNotification.class);
+    eventClassLookup.put(
+        "v1.apps.install.created", com.stripe.events.V1AppsInstallCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.apps.install.deleted", com.stripe.events.V1AppsInstallDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.apps.install.updated", com.stripe.events.V1AppsInstallUpdatedEventNotification.class);
     eventClassLookup.put(
         "v1.balance.available", com.stripe.events.V1BalanceAvailableEventNotification.class);
     eventClassLookup.put(
@@ -57,8 +94,14 @@ public final class EventNotificationClassLookup {
         "v1.billing.credit_grant.created",
         com.stripe.events.V1BillingCreditGrantCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.billing.credit_grant.expires_at_changed",
+        com.stripe.events.V1BillingCreditGrantExpiresAtChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.billing.credit_grant.updated",
         com.stripe.events.V1BillingCreditGrantUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.billing.credit_grant.voided",
+        com.stripe.events.V1BillingCreditGrantVoidedEventNotification.class);
     eventClassLookup.put(
         "v1.billing.meter.created", com.stripe.events.V1BillingMeterCreatedEventNotification.class);
     eventClassLookup.put(
@@ -79,23 +122,57 @@ public final class EventNotificationClassLookup {
         "v1.billing_portal.configuration.created",
         com.stripe.events.V1BillingPortalConfigurationCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.billing_portal.configuration.deactivated",
+        com.stripe.events.V1BillingPortalConfigurationDeactivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.billing_portal.configuration.features_changed",
+        com.stripe.events.V1BillingPortalConfigurationFeaturesChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.billing_portal.configuration.reactivated",
+        com.stripe.events.V1BillingPortalConfigurationReactivatedEventNotification.class);
+    eventClassLookup.put(
         "v1.billing_portal.configuration.updated",
         com.stripe.events.V1BillingPortalConfigurationUpdatedEventNotification.class);
     eventClassLookup.put(
         "v1.billing_portal.session.created",
         com.stripe.events.V1BillingPortalSessionCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.capability.active", com.stripe.events.V1CapabilityActiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.capability.inactive", com.stripe.events.V1CapabilityInactiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.capability.requirements_changed",
+        com.stripe.events.V1CapabilityRequirementsChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.capability.unrequested",
+        com.stripe.events.V1CapabilityUnrequestedEventNotification.class);
+    eventClassLookup.put(
         "v1.capability.updated", com.stripe.events.V1CapabilityUpdatedEventNotification.class);
     eventClassLookup.put(
         "v1.cash_balance.funds_available",
         com.stripe.events.V1CashBalanceFundsAvailableEventNotification.class);
     eventClassLookup.put(
+        "v1.charge.balance_transaction_created",
+        com.stripe.events.V1ChargeBalanceTransactionCreatedEventNotification.class);
+    eventClassLookup.put(
         "v1.charge.captured", com.stripe.events.V1ChargeCapturedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.appeal_needs_response",
+        com.stripe.events.V1ChargeDisputeAppealNeedsResponseEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.appeal_under_review",
+        com.stripe.events.V1ChargeDisputeAppealUnderReviewEventNotification.class);
     eventClassLookup.put(
         "v1.charge.dispute.closed", com.stripe.events.V1ChargeDisputeClosedEventNotification.class);
     eventClassLookup.put(
         "v1.charge.dispute.created",
         com.stripe.events.V1ChargeDisputeCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.enhanced_eligibility_changed",
+        com.stripe.events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.evidence_due_by_changed",
+        com.stripe.events.V1ChargeDisputeEvidenceDueByChangedEventNotification.class);
     eventClassLookup.put(
         "v1.charge.dispute.funds_reinstated",
         com.stripe.events.V1ChargeDisputeFundsReinstatedEventNotification.class);
@@ -103,14 +180,56 @@ public final class EventNotificationClassLookup {
         "v1.charge.dispute.funds_withdrawn",
         com.stripe.events.V1ChargeDisputeFundsWithdrawnEventNotification.class);
     eventClassLookup.put(
+        "v1.charge.dispute.lost", com.stripe.events.V1ChargeDisputeLostEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.needs_response",
+        com.stripe.events.V1ChargeDisputeNeedsResponseEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.prevented",
+        com.stripe.events.V1ChargeDisputePreventedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.smart_disputes_available",
+        com.stripe.events.V1ChargeDisputeSmartDisputesAvailableEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.smart_disputes_requires_evidence",
+        com.stripe.events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.smart_disputes_unavailable",
+        com.stripe.events.V1ChargeDisputeSmartDisputesUnavailableEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.under_review",
+        com.stripe.events.V1ChargeDisputeUnderReviewEventNotification.class);
+    eventClassLookup.put(
         "v1.charge.dispute.updated",
         com.stripe.events.V1ChargeDisputeUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.warning_closed",
+        com.stripe.events.V1ChargeDisputeWarningClosedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.warning_needs_response",
+        com.stripe.events.V1ChargeDisputeWarningNeedsResponseEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.warning_under_review",
+        com.stripe.events.V1ChargeDisputeWarningUnderReviewEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.dispute.won", com.stripe.events.V1ChargeDisputeWonEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.disputed", com.stripe.events.V1ChargeDisputedEventNotification.class);
     eventClassLookup.put(
         "v1.charge.expired", com.stripe.events.V1ChargeExpiredEventNotification.class);
     eventClassLookup.put(
         "v1.charge.failed", com.stripe.events.V1ChargeFailedEventNotification.class);
     eventClassLookup.put(
+        "v1.charge.fraud_details_updated",
+        com.stripe.events.V1ChargeFraudDetailsUpdatedEventNotification.class);
+    eventClassLookup.put(
         "v1.charge.pending", com.stripe.events.V1ChargePendingEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.reauthorization_failed",
+        com.stripe.events.V1ChargeReauthorizationFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.charge.reauthorization_succeeded",
+        com.stripe.events.V1ChargeReauthorizationSucceededEventNotification.class);
     eventClassLookup.put(
         "v1.charge.refund.updated", com.stripe.events.V1ChargeRefundUpdatedEventNotification.class);
     eventClassLookup.put(
@@ -128,6 +247,9 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.checkout.session.completed",
         com.stripe.events.V1CheckoutSessionCompletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.checkout.session.created",
+        com.stripe.events.V1CheckoutSessionCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.checkout.session.expired",
         com.stripe.events.V1CheckoutSessionExpiredEventNotification.class);
@@ -163,9 +285,17 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.credit_note.voided", com.stripe.events.V1CreditNoteVoidedEventNotification.class);
     eventClassLookup.put(
+        "v1.customer.address_changed",
+        com.stripe.events.V1CustomerAddressChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.customer.created", com.stripe.events.V1CustomerCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.customer.default_source_changed",
+        com.stripe.events.V1CustomerDefaultSourceChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.customer.deleted", com.stripe.events.V1CustomerDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.delinquent", com.stripe.events.V1CustomerDelinquentEventNotification.class);
     eventClassLookup.put(
         "v1.customer.discount.created",
         com.stripe.events.V1CustomerDiscountCreatedEventNotification.class);
@@ -178,6 +308,33 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.customer.discount.updated",
         com.stripe.events.V1CustomerDiscountUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.invoice_settings_changed",
+        com.stripe.events.V1CustomerInvoiceSettingsChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.no_longer_delinquent",
+        com.stripe.events.V1CustomerNoLongerDelinquentEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.no_longer_tax_exempt",
+        com.stripe.events.V1CustomerNoLongerTaxExemptEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.errored",
+        com.stripe.events.V1CustomerSourceErroredEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.expiration_changed",
+        com.stripe.events.V1CustomerSourceExpirationChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.tokenized_account_number_deactivated",
+        com.stripe.events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.validated",
+        com.stripe.events.V1CustomerSourceValidatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.verification_failed",
+        com.stripe.events.V1CustomerSourceVerificationFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.source.verified",
+        com.stripe.events.V1CustomerSourceVerifiedEventNotification.class);
     eventClassLookup.put(
         "v1.customer.subscription.active",
         com.stripe.events.V1CustomerSubscriptionActiveEventNotification.class);
@@ -230,6 +387,9 @@ public final class EventNotificationClassLookup {
         "v1.customer.subscription.resumed",
         com.stripe.events.V1CustomerSubscriptionResumedEventNotification.class);
     eventClassLookup.put(
+        "v1.customer.subscription.trial_end_changed",
+        com.stripe.events.V1CustomerSubscriptionTrialEndChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.customer.subscription.trial_will_end",
         com.stripe.events.V1CustomerSubscriptionTrialWillEndEventNotification.class);
     eventClassLookup.put(
@@ -242,14 +402,28 @@ public final class EventNotificationClassLookup {
         "v1.customer.subscription.updated",
         com.stripe.events.V1CustomerSubscriptionUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.customer.tax_exempt", com.stripe.events.V1CustomerTaxExemptEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.tax_exempt_reverse",
+        com.stripe.events.V1CustomerTaxExemptReverseEventNotification.class);
+    eventClassLookup.put(
         "v1.customer.tax_id.created",
         com.stripe.events.V1CustomerTaxIdCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.customer.tax_id.deleted",
         com.stripe.events.V1CustomerTaxIdDeletedEventNotification.class);
     eventClassLookup.put(
+        "v1.customer.tax_id.unavailable",
+        com.stripe.events.V1CustomerTaxIdUnavailableEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.tax_id.unverified",
+        com.stripe.events.V1CustomerTaxIdUnverifiedEventNotification.class);
+    eventClassLookup.put(
         "v1.customer.tax_id.updated",
         com.stripe.events.V1CustomerTaxIdUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.customer.tax_id.verified",
+        com.stripe.events.V1CustomerTaxIdVerifiedEventNotification.class);
     eventClassLookup.put(
         "v1.customer.updated", com.stripe.events.V1CustomerUpdatedEventNotification.class);
     eventClassLookup.put(
@@ -443,21 +617,82 @@ public final class EventNotificationClassLookup {
         "v1.invoiceitem.discount_removed",
         com.stripe.events.V1InvoiceitemDiscountRemovedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_authorization.closed",
+        com.stripe.events.V1IssuingAuthorizationClosedEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_authorization.created",
         com.stripe.events.V1IssuingAuthorizationCreatedEventNotification.class);
     eventClassLookup.put(
-        "v1.issuing_authorization.request",
-        com.stripe.events.V1IssuingAuthorizationRequestEventNotification.class);
+        "v1.issuing_authorization.expired",
+        com.stripe.events.V1IssuingAuthorizationExpiredEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_authorization.reversed",
+        com.stripe.events.V1IssuingAuthorizationReversedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_authorization.updated",
         com.stripe.events.V1IssuingAuthorizationUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_card.activated",
+        com.stripe.events.V1IssuingCardActivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.canceled", com.stripe.events.V1IssuingCardCanceledEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.card_delivered",
+        com.stripe.events.V1IssuingCardCardDeliveredEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.card_delivery_failed",
+        com.stripe.events.V1IssuingCardCardDeliveryFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.card_returned",
+        com.stripe.events.V1IssuingCardCardReturnedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.card_shipped",
+        com.stripe.events.V1IssuingCardCardShippedEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_card.created", com.stripe.events.V1IssuingCardCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.deactivated",
+        com.stripe.events.V1IssuingCardDeactivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.offline_pin_active",
+        com.stripe.events.V1IssuingCardOfflinePinActiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.offline_pin_blocked",
+        com.stripe.events.V1IssuingCardOfflinePinBlockedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.offline_pin_updating",
+        com.stripe.events.V1IssuingCardOfflinePinUpdatingEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.online_pin_active",
+        com.stripe.events.V1IssuingCardOnlinePinActiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.online_pin_blocked",
+        com.stripe.events.V1IssuingCardOnlinePinBlockedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_card.replaced", com.stripe.events.V1IssuingCardReplacedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_card.updated", com.stripe.events.V1IssuingCardUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_cardholder.activated",
+        com.stripe.events.V1IssuingCardholderActivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_cardholder.billing_address_changed",
+        com.stripe.events.V1IssuingCardholderBillingAddressChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_cardholder.blocked",
+        com.stripe.events.V1IssuingCardholderBlockedEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_cardholder.created",
         com.stripe.events.V1IssuingCardholderCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_cardholder.deactivated",
+        com.stripe.events.V1IssuingCardholderDeactivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_cardholder.requirements_changed",
+        com.stripe.events.V1IssuingCardholderRequirementsChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_cardholder.spending_controls_changed",
+        com.stripe.events.V1IssuingCardholderSpendingControlsChangedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_cardholder.updated",
         com.stripe.events.V1IssuingCardholderUpdatedEventNotification.class);
@@ -468,11 +703,16 @@ public final class EventNotificationClassLookup {
         "v1.issuing_dispute.created",
         com.stripe.events.V1IssuingDisputeCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_dispute.expired",
+        com.stripe.events.V1IssuingDisputeExpiredEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_dispute.funds_reinstated",
         com.stripe.events.V1IssuingDisputeFundsReinstatedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_dispute.funds_rescinded",
         com.stripe.events.V1IssuingDisputeFundsRescindedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_dispute.lost", com.stripe.events.V1IssuingDisputeLostEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_dispute.submitted",
         com.stripe.events.V1IssuingDisputeSubmittedEventNotification.class);
@@ -480,8 +720,13 @@ public final class EventNotificationClassLookup {
         "v1.issuing_dispute.updated",
         com.stripe.events.V1IssuingDisputeUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_dispute.won", com.stripe.events.V1IssuingDisputeWonEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_personalization_design.activated",
         com.stripe.events.V1IssuingPersonalizationDesignActivatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_personalization_design.created",
+        com.stripe.events.V1IssuingPersonalizationDesignCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_personalization_design.deactivated",
         com.stripe.events.V1IssuingPersonalizationDesignDeactivatedEventNotification.class);
@@ -492,12 +737,26 @@ public final class EventNotificationClassLookup {
         "v1.issuing_personalization_design.updated",
         com.stripe.events.V1IssuingPersonalizationDesignUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.issuing_token.activated",
+        com.stripe.events.V1IssuingTokenActivatedEventNotification.class);
+    eventClassLookup.put(
         "v1.issuing_token.created", com.stripe.events.V1IssuingTokenCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_token.deleted", com.stripe.events.V1IssuingTokenDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_token.migrated",
+        com.stripe.events.V1IssuingTokenMigratedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_token.suspended",
+        com.stripe.events.V1IssuingTokenSuspendedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_token.updated", com.stripe.events.V1IssuingTokenUpdatedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_transaction.created",
         com.stripe.events.V1IssuingTransactionCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.issuing_transaction.dispute_linked",
+        com.stripe.events.V1IssuingTransactionDisputeLinkedEventNotification.class);
     eventClassLookup.put(
         "v1.issuing_transaction.purchase_details_receipt_updated",
         com.stripe.events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification.class);
@@ -505,7 +764,49 @@ public final class EventNotificationClassLookup {
         "v1.issuing_transaction.updated",
         com.stripe.events.V1IssuingTransactionUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.mandate.active", com.stripe.events.V1MandateActiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.mandate.inactive", com.stripe.events.V1MandateInactiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.mandate.pending", com.stripe.events.V1MandatePendingEventNotification.class);
+    eventClassLookup.put(
         "v1.mandate.updated", com.stripe.events.V1MandateUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.anomalous_guaranteed",
+        com.stripe.events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.authenticated",
+        com.stripe.events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.authorized",
+        com.stripe.events.V1PaymentAttemptRecordEntryAuthorizedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.canceled",
+        com.stripe.events.V1PaymentAttemptRecordEntryCanceledEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.capture_initiated",
+        com.stripe.events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.capture_settled",
+        com.stripe.events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.failed",
+        com.stripe.events.V1PaymentAttemptRecordEntryFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.guaranteed",
+        com.stripe.events.V1PaymentAttemptRecordEntryGuaranteedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.initiated",
+        com.stripe.events.V1PaymentAttemptRecordEntryInitiatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.refund_failed",
+        com.stripe.events.V1PaymentAttemptRecordEntryRefundFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.refund_initiated",
+        com.stripe.events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_attempt_record_entry.refunded",
+        com.stripe.events.V1PaymentAttemptRecordEntryRefundedEventNotification.class);
     eventClassLookup.put(
         "v1.payment_intent.amount_capturable_updated",
         com.stripe.events.V1PaymentIntentAmountCapturableUpdatedEventNotification.class);
@@ -528,18 +829,36 @@ public final class EventNotificationClassLookup {
         "v1.payment_intent.requires_action",
         com.stripe.events.V1PaymentIntentRequiresActionEventNotification.class);
     eventClassLookup.put(
+        "v1.payment_intent.requires_capture",
+        com.stripe.events.V1PaymentIntentRequiresCaptureEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_intent.requires_reauthorization",
+        com.stripe.events.V1PaymentIntentRequiresReauthorizationEventNotification.class);
+    eventClassLookup.put(
         "v1.payment_intent.succeeded",
         com.stripe.events.V1PaymentIntentSucceededEventNotification.class);
     eventClassLookup.put(
+        "v1.payment_link.activated",
+        com.stripe.events.V1PaymentLinkActivatedEventNotification.class);
+    eventClassLookup.put(
         "v1.payment_link.created", com.stripe.events.V1PaymentLinkCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.payment_link.deactivated",
+        com.stripe.events.V1PaymentLinkDeactivatedEventNotification.class);
+    eventClassLookup.put(
         "v1.payment_link.updated", com.stripe.events.V1PaymentLinkUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_method.allow_redisplay_changed",
+        com.stripe.events.V1PaymentMethodAllowRedisplayChangedEventNotification.class);
     eventClassLookup.put(
         "v1.payment_method.attached",
         com.stripe.events.V1PaymentMethodAttachedEventNotification.class);
     eventClassLookup.put(
         "v1.payment_method.automatically_updated",
         com.stripe.events.V1PaymentMethodAutomaticallyUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payment_method.created",
+        com.stripe.events.V1PaymentMethodCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.payment_method.detached",
         com.stripe.events.V1PaymentMethodDetachedEventNotification.class);
@@ -552,6 +871,8 @@ public final class EventNotificationClassLookup {
         "v1.payout.created", com.stripe.events.V1PayoutCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.payout.failed", com.stripe.events.V1PayoutFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.payout.in_transit", com.stripe.events.V1PayoutInTransitEventNotification.class);
     eventClassLookup.put("v1.payout.paid", com.stripe.events.V1PayoutPaidEventNotification.class);
     eventClassLookup.put(
         "v1.payout.reconciliation_completed",
@@ -559,9 +880,21 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.payout.updated", com.stripe.events.V1PayoutUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.person.address_changed",
+        com.stripe.events.V1PersonAddressChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.person.created", com.stripe.events.V1PersonCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.person.deleted", com.stripe.events.V1PersonDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.person.id_number_changed",
+        com.stripe.events.V1PersonIdNumberChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.person.relationship_changed",
+        com.stripe.events.V1PersonRelationshipChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.person.requirements_changed",
+        com.stripe.events.V1PersonRequirementsChangedEventNotification.class);
     eventClassLookup.put(
         "v1.person.updated", com.stripe.events.V1PersonUpdatedEventNotification.class);
     eventClassLookup.put("v1.plan.created", com.stripe.events.V1PlanCreatedEventNotification.class);
@@ -617,17 +950,40 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.quote.finalized", com.stripe.events.V1QuoteFinalizedEventNotification.class);
     eventClassLookup.put(
+        "v1.radar.early_fraud_warning.actionable_changed",
+        com.stripe.events.V1RadarEarlyFraudWarningActionableChangedEventNotification.class);
+    eventClassLookup.put(
         "v1.radar.early_fraud_warning.created",
         com.stripe.events.V1RadarEarlyFraudWarningCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.radar.early_fraud_warning.updated",
         com.stripe.events.V1RadarEarlyFraudWarningUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.refund.canceled", com.stripe.events.V1RefundCanceledEventNotification.class);
+    eventClassLookup.put(
         "v1.refund.created", com.stripe.events.V1RefundCreatedEventNotification.class);
     eventClassLookup.put(
         "v1.refund.failed", com.stripe.events.V1RefundFailedEventNotification.class);
     eventClassLookup.put(
+        "v1.refund.pending", com.stripe.events.V1RefundPendingEventNotification.class);
+    eventClassLookup.put(
+        "v1.refund.requires_action",
+        com.stripe.events.V1RefundRequiresActionEventNotification.class);
+    eventClassLookup.put(
+        "v1.refund.succeeded", com.stripe.events.V1RefundSucceededEventNotification.class);
+    eventClassLookup.put(
         "v1.refund.updated", com.stripe.events.V1RefundUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.reporting.report_type.data_available",
+        com.stripe.events.V1ReportingReportTypeDataAvailableEventNotification.class);
+    eventClassLookup.put(
+        "v1.reserve.hold.release_schedule_changed",
+        com.stripe.events.V1ReserveHoldReleaseScheduleChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.reserve.plan.percent_changed",
+        com.stripe.events.V1ReservePlanPercentChangedEventNotification.class);
+    eventClassLookup.put(
+        "v1.review.approved", com.stripe.events.V1ReviewApprovedEventNotification.class);
     eventClassLookup.put(
         "v1.review.closed", com.stripe.events.V1ReviewClosedEventNotification.class);
     eventClassLookup.put(
@@ -637,8 +993,17 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.setup_intent.created", com.stripe.events.V1SetupIntentCreatedEventNotification.class);
     eventClassLookup.put(
+        "v1.setup_intent.processing",
+        com.stripe.events.V1SetupIntentProcessingEventNotification.class);
+    eventClassLookup.put(
         "v1.setup_intent.requires_action",
         com.stripe.events.V1SetupIntentRequiresActionEventNotification.class);
+    eventClassLookup.put(
+        "v1.setup_intent.requires_confirmation",
+        com.stripe.events.V1SetupIntentRequiresConfirmationEventNotification.class);
+    eventClassLookup.put(
+        "v1.setup_intent.requires_payment_method",
+        com.stripe.events.V1SetupIntentRequiresPaymentMethodEventNotification.class);
     eventClassLookup.put(
         "v1.setup_intent.setup_failed",
         com.stripe.events.V1SetupIntentSetupFailedEventNotification.class);
@@ -653,10 +1018,32 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.source.chargeable", com.stripe.events.V1SourceChargeableEventNotification.class);
     eventClassLookup.put(
+        "v1.source.consumed", com.stripe.events.V1SourceConsumedEventNotification.class);
+    eventClassLookup.put(
         "v1.source.failed", com.stripe.events.V1SourceFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.mandate_notification.pending",
+        com.stripe.events.V1SourceMandateNotificationPendingEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.mandate_notification.submitted",
+        com.stripe.events.V1SourceMandateNotificationSubmittedEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.mandate_revoked",
+        com.stripe.events.V1SourceMandateRevokedEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.pending", com.stripe.events.V1SourcePendingEventNotification.class);
     eventClassLookup.put(
         "v1.source.refund_attributes_required",
         com.stripe.events.V1SourceRefundAttributesRequiredEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.transaction.failed",
+        com.stripe.events.V1SourceTransactionFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.transaction.pending",
+        com.stripe.events.V1SourceTransactionPendingEventNotification.class);
+    eventClassLookup.put(
+        "v1.source.transaction.succeeded",
+        com.stripe.events.V1SourceTransactionSucceededEventNotification.class);
     eventClassLookup.put(
         "v1.subscription_schedule.aborted",
         com.stripe.events.V1SubscriptionScheduleAbortedEventNotification.class);
@@ -685,6 +1072,9 @@ public final class EventNotificationClassLookup {
         "v1.subscription_schedule.phase_removed",
         com.stripe.events.V1SubscriptionSchedulePhaseRemovedEventNotification.class);
     eventClassLookup.put(
+        "v1.subscription_schedule.phase_started",
+        com.stripe.events.V1SubscriptionSchedulePhaseStartedEventNotification.class);
+    eventClassLookup.put(
         "v1.subscription_schedule.phase_trial_end_changed",
         com.stripe.events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification.class);
     eventClassLookup.put(
@@ -694,9 +1084,17 @@ public final class EventNotificationClassLookup {
         "v1.subscription_schedule.updated",
         com.stripe.events.V1SubscriptionScheduleUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.tax.settings.active", com.stripe.events.V1TaxSettingsActiveEventNotification.class);
+    eventClassLookup.put(
+        "v1.tax.settings.pending", com.stripe.events.V1TaxSettingsPendingEventNotification.class);
+    eventClassLookup.put(
         "v1.tax.settings.updated", com.stripe.events.V1TaxSettingsUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.tax_rate.activated", com.stripe.events.V1TaxRateActivatedEventNotification.class);
+    eventClassLookup.put(
         "v1.tax_rate.created", com.stripe.events.V1TaxRateCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.tax_rate.deactivated", com.stripe.events.V1TaxRateDeactivatedEventNotification.class);
     eventClassLookup.put(
         "v1.tax_rate.updated", com.stripe.events.V1TaxRateUpdatedEventNotification.class);
     eventClassLookup.put(
@@ -739,6 +1137,12 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v1.transfer.updated", com.stripe.events.V1TransferUpdatedEventNotification.class);
     eventClassLookup.put(
+        "v1.treasury.received_debit.failed",
+        com.stripe.events.V1TreasuryReceivedDebitFailedEventNotification.class);
+    eventClassLookup.put(
+        "v1.treasury.received_debit.succeeded",
+        com.stripe.events.V1TreasuryReceivedDebitSucceededEventNotification.class);
+    eventClassLookup.put(
         "v2.commerce.product_catalog.imports.failed",
         com.stripe.events.V2CommerceProductCatalogImportsFailedEventNotification.class);
     eventClassLookup.put(
@@ -754,7 +1158,13 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v2.core.account.closed", com.stripe.events.V2CoreAccountClosedEventNotification.class);
     eventClassLookup.put(
+        "v2.core.account.connected",
+        com.stripe.events.V2CoreAccountConnectedEventNotification.class);
+    eventClassLookup.put(
         "v2.core.account.created", com.stripe.events.V2CoreAccountCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v2.core.account.disconnected",
+        com.stripe.events.V2CoreAccountDisconnectedEventNotification.class);
     eventClassLookup.put(
         "v2.core.account.updated", com.stripe.events.V2CoreAccountUpdatedEventNotification.class);
     eventClassLookup.put(
@@ -933,5 +1343,14 @@ public final class EventNotificationClassLookup {
     eventClassLookup.put(
         "v2.money_management.transaction.updated",
         com.stripe.events.V2MoneyManagementTransactionUpdatedEventNotification.class);
+    eventClassLookup.put(
+        "v2.signals.account_evaluation.complete",
+        com.stripe.events.V2SignalsAccountEvaluationCompleteEventNotification.class);
+    eventClassLookup.put(
+        "v2.signals.account_signal.fraudulent_merchant_ready",
+        com.stripe.events.V2SignalsAccountSignalFraudulentMerchantReadyEventNotification.class);
+    eventClassLookup.put(
+        "v2.signals.account_signal.fraudulent_website_ready",
+        com.stripe.events.V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification.class);
   }
 }

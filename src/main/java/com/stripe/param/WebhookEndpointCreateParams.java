@@ -672,7 +672,10 @@ public class WebhookEndpointCreateParams extends ApiRequestParams {
     VERSION_2026_10_28_ENDIVE("2026-10-28.endive"),
 
     @SerializedName("2026-11-18.endive")
-    VERSION_2026_11_18_ENDIVE("2026-11-18.endive");
+    VERSION_2026_11_18_ENDIVE("2026-11-18.endive"),
+
+    @SerializedName("2026-12-16.endive")
+    VERSION_2026_12_16_ENDIVE("2026-12-16.endive");
 
     @Getter(onMethod_ = {@Override})
     private final String value;
@@ -1364,6 +1367,14 @@ public class WebhookEndpointCreateParams extends ApiRequestParams {
     @SerializedName("tax_rate.updated")
     TAX_RATE__UPDATED("tax_rate.updated"),
 
+    @SerializedName("terminal.device_asset_version.app_review_approved")
+    TERMINAL__DEVICE_ASSET_VERSION__APP_REVIEW_APPROVED(
+        "terminal.device_asset_version.app_review_approved"),
+
+    @SerializedName("terminal.device_asset_version.app_review_rejected")
+    TERMINAL__DEVICE_ASSET_VERSION__APP_REVIEW_REJECTED(
+        "terminal.device_asset_version.app_review_rejected"),
+
     @SerializedName("terminal.reader.action_failed")
     TERMINAL__READER__ACTION_FAILED("terminal.reader.action_failed"),
 
@@ -1372,6 +1383,15 @@ public class WebhookEndpointCreateParams extends ApiRequestParams {
 
     @SerializedName("terminal.reader.action_updated")
     TERMINAL__READER__ACTION_UPDATED("terminal.reader.action_updated"),
+
+    @SerializedName("terminal.reader.deployment_deferred")
+    TERMINAL__READER__DEPLOYMENT_DEFERRED("terminal.reader.deployment_deferred"),
+
+    @SerializedName("terminal.reader.deployment_failed")
+    TERMINAL__READER__DEPLOYMENT_FAILED("terminal.reader.deployment_failed"),
+
+    @SerializedName("terminal.reader.deployment_succeeded")
+    TERMINAL__READER__DEPLOYMENT_SUCCEEDED("terminal.reader.deployment_succeeded"),
 
     @SerializedName("test_helpers.test_clock.advancing")
     TEST_HELPERS__TEST_CLOCK__ADVANCING("test_helpers.test_clock.advancing"),

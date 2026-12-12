@@ -72,8 +72,8 @@ public class Event extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -201,8 +201,11 @@ public class Event extends ApiResource implements HasId {
    * subscription_schedule.created}, {@code subscription_schedule.expiring}, {@code
    * subscription_schedule.released}, {@code subscription_schedule.updated}, {@code
    * tax.settings.updated}, {@code tax_rate.created}, {@code tax_rate.updated}, {@code
-   * terminal.reader.action_failed}, {@code terminal.reader.action_succeeded}, {@code
-   * terminal.reader.action_updated}, {@code test_helpers.test_clock.advancing}, {@code
+   * terminal.device_asset_version.app_review_approved}, {@code
+   * terminal.device_asset_version.app_review_rejected}, {@code terminal.reader.action_failed},
+   * {@code terminal.reader.action_succeeded}, {@code terminal.reader.action_updated}, {@code
+   * terminal.reader.deployment_deferred}, {@code terminal.reader.deployment_failed}, {@code
+   * terminal.reader.deployment_succeeded}, {@code test_helpers.test_clock.advancing}, {@code
    * test_helpers.test_clock.created}, {@code test_helpers.test_clock.deleted}, {@code
    * test_helpers.test_clock.internal_failure}, {@code test_helpers.test_clock.ready}, {@code
    * three_d_secure.authentication.canceled}, {@code
