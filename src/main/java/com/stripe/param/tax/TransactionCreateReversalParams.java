@@ -281,14 +281,18 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
   public static class LineItem {
     /**
      * <strong>Required.</strong> The amount to reverse, in the <a
-     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in negative.
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+     * negative integer or zero. At least one of {@code amount} or {@code amount_tax} must be
+     * nonzero.
      */
     @SerializedName("amount")
     Long amount;
 
     /**
      * <strong>Required.</strong> The amount of tax to reverse, in the <a
-     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in negative.
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+     * negative integer or zero. At least one of {@code amount} or {@code amount_tax} must be
+     * nonzero.
      */
     @SerializedName("amount_tax")
     Long amountTax;
@@ -381,8 +385,9 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> The amount to reverse, in the <a
-       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-       * negative.
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+       * negative integer or zero. At least one of {@code amount} or {@code amount_tax} must be
+       * nonzero.
        */
       public Builder setAmount(Long amount) {
         this.amount = amount;
@@ -391,8 +396,9 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> The amount of tax to reverse, in the <a
-       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-       * negative.
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+       * negative integer or zero. At least one of {@code amount} or {@code amount_tax} must be
+       * nonzero.
        */
       public Builder setAmountTax(Long amountTax) {
         this.amountTax = amountTax;
@@ -486,14 +492,16 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
   public static class ShippingCost {
     /**
      * <strong>Required.</strong> The amount to reverse, in the <a
-     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in negative.
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+     * negative integer or zero.
      */
     @SerializedName("amount")
     Long amount;
 
     /**
      * <strong>Required.</strong> The amount of tax to reverse, in the <a
-     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in negative.
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+     * negative integer or zero.
      */
     @SerializedName("amount_tax")
     Long amountTax;
@@ -532,8 +540,8 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> The amount to reverse, in the <a
-       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-       * negative.
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+       * negative integer or zero.
        */
       public Builder setAmount(Long amount) {
         this.amount = amount;
@@ -542,8 +550,8 @@ public class TransactionCreateReversalParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> The amount of tax to reverse, in the <a
-       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-       * negative.
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+       * negative integer or zero.
        */
       public Builder setAmountTax(Long amountTax) {
         this.amountTax = amountTax;

@@ -72,6 +72,13 @@ public class NetworkToken extends StripeObject implements HasId {
   String status;
 
   /**
+   * The card underlying this network token. Present when the card network has reported at least one
+   * of its fields.
+   */
+  @SerializedName("underlying_card")
+  UnderlyingCard underlyingCard;
+
+  /**
    * This field is unset in create and retrieve responses. It is populated only after a successful
    * generate_cryptogram request.
    */
@@ -90,5 +97,30 @@ public class NetworkToken extends StripeObject implements HasId {
     /** The cryptogram value. */
     @SerializedName("value")
     String value;
+  }
+
+  /**
+   * The card underlying this network token. Present when the card network has reported at least one
+   * of its fields.
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class UnderlyingCard extends StripeObject {
+    /** The month the underlying card expires. */
+    @SerializedName("exp_month")
+    String expMonth;
+
+    /** The year the underlying card expires. */
+    @SerializedName("exp_year")
+    String expYear;
+
+    /** The last four digits of the underlying card number. */
+    @SerializedName("last4")
+    String last4;
+
+    /** The Payment Account Reference (PAR) for the underlying card. */
+    @SerializedName("payment_account_reference")
+    String paymentAccountReference;
   }
 }

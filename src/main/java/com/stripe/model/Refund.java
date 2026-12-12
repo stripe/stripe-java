@@ -150,7 +150,9 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
 
   /** ID of the PaymentRecord associated with the payment that has been refunded. */
   @SerializedName("payment_record")
-  String paymentRecord;
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  ExpandableField<PaymentRecord> paymentRecord;
 
   /**
    * Provides the reason for why the refund is pending. Possible values are: {@code processing},
@@ -336,6 +338,25 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
   public void setPaymentMethodObject(PaymentMethod expandableObject) {
     this.paymentMethod =
         new ExpandableField<PaymentMethod>(expandableObject.getId(), expandableObject);
+  }
+
+  /** Get ID of expandable {@code paymentRecord} object. */
+  public String getPaymentRecord() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getId() : null;
+  }
+
+  public void setPaymentRecord(String id) {
+    this.paymentRecord = ApiResource.setExpandableFieldId(id, this.paymentRecord);
+  }
+
+  /** Get expanded {@code paymentRecord}. */
+  public PaymentRecord getPaymentRecordObject() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getExpanded() : null;
+  }
+
+  public void setPaymentRecordObject(PaymentRecord expandableObject) {
+    this.paymentRecord =
+        new ExpandableField<PaymentRecord>(expandableObject.getId(), expandableObject);
   }
 
   /** Get ID of expandable {@code sourceTransferReversal} object. */
@@ -1556,6 +1577,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
     trySetResponseGetter(failureBalanceTransaction, responseGetter);
     trySetResponseGetter(paymentIntent, responseGetter);
     trySetResponseGetter(paymentMethod, responseGetter);
+    trySetResponseGetter(paymentRecord, responseGetter);
     trySetResponseGetter(sourceTransferReversal, responseGetter);
     trySetResponseGetter(transferReversal, responseGetter);
   }

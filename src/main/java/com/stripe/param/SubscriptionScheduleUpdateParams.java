@@ -933,8 +933,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     @SerializedName("application_fee_percent")
     BigDecimal applicationFeePercent;
@@ -1094,7 +1093,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
        * application owner's Stripe account. The request must be made by a platform account on a
        * connected account in order to set an application fee percentage. For more information, see
        * the application fees <a
-       * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+       * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
        */
       public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
         this.applicationFeePercent = applicationFeePercent;
@@ -3677,8 +3676,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     @SerializedName("application_fee_percent")
     BigDecimal applicationFeePercent;
@@ -3734,7 +3732,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
      * will set the Subscription's <a
      * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
      * default_tax_rates}</a>, which means they will be the Invoice's <a
-     * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+     * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
      * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
      */
     @SerializedName("default_tax_rates")
@@ -4050,7 +4048,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
        * application owner's Stripe account. The request must be made by a platform account on a
        * connected account in order to set an application fee percentage. For more information, see
        * the application fees <a
-       * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+       * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
        */
       public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
         this.applicationFeePercent = applicationFeePercent;
@@ -4181,7 +4179,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
        * will set the Subscription's <a
        * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
        * default_tax_rates}</a>, which means they will be the Invoice's <a
-       * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+       * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
        * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
        */
       public Builder setDefaultTaxRates(EmptyParam defaultTaxRates) {
@@ -4194,7 +4192,7 @@ public class SubscriptionScheduleUpdateParams extends ApiRequestParams {
        * will set the Subscription's <a
        * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
        * default_tax_rates}</a>, which means they will be the Invoice's <a
-       * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+       * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
        * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
        */
       public Builder setDefaultTaxRates(List<String> defaultTaxRates) {

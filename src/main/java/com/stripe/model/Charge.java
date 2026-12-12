@@ -1354,6 +1354,9 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
 
+    @SerializedName("vipps")
+    Vipps vipps;
+
     @SerializedName("wechat")
     Wechat wechat;
 
@@ -2350,6 +2353,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
         /**
          * Indicates if Stripe used a network token, either user provided or Stripe managed when
          * processing the transaction.
@@ -2781,6 +2800,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
               @Setter
               @EqualsAndHashCode(callSuper = false)
               public static class NetworkToken extends StripeObject {
+                /** Two-digit number representing the network token's expiration month. */
+                @SerializedName("exp_month")
+                Long expMonth;
+
+                /** Four-digit number representing the network token's expiration year. */
+                @SerializedName("exp_year")
+                Long expYear;
+
+                /** Uniquely identifies this particular network token number. */
+                @SerializedName("fingerprint")
+                String fingerprint;
+
+                /** The last four digits of the network token. */
+                @SerializedName("last4")
+                String last4;
+
                 /**
                  * Indicates if Stripe used a network token, either user provided or Stripe managed
                  * when processing the transaction.
@@ -4476,6 +4511,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
           @Setter
           @EqualsAndHashCode(callSuper = false)
           public static class NetworkToken extends StripeObject {
+            /** Two-digit number representing the network token's expiration month. */
+            @SerializedName("exp_month")
+            Long expMonth;
+
+            /** Four-digit number representing the network token's expiration year. */
+            @SerializedName("exp_year")
+            Long expYear;
+
+            /** Uniquely identifies this particular network token number. */
+            @SerializedName("fingerprint")
+            String fingerprint;
+
+            /** The last four digits of the network token. */
+            @SerializedName("last4")
+            String last4;
+
             /**
              * Indicates if Stripe used a network token, either user provided or Stripe managed when
              * processing the transaction.
@@ -5409,6 +5460,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @SerializedName("location")
       String location;
 
+      /** ID of the mandate used for this payment, if any. */
+      @SerializedName("mandate")
+      String mandate;
+
       /** Payer bank reference number for the payment. */
       @SerializedName("payment_reference")
       String paymentReference;
@@ -5561,6 +5616,76 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @Override
       public void setResponseGetter(StripeResponseGetter responseGetter) {
         trySetResponseGetter(mandate, responseGetter);
+      }
+    }
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /** Internal card details. */
+      @SerializedName("card")
+      Card card;
+
+      /** ID of the multi-use Mandate created by, or used to make, this Vipps payment. */
+      @SerializedName("mandate")
+      String mandate;
+
+      /** Information about the multicapture capability of the payment method. */
+      @SerializedName("multicapture")
+      Multicapture multicapture;
+
+      /** The order reference that will be displayed to customers in the Vipps application. */
+      @SerializedName("reference")
+      String reference;
+
+      /**
+       * For more details about Card, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Card extends StripeObject {
+        /** Brand of the card used in the transaction. */
+        @SerializedName("brand")
+        String brand;
+
+        /** Two-letter ISO code representing the country of the card. */
+        @SerializedName("country")
+        String country;
+
+        /** Two digit number representing the card's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Two digit number representing the card's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** The last 4 digits of the card. */
+        @SerializedName("last4")
+        String last4;
+      }
+
+      /**
+       * For more details about Multicapture, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Multicapture extends StripeObject {
+        /**
+         * Indicates whether multicapture is supported. Can be {@code available} or {@code
+         * unavailable}.
+         */
+        @SerializedName("status")
+        String status;
       }
     }
 

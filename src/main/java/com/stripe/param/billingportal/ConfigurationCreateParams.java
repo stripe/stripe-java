@@ -46,7 +46,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
 
   /**
    * The hosted login page for this configuration. Learn more about the portal login page in our <a
-   * href="https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share">integration
+   * href="https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share">integration
    * docs</a>.
    */
   @SerializedName("login_page")
@@ -207,7 +207,7 @@ public class ConfigurationCreateParams extends ApiRequestParams {
     /**
      * The hosted login page for this configuration. Learn more about the portal login page in our
      * <a
-     * href="https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share">integration
+     * href="https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share">integration
      * docs</a>.
      */
     public Builder setLoginPage(ConfigurationCreateParams.LoginPage loginPage) {
@@ -2106,8 +2106,8 @@ public class ConfigurationCreateParams extends ApiRequestParams {
         @EqualsAndHashCode(callSuper = false)
         public static class AdjustableQuantity {
           /**
-           * <strong>Required.</strong> Set to true if the quantity can be adjusted to any
-           * non-negative integer.
+           * <strong>Required.</strong> Set to true if the quantity can be adjusted within the
+           * {@code minimum} and {@code maximum} bounds.
            */
           @SerializedName("enabled")
           Boolean enabled;
@@ -2159,8 +2159,8 @@ public class ConfigurationCreateParams extends ApiRequestParams {
             }
 
             /**
-             * <strong>Required.</strong> Set to true if the quantity can be adjusted to any
-             * non-negative integer.
+             * <strong>Required.</strong> Set to true if the quantity can be adjusted within the
+             * {@code minimum} and {@code maximum} bounds.
              */
             public Builder setEnabled(Boolean enabled) {
               this.enabled = enabled;

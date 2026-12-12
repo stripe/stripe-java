@@ -45,10 +45,7 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class InvoiceItem extends ApiResource implements HasId, MetadataStore<InvoiceItem> {
-  /**
-   * Amount (in the {@code currency} specified) of the invoice item. This should always be equal to
-   * {@code unit_amount * quantity}.
-   */
+  /** Amount (in the {@code currency} specified) of the invoice item. */
   @SerializedName("amount")
   Long amount;
 

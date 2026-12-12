@@ -14,12 +14,24 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-/** A commercial term. Display order is independent of billing evaluation order. */
+/**
+ * A term is one part of a contract's agreement. Each term has a {@code type}, and the attribute
+ * with the same name holds its details. For example, a term with {@code type: "recurring_price"}
+ * has its details in {@code recurring_price}. A {@code recurring_price} term bills a recurring
+ * price on a regular interval, such as 50 seats at $20 per seat each month. A {@code scheduled_fee}
+ * term bills a product for amounts at times that you choose, such as a $5,000 setup fee. A {@code
+ * pricing_override} term changes the price of other terms for a period of time, such as 20% off for
+ * the first three months. Terms keep a display order, and new terms show first. Give a term a
+ * {@code lookup_key} so that you can refer to it by your own name instead of its ID.
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class ContractTerm extends StripeObject implements HasId {
-  /** The stable ID of the term. */
+  /**
+   * Unique identifier for the term, for example {@code ctrm_123}. The ID stays the same when you
+   * update the term.
+   */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
   String id;
@@ -31,11 +43,17 @@ public class ContractTerm extends StripeObject implements HasId {
   @SerializedName("livemode")
   Boolean livemode;
 
-  /** The lookup key, unique across all term types on this contract. */
+  /**
+   * Your own unique name for the term, for example {@code platform_fee}. You can use it instead of
+   * the term ID to refer to the term in requests. It's unique among all terms on the contract.
+   */
   @SerializedName("lookup_key")
   String lookupKey;
 
-  /** Set of key-value pairs attached to the term. */
+  /**
+   * Set of <a href="https://stripe.com/docs/api/metadata">key-value pairs</a> that you can attach
+   * to an object.
+   */
   @SerializedName("metadata")
   Map<String, String> metadata;
 
@@ -48,60 +66,71 @@ public class ContractTerm extends StripeObject implements HasId {
   @SerializedName("object")
   String object;
 
-  /** Present when type is pricing_override. */
+  /** Details of the pricing override. Present when {@code type} is {@code pricing_override}. */
   @SerializedName("pricing_override")
   PricingOverride pricingOverride;
 
-  /** Present when type is recurring_price. */
+  /** Details of the recurring price. Present when {@code type} is {@code recurring_price}. */
   @SerializedName("recurring_price")
   RecurringPrice recurringPrice;
 
-  /** Present when type is scheduled_fee. */
+  /** Details of the scheduled fee. Present when {@code type} is {@code scheduled_fee}. */
   @SerializedName("scheduled_fee")
   ScheduledFee scheduledFee;
 
   /**
-   * The type of this term.
+   * The kind of term. The attribute with the same name as the type holds the term's details. For
+   * example, if {@code type} is {@code recurring_price}, then {@code recurring_price} holds the
+   * details of the term.
    *
    * <p>One of {@code pricing_override}, {@code recurring_price}, or {@code scheduled_fee}.
    */
   @SerializedName("type")
   String type;
 
-  /** Present when type is pricing_override. */
+  /** Details of the pricing override. Present when {@code type} is {@code pricing_override}. */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class PricingOverride extends StripeObject {
     /**
-     * Recurring or scheduled_fee terms selected by this override. An override without criteria
-     * applies to all recurring and scheduled_fee terms.
+     * Rules that choose which terms the override applies to. If this is empty, the override applies
+     * to all {@code recurring_price} and {@code scheduled_fee} terms on the contract.
      */
     @SerializedName("criteria")
     List<ContractTerm.PricingOverride.Criterion> criteria;
 
-    /** The exclusive end of the validity window. Null for an open end. */
+    /** When the override stops changing prices. Empty if the override is open-ended. */
     @SerializedName("ends_at")
     EndsAt endsAt;
 
-    /** Present when type is multiply. */
+    /** How much to multiply the price by. Present when {@code type} is {@code multiply}. */
     @SerializedName("multiply")
     Multiply multiply;
 
-    /** Present when type is overwrite. */
+    /** The new price. Present when {@code type} is {@code overwrite}. */
     @SerializedName("overwrite")
     Overwrite overwrite;
 
-    /** Lower numbers win. Equal priorities resolve by display order; overrides do not stack. */
+    /**
+     * Decides which override wins when more than one override applies to the same term at the same
+     * time. Lower numbers win. An override without a priority loses to any override that has one.
+     * If two overrides have the same priority, or neither has one, an {@code overwrite} override
+     * wins over a {@code multiply} override. If they're also the same type, the override that comes
+     * first in the contract's list of terms wins. Overrides don't combine: only the winning
+     * override changes the price.
+     */
     @SerializedName("priority")
     Long priority;
 
-    /** The inclusive start of the override's validity window. */
+    /** When the override starts to change prices. */
     @SerializedName("starts_at")
     StartsAt startsAt;
 
     /**
-     * The pricing operation.
+     * How the override changes the price. With {@code multiply}, Stripe multiplies the original
+     * price by a factor, for example {@code 0.8} for 20% off. With {@code overwrite}, Stripe
+     * replaces the original price with a new price.
      *
      * <p>One of {@code multiply}, or {@code overwrite}.
      */
@@ -116,12 +145,15 @@ public class ContractTerm extends StripeObject implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Criterion extends StripeObject {
-      /** Resolved IDs of recurring or scheduled_fee terms. Override terms are not valid targets. */
+      /**
+       * The IDs of the {@code recurring_price} and {@code scheduled_fee} terms that the rule names.
+       */
       @SerializedName("terms")
       List<String> terms;
 
       /**
-       * Whether to include or exclude the selected recurring or scheduled_fee terms.
+       * Whether the rule selects terms ({@code include}) or removes them from the selection ({@code
+       * exclude}).
        *
        * <p>One of {@code exclude}, or {@code include}.
        */
@@ -129,52 +161,62 @@ public class ContractTerm extends StripeObject implements HasId {
       String type;
     }
 
-    /** The exclusive end of the validity window. Null for an open end. */
+    /** When the override stops changing prices. Empty if the override is open-ended. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class EndsAt extends StripeObject {
-      /** The timestamp when the item ends. */
+      /** The exclusive end time. */
       @SerializedName("timestamp")
       Instant timestamp;
     }
 
-    /** Present when type is multiply. */
+    /** How much to multiply the price by. Present when {@code type} is {@code multiply}. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Multiply extends StripeObject {
-      /** The multiplier, for example 0.85 for a 15% discount. */
+      /**
+       * The number to multiply the original price by, as a decimal string. For example, {@code
+       * "0.85"} gives 15% off, and {@code "1.1"} adds 10%.
+       */
       @SerializedName("factor")
       BigDecimal factor;
     }
 
-    /** Present when type is overwrite. */
+    /** The new price. Present when {@code type} is {@code overwrite}. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Overwrite extends StripeObject {
       /**
-       * Whether the replacement pricing is per unit or tiered.
+       * How the new price calculates the amount. With {@code per_unit}, each unit costs {@code
+       * unit_amount_decimal}. With {@code tiered}, the price depends on the quantity, as set in
+       * {@code tiers}.
        *
        * <p>One of {@code per_unit}, or {@code tiered}.
        */
       @SerializedName("billing_scheme")
       String billingScheme;
 
-      /** Replacement pricing tiers. */
+      /** The price tiers, from the lowest quantity to the highest. */
       @SerializedName("tiers")
       List<ContractTerm.PricingOverride.Overwrite.Tier> tiers;
 
       /**
-       * How the pricing tiers are applied.
+       * How Stripe uses {@code tiers}: {@code graduated} or {@code volume}. For more information,
+       * see <a href="https://stripe.com/docs/subscriptions/pricing-models/tiered-pricing">tiered
+       * pricing</a>.
        *
        * <p>One of {@code graduated}, or {@code volume}.
        */
       @SerializedName("tiers_mode")
       String tiersMode;
 
-      /** The replacement per-unit amount in minor currency units. */
+      /**
+       * The new price of one unit in the smallest currency unit, as a decimal string. For example,
+       * {@code "1500"} in {@code usd} is $15.00 per unit.
+       */
       @SerializedName("unit_amount_decimal")
       BigDecimal unitAmountDecimal;
 
@@ -186,105 +228,129 @@ public class ContractTerm extends StripeObject implements HasId {
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class Tier extends StripeObject {
-        /** Flat amount in minor currency units. */
+        /**
+         * A fixed amount for the tier in the smallest currency unit, as a decimal string. With
+         * {@code graduated}, Stripe adds the flat amount of each tier that the quantity reaches.
+         * With {@code volume}, Stripe adds only the flat amount of the selected tier.
+         */
         @SerializedName("flat_amount_decimal")
         BigDecimal flatAmountDecimal;
 
-        /** Per-unit amount in minor currency units. */
+        /**
+         * The price of each unit in this tier in the smallest currency unit, as a decimal string.
+         */
         @SerializedName("unit_amount_decimal")
         BigDecimal unitAmountDecimal;
 
-        /** Inclusive whole-number upper bound. Omitted for an unbounded final tier. */
+        /**
+         * The largest quantity in this tier. The tier includes this quantity. Empty for the last
+         * tier, which has no upper limit.
+         */
         @SerializedName("up_to")
         @JsonAdapter(StringInt64TypeAdapter.class)
         Long upTo;
       }
     }
 
-    /** The inclusive start of the override's validity window. */
+    /** When the override starts to change prices. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class StartsAt extends StripeObject {
-      /** The timestamp when the item starts. */
+      /** The start time. The period includes this exact time. */
       @SerializedName("timestamp")
       Instant timestamp;
     }
   }
 
-  /** Present when type is recurring_price. */
+  /** Details of the recurring price. Present when {@code type} is {@code recurring_price}. */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class RecurringPrice extends StripeObject {
-    /** The exclusive end of the term. Null for an open end. */
+    /** The exclusive end of the term. Empty if the term is open-ended. */
     @SerializedName("ends_at")
     EndsAt endsAt;
 
-    /** The V1 recurring Price. */
+    /**
+     * The ID of the recurring price to bill, for example {@code price_123}. The price sets the
+     * amount and the billing interval, such as $20 per seat each month.
+     */
     @SerializedName("price")
     String price;
 
-    /** Current licensed quantity. Null for metered Prices; history is available separately. */
+    /**
+     * The current number of units, as a decimal string. For example, {@code "50"} for 50 seats. To
+     * see how the quantity changed over time, use the List contract term quantity changes endpoint.
+     */
     @SerializedName("quantity")
     BigDecimal quantity;
 
-    /** The inclusive start of the term. */
+    /** When the term starts. */
     @SerializedName("starts_at")
     StartsAt startsAt;
 
-    /** The exclusive end of the term. Null for an open end. */
+    /** The exclusive end of the term. Empty if the term is open-ended. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class EndsAt extends StripeObject {
-      /** The timestamp when the item ends. */
+      /** The exclusive end time. */
       @SerializedName("timestamp")
       Instant timestamp;
     }
 
-    /** The inclusive start of the term. */
+    /** When the term starts. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class StartsAt extends StripeObject {
-      /** The timestamp when the item starts. */
+      /** The start time. The period includes this exact time. */
       @SerializedName("timestamp")
       Instant timestamp;
     }
   }
 
-  /** Present when type is scheduled_fee. */
+  /** Details of the scheduled fee. Present when {@code type} is {@code scheduled_fee}. */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class ScheduledFee extends StripeObject {
-    /** Explicit bill dates and amounts, including billed history. */
+    /**
+     * The payments of the fee, with the amount and bill time of each. Payments that Stripe already
+     * billed stay in the list.
+     */
     @SerializedName("bill_schedule")
     BillSchedule billSchedule;
 
-    /** The V1 Product being billed. */
+    /** The ID of the product that the fee bills, for example {@code prod_123}. */
     @SerializedName("product")
     String product;
 
     /**
-     * Informational invoice and revenue-recognition period with timestamp objects; does not affect
-     * billing or proration.
+     * The period that the fee pays for, for example the year of onboarding support that a setup fee
+     * covers. Stripe shows this period on the invoice and uses it for revenue recognition.
      */
     @SerializedName("service_period")
     ServicePeriod servicePeriod;
 
-    /** Explicit bill dates and amounts, including billed history. */
+    /**
+     * The payments of the fee, with the amount and bill time of each. Payments that Stripe already
+     * billed stay in the list.
+     */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class BillSchedule extends StripeObject {
-      /** Scheduled installments and billed history. */
+      /**
+       * The payments, with the amount and bill time of each. Payments that Stripe already billed
+       * stay in the list.
+       */
       @SerializedName("custom")
       List<ContractTerm.ScheduledFee.BillSchedule.Custom> custom;
 
       /**
-       * The type of billing schedule.
+       * The kind of schedule. With {@code custom}, each payment is listed in {@code custom}.
        *
        * <p>Equal to {@code custom}.
        */
@@ -299,24 +365,30 @@ public class ContractTerm extends StripeObject implements HasId {
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class Custom extends StripeObject {
-        /** The resolved bill date. */
+        /** When Stripe bills this payment. */
         @SerializedName("bill_at")
         BillAt billAt;
 
-        /** Resolved installment quantity. Always present; defaults to 1 when omitted on input. */
+        /**
+         * The number of units, as a decimal string. For example, a {@code unit_amount_decimal} of
+         * {@code "10000"} and a {@code quantity} of {@code "3"} bills $300.00 in {@code usd}.
+         */
         @SerializedName("quantity")
         BigDecimal quantity;
 
-        /** Unit price in minor units of the contract's currency, before multiplying by quantity. */
+        /**
+         * The price of one unit in the smallest currency unit, as a decimal string. For example,
+         * {@code "250000"} in {@code usd} is $2,500.00.
+         */
         @SerializedName("unit_amount_decimal")
         BigDecimal unitAmountDecimal;
 
-        /** The resolved bill date. */
+        /** When Stripe bills this payment. */
         @Getter
         @Setter
         @EqualsAndHashCode(callSuper = false)
         public static class BillAt extends StripeObject {
-          /** The timestamp at which the fee will be billed. */
+          /** The time at which Stripe bills the amount. */
           @SerializedName("timestamp")
           Instant timestamp;
         }
@@ -324,8 +396,8 @@ public class ContractTerm extends StripeObject implements HasId {
     }
 
     /**
-     * Informational invoice and revenue-recognition period with timestamp objects; does not affect
-     * billing or proration.
+     * The period that the fee pays for, for example the year of onboarding support that a setup fee
+     * covers. Stripe shows this period on the invoice and uses it for revenue recognition.
      */
     @Getter
     @Setter
@@ -344,7 +416,7 @@ public class ContractTerm extends StripeObject implements HasId {
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class EndsAt extends StripeObject {
-        /** The timestamp when the item ends. */
+        /** The exclusive end time. */
         @SerializedName("timestamp")
         Instant timestamp;
       }
@@ -354,7 +426,7 @@ public class ContractTerm extends StripeObject implements HasId {
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class StartsAt extends StripeObject {
-        /** The timestamp when the item starts. */
+        /** The start time. The period includes this exact time. */
         @SerializedName("timestamp")
         Instant timestamp;
       }

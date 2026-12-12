@@ -29,8 +29,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A credit grant is an API resource that documents the allocation of some billing credits to a
- * customer.
+ * A credit grant is an API resource that documents the allocation of billing credits to a customer
+ * you invoice for a metered subscription.
  *
  * <p>Related guide: <a
  * href="https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits">Billing
@@ -501,7 +501,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
       @SerializedName("currency")
       String currency;
 
-      /** A positive integer representing the amount. */
+      /** A non-negative integer representing the amount. */
       @SerializedName("value")
       Long value;
     }

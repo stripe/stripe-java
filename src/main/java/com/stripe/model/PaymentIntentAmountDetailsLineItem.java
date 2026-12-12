@@ -14,6 +14,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
+/** A line item of a given PaymentIntent. */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)

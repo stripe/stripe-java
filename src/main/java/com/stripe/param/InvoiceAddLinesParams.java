@@ -304,7 +304,7 @@ public class InvoiceAddLinesParams extends ApiRequestParams {
      * A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes
      * on your own or use a third-party to calculate them. You cannot set tax amounts if any line
      * item has <a
-     * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+     * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
      * or if the invoice has <a
      * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
      * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty
@@ -696,7 +696,7 @@ public class InvoiceAddLinesParams extends ApiRequestParams {
        * A list of up to 20 tax amounts for this line item. This can be useful if you calculate
        * taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any
        * line item has <a
-       * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+       * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
        * or if the invoice has <a
        * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
        * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty
@@ -711,7 +711,7 @@ public class InvoiceAddLinesParams extends ApiRequestParams {
        * A list of up to 20 tax amounts for this line item. This can be useful if you calculate
        * taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any
        * line item has <a
-       * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+       * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
        * or if the invoice has <a
        * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
        * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty
@@ -1678,8 +1678,7 @@ public class InvoiceAddLinesParams extends ApiRequestParams {
           Map<String, Object> extraParams;
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           @SerializedName("performance_location")
@@ -1744,8 +1743,7 @@ public class InvoiceAddLinesParams extends ApiRequestParams {
             }
 
             /**
-             * A tax location ID. Depending on the <a
-             * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+             * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
              * code</a>, this is required, optional, or not supported.
              */
             public Builder setPerformanceLocation(String performanceLocation) {

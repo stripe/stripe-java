@@ -401,9 +401,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -426,9 +427,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -451,9 +453,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -476,9 +479,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -507,9 +511,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -532,9 +537,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};

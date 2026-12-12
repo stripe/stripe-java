@@ -1190,6 +1190,13 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     @SerializedName("last4")
     String last4;
 
+    /**
+     * If this card has a network token credential, this contains the details of the network token
+     * credential.
+     */
+    @SerializedName("network_token")
+    NetworkToken networkToken;
+
     /** Contains information about card networks that can be used to process the payment. */
     @SerializedName("networks")
     Networks networks;
@@ -1783,6 +1790,48 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
       public void setResponseGetter(StripeResponseGetter responseGetter) {
         trySetResponseGetter(setupAttempt, responseGetter);
       }
+    }
+
+    /**
+     * For more details about NetworkToken, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NetworkToken extends StripeObject {
+      /** Two-digit number representing the network token's expiration month. */
+      @SerializedName("exp_month")
+      Long expMonth;
+
+      /** Four-digit number representing the network token's expiration year. */
+      @SerializedName("exp_year")
+      Long expYear;
+
+      /** Uniquely identifies this particular network token number. */
+      @SerializedName("fingerprint")
+      String fingerprint;
+
+      /** The last four digits of the network token. */
+      @SerializedName("last4")
+      String last4;
+
+      /**
+       * The source integration type of the network token.
+       *
+       * <p>One of {@code stripe_managed}, or {@code user_provided}.
+       */
+      @SerializedName("source")
+      String source;
+
+      /**
+       * The status of the network token.
+       *
+       * <p>One of {@code active}, {@code failed}, {@code inactive}, {@code provisioning}, or {@code
+       * revoked}.
+       */
+      @SerializedName("status")
+      String status;
     }
 
     /**

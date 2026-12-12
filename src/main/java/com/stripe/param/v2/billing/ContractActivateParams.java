@@ -22,7 +22,11 @@ public class ContractActivateParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Additional fields to include in the response. */
+  /**
+   * Extra data to add to the response. The response doesn't contain the contract's terms or billing
+   * settings unless you include them. For example, pass {@code include: ["terms"]} to get the
+   * terms.
+   */
   @SerializedName("include")
   List<ContractActivateParams.Include> include;
 
@@ -102,15 +106,6 @@ public class ContractActivateParams extends ApiRequestParams {
   public enum Include implements ApiRequestParams.EnumParam {
     @SerializedName("billing_settings")
     BILLING_SETTINGS("billing_settings"),
-
-    @SerializedName("one_time_fees")
-    ONE_TIME_FEES("one_time_fees"),
-
-    @SerializedName("pricing_lines")
-    PRICING_LINES("pricing_lines"),
-
-    @SerializedName("pricing_overrides")
-    PRICING_OVERRIDES("pricing_overrides"),
 
     @SerializedName("terms")
     TERMS("terms");

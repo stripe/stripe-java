@@ -36,8 +36,8 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
   FlowSettings flowSettings;
 
   /**
-   * Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet
-   * implemented.
+   * Forwarding settings to update after the FinancialAccount is closed. Settings omitted from the
+   * request retain their current values.
    */
   @SerializedName("forwarding_settings")
   ForwardingSettings forwardingSettings;
@@ -147,8 +147,8 @@ public class FinancialAccountUpdateParams extends ApiRequestParams {
     }
 
     /**
-     * Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet
-     * implemented.
+     * Forwarding settings to update after the FinancialAccount is closed. Settings omitted from the
+     * request retain their current values.
      */
     public Builder setForwardingSettings(
         FinancialAccountUpdateParams.ForwardingSettings forwardingSettings) {

@@ -20,11 +20,14 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with
- * a secret key. When shared with another Stripe account (Seller), it enables that account to either
- * process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward
- * a usable credential created against the originalPaymentMethod to then process the payment
- * off-Stripe.
+ * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your
+ * server. Sharing it with another Stripe account (the seller) lets that account process a payment
+ * on Stripe with your account's PaymentMethod, or forward a usable credential to process the
+ * payment off-Stripe.
+ *
+ * <p>{% if $features.spt_issuer_scoped_creation_lifecycle %} With Vault for agents you can also
+ * create a token that you resolve yourself. To do this, omit {@code seller_details} or supply your
+ * account's own network business profile. {% /if %}
  */
 @Getter
 @Setter
@@ -128,12 +131,12 @@ public class IssuedToken extends ApiResource implements HasId {
   @SerializedName("use_stripe_sdk")
   Boolean useStripeSdk;
 
-  /** Creates a new SharedPaymentIssuedToken object. */
+  /** Creates a SharedPaymentIssuedToken. */
   public static IssuedToken create(Map<String, Object> params) throws StripeException {
     return create(params, (RequestOptions) null);
   }
 
-  /** Creates a new SharedPaymentIssuedToken object. */
+  /** Creates a SharedPaymentIssuedToken. */
   public static IssuedToken create(Map<String, Object> params, RequestOptions options)
       throws StripeException {
     String path = "/v1/shared_payment/issued_tokens";
@@ -142,12 +145,12 @@ public class IssuedToken extends ApiResource implements HasId {
     return getGlobalResponseGetter().request(request, IssuedToken.class);
   }
 
-  /** Creates a new SharedPaymentIssuedToken object. */
+  /** Creates a SharedPaymentIssuedToken. */
   public static IssuedToken create(IssuedTokenCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
   }
 
-  /** Creates a new SharedPaymentIssuedToken object. */
+  /** Creates a SharedPaymentIssuedToken. */
   public static IssuedToken create(IssuedTokenCreateParams params, RequestOptions options)
       throws StripeException {
     String path = "/v1/shared_payment/issued_tokens";

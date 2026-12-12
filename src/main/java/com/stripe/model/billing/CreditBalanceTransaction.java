@@ -323,7 +323,7 @@ public class CreditBalanceTransaction extends ApiResource implements HasId {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -504,7 +504,7 @@ public class CreditBalanceTransaction extends ApiResource implements HasId {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }

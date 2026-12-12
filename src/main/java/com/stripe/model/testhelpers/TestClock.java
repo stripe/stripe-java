@@ -83,7 +83,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(Map<String, Object> params) throws StripeException {
     return advance(params, (RequestOptions) null);
@@ -91,7 +91,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -105,7 +105,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(TestClockAdvanceParams params) throws StripeException {
     return advance(params, (RequestOptions) null);
@@ -113,7 +113,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(TestClockAdvanceParams params, RequestOptions options)
       throws StripeException {

@@ -1,15 +1,11 @@
 // File generated from our OpenAPI spec
 package com.stripe.model.v2.billing;
 
-import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.stripe.model.HasId;
-import com.stripe.model.StringInt64TypeAdapter;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
 import com.stripe.net.StripeResponseGetter;
-import com.stripe.v2.Amount;
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -17,51 +13,71 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-/** Contract resource representing a comprehensive sales agreement. */
+/**
+ * A contract is a sales agreement between you and a customer. It records what the customer buys,
+ * the price they agreed to pay, and how long the agreement lasts. You describe the agreement with
+ * terms. Each term is one part of the deal. For example, a recurring price term can bill 50 seats
+ * at $20 per seat each month, a scheduled fee term can bill a $5,000 setup fee in two payments, and
+ * a pricing override term can give 20% off the seats for the first three months. A contract starts
+ * in {@code draft} status, where you can review and change it without billing the customer. When
+ * you activate it, the status changes to {@code active} and billing starts. The contract becomes
+ * {@code ended} when nothing is left to bill, or {@code canceled} if you cancel it first.
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class Contract extends StripeObject implements HasId, StripeActiveObject {
-  /** The billing cycle anchor. */
+  /**
+   * The reference time that sets the billing times of the contract's recurring prices. For example,
+   * a monthly price with an anchor on the 15th bills on the 15th of each month. If this is empty,
+   * each recurring price term anchors to its own start time.
+   */
   @SerializedName("billing_cycle_anchor")
   BillingCycleAnchor billingCycleAnchor;
 
-  /** The billing settings. */
+  /**
+   * How Stripe creates and collects the contract's invoices, such as the payment method and the tax
+   * settings.
+   */
   @SerializedName("billing_settings")
   BillingSettings billingSettings;
 
   /**
-   * The collection status of the contract that indicates whether there are any outstanding invoices
-   * for the contract.
+   * Whether the customer is up to date with payments for the contract's invoices.
    *
    * <p>One of {@code blocked}, {@code current}, {@code past_due}, or {@code unpaid}.
    */
   @SerializedName("collection_status")
   String collectionStatus;
 
-  /**
-   * Historical timestamps of when the contract's collection status transitioned into each status.
-   */
+  /** The times at which {@code collection_status} last changed to each value. */
   @SerializedName("collection_status_transitions")
   CollectionStatusTransitions collectionStatusTransitions;
 
-  /** A unique user-provided contract number e.g. C-2026-0001. */
+  /**
+   * Your own reference number for the contract, for example {@code C-2026-0001}. It's unique among
+   * your {@code draft} and {@code active} contracts.
+   */
   @SerializedName("contract_number")
   String contractNumber;
 
-  /** Timestamp of when the contract was created. */
+  /** Time at which the contract was created. */
   @SerializedName("created")
   Instant created;
 
-  /** The currency. */
+  /**
+   * Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency code</a>,
+   * in lowercase, for example {@code usd}. All prices and amounts on the contract use this
+   * currency.
+   */
   @SerializedName("currency")
   String currency;
 
-  /** The customer id. */
+  /** The ID of the contract's customer, for example {@code cus_123}. */
   @SerializedName("customer")
   String customer;
 
-  /** The contract id. */
+  /** Unique identifier for the contract, for example {@code cntrct_123}. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
   String id;
@@ -73,7 +89,10 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
   @SerializedName("livemode")
   Boolean livemode;
 
-  /** Set of key-value pairs. */
+  /**
+   * Set of <a href="https://stripe.com/docs/api/metadata">key-value pairs</a> that you can attach
+   * to an object.
+   */
   @SerializedName("metadata")
   Map<String, String> metadata;
 
@@ -87,672 +106,213 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
   String object;
 
   /**
-   * The one-time fees. Only populated when {@code one_time_fees} is passed in the {@code include}
-   * parameter.
-   */
-  @SerializedName("one_time_fees")
-  OneTimeFees oneTimeFees;
-
-  /**
-   * The pricing lines. Only populated when {@code pricing_lines} is passed in the {@code include}
-   * parameter.
-   */
-  @SerializedName("pricing_lines")
-  PricingLines pricingLines;
-
-  /**
-   * The pricing overrides. Only populated when {@code pricing_overrides} is passed in the {@code
-   * include} parameter.
-   */
-  @SerializedName("pricing_overrides")
-  PricingOverrides pricingOverrides;
-
-  /**
-   * The current status of the contract.
+   * The lifecycle status of the contract: {@code draft}, {@code active}, {@code ended}, or {@code
+   * canceled}. Stripe bills the customer only while the contract is {@code active}.
    *
    * <p>One of {@code active}, {@code canceled}, {@code draft}, or {@code ended}.
    */
   @SerializedName("status")
   String status;
 
-  /** Historical timestamps of when the contract transitioned into each status. */
+  /** The times at which the contract changed status, for example when it was activated. */
   @SerializedName("status_transitions")
   StatusTransitions statusTransitions;
 
-  /** All terms in display order. Only populated when {@code terms} is included. */
+  /**
+   * The terms of the contract. Each term is one part of the agreement, such as a recurring price or
+   * a pricing override. Present only when you include {@code terms} in the {@code include}
+   * parameter. If the contract has more terms than the response contains, use the List contract
+   * terms endpoint to get all terms.
+   */
   @SerializedName("terms")
   Terms terms;
 
-  /** The billing cycle anchor. */
+  /** The test clock this contract's customer is attached to, if any. */
+  @SerializedName("test_clock")
+  String testClock;
+
+  /**
+   * The reference time that sets the billing times of the contract's recurring prices. For example,
+   * a monthly price with an anchor on the 15th bills on the 15th of each month. If this is empty,
+   * each recurring price term anchors to its own start time.
+   */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class BillingCycleAnchor extends StripeObject {
-    /** The billing cycle anchor as a UTC timestamp. */
+    /**
+     * The anchor time. Recurring prices bill at this time of day, on the same day of each interval.
+     * For example, a monthly price with an anchor on the 15th bills on the 15th of each month.
+     */
     @SerializedName("timestamp")
     Instant timestamp;
   }
 
-  /** The billing settings. */
+  /**
+   * How Stripe creates and collects the contract's invoices, such as the payment method and the tax
+   * settings.
+   */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class BillingSettings extends StripeObject {
-    /** The bill settings details configures invoice and tax settings for the contract. */
-    @SerializedName("bill_settings_details")
-    BillSettingsDetails billSettingsDetails;
+    /**
+     * How Stripe collects payment. With {@code charge_automatically}, Stripe charges the customer's
+     * payment method. With {@code send_invoice}, Stripe emails the invoice and the customer pays it
+     * by the due date.
+     *
+     * <p>One of {@code charge_automatically}, or {@code send_invoice}.
+     */
+    @SerializedName("collection_method")
+    String collectionMethod;
 
-    /** The billing profile details configures who is charged for the contract. */
-    @SerializedName("billing_profile_details")
-    BillingProfileDetails billingProfileDetails;
+    /**
+     * The ID of the payment method that Stripe charges for the contract's invoices, for example
+     * {@code pm_123}. This is the contract's own payment method, or the customer's default payment
+     * method if the contract doesn't set one. Empty if neither is set.
+     */
+    @SerializedName("default_payment_method")
+    String defaultPaymentMethod;
 
-    /** The collection settings details configures how payments are collected on the contract. */
-    @SerializedName("collection_settings_details")
-    CollectionSettingsDetails collectionSettingsDetails;
+    /**
+     * How long the customer has to pay an invoice before it's past due. For example, {@code
+     * {interval: "day", interval_count: 30}} gives the customer 30 days. Applies when {@code
+     * collection_method} is {@code send_invoice}.
+     */
+    @SerializedName("invoice_time_until_due")
+    InvoiceTimeUntilDue invoiceTimeUntilDue;
 
-    /** The bill settings details configures invoice and tax settings for the contract. */
+    /**
+     * The ID of the payment method configuration that controls which payment methods the customer
+     * can use to pay invoices, for example {@code pmc_123}. This is the contract's own
+     * configuration, or the one that the contract inherits from the customer or your account.
+     */
+    @SerializedName("payment_method_configuration")
+    String paymentMethodConfiguration;
+
+    /** How Stripe calculates tax on the contract's invoices. */
+    @SerializedName("tax")
+    Tax tax;
+
+    /**
+     * How long the customer has to pay an invoice before it's past due. For example, {@code
+     * {interval: &quot;day&quot;, interval_count: 30}} gives the customer 30 days. Applies when
+     * {@code collection_method} is {@code send_invoice}.
+     */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
-    public static class BillSettingsDetails extends StripeObject {
-      /** Calculation settings. */
-      @SerializedName("calculation")
-      Calculation calculation;
-
-      /** Invoice settings. */
-      @SerializedName("invoice")
-      Invoice invoice;
-
-      /** Calculation settings. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class Calculation extends StripeObject {
-        /** Tax calculation settings. */
-        @SerializedName("tax")
-        Tax tax;
-
-        /** Tax calculation settings. */
-        @Getter
-        @Setter
-        @EqualsAndHashCode(callSuper = false)
-        public static class Tax extends StripeObject {
-          /**
-           * The type of tax calculation.
-           *
-           * <p>One of {@code automatic}, or {@code manual}.
-           */
-          @SerializedName("type")
-          String type;
-        }
-      }
-
-      /** Invoice settings. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class Invoice extends StripeObject {
-        /** The number of time units before the invoice is past due. */
-        @SerializedName("time_until_due")
-        TimeUntilDue timeUntilDue;
-
-        /** The number of time units before the invoice is past due. */
-        @Getter
-        @Setter
-        @EqualsAndHashCode(callSuper = false)
-        public static class TimeUntilDue extends StripeObject {
-          /**
-           * The interval unit.
-           *
-           * <p>One of {@code day}, {@code month}, {@code week}, or {@code year}.
-           */
-          @SerializedName("interval")
-          String interval;
-
-          /** The number of intervals. */
-          @SerializedName("interval_count")
-          Long intervalCount;
-        }
-      }
-    }
-
-    /** The billing profile details configures who is charged for the contract. */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class BillingProfileDetails extends StripeObject {
-      /** The customer who pays for the contract invoice. */
-      @SerializedName("customer")
-      String customer;
-
-      /** The default payment method for the contract. */
-      @SerializedName("default_payment_method")
-      String defaultPaymentMethod;
-    }
-
-    /** The collection settings details configures how payments are collected on the contract. */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class CollectionSettingsDetails extends StripeObject {
+    public static class InvoiceTimeUntilDue extends StripeObject {
       /**
-       * The collection method.
+       * The unit of time: {@code day}, {@code week}, {@code month}, or {@code year}.
        *
-       * <p>One of {@code charge_automatically}, or {@code send_invoice}.
+       * <p>One of {@code day}, {@code month}, {@code week}, or {@code year}.
        */
-      @SerializedName("collection_method")
-      String collectionMethod;
+      @SerializedName("interval")
+      String interval;
 
-      /** The payment method configuration. */
-      @SerializedName("payment_method_configuration")
-      String paymentMethodConfiguration;
+      /**
+       * The number of units. For example, {@code 30} with an {@code interval} of {@code day} is 30
+       * days.
+       */
+      @SerializedName("interval_count")
+      Long intervalCount;
+    }
+
+    /** How Stripe calculates tax on the contract's invoices. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Tax extends StripeObject {
+      /**
+       * How Stripe calculates tax. With {@code automatic}, Stripe Tax calculates tax automatically
+       * based on the customer's information.
+       *
+       * <p>One of {@code automatic}, {@code manual}, or {@code off}.
+       */
+      @SerializedName("type")
+      String type;
     }
   }
 
-  /**
-   * Historical timestamps of when the contract's collection status transitioned into each status.
-   */
+  /** The times at which {@code collection_status} last changed to each value. */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class CollectionStatusTransitions extends StripeObject {
-    /** The timestamp when the contract's collection status transitioned to blocked. */
+    /**
+     * Time at which {@code collection_status} last changed to {@code blocked}, meaning that Stripe
+     * couldn't finalize an invoice, so payment collection required a manual action.
+     */
     @SerializedName("blocked_at")
     Instant blockedAt;
 
-    /** The timestamp when the contract's collection status transitioned to current. */
+    /**
+     * Time at which {@code collection_status} last changed to {@code current}, meaning that the
+     * customer paid all invoices that were due.
+     */
     @SerializedName("current_at")
     Instant currentAt;
 
-    /** The timestamp when the contract's collection status transitioned to past due. */
+    /**
+     * Time at which {@code collection_status} last changed to {@code past_due}, meaning that an
+     * invoice remained unpaid after a failed payment attempt or after its due date.
+     */
     @SerializedName("past_due_at")
     Instant pastDueAt;
 
-    /** The timestamp when the contract's collection status transitioned to unpaid. */
+    /**
+     * Time at which {@code collection_status} last changed to {@code unpaid}, meaning that all
+     * attempts to collect an invoice failed.
+     */
     @SerializedName("unpaid_at")
     Instant unpaidAt;
   }
 
-  /**
-   * The one-time fees. Only populated when {@code one_time_fees} is passed in the {@code include}
-   * parameter.
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class OneTimeFees extends StripeObject {
-    /** The one-time fees for this page. */
-    @SerializedName("data")
-    List<Contract.OneTimeFees.Data> data;
-
-    /**
-     * For more details about Data, please refer to the <a href="https://docs.stripe.com/api">API
-     * Reference.</a>
-     */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class Data extends StripeObject implements HasId {
-      /** The amount billed for this fee. */
-      @SerializedName("amount")
-      Amount amount;
-
-      /** When this fee will be billed. Always contains a concrete timestamp. */
-      @SerializedName("bill_at")
-      BillAt billAt;
-
-      /** The id of the one-time fee. */
-      @Getter(onMethod_ = {@Override})
-      @SerializedName("id")
-      String id;
-
-      /** The user-provided lookup key. */
-      @SerializedName("lookup_key")
-      String lookupKey;
-
-      /** Set of key-value pairs. */
-      @SerializedName("metadata")
-      Map<String, String> metadata;
-
-      /** The id of the product for this fee. */
-      @SerializedName("product")
-      String product;
-
-      /** When this fee will be billed. Always contains a concrete timestamp. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class BillAt extends StripeObject {
-        /** The timestamp at which the fee will be billed. */
-        @SerializedName("timestamp")
-        Instant timestamp;
-      }
-    }
-  }
-
-  /**
-   * The pricing lines. Only populated when {@code pricing_lines} is passed in the {@code include}
-   * parameter.
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class PricingLines extends StripeObject {
-    /** The pricing lines for this page. */
-    @SerializedName("data")
-    List<Contract.PricingLines.Data> data;
-
-    /**
-     * For more details about Data, please refer to the <a href="https://docs.stripe.com/api">API
-     * Reference.</a>
-     */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class Data extends StripeObject implements HasId {
-      /** Timestamp when the pricing line ends. */
-      @SerializedName("ends_at")
-      EndsAt endsAt;
-
-      /** The id of the pricing line. */
-      @Getter(onMethod_ = {@Override})
-      @SerializedName("id")
-      String id;
-
-      /** The user-provided lookup key for the pricing line. */
-      @SerializedName("lookup_key")
-      String lookupKey;
-
-      /** Set of key-value pairs. */
-      @SerializedName("metadata")
-      Map<String, String> metadata;
-
-      /** The pricing configuration for the pricing line. */
-      @SerializedName("pricing")
-      Pricing pricing;
-
-      /** Timestamp when the pricing line starts. */
-      @SerializedName("starts_at")
-      StartsAt startsAt;
-
-      /** Timestamp when the pricing line ends. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class EndsAt extends StripeObject {
-        /** The timestamp when the item ends. */
-        @SerializedName("timestamp")
-        Instant timestamp;
-      }
-
-      /** The pricing configuration for the pricing line. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class Pricing extends StripeObject {
-        /** V1 price details. Present when {@code type} is {@code price}. */
-        @SerializedName("price_details")
-        PriceDetails priceDetails;
-
-        /**
-         * The type of pricing.
-         *
-         * <p>Equal to {@code price}.
-         */
-        @SerializedName("type")
-        String type;
-
-        /** V1 price details. Present when {@code type} is {@code price}. */
-        @Getter
-        @Setter
-        @EqualsAndHashCode(callSuper = false)
-        public static class PriceDetails extends StripeObject {
-          /** The current quantity on this pricing line. */
-          @SerializedName("current_quantity")
-          BigDecimal currentQuantity;
-
-          /** The ID of the V1 price. */
-          @SerializedName("price")
-          String price;
-
-          /** The overwrite_price overrides embedded directly on this pricing line. */
-          @SerializedName("pricing_overrides")
-          PricingOverrides pricingOverrides;
-
-          /** The overwrite_price overrides embedded directly on this pricing line. */
-          @Getter
-          @Setter
-          @EqualsAndHashCode(callSuper = false)
-          public static class PricingOverrides extends StripeObject {
-            /** The pricing line overrides. */
-            @SerializedName("data")
-            List<Contract.PricingLines.Data.Pricing.PriceDetails.PricingOverrides.InnerData> data;
-
-            /**
-             * For more details about InnerData, please refer to the <a
-             * href="https://docs.stripe.com/api">API Reference.</a>
-             */
-            @Getter
-            @Setter
-            @EqualsAndHashCode(callSuper = false)
-            public static class InnerData extends StripeObject implements HasId {
-              /** Timestamp when this override ends. */
-              @SerializedName("ends_at")
-              EndsAt endsAt;
-
-              /** The ID of the pricing override. */
-              @Getter(onMethod_ = {@Override})
-              @SerializedName("id")
-              String id;
-
-              /** The user-provided lookup key for this override. */
-              @SerializedName("lookup_key")
-              String lookupKey;
-
-              /** Set of key-value pairs. */
-              @SerializedName("metadata")
-              Map<String, String> metadata;
-
-              /** Details for an overwrite_price override. */
-              @SerializedName("overwrite_price")
-              OverwritePrice overwritePrice;
-
-              /**
-               * The priority of this override relative to others. Lower number = higher priority.
-               */
-              @SerializedName("priority")
-              Long priority;
-
-              /** Timestamp when this override starts. */
-              @SerializedName("starts_at")
-              StartsAt startsAt;
-
-              /**
-               * The type of override.
-               *
-               * <p>Equal to {@code overwrite_price}.
-               */
-              @SerializedName("type")
-              String type;
-
-              /** Timestamp when this override ends. */
-              @Getter
-              @Setter
-              @EqualsAndHashCode(callSuper = false)
-              public static class EndsAt extends StripeObject {
-                /** The timestamp when the item ends. */
-                @SerializedName("timestamp")
-                Instant timestamp;
-              }
-
-              /** Details for an overwrite_price override. */
-              @Getter
-              @Setter
-              @EqualsAndHashCode(callSuper = false)
-              public static class OverwritePrice extends StripeObject {
-                /**
-                 * Defines whether the price override is billed per unit or by tiers.
-                 *
-                 * <p>One of {@code per_unit}, or {@code tiered}.
-                 */
-                @SerializedName("billing_scheme")
-                String billingScheme;
-
-                /**
-                 * Defines whether the tiered price should be graduated or volume-based.
-                 *
-                 * <p>One of {@code graduated}, or {@code volume}.
-                 */
-                @SerializedName("tiering_mode")
-                String tieringMode;
-
-                /** Each element represents a pricing tier. */
-                @SerializedName("tiers")
-                List<
-                        Contract.PricingLines.Data.Pricing.PriceDetails.PricingOverrides.InnerData
-                            .OverwritePrice.Tier>
-                    tiers;
-
-                /**
-                 * Defines whether the tiered price should be graduated or volume-based.
-                 *
-                 * <p>One of {@code graduated}, or {@code volume}.
-                 */
-                @SerializedName("tiers_mode")
-                String tiersMode;
-
-                /**
-                 * The per-unit amount to be charged, represented as a decimal string in minor
-                 * currency units.
-                 */
-                @SerializedName("unit_amount")
-                String unitAmount;
-
-                /**
-                 * For more details about Tier, please refer to the <a
-                 * href="https://docs.stripe.com/api">API Reference.</a>
-                 */
-                @Getter
-                @Setter
-                @EqualsAndHashCode(callSuper = false)
-                public static class Tier extends StripeObject {
-                  /**
-                   * Price for the entire tier, represented as a decimal string in minor currency
-                   * units.
-                   */
-                  @SerializedName("flat_amount")
-                  String flatAmount;
-
-                  /** Price for the entire tier in minor currency units. */
-                  @SerializedName("flat_amount_decimal")
-                  BigDecimal flatAmountDecimal;
-
-                  /**
-                   * Per-unit price for units included in this tier, represented as a decimal string
-                   * in minor currency units.
-                   */
-                  @SerializedName("unit_amount")
-                  String unitAmount;
-
-                  /** Per-unit price for units included in this tier in minor currency units. */
-                  @SerializedName("unit_amount_decimal")
-                  BigDecimal unitAmountDecimal;
-
-                  /**
-                   * Up to and including this whole-number quantity is contained in the tier. If
-                   * omitted, the tier has no upper bound.
-                   */
-                  @SerializedName("up_to")
-                  @JsonAdapter(StringInt64TypeAdapter.class)
-                  Long upTo;
-
-                  /** Up to and including this quantity will be contained in the tier. */
-                  @SerializedName("up_to_decimal")
-                  BigDecimal upToDecimal;
-
-                  /**
-                   * No upper bound to this tier.
-                   *
-                   * <p>Equal to {@code inf}.
-                   */
-                  @SerializedName("up_to_inf")
-                  String upToInf;
-                }
-              }
-
-              /** Timestamp when this override starts. */
-              @Getter
-              @Setter
-              @EqualsAndHashCode(callSuper = false)
-              public static class StartsAt extends StripeObject {
-                /** The timestamp when the item starts. */
-                @SerializedName("timestamp")
-                Instant timestamp;
-              }
-            }
-          }
-        }
-      }
-
-      /** Timestamp when the pricing line starts. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class StartsAt extends StripeObject {
-        /** The timestamp when the item starts. */
-        @SerializedName("timestamp")
-        Instant timestamp;
-      }
-    }
-  }
-
-  /**
-   * The pricing overrides. Only populated when {@code pricing_overrides} is passed in the {@code
-   * include} parameter.
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class PricingOverrides extends StripeObject {
-    /** The pricing overrides for this page. */
-    @SerializedName("data")
-    List<Contract.PricingOverrides.Data> data;
-
-    /**
-     * For more details about Data, please refer to the <a href="https://docs.stripe.com/api">API
-     * Reference.</a>
-     */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class Data extends StripeObject implements HasId {
-      /** Resolved timestamp when the pricing override ends. */
-      @SerializedName("ends_at")
-      EndsAt endsAt;
-
-      /** The ID of the pricing override. */
-      @Getter(onMethod_ = {@Override})
-      @SerializedName("id")
-      String id;
-
-      /** The user-provided lookup key for the pricing override. */
-      @SerializedName("lookup_key")
-      String lookupKey;
-
-      /** Set of key-value pairs. */
-      @SerializedName("metadata")
-      Map<String, String> metadata;
-
-      /** Details for a multiply_pricing override. */
-      @SerializedName("multiply_pricing")
-      MultiplyPricing multiplyPricing;
-
-      /** The priority of this override relative to others. Lower number = higher priority. */
-      @SerializedName("priority")
-      Long priority;
-
-      /** Resolved timestamp when the pricing override starts. */
-      @SerializedName("starts_at")
-      StartsAt startsAt;
-
-      /**
-       * The type of pricing override.
-       *
-       * <p>Equal to {@code multiply_pricing}.
-       */
-      @SerializedName("type")
-      String type;
-
-      /** Resolved timestamp when the pricing override ends. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class EndsAt extends StripeObject {
-        /** The timestamp when the item ends. */
-        @SerializedName("timestamp")
-        Instant timestamp;
-      }
-
-      /** Details for a multiply_pricing override. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class MultiplyPricing extends StripeObject {
-        /** Criteria determining which rates the multiply_pricing override applies to. */
-        @SerializedName("criteria")
-        List<Contract.PricingOverrides.Data.MultiplyPricing.Criterion> criteria;
-
-        /**
-         * The multiply_pricing factor, represented as a decimal string. e.g. &quot;0.8&quot; for a
-         * 20% reduction.
-         */
-        @SerializedName("factor")
-        String factor;
-
-        /**
-         * For more details about Criterion, please refer to the <a
-         * href="https://docs.stripe.com/api">API Reference.</a>
-         */
-        @Getter
-        @Setter
-        @EqualsAndHashCode(callSuper = false)
-        public static class Criterion extends StripeObject {
-          /** Filter by pricing line IDs. */
-          @SerializedName("pricing_line_ids")
-          List<String> pricingLineIds;
-
-          /** Filter by pricing line lookup keys. */
-          @SerializedName("pricing_line_lookup_keys")
-          List<String> pricingLineLookupKeys;
-
-          /**
-           * Whether to include or exclude items matching these criteria.
-           *
-           * <p>One of {@code exclude}, or {@code include}.
-           */
-          @SerializedName("type")
-          String type;
-        }
-      }
-
-      /** Resolved timestamp when the pricing override starts. */
-      @Getter
-      @Setter
-      @EqualsAndHashCode(callSuper = false)
-      public static class StartsAt extends StripeObject {
-        /** The timestamp when the item starts. */
-        @SerializedName("timestamp")
-        Instant timestamp;
-      }
-    }
-  }
-
-  /** Historical timestamps of when the contract transitioned into each status. */
+  /** The times at which the contract changed status, for example when it was activated. */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class StatusTransitions extends StripeObject {
-    /** The timestamp when the contract was activated. */
+    /**
+     * Time at which the contract was activated and started billing. Empty while the contract is a
+     * {@code draft}.
+     */
     @SerializedName("activated_at")
     Instant activatedAt;
 
-    /** The timestamp when the contract was canceled. */
+    /** Time at which the contract was canceled. Empty if the contract isn't canceled. */
     @SerializedName("canceled_at")
     Instant canceledAt;
 
-    /** The timestamp when the contract ended. */
+    /**
+     * Time at which the contract ended because nothing was left to bill. Empty if the contract
+     * hasn't ended.
+     */
     @SerializedName("ended_at")
     Instant endedAt;
   }
 
-  /** All terms in display order. Only populated when {@code terms} is included. */
+  /**
+   * The terms of the contract. Each term is one part of the agreement, such as a recurring price or
+   * a pricing override. Present only when you include {@code terms} in the {@code include}
+   * parameter. If the contract has more terms than the response contains, use the List contract
+   * terms endpoint to get all terms.
+   */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Terms extends StripeObject implements StripeActiveObject {
-    /** All terms in display order. */
+    /** The terms. */
     @SerializedName("data")
     List<ContractTerm> data;
+
+    /**
+     * Whether the contract has more terms than this list includes. Use the List contract terms API
+     * to get more terms.
+     */
+    @SerializedName("has_more")
+    Boolean hasMore;
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {

@@ -18228,9 +18228,8 @@ public class AccountUpdateParams extends ApiRequestParams {
 
       /**
        * Details on when funds from charges are available, and when they are paid out to an external
-       * account. For details, see our <a
-       * href="https://stripe.com/connect/bank-transfers#payout-information">Setting Bank and Debit
-       * Card Payouts</a> documentation.
+       * account. For details, see <a
+       * href="https://stripe.com/connect/manage-payout-schedule">Manage payout schedule</a>.
        */
       @SerializedName("schedule")
       Schedule schedule;
@@ -18316,9 +18315,8 @@ public class AccountUpdateParams extends ApiRequestParams {
 
         /**
          * Details on when funds from charges are available, and when they are paid out to an
-         * external account. For details, see our <a
-         * href="https://stripe.com/connect/bank-transfers#payout-information">Setting Bank and
-         * Debit Card Payouts</a> documentation.
+         * external account. For details, see <a
+         * href="https://stripe.com/connect/manage-payout-schedule">Manage payout schedule</a>.
          */
         public Builder setSchedule(AccountUpdateParams.Settings.Payouts.Schedule schedule) {
           this.schedule = schedule;
@@ -18379,7 +18377,7 @@ public class AccountUpdateParams extends ApiRequestParams {
          * The day of the month when available funds are paid out, specified as a number between
          * 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead
          * sent on the last day of a shorter month. Required and applicable only if {@code interval}
-         * is {@code monthly}.
+         * is {@code monthly} and {@code monthly_payout_days} is not set.
          */
         @SerializedName("monthly_anchor")
         Long monthlyAnchor;
@@ -18395,7 +18393,8 @@ public class AccountUpdateParams extends ApiRequestParams {
 
         /**
          * The day of the week when available funds are paid out, specified as {@code monday},
-         * {@code tuesday}, etc. Required and applicable only if {@code interval} is {@code weekly}.
+         * {@code tuesday}, etc. Required and applicable only if {@code interval} is {@code weekly}
+         * and {@code weekly_payout_days} is not set.
          */
         @SerializedName("weekly_anchor")
         WeeklyAnchor weeklyAnchor;
@@ -18403,7 +18402,7 @@ public class AccountUpdateParams extends ApiRequestParams {
         /**
          * The days of the week when available funds are paid out, specified as an array, e.g.,
          * [{@code monday}, {@code tuesday}]. Required and applicable only if {@code interval} is
-         * {@code weekly}.
+         * {@code weekly} and {@code weekly_anchor} is not set.
          */
         @SerializedName("weekly_payout_days")
         List<AccountUpdateParams.Settings.Payouts.Schedule.WeeklyPayoutDay> weeklyPayoutDays;
@@ -18526,7 +18525,7 @@ public class AccountUpdateParams extends ApiRequestParams {
            * The day of the month when available funds are paid out, specified as a number between
            * 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead
            * sent on the last day of a shorter month. Required and applicable only if {@code
-           * interval} is {@code monthly}.
+           * interval} is {@code monthly} and {@code monthly_payout_days} is not set.
            */
           public Builder setMonthlyAnchor(Long monthlyAnchor) {
             this.monthlyAnchor = monthlyAnchor;
@@ -18564,7 +18563,7 @@ public class AccountUpdateParams extends ApiRequestParams {
           /**
            * The day of the week when available funds are paid out, specified as {@code monday},
            * {@code tuesday}, etc. Required and applicable only if {@code interval} is {@code
-           * weekly}.
+           * weekly} and {@code weekly_payout_days} is not set.
            */
           public Builder setWeeklyAnchor(
               AccountUpdateParams.Settings.Payouts.Schedule.WeeklyAnchor weeklyAnchor) {

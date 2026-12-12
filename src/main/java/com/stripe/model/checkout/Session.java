@@ -14,6 +14,7 @@ import com.stripe.model.LineItemCollection;
 import com.stripe.model.MetadataStore;
 import com.stripe.model.PaymentIntent;
 import com.stripe.model.PaymentLink;
+import com.stripe.model.PaymentMethod;
 import com.stripe.model.PaymentRecord;
 import com.stripe.model.Price;
 import com.stripe.model.PromotionCode;
@@ -542,7 +543,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   /**
    * Describes the type of transaction being performed by Checkout in order to customize relevant
    * text on the page, such as the submit button. {@code submit_type} can only be specified on
-   * Checkout Sessions in {@code payment} mode. If blank or {@code auto}, {@code pay} is used.
+   * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
+   * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+   * subscription} mode sessions.
    *
    * <p>One of {@code auto}, {@code book}, {@code donate}, {@code pay}, or {@code subscribe}.
    */
@@ -1606,6 +1609,15 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     @SerializedName("individual_name")
     String individualName;
 
+    /**
+     * The PaymentMethod used to complete this Checkout Session. This can be a newly collected or
+     * saved PaymentMethod. This field is null until the Session is complete.
+     */
+    @SerializedName("payment_method")
+    @Getter(lombok.AccessLevel.NONE)
+    @Setter(lombok.AccessLevel.NONE)
+    ExpandableField<PaymentMethod> paymentMethod;
+
     /** Customer’s phone number for this Checkout Session. */
     @SerializedName("phone")
     String phone;
@@ -1617,6 +1629,25 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     /** Customer’s tax id for this Checkout Session. */
     @SerializedName("tax_id")
     com.stripe.model.checkout.Session.CollectedInformation.TaxId taxId;
+
+    /** Get ID of expandable {@code paymentMethod} object. */
+    public String getPaymentMethod() {
+      return (this.paymentMethod != null) ? this.paymentMethod.getId() : null;
+    }
+
+    public void setPaymentMethod(String id) {
+      this.paymentMethod = ApiResource.setExpandableFieldId(id, this.paymentMethod);
+    }
+
+    /** Get expanded {@code paymentMethod}. */
+    public PaymentMethod getPaymentMethodObject() {
+      return (this.paymentMethod != null) ? this.paymentMethod.getExpanded() : null;
+    }
+
+    public void setPaymentMethodObject(PaymentMethod expandableObject) {
+      this.paymentMethod =
+          new ExpandableField<PaymentMethod>(expandableObject.getId(), expandableObject);
+    }
 
     /**
      * For more details about ShippingDetails, please refer to the <a
@@ -1685,6 +1716,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(paymentMethod, responseGetter);
       trySetResponseGetter(shippingDetails, responseGetter);
     }
   }

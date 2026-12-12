@@ -22,6 +22,8 @@ import lombok.Setter;
  * confirming a PaymentIntent or SetupIntent. If the confirmation is successful, values present on
  * the ConfirmationToken are written onto the Intent.
  *
+ * <p>If unused, the ConfirmationToken expires 12 hours after creation.
+ *
  * <p>To learn more about how to use ConfirmationToken, visit the related guides: - <a
  * href="https://docs.stripe.com/payments/finalize-payments-on-the-server">Finalize payments on the
  * server</a> - <a href="https://docs.stripe.com/payments/build-a-two-step-confirmation">Build
@@ -37,7 +39,7 @@ public class ConfirmationToken extends ApiResource implements HasId {
 
   /**
    * Time at which this ConfirmationToken expires and can no longer be used to confirm a
-   * PaymentIntent or SetupIntent.
+   * PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
    */
   @SerializedName("expires_at")
   Long expiresAt;
@@ -908,6 +910,13 @@ public class ConfirmationToken extends ApiResource implements HasId {
       @SerializedName("last4")
       String last4;
 
+      /**
+       * If this card has a network token credential, this contains the details of the network token
+       * credential.
+       */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** Contains information about card networks that can be used to process the payment. */
       @SerializedName("networks")
       Networks networks;
@@ -1505,6 +1514,48 @@ public class ConfirmationToken extends ApiResource implements HasId {
         public void setResponseGetter(StripeResponseGetter responseGetter) {
           trySetResponseGetter(setupAttempt, responseGetter);
         }
+      }
+
+      /**
+       * For more details about NetworkToken, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
+        /**
+         * The source integration type of the network token.
+         *
+         * <p>One of {@code stripe_managed}, or {@code user_provided}.
+         */
+        @SerializedName("source")
+        String source;
+
+        /**
+         * The status of the network token.
+         *
+         * <p>One of {@code active}, {@code failed}, {@code inactive}, {@code provisioning}, or
+         * {@code revoked}.
+         */
+        @SerializedName("status")
+        String status;
       }
 
       /**

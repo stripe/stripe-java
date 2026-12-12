@@ -14,6 +14,7 @@ import com.stripe.net.RequestOptions;
 import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.v2.payments.OffSessionPaymentCreateParams;
 import com.stripe.param.v2.payments.OffSessionPaymentListParams;
+import com.stripe.param.v2.payments.OffSessionPaymentUpdateParams;
 
 public final class OffSessionPaymentService extends ApiService {
   public OffSessionPaymentService(StripeResponseGetter responseGetter) {
@@ -75,11 +76,45 @@ public final class OffSessionPaymentService extends ApiService {
         new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, null, options);
     return this.request(request, OffSessionPayment.class);
   }
-  /** Cancel an OffSessionPayment that has previously been created. */
+  /** Updates the metadata and description of an OffSessionPayment in any status. */
+  public OffSessionPayment update(String id, OffSessionPaymentUpdateParams params)
+      throws StripeException {
+    return update(id, params, (RequestOptions) null);
+  }
+  /** Updates the metadata and description of an OffSessionPayment in any status. */
+  public OffSessionPayment update(String id, RequestOptions options) throws StripeException {
+    return update(id, (OffSessionPaymentUpdateParams) null, options);
+  }
+  /** Updates the metadata and description of an OffSessionPayment in any status. */
+  public OffSessionPayment update(String id) throws StripeException {
+    return update(id, (OffSessionPaymentUpdateParams) null, (RequestOptions) null);
+  }
+  /** Updates the metadata and description of an OffSessionPayment in any status. */
+  public OffSessionPayment update(
+      String id, OffSessionPaymentUpdateParams params, RequestOptions options)
+      throws StripeException {
+    String path =
+        String.format("/v2/payments/off_session_payments/%s", ApiResource.urlEncodeId(id));
+    ApiRequest request =
+        new ApiRequest(
+            BaseAddress.API,
+            ApiResource.RequestMethod.POST,
+            path,
+            ApiRequestParams.paramsToMap(params),
+            options);
+    return this.request(request, OffSessionPayment.class);
+  }
+  /**
+   * Cancels an OffSessionPayment in {@code pending_initial_attempt}, {@code pending_retry}, or
+   * {@code paused} status.
+   */
   public OffSessionPayment cancel(String id) throws StripeException {
     return cancel(id, (RequestOptions) null);
   }
-  /** Cancel an OffSessionPayment that has previously been created. */
+  /**
+   * Cancels an OffSessionPayment in {@code pending_initial_attempt}, {@code pending_retry}, or
+   * {@code paused} status.
+   */
   public OffSessionPayment cancel(String id, RequestOptions options) throws StripeException {
     String path =
         String.format("/v2/payments/off_session_payments/%s/cancel", ApiResource.urlEncodeId(id));

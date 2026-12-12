@@ -68,10 +68,12 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
    * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach
    * to an object. This can be useful for storing additional information about the object in a
    * structured format. Individual keys can be unset by posting an empty value to them. All keys can
-   * be unset by posting an empty value to {@code metadata}. For <a
-   * href="https://stripe.com/api/invoices/line_item">type=subscription</a> line items, the incoming
-   * metadata specified on the request is directly used to set this value, in contrast to <a
-   * href="https://stripe.com/api/invoices/line_item">type=invoiceitem</a> line items, where any
+   * be unset by posting an empty value to {@code metadata}. For line items whose <a
+   * href="https://stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type">parent.type</a>
+   * is {@code subscription_item_details} and that weren't generated from an invoice item, the
+   * incoming metadata specified on the request is directly used to set this value, in contrast to
+   * line items generated from an invoice item ({@code parent.type} is {@code invoice_item_details},
+   * or {@code parent.subscription_item_details.invoice_item} is set, as for prorations), where any
    * existing metadata on the invoice line is merged with the incoming data.
    */
   @SerializedName("metadata")
@@ -117,7 +119,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
    * A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on
    * your own or use a third-party to calculate them. You cannot set tax amounts if any line item
    * has <a
-   * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+   * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
    * or if the invoice has <a
    * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
    * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty string
@@ -436,11 +438,14 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
      * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach
      * to an object. This can be useful for storing additional information about the object in a
      * structured format. Individual keys can be unset by posting an empty value to them. All keys
-     * can be unset by posting an empty value to {@code metadata}. For <a
-     * href="https://stripe.com/api/invoices/line_item">type=subscription</a> line items, the
+     * can be unset by posting an empty value to {@code metadata}. For line items whose <a
+     * href="https://stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type">parent.type</a>
+     * is {@code subscription_item_details} and that weren't generated from an invoice item, the
      * incoming metadata specified on the request is directly used to set this value, in contrast to
-     * <a href="https://stripe.com/api/invoices/line_item">type=invoiceitem</a> line items, where
-     * any existing metadata on the invoice line is merged with the incoming data.
+     * line items generated from an invoice item ({@code parent.type} is {@code
+     * invoice_item_details}, or {@code parent.subscription_item_details.invoice_item} is set, as
+     * for prorations), where any existing metadata on the invoice line is merged with the incoming
+     * data.
      */
     public Builder setMetadata(EmptyParam metadata) {
       this.metadata = metadata;
@@ -451,11 +456,14 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
      * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach
      * to an object. This can be useful for storing additional information about the object in a
      * structured format. Individual keys can be unset by posting an empty value to them. All keys
-     * can be unset by posting an empty value to {@code metadata}. For <a
-     * href="https://stripe.com/api/invoices/line_item">type=subscription</a> line items, the
+     * can be unset by posting an empty value to {@code metadata}. For line items whose <a
+     * href="https://stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type">parent.type</a>
+     * is {@code subscription_item_details} and that weren't generated from an invoice item, the
      * incoming metadata specified on the request is directly used to set this value, in contrast to
-     * <a href="https://stripe.com/api/invoices/line_item">type=invoiceitem</a> line items, where
-     * any existing metadata on the invoice line is merged with the incoming data.
+     * line items generated from an invoice item ({@code parent.type} is {@code
+     * invoice_item_details}, or {@code parent.subscription_item_details.invoice_item} is set, as
+     * for prorations), where any existing metadata on the invoice line is merged with the incoming
+     * data.
      */
     public Builder setMetadata(Map<String, String> metadata) {
       this.metadata = metadata;
@@ -548,7 +556,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
      * A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes
      * on your own or use a third-party to calculate them. You cannot set tax amounts if any line
      * item has <a
-     * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+     * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
      * or if the invoice has <a
      * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
      * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty
@@ -563,7 +571,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
      * A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes
      * on your own or use a third-party to calculate them. You cannot set tax amounts if any line
      * item has <a
-     * href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+     * href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
      * or if the invoice has <a
      * href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
      * or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty
@@ -1594,8 +1602,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
         Map<String, Object> extraParams;
 
         /**
-         * A tax location ID. Depending on the <a
-         * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+         * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
          * code</a>, this is required, optional, or not supported.
          */
         @SerializedName("performance_location")
@@ -1660,8 +1667,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
           }
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           public Builder setPerformanceLocation(String performanceLocation) {
@@ -1670,8 +1676,7 @@ public class InvoiceLineItemUpdateParams extends ApiRequestParams {
           }
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           public Builder setPerformanceLocation(EmptyParam performanceLocation) {

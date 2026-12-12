@@ -2,7 +2,6 @@
 package com.stripe.service.v2.moneymanagement;
 
 import com.google.gson.reflect.TypeToken;
-import com.stripe.exception.FeatureNotEnabledException;
 import com.stripe.exception.FxQuoteExpiredException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.v2.StripeCollection;
@@ -51,12 +50,12 @@ public final class CurrencyConversionService extends ApiService {
   }
   /** Create a new Currency Conversion in a Financial Account or the payments balance. */
   public CurrencyConversion create(CurrencyConversionCreateParams params)
-      throws StripeException, FxQuoteExpiredException, FeatureNotEnabledException {
+      throws StripeException, FxQuoteExpiredException {
     return create(params, (RequestOptions) null);
   }
   /** Create a new Currency Conversion in a Financial Account or the payments balance. */
   public CurrencyConversion create(CurrencyConversionCreateParams params, RequestOptions options)
-      throws StripeException, FxQuoteExpiredException, FeatureNotEnabledException {
+      throws StripeException, FxQuoteExpiredException {
     String path = "/v2/money_management/currency_conversions";
     ApiRequest request =
         new ApiRequest(

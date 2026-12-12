@@ -378,6 +378,9 @@ public class SetupAttempt extends ApiResource implements HasId {
     @SerializedName("stripe_balance")
     StripeBalance stripeBalance;
 
+    @SerializedName("swish")
+    Swish swish;
+
     @SerializedName("toss_pay")
     TossPay tossPay;
 
@@ -397,6 +400,9 @@ public class SetupAttempt extends ApiResource implements HasId {
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     /**
      * For more details about AcssDebit, please refer to the <a
@@ -669,6 +675,13 @@ public class SetupAttempt extends ApiResource implements HasId {
       @SerializedName("network")
       String network;
 
+      /**
+       * If this card has network token credentials, this contains the details of the network token
+       * credentials.
+       */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** Populated if this authorization used 3D Secure authentication. */
       @SerializedName("three_d_secure")
       ThreeDSecure threeDSecure;
@@ -705,6 +718,38 @@ public class SetupAttempt extends ApiResource implements HasId {
          */
         @SerializedName("cvc_check")
         String cvcCheck;
+      }
+
+      /**
+       * For more details about NetworkToken, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
+        /**
+         * Indicates if Stripe used a network token, either user provided or Stripe managed when
+         * processing the transaction.
+         */
+        @SerializedName("used")
+        Boolean used;
       }
 
       /**
@@ -1318,6 +1363,15 @@ public class SetupAttempt extends ApiResource implements HasId {
     public static class StripeBalance extends StripeObject {}
 
     /**
+     * For more details about Swish, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Swish extends StripeObject {}
+
+    /**
      * For more details about TossPay, please refer to the <a href="https://docs.stripe.com/api">API
      * Reference.</a>
      */
@@ -1356,6 +1410,15 @@ public class SetupAttempt extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class UsBankAccount extends StripeObject {}
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {}
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {

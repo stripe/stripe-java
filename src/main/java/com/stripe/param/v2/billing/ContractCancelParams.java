@@ -22,15 +22,28 @@ public class ContractCancelParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Additional fields to include in the response. */
+  /**
+   * Extra data to add to the response. The response doesn't contain the contract's terms or billing
+   * settings unless you include them. For example, pass {@code include: ["terms"]} to get the
+   * terms.
+   */
   @SerializedName("include")
   List<ContractCancelParams.Include> include;
 
-  /** Top-level proration behavior for the cancellation. Defaults to {@code prorated} if not set. */
+  /**
+   * Whether Stripe prorates charges for partial service periods when the cancellation takes effect.
+   * With {@code prorated}, Stripe credits the unused part of a period that the customer already
+   * paid for. With {@code none}, Stripe doesn't create debits or credits. Defaults to {@code
+   * prorated}. To specify per-term proration behavior, use {@code terms}.
+   */
   @SerializedName("proration_behavior")
   ProrationBehavior prorationBehavior;
 
-  /** Per-term proration overrides. */
+  /**
+   * Proration settings for specific terms. Each entry overrides the top-level {@code
+   * proration_behavior} for one term. For example, set {@code proration_behavior: "none"} for a
+   * term to not give a credit for that term only.
+   */
   @SerializedName("terms")
   List<ContractCancelParams.Term> terms;
 
@@ -117,7 +130,10 @@ public class ContractCancelParams extends ApiRequestParams {
     }
 
     /**
-     * Top-level proration behavior for the cancellation. Defaults to {@code prorated} if not set.
+     * Whether Stripe prorates charges for partial service periods when the cancellation takes
+     * effect. With {@code prorated}, Stripe credits the unused part of a period that the customer
+     * already paid for. With {@code none}, Stripe doesn't create debits or credits. Defaults to
+     * {@code prorated}. To specify per-term proration behavior, use {@code terms}.
      */
     public Builder setProrationBehavior(ContractCancelParams.ProrationBehavior prorationBehavior) {
       this.prorationBehavior = prorationBehavior;
@@ -163,11 +179,18 @@ public class ContractCancelParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
-    /** Falls back to the contract cancellation's top-level proration behavior. */
+    /**
+     * Whether Stripe prorates charges for partial service periods of this term: {@code prorated} or
+     * {@code none}. If you omit it, Stripe uses the top-level {@code proration_behavior} of the
+     * request.
+     */
     @SerializedName("proration_behavior")
     ProrationBehavior prorationBehavior;
 
-    /** <strong>Required.</strong> Select a term by ID or its unique lookup key. */
+    /**
+     * <strong>Required.</strong> The term that this setting applies to, by ID or {@code
+     * lookup_key}.
+     */
     @SerializedName("term")
     InnerTerm term;
 
@@ -220,14 +243,21 @@ public class ContractCancelParams extends ApiRequestParams {
         return this;
       }
 
-      /** Falls back to the contract cancellation's top-level proration behavior. */
+      /**
+       * Whether Stripe prorates charges for partial service periods of this term: {@code prorated}
+       * or {@code none}. If you omit it, Stripe uses the top-level {@code proration_behavior} of
+       * the request.
+       */
       public Builder setProrationBehavior(
           ContractCancelParams.Term.ProrationBehavior prorationBehavior) {
         this.prorationBehavior = prorationBehavior;
         return this;
       }
 
-      /** <strong>Required.</strong> Select a term by ID or its unique lookup key. */
+      /**
+       * <strong>Required.</strong> The term that this setting applies to, by ID or {@code
+       * lookup_key}.
+       */
       public Builder setTerm(ContractCancelParams.Term.InnerTerm term) {
         this.term = term;
         return this;
@@ -246,15 +276,20 @@ public class ContractCancelParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
-      /** Select this term by its stable ID. */
+      /**
+       * The ID of the term, for example {@code ctrm_123}. Required when {@code type} is {@code id}.
+       */
       @SerializedName("id")
       String id;
 
-      /** Select this term by its unique lookup key. */
+      /**
+       * The {@code lookup_key} of the term, for example {@code seats}. Required when {@code type}
+       * is {@code lookup_key}.
+       */
       @SerializedName("lookup_key")
       String lookupKey;
 
-      /** <strong>Required.</strong> Whether the selector uses a term ID or lookup key. */
+      /** <strong>Required.</strong> How you identify the term: {@code id} or {@code lookup_key}. */
       @SerializedName("type")
       Type type;
 
@@ -312,19 +347,27 @@ public class ContractCancelParams extends ApiRequestParams {
           return this;
         }
 
-        /** Select this term by its stable ID. */
+        /**
+         * The ID of the term, for example {@code ctrm_123}. Required when {@code type} is {@code
+         * id}.
+         */
         public Builder setId(String id) {
           this.id = id;
           return this;
         }
 
-        /** Select this term by its unique lookup key. */
+        /**
+         * The {@code lookup_key} of the term, for example {@code seats}. Required when {@code type}
+         * is {@code lookup_key}.
+         */
         public Builder setLookupKey(String lookupKey) {
           this.lookupKey = lookupKey;
           return this;
         }
 
-        /** <strong>Required.</strong> Whether the selector uses a term ID or lookup key. */
+        /**
+         * <strong>Required.</strong> How you identify the term: {@code id} or {@code lookup_key}.
+         */
         public Builder setType(ContractCancelParams.Term.InnerTerm.Type type) {
           this.type = type;
           return this;
@@ -366,15 +409,6 @@ public class ContractCancelParams extends ApiRequestParams {
   public enum Include implements ApiRequestParams.EnumParam {
     @SerializedName("billing_settings")
     BILLING_SETTINGS("billing_settings"),
-
-    @SerializedName("one_time_fees")
-    ONE_TIME_FEES("one_time_fees"),
-
-    @SerializedName("pricing_lines")
-    PRICING_LINES("pricing_lines"),
-
-    @SerializedName("pricing_overrides")
-    PRICING_OVERRIDES("pricing_overrides"),
 
     @SerializedName("terms")
     TERMS("terms");

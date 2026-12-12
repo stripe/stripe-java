@@ -34,9 +34,6 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class PaymentEvaluation extends ApiResource implements HasId {
-  @SerializedName("additional_details")
-  AdditionalDetails additionalDetails;
-
   /** Client device metadata attached to this payment evaluation. */
   @SerializedName("client_device_metadata_details")
   ClientDeviceMetadataDetails clientDeviceMetadataDetails;
@@ -162,36 +159,6 @@ public class PaymentEvaluation extends ApiResource implements HasId {
             ApiRequestParams.paramsToMap(params),
             options);
     return getGlobalResponseGetter().request(request, PaymentEvaluation.class);
-  }
-
-  /**
-   * For more details about AdditionalDetails, please refer to the <a
-   * href="https://docs.stripe.com/api">API Reference.</a>
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class AdditionalDetails extends StripeObject {
-    @SerializedName("name_verification")
-    NameVerification nameVerification;
-
-    /**
-     * For more details about NameVerification, please refer to the <a
-     * href="https://docs.stripe.com/api">API Reference.</a>
-     */
-    @Getter
-    @Setter
-    @EqualsAndHashCode(callSuper = false)
-    public static class NameVerification extends StripeObject {
-      /**
-       * The name verification result.
-       *
-       * <p>One of {@code fail}, {@code not_provided}, {@code partial_match}, {@code pass}, or
-       * {@code unavailable}.
-       */
-      @SerializedName("outcome")
-      String outcome;
-    }
   }
 
   /** Client device metadata attached to this payment evaluation. */
@@ -737,11 +704,27 @@ public class PaymentEvaluation extends ApiResource implements HasId {
       @SerializedName("card")
       Card card;
 
+      /** Cash App Pay details associated with the payment evaluation. */
+      @SerializedName("cashapp")
+      Cashapp cashapp;
+
       /** The payment method used in this payment evaluation. */
       @SerializedName("payment_method")
       @Getter(lombok.AccessLevel.NONE)
       @Setter(lombok.AccessLevel.NONE)
       ExpandableField<PaymentMethod> paymentMethod;
+
+      /** PayPal details associated with the payment evaluation. */
+      @SerializedName("paypal")
+      Paypal paypal;
+
+      /**
+       * Type of the inline payment method details.
+       *
+       * <p>One of {@code card}, {@code cashapp}, or {@code paypal}.
+       */
+      @SerializedName("type")
+      String type;
 
       /** Get ID of expandable {@code paymentMethod} object. */
       public String getPaymentMethod() {
@@ -811,6 +794,42 @@ public class PaymentEvaluation extends ApiResource implements HasId {
         String last4;
       }
 
+      /** Cash App Pay details associated with the payment evaluation. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Cashapp extends StripeObject {
+        /** A unique and immutable identifier assigned by Cash App to every buyer. */
+        @SerializedName("buyer_id")
+        String buyerId;
+
+        /** A public identifier for buyers using Cash App. */
+        @SerializedName("cashtag")
+        String cashtag;
+      }
+
+      /** PayPal details associated with the payment evaluation. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Paypal extends StripeObject {
+        /** Two-letter ISO code representing the buyer's country. */
+        @SerializedName("country")
+        String country;
+
+        /** PayPal account owner's email. */
+        @SerializedName("payer_email")
+        String payerEmail;
+
+        /** PayPal account PayerID. This identifier uniquely identifies the PayPal customer. */
+        @SerializedName("payer_id")
+        String payerId;
+
+        /** PayPal account owner's full name. */
+        @SerializedName("payer_name")
+        String payerName;
+      }
+
       @Override
       public void setResponseGetter(StripeResponseGetter responseGetter) {
         trySetResponseGetter(billingDetails, responseGetter);
@@ -848,16 +867,33 @@ public class PaymentEvaluation extends ApiResource implements HasId {
     }
   }
 
-  /** Radar rules matched during the payment evaluation. */
+  /**
+   * Radar rules evaluated for the payment evaluation, and whether reporting more data can change
+   * the result.
+   */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Rules extends StripeObject implements StripeActiveObject {
     /**
+     * Data to report on the Payment Record before the rules in {@code pending} can be evaluated.
+     * Not present when there is nothing to report.
+     */
+    @SerializedName("dependencies")
+    Dependencies dependencies;
+
+    /**
      * List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
      */
     @SerializedName("matched")
     List<ExpandableField<Rule>> matched;
+
+    /**
+     * List of Radar rule tokens that can't be evaluated until the data in {@code dependencies} is
+     * reported. Expandable to full rule objects.
+     */
+    @SerializedName("pending")
+    List<ExpandableField<Rule>> pending;
 
     /**
      * The Radar rule token selected as the decisive rule for this evaluation. Expandable to the
@@ -867,6 +903,15 @@ public class PaymentEvaluation extends ApiResource implements HasId {
     @Getter(lombok.AccessLevel.NONE)
     @Setter(lombok.AccessLevel.NONE)
     ExpandableField<Rule> selected;
+
+    /**
+     * Whether rule evaluation is final. If {@code requires_dependencies}, report the data listed in
+     * {@code dependencies} on the Payment Record, then evaluate the Payment Record again.
+     *
+     * <p>One of {@code complete}, or {@code requires_dependencies}.
+     */
+    @SerializedName("status")
+    String status;
 
     /** Get ID of expandable {@code selected} object. */
     public String getSelected() {
@@ -927,10 +972,64 @@ public class PaymentEvaluation extends ApiResource implements HasId {
               : null;
     }
 
+    /** Get IDs of expandable {@code pending} object list. */
+    public List<String> getPending() {
+      return (this.pending != null)
+          ? this.pending.stream().map(x -> x.getId()).collect(Collectors.toList())
+          : null;
+    }
+
+    public void setPending(List<String> ids) {
+      if (ids == null) {
+        this.pending = null;
+        return;
+      }
+      if (this.pending != null
+          && this.pending.stream().map(x -> x.getId()).collect(Collectors.toList()).equals(ids)) {
+        // noop if the ids are equal to what are already present
+        return;
+      }
+      this.pending =
+          (ids != null)
+              ? ids.stream()
+                  .map(id -> new ExpandableField<Rule>(id, null))
+                  .collect(Collectors.toList())
+              : null;
+    }
+
+    /** Get expanded {@code pending}. */
+    public List<Rule> getPendingObjects() {
+      return (this.pending != null)
+          ? this.pending.stream().map(x -> x.getExpanded()).collect(Collectors.toList())
+          : null;
+    }
+
+    public void setPendingObjects(List<Rule> objs) {
+      this.pending =
+          objs != null
+              ? objs.stream()
+                  .map(x -> new ExpandableField<Rule>(x.getId(), x))
+                  .collect(Collectors.toList())
+              : null;
+    }
+
+    /** Data categories to report before re-evaluating the payment. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Dependencies extends StripeObject {
+      /** Card data to report on the Payment Record. */
+      @SerializedName("card")
+      List<String> card;
+    }
+
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {
       if (matched != null) {
         matched.forEach(x -> trySetResponseGetter(x, responseGetter));
+      }
+      if (pending != null) {
+        pending.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
       trySetResponseGetter(selected, responseGetter);
     }

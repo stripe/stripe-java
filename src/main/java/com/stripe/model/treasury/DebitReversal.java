@@ -268,7 +268,7 @@ public class DebitReversal extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class StatusTransitions extends StripeObject {
-    /** Timestamp describing when the DebitReversal changed status to {@code completed}. */
+    /** Timestamp describing when the DebitReversal reached its final status. */
     @SerializedName("completed_at")
     Long completedAt;
   }

@@ -32,18 +32,18 @@ public final class V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUp
      * ideal_payments}, {@code jcb_payments}, {@code jp_bank_transfer_payments}, {@code
      * kakao_pay_payments}, {@code klarna_payments}, {@code konbini_payments}, {@code
      * kr_card_payments}, {@code link_payments}, {@code mb_way_payments}, {@code
-     * mobilepay_payments}, {@code multibanco_payments}, {@code mx_bank_transfer_payments}, {@code
-     * naver_pay_payments}, {@code nz_bank_account_becs_debit_payments}, {@code oxxo_payments},
-     * {@code p24_payments}, {@code payco_payments}, {@code payment_instruction}, {@code
-     * paynow_payments}, {@code stripe_balance.payouts}, {@code paypay_payments}, {@code
-     * pay_by_bank_payments}, {@code pix_payments}, {@code promptpay_payments}, {@code
-     * revolut_pay_payments}, {@code samsung_pay_payments}, {@code satispay_payments}, {@code
-     * scalapay_payments}, {@code sepa_bank_transfer_payments}, {@code sepa_debit_payments}, {@code
-     * sequra_payments}, {@code sunbit_payments}, {@code swish_payments}, {@code
-     * touch_n_go_payments}, {@code truemoney_payments}, {@code twint_payments}, {@code
-     * upi_payments}, {@code us_bank_transfer_payments}, {@code vipps_payments}, {@code
-     * wechat_pay_mobile_web_payments}, {@code wechat_pay_payments}, {@code wero_payments}, or
-     * {@code zip_payments}.
+     * mobilepay_payments}, {@code momo_payments}, {@code multibanco_payments}, {@code
+     * mx_bank_transfer_payments}, {@code naver_pay_payments}, {@code
+     * nz_bank_account_becs_debit_payments}, {@code oxxo_payments}, {@code p24_payments}, {@code
+     * payco_payments}, {@code payment_instruction}, {@code paynow_payments}, {@code
+     * stripe_balance.payouts}, {@code paypay_payments}, {@code pay_by_bank_payments}, {@code
+     * pix_payments}, {@code promptpay_payments}, {@code revolut_pay_payments}, {@code
+     * samsung_pay_payments}, {@code satispay_payments}, {@code scalapay_payments}, {@code
+     * sepa_bank_transfer_payments}, {@code sepa_debit_payments}, {@code sequra_payments}, {@code
+     * sunbit_payments}, {@code swish_payments}, {@code touch_n_go_payments}, {@code
+     * truemoney_payments}, {@code twint_payments}, {@code upi_payments}, {@code
+     * us_bank_transfer_payments}, {@code vipps_payments}, {@code wechat_pay_mobile_web_payments},
+     * {@code wechat_pay_payments}, {@code wero_payments}, or {@code zip_payments}.
      */
     @SerializedName("updated_capability")
     String updatedCapability;

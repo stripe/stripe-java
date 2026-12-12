@@ -120,7 +120,7 @@ public class Association extends ApiResource implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Committed extends StripeObject {
-      /** The <a href="https://docs.stripe.com/api/tax/transaction/object">Tax Transaction.</a> */
+      /** The <a href="https://docs.stripe.com/api/tax/transactions/object">Tax Transaction.</a> */
       @SerializedName("transaction")
       String transaction;
     }

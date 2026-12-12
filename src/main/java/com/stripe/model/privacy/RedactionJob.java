@@ -545,7 +545,7 @@ public class RedactionJob extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Objects extends StripeObject {
-    /** Charge object identifiers usually starting with {@code ch_}. */
+    /** Charge object identifiers usually starting with {@code ch_} or {@code py_}. */
     @SerializedName("charges")
     List<String> charges;
 

@@ -153,7 +153,7 @@ public class CustomerPaymentToken extends ApiResource implements HasId {
   @EqualsAndHashCode(callSuper = false)
   public static class UsBankAccount extends StripeObject {
     /**
-     * Account type: {@code checkings} or {@code savings}.
+     * Account type: {@code checking} or {@code savings}.
      *
      * <p>One of {@code checking}, or {@code savings}.
      */

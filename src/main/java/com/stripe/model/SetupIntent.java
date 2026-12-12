@@ -236,10 +236,6 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   @SerializedName("payment_method_types")
   List<String> paymentMethodTypes;
 
-  /** Options to configure Radar. */
-  @SerializedName("radar_options")
-  RadarOptions radarOptions;
-
   /**
    * Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
    */
@@ -926,6 +922,12 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     @SerializedName("redirect_to_url")
     RedirectToUrl redirectToUrl;
 
+    @SerializedName("swish_await_authorization")
+    SwishAwaitAuthorization swishAwaitAuthorization;
+
+    @SerializedName("swish_handle_redirect_or_display_qr_code")
+    SwishHandleRedirectOrDisplayQrCode swishHandleRedirectOrDisplayQrCode;
+
     /**
      * Type of the next action to perform. Refer to the other child attributes under {@code
      * next_action} for available values. Examples include: {@code redirect_to_url}, {@code
@@ -1058,6 +1060,68 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
       /** The URL you must redirect your customer to in order to authenticate. */
       @SerializedName("url")
       String url;
+    }
+
+    /**
+     * For more details about SwishAwaitAuthorization, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SwishAwaitAuthorization extends StripeObject {}
+
+    /**
+     * For more details about SwishHandleRedirectOrDisplayQrCode, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SwishHandleRedirectOrDisplayQrCode extends StripeObject {
+      /**
+       * The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+       */
+      @SerializedName("hosted_instructions_url")
+      String hostedInstructionsUrl;
+
+      /**
+       * The url for mobile redirect based auth (for internal use only and not typically available
+       * in standard API requests).
+       */
+      @SerializedName("mobile_auth_url")
+      String mobileAuthUrl;
+
+      @SerializedName("qr_code")
+      QrCode qrCode;
+
+      /**
+       * For more details about QrCode, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class QrCode extends StripeObject {
+        /**
+         * The raw data string used to generate QR code, it should be used together with QR code
+         * library.
+         */
+        @SerializedName("data")
+        String data;
+
+        /** The timestamp at which the QR code expires. */
+        @SerializedName("expires_at")
+        Long expiresAt;
+
+        /** The image_url_png string used to render QR code. */
+        @SerializedName("image_url_png")
+        String imageUrlPng;
+
+        /** The image_url_svg string used to render QR code. */
+        @SerializedName("image_url_svg")
+        String imageUrlSvg;
+      }
     }
 
     /**
@@ -1217,6 +1281,9 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     /**
      * For more details about AcssDebit, please refer to the <a
@@ -1933,30 +2000,41 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String collectionMethod;
       }
     }
-  }
-
-  /**
-   * For more details about RadarOptions, please refer to the <a
-   * href="https://docs.stripe.com/api">API Reference.</a>
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class RadarOptions extends StripeObject {
-    /**
-     * The value you provided for whether this transaction starts a free trial. This field is
-     * omitted if you haven't explicitly set it.
-     */
-    @SerializedName("is_free_trial_transaction")
-    Boolean isFreeTrialTransaction;
 
     /**
-     * A <a href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a snapshot of
-     * the browser metadata and device details that help Radar make more accurate predictions on
-     * your payments.
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
      */
-    @SerializedName("session")
-    String session;
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      @SerializedName("mandate_options")
+      MandateOptions mandateOptions;
+
+      /**
+       * For more details about MandateOptions, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class MandateOptions extends StripeObject {
+        /** Three-letter ISO currency code for the agreement, in lowercase. */
+        @SerializedName("currency")
+        String currency;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        @SerializedName("management_url")
+        String managementUrl;
+
+        /** Product name displayed when the customer approves the agreement. */
+        @SerializedName("product_name")
+        String productName;
+      }
+    }
   }
 
   /**

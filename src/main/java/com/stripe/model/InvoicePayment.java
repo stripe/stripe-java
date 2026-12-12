@@ -19,8 +19,8 @@ import lombok.Setter;
 /**
  * Invoice Payments represent payments made against invoices. Invoice Payments can be accessed in
  * two ways: 1. By expanding the {@code payments} field on the <a
- * href="https://docs.stripe.com/api#invoice">Invoice</a> resource. 2. By using the Invoice Payment
- * retrieve and list endpoints.
+ * href="https://stripe.com/api/invoices/object#invoice_object-payments">Invoice</a> resource. 2. By
+ * using the Invoice Payment retrieve and list endpoints.
  *
  * <p>Invoice Payments include the mapping between payment objects, such as Payment Intent, and
  * Invoices. This resource and its endpoints allows you to easily track if a payment is associated

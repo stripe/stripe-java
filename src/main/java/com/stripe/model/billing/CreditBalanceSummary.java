@@ -227,7 +227,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -366,7 +366,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }

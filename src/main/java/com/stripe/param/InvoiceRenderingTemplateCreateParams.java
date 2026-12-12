@@ -27,7 +27,10 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Controls how individual line items are displayed on the invoice, visible to customers. */
+  /**
+   * Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line
+   * items are displayed on the invoice, visible to customers.
+   */
   @SerializedName("line_item_policy")
   LineItemPolicy lineItemPolicy;
 
@@ -48,9 +51,10 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
   RenderingSettings renderingSettings;
 
   /**
-   * Controls the grouping of line items into summary items which are displayed on the invoice,
-   * visible to customers. The policies are applied in order - only ungrouped line items from the
-   * previous policy are considered by the following policies.
+   * Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line
+   * items into summary items which are displayed on the invoice, visible to customers. The policies
+   * are applied in order - only ungrouped line items from the previous policy are considered by the
+   * following policies.
    */
   @SerializedName("summary_item_policies")
   List<InvoiceRenderingTemplateCreateParams.SummaryItemPolicy> summaryItemPolicies;
@@ -155,7 +159,10 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Controls how individual line items are displayed on the invoice, visible to customers. */
+    /**
+     * Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line
+     * items are displayed on the invoice, visible to customers.
+     */
     public Builder setLineItemPolicy(
         InvoiceRenderingTemplateCreateParams.LineItemPolicy lineItemPolicy) {
       this.lineItemPolicy = lineItemPolicy;
@@ -324,9 +331,15 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
     @SerializedName("invoice_pdf")
     InvoicePdf invoicePdf;
 
-    private RenderingSettings(Map<String, Object> extraParams, InvoicePdf invoicePdf) {
+    /** Rendering settings for invoice line items. */
+    @SerializedName("line_items")
+    LineItems lineItems;
+
+    private RenderingSettings(
+        Map<String, Object> extraParams, InvoicePdf invoicePdf, LineItems lineItems) {
       this.extraParams = extraParams;
       this.invoicePdf = invoicePdf;
+      this.lineItems = lineItems;
     }
 
     public static Builder builder() {
@@ -338,10 +351,12 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
 
       private InvoicePdf invoicePdf;
 
+      private LineItems lineItems;
+
       /** Finalize and obtain parameter instance from this builder. */
       public InvoiceRenderingTemplateCreateParams.RenderingSettings build() {
         return new InvoiceRenderingTemplateCreateParams.RenderingSettings(
-            this.extraParams, this.invoicePdf);
+            this.extraParams, this.invoicePdf, this.lineItems);
       }
 
       /**
@@ -376,6 +391,13 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
       public Builder setInvoicePdf(
           InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf invoicePdf) {
         this.invoicePdf = invoicePdf;
+        return this;
+      }
+
+      /** Rendering settings for invoice line items. */
+      public Builder setLineItems(
+          InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems lineItems) {
+        this.lineItems = lineItems;
         return this;
       }
     }
@@ -846,6 +868,616 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
           private final String value;
 
           Type(String value) {
+            this.value = value;
+          }
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class LineItems {
+      /**
+       * An ordered list of up to ten columns, including description, quantity, unit_price, tax, and
+       * amount exactly once each. Omit for the default table. Empty strings and empty lists are
+       * rejected.
+       */
+      @SerializedName("columns")
+      List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column> columns;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * A boolean CEL expression. Hide a line when its amount is zero and the expression is true.
+       * Maximum 1,024 characters.
+       */
+      @SerializedName("hidden_if_zero")
+      String hiddenIfZero;
+
+      /** Summary policies applied in order to ungrouped lines. At most ten entries. */
+      @SerializedName("summary_items")
+      List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem>
+          summaryItems;
+
+      private LineItems(
+          List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column> columns,
+          Map<String, Object> extraParams,
+          String hiddenIfZero,
+          List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem>
+              summaryItems) {
+        this.columns = columns;
+        this.extraParams = extraParams;
+        this.hiddenIfZero = hiddenIfZero;
+        this.summaryItems = summaryItems;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column>
+            columns;
+
+        private Map<String, Object> extraParams;
+
+        private String hiddenIfZero;
+
+        private List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem>
+            summaryItems;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems build() {
+          return new InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems(
+              this.columns, this.extraParams, this.hiddenIfZero, this.summaryItems);
+        }
+
+        /**
+         * Add an element to `columns` list. A list is initialized for the first `add/addAll` call,
+         * and subsequent calls adds additional elements to the original list. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#columns} for the field
+         * documentation.
+         */
+        public Builder addColumn(
+            InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column element) {
+          if (this.columns == null) {
+            this.columns = new ArrayList<>();
+          }
+          this.columns.add(element);
+          return this;
+        }
+
+        /**
+         * Add all elements to `columns` list. A list is initialized for the first `add/addAll`
+         * call, and subsequent calls adds additional elements to the original list. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#columns} for the field
+         * documentation.
+         */
+        public Builder addAllColumn(
+            List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column>
+                elements) {
+          if (this.columns == null) {
+            this.columns = new ArrayList<>();
+          }
+          this.columns.addAll(elements);
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * A boolean CEL expression. Hide a line when its amount is zero and the expression is true.
+         * Maximum 1,024 characters.
+         */
+        public Builder setHiddenIfZero(String hiddenIfZero) {
+          this.hiddenIfZero = hiddenIfZero;
+          return this;
+        }
+
+        /**
+         * Add an element to `summaryItems` list. A list is initialized for the first `add/addAll`
+         * call, and subsequent calls adds additional elements to the original list. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#summaryItems} for the
+         * field documentation.
+         */
+        public Builder addSummaryItem(
+            InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem element) {
+          if (this.summaryItems == null) {
+            this.summaryItems = new ArrayList<>();
+          }
+          this.summaryItems.add(element);
+          return this;
+        }
+
+        /**
+         * Add all elements to `summaryItems` list. A list is initialized for the first `add/addAll`
+         * call, and subsequent calls adds additional elements to the original list. See {@link
+         * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems#summaryItems} for the
+         * field documentation.
+         */
+        public Builder addAllSummaryItem(
+            List<InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem>
+                elements) {
+          if (this.summaryItems == null) {
+            this.summaryItems = new ArrayList<>();
+          }
+          this.summaryItems.addAll(elements);
+          return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Column {
+        /** Configuration for a custom column. Rejected for standard columns. */
+        @SerializedName("custom_plain_text_cel")
+        CustomPlainTextCel customPlainTextCel;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /**
+         * A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII
+         * letters, digits, underscores, or hyphens.
+         */
+        @SerializedName("key")
+        String key;
+
+        /**
+         * The column heading. Standard columns use the localized default heading when empty.
+         * Omission preserves an existing column's label. Custom columns require a nonempty label.
+         */
+        @SerializedName("label")
+        String label;
+
+        /**
+         * <strong>Required.</strong> The standard column to display, or custom_plain_text_cel for a
+         * CEL column.
+         */
+        @SerializedName("type")
+        Type type;
+
+        /**
+         * Tax defaults to auto, following invoice tax-display rules, and can be overridden with
+         * visible or hidden. Other columns default to visible and support visible or hidden.
+         * Omission preserves an existing column's visibility.
+         */
+        @SerializedName("visibility")
+        Visibility visibility;
+
+        private Column(
+            CustomPlainTextCel customPlainTextCel,
+            Map<String, Object> extraParams,
+            String key,
+            String label,
+            Type type,
+            Visibility visibility) {
+          this.customPlainTextCel = customPlainTextCel;
+          this.extraParams = extraParams;
+          this.key = key;
+          this.label = label;
+          this.type = type;
+          this.visibility = visibility;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private CustomPlainTextCel customPlainTextCel;
+
+          private Map<String, Object> extraParams;
+
+          private String key;
+
+          private String label;
+
+          private Type type;
+
+          private Visibility visibility;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column build() {
+            return new InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column(
+                this.customPlainTextCel,
+                this.extraParams,
+                this.key,
+                this.label,
+                this.type,
+                this.visibility);
+          }
+
+          /** Configuration for a custom column. Rejected for standard columns. */
+          public Builder setCustomPlainTextCel(
+              InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column
+                      .CustomPlainTextCel
+                  customPlainTextCel) {
+            this.customPlainTextCel = customPlainTextCel;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /**
+           * A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII
+           * letters, digits, underscores, or hyphens.
+           */
+          public Builder setKey(String key) {
+            this.key = key;
+            return this;
+          }
+
+          /**
+           * The column heading. Standard columns use the localized default heading when empty.
+           * Omission preserves an existing column's label. Custom columns require a nonempty label.
+           */
+          public Builder setLabel(String label) {
+            this.label = label;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> The standard column to display, or custom_plain_text_cel for
+           * a CEL column.
+           */
+          public Builder setType(
+              InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column.Type type) {
+            this.type = type;
+            return this;
+          }
+
+          /**
+           * Tax defaults to auto, following invoice tax-display rules, and can be overridden with
+           * visible or hidden. Other columns default to visible and support visible or hidden.
+           * Omission preserves an existing column's visibility.
+           */
+          public Builder setVisibility(
+              InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column.Visibility
+                  visibility) {
+            this.visibility = visibility;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class CustomPlainTextCel {
+          /**
+           * <strong>Required.</strong> A CEL expression that takes an invoice line item and returns
+           * a string. Maximum 1,024 characters. Required for a new custom column.
+           */
+          @SerializedName("cel_expression")
+          String celExpression;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          private CustomPlainTextCel(String celExpression, Map<String, Object> extraParams) {
+            this.celExpression = celExpression;
+            this.extraParams = extraParams;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private String celExpression;
+
+            private Map<String, Object> extraParams;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column
+                    .CustomPlainTextCel
+                build() {
+              return new InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column
+                  .CustomPlainTextCel(this.celExpression, this.extraParams);
+            }
+
+            /**
+             * <strong>Required.</strong> A CEL expression that takes an invoice line item and
+             * returns a string. Maximum 1,024 characters. Required for a new custom column.
+             */
+            public Builder setCelExpression(String celExpression) {
+              this.celExpression = celExpression;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column.CustomPlainTextCel#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.Column.CustomPlainTextCel#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+          }
+        }
+
+        public enum Type implements ApiRequestParams.EnumParam {
+          @SerializedName("amount")
+          AMOUNT("amount"),
+
+          @SerializedName("custom_plain_text_cel")
+          CUSTOM_PLAIN_TEXT_CEL("custom_plain_text_cel"),
+
+          @SerializedName("description")
+          DESCRIPTION("description"),
+
+          @SerializedName("quantity")
+          QUANTITY("quantity"),
+
+          @SerializedName("tax")
+          TAX("tax"),
+
+          @SerializedName("unit_price")
+          UNIT_PRICE("unit_price");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          Type(String value) {
+            this.value = value;
+          }
+        }
+
+        public enum Visibility implements ApiRequestParams.EnumParam {
+          @SerializedName("auto")
+          AUTO("auto"),
+
+          @SerializedName("hidden")
+          HIDDEN("hidden"),
+
+          @SerializedName("visible")
+          VISIBLE("visible");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          Visibility(String value) {
+            this.value = value;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class SummaryItem {
+        /**
+         * Controls how each summary group is rendered on the invoice. {@code all} displays the
+         * summary line item, its constituent line items, and a group subtotal. {@code none}
+         * displays only the summary line item. Defaults to {@code all}.
+         */
+        @SerializedName("display_items")
+        DisplayItems displayItems;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /**
+         * A CEL expression that takes a line item and returns a boolean indicating whether to
+         * include it in this grouping policy. If omitted, includes all ungrouped line items.
+         */
+        @SerializedName("filter")
+        String filter;
+
+        /**
+         * A CEL expression that takes a line item and returns a string. Line items with the same
+         * result are grouped into a summary item, using that result as its group title.
+         */
+        @SerializedName("group_by")
+        String groupBy;
+
+        private SummaryItem(
+            DisplayItems displayItems,
+            Map<String, Object> extraParams,
+            String filter,
+            String groupBy) {
+          this.displayItems = displayItems;
+          this.extraParams = extraParams;
+          this.filter = filter;
+          this.groupBy = groupBy;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private DisplayItems displayItems;
+
+          private Map<String, Object> extraParams;
+
+          private String filter;
+
+          private String groupBy;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem
+              build() {
+            return new InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem(
+                this.displayItems, this.extraParams, this.filter, this.groupBy);
+          }
+
+          /**
+           * Controls how each summary group is rendered on the invoice. {@code all} displays the
+           * summary line item, its constituent line items, and a group subtotal. {@code none}
+           * displays only the summary line item. Defaults to {@code all}.
+           */
+          public Builder setDisplayItems(
+              InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem
+                      .DisplayItems
+                  displayItems) {
+            this.displayItems = displayItems;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * InvoiceRenderingTemplateCreateParams.RenderingSettings.LineItems.SummaryItem#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /**
+           * A CEL expression that takes a line item and returns a boolean indicating whether to
+           * include it in this grouping policy. If omitted, includes all ungrouped line items.
+           */
+          public Builder setFilter(String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /**
+           * A CEL expression that takes a line item and returns a string. Line items with the same
+           * result are grouped into a summary item, using that result as its group title.
+           */
+          public Builder setGroupBy(String groupBy) {
+            this.groupBy = groupBy;
+            return this;
+          }
+        }
+
+        public enum DisplayItems implements ApiRequestParams.EnumParam {
+          @SerializedName("all")
+          ALL("all"),
+
+          @SerializedName("none")
+          NONE("none");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          DisplayItems(String value) {
             this.value = value;
           }
         }

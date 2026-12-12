@@ -517,7 +517,10 @@ public class OutboundSetupIntentCreateParams extends ApiRequestParams {
       @SerializedName("account_number")
       String accountNumber;
 
-      /** Closed Enum. The type of the bank account (checking or savings). */
+      /**
+       * Closed Enum. The type of the bank account. {@code futsu} and {@code toza} are
+       * Japan-specific types.
+       */
       @SerializedName("bank_account_type")
       BankAccountType bankAccountType;
 
@@ -609,7 +612,10 @@ public class OutboundSetupIntentCreateParams extends ApiRequestParams {
           return this;
         }
 
-        /** Closed Enum. The type of the bank account (checking or savings). */
+        /**
+         * Closed Enum. The type of the bank account. {@code futsu} and {@code toza} are
+         * Japan-specific types.
+         */
         public Builder setBankAccountType(
             OutboundSetupIntentCreateParams.PayoutMethodData.BankAccount.BankAccountType
                 bankAccountType) {

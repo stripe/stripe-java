@@ -19,13 +19,21 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class CurrencyConversion extends StripeObject implements HasId {
+  /**
+   * The type of balance used for the conversion.
+   *
+   * <p>One of {@code financial_account}, or {@code payments}.
+   */
+  @SerializedName("balance_type")
+  String balanceType;
+
+  /** The exchange rate used, excluding applicable fees. */
+  @SerializedName("base_rate")
+  String baseRate;
+
   /** The time the Currency Conversion was created at. */
   @SerializedName("created")
   Instant created;
-
-  /** The exchange rate used, excluding applicable fees. */
-  @SerializedName("exchange_rate")
-  String exchangeRate;
 
   /**
    * The ID of the Financial Account the Currency Conversion was created in. If {@code null}, it was

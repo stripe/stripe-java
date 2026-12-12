@@ -39,7 +39,10 @@ public class InvoiceRenderingTemplate extends ApiResource
   @SerializedName("id")
   String id;
 
-  /** The policy that controls how individual line items are rendered. */
+  /**
+   * Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how
+   * individual line items are rendered
+   */
   @SerializedName("line_item_policy")
   LineItemPolicy lineItemPolicy;
 
@@ -78,7 +81,10 @@ public class InvoiceRenderingTemplate extends ApiResource
   @SerializedName("status")
   String status;
 
-  /** The policies that control how line items are grouped into summary items. */
+  /**
+   * Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line
+   * items are grouped into summary items
+   */
   @SerializedName("summary_item_policies")
   List<InvoiceRenderingTemplate.SummaryItemPolicy> summaryItemPolicies;
 
@@ -419,6 +425,10 @@ public class InvoiceRenderingTemplate extends ApiResource
     @SerializedName("invoice_pdf")
     InvoicePdf invoicePdf;
 
+    /** Rendering settings for invoice line items. */
+    @SerializedName("line_items")
+    LineItems lineItems;
+
     /**
      * For more details about InvoicePdf, please refer to the <a
      * href="https://docs.stripe.com/api">API Reference.</a>
@@ -485,6 +495,112 @@ public class InvoiceRenderingTemplate extends ApiResource
           @SerializedName("cel_expression")
           String celExpression;
         }
+      }
+    }
+
+    /**
+     * For more details about LineItems, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class LineItems extends StripeObject {
+      /** The ordered line item columns. Null uses the default columns. */
+      @SerializedName("columns")
+      List<InvoiceRenderingTemplate.RenderingSettings.LineItems.Column> columns;
+
+      /** The saved boolean CEL expression for hiding zero-amount lines. Null when unset. */
+      @SerializedName("hidden_if_zero")
+      String hiddenIfZero;
+
+      /** The saved summary policies, applied in order. Null when unset. */
+      @SerializedName("summary_items")
+      List<InvoiceRenderingTemplate.RenderingSettings.LineItems.SummaryItem> summaryItems;
+
+      /**
+       * For more details about Column, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Column extends StripeObject {
+        @SerializedName("custom_plain_text_cel")
+        CustomPlainTextCel customPlainTextCel;
+
+        /** The stable key of this column within the template. */
+        @SerializedName("key")
+        String key;
+
+        /**
+         * The merchant's column heading. Null uses the standard heading in the invoice's language.
+         */
+        @SerializedName("label")
+        String label;
+
+        /**
+         * The type of column.
+         *
+         * <p>One of {@code amount}, {@code custom_plain_text_cel}, {@code description}, {@code
+         * quantity}, {@code tax}, or {@code unit_price}.
+         */
+        @SerializedName("type")
+        String type;
+
+        /**
+         * The column visibility mode. Tax defaults to auto, following invoice tax-display rules.
+         * Merchants can override it with visible or hidden; other columns use visible or hidden.
+         *
+         * <p>One of {@code auto}, {@code hidden}, or {@code visible}.
+         */
+        @SerializedName("visibility")
+        String visibility;
+
+        /**
+         * For more details about CustomPlainTextCel, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class CustomPlainTextCel extends StripeObject {
+          /** The merchant's CEL expression for this column. */
+          @SerializedName("cel_expression")
+          String celExpression;
+        }
+      }
+
+      /**
+       * For more details about SummaryItem, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class SummaryItem extends StripeObject {
+        /**
+         * Either {@code all} or {@code none}. For all summary items created from this policy, if
+         * {@code all}, every line item will be shown under the summary item header. If {@code
+         * none}, the line items will be hidden and only the summary item header will be shown.
+         */
+        @SerializedName("display_items")
+        String displayItems;
+
+        /**
+         * A CEL expression that takes in a line item and returns a boolean indicating whether the
+         * line item should be considered when grouping.
+         */
+        @SerializedName("filter")
+        String filter;
+
+        /**
+         * A CEL expression that takes in a line item and returns a string. Line items with the same
+         * string results are put in the same summary items. The string result will become the
+         * description of the summary item.
+         */
+        @SerializedName("group_by")
+        String groupBy;
       }
     }
   }

@@ -264,7 +264,7 @@ public class OutboundPaymentQuote extends StripeObject implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class To extends StripeObject {
-    /** The monetary amount being credited to the destination. */
+    /** The monetary amount being credited to the payout method. */
     @SerializedName("credited")
     Amount credited;
 

@@ -9092,6 +9092,10 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
 
+    /** Details of the Vipps agreement to create. */
+    @SerializedName("vipps")
+    Vipps vipps;
+
     private PaymentMethodOptions(
         AcssDebit acssDebit,
         AmazonPay amazonPay,
@@ -9109,7 +9113,8 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
         SepaDebit sepaDebit,
         StripeBalance stripeBalance,
         Upi upi,
-        UsBankAccount usBankAccount) {
+        UsBankAccount usBankAccount,
+        Vipps vipps) {
       this.acssDebit = acssDebit;
       this.amazonPay = amazonPay;
       this.bacsDebit = bacsDebit;
@@ -9127,6 +9132,7 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
       this.stripeBalance = stripeBalance;
       this.upi = upi;
       this.usBankAccount = usBankAccount;
+      this.vipps = vipps;
     }
 
     public static Builder builder() {
@@ -9168,6 +9174,8 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
 
       private UsBankAccount usBankAccount;
 
+      private Vipps vipps;
+
       /** Finalize and obtain parameter instance from this builder. */
       public SetupIntentUpdateParams.PaymentMethodOptions build() {
         return new SetupIntentUpdateParams.PaymentMethodOptions(
@@ -9187,7 +9195,8 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
             this.sepaDebit,
             this.stripeBalance,
             this.upi,
-            this.usBankAccount);
+            this.usBankAccount,
+            this.vipps);
       }
 
       /**
@@ -9362,6 +9371,12 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
       public Builder setUsBankAccount(
           SetupIntentUpdateParams.PaymentMethodOptions.UsBankAccount usBankAccount) {
         this.usBankAccount = usBankAccount;
+        return this;
+      }
+
+      /** Details of the Vipps agreement to create. */
+      public Builder setVipps(SetupIntentUpdateParams.PaymentMethodOptions.Vipps vipps) {
+        this.vipps = vipps;
         return this;
       }
     }
@@ -10402,6 +10417,10 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
       @SerializedName("network")
       Network network;
 
+      /** Network Token specific transaction options. */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your
        * customers for authentication based on risk level and <a
@@ -10432,6 +10451,7 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
           MandateOptions mandateOptions,
           Boolean moto,
           Network network,
+          NetworkToken networkToken,
           RequestThreeDSecure requestThreeDSecure,
           SetupCredentialUsage setupCredentialUsage,
           ThreeDSecure threeDSecure) {
@@ -10439,6 +10459,7 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
         this.mandateOptions = mandateOptions;
         this.moto = moto;
         this.network = network;
+        this.networkToken = networkToken;
         this.requestThreeDSecure = requestThreeDSecure;
         this.setupCredentialUsage = setupCredentialUsage;
         this.threeDSecure = threeDSecure;
@@ -10457,6 +10478,8 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
 
         private Network network;
 
+        private NetworkToken networkToken;
+
         private RequestThreeDSecure requestThreeDSecure;
 
         private SetupCredentialUsage setupCredentialUsage;
@@ -10470,6 +10493,7 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
               this.mandateOptions,
               this.moto,
               this.network,
+              this.networkToken,
               this.requestThreeDSecure,
               this.setupCredentialUsage,
               this.threeDSecure);
@@ -10527,6 +10551,13 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
         public Builder setNetwork(
             SetupIntentUpdateParams.PaymentMethodOptions.Card.Network network) {
           this.network = network;
+          return this;
+        }
+
+        /** Network Token specific transaction options. */
+        public Builder setNetworkToken(
+            SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken networkToken) {
+          this.networkToken = networkToken;
           return this;
         }
 
@@ -10947,6 +10978,188 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
           private final String value;
 
           SupportedType(String value) {
+            this.value = value;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken {
+        /**
+         * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+         * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from your
+         * Token Service Provider.
+         */
+        @SerializedName("cryptogram")
+        Object cryptogram;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover network
+         * token. This is a 3 to 6 digit one-time value retrieved from your Token Service Provider,
+         * and is the credential those networks use in place of a cryptogram. It is not the card's
+         * CVC.
+         */
+        @SerializedName("dynamic_cvc")
+        Object dynamicCvc;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider along
+         * with a cryptogram for some networks. Please note that if used alongside 3-D Secure, this
+         * ECI should still be the ECI returned by your Token Service Provider.
+         */
+        @SerializedName("electronic_commerce_indicator")
+        ElectronicCommerceIndicator electronicCommerceIndicator;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        private NetworkToken(
+            Object cryptogram,
+            Object dynamicCvc,
+            ElectronicCommerceIndicator electronicCommerceIndicator,
+            Map<String, Object> extraParams) {
+          this.cryptogram = cryptogram;
+          this.dynamicCvc = dynamicCvc;
+          this.electronicCommerceIndicator = electronicCommerceIndicator;
+          this.extraParams = extraParams;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Object cryptogram;
+
+          private Object dynamicCvc;
+
+          private ElectronicCommerceIndicator electronicCommerceIndicator;
+
+          private Map<String, Object> extraParams;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken build() {
+            return new SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken(
+                this.cryptogram,
+                this.dynamicCvc,
+                this.electronicCommerceIndicator,
+                this.extraParams);
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(String cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(EmptyParam cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover
+           * network token. This is a 3 to 6 digit one-time value retrieved from your Token Service
+           * Provider, and is the credential those networks use in place of a cryptogram. It is not
+           * the card's CVC.
+           */
+          public Builder setDynamicCvc(String dynamicCvc) {
+            this.dynamicCvc = dynamicCvc;
+            return this;
+          }
+
+          /**
+           * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover
+           * network token. This is a 3 to 6 digit one-time value retrieved from your Token Service
+           * Provider, and is the credential those networks use in place of a cryptogram. It is not
+           * the card's CVC.
+           */
+          public Builder setDynamicCvc(EmptyParam dynamicCvc) {
+            this.dynamicCvc = dynamicCvc;
+            return this;
+          }
+
+          /**
+           * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider
+           * along with a cryptogram for some networks. Please note that if used alongside 3-D
+           * Secure, this ECI should still be the ECI returned by your Token Service Provider.
+           */
+          public Builder setElectronicCommerceIndicator(
+              SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken
+                      .ElectronicCommerceIndicator
+                  electronicCommerceIndicator) {
+            this.electronicCommerceIndicator = electronicCommerceIndicator;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+        }
+
+        public enum ElectronicCommerceIndicator implements ApiRequestParams.EnumParam {
+          @SerializedName("02")
+          N02("02"),
+
+          @SerializedName("05")
+          N05("05"),
+
+          @SerializedName("06")
+          N06("06"),
+
+          @SerializedName("07")
+          N07("07"),
+
+          @SerializedName("20")
+          N20("20");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          ElectronicCommerceIndicator(String value) {
             this.value = value;
           }
         }
@@ -15007,6 +15220,210 @@ public class SetupIntentUpdateParams extends ApiRequestParams {
 
         VerificationMethod(String value) {
           this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** Details of the Vipps agreement to create. */
+      @SerializedName("mandate_options")
+      MandateOptions mandateOptions;
+
+      private Vipps(Map<String, Object> extraParams, MandateOptions mandateOptions) {
+        this.extraParams = extraParams;
+        this.mandateOptions = mandateOptions;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private MandateOptions mandateOptions;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public SetupIntentUpdateParams.PaymentMethodOptions.Vipps build() {
+          return new SetupIntentUpdateParams.PaymentMethodOptions.Vipps(
+              this.extraParams, this.mandateOptions);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentUpdateParams.PaymentMethodOptions.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link SetupIntentUpdateParams.PaymentMethodOptions.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** Details of the Vipps agreement to create. */
+        public Builder setMandateOptions(
+            SetupIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions mandateOptions) {
+          this.mandateOptions = mandateOptions;
+          return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class MandateOptions {
+        /** Three-letter ISO currency code for the agreement, in lowercase. */
+        @SerializedName("currency")
+        Object currency;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        @SerializedName("management_url")
+        Object managementUrl;
+
+        /** Product name displayed when the customer approves the agreement. */
+        @SerializedName("product_name")
+        Object productName;
+
+        private MandateOptions(
+            Object currency,
+            Map<String, Object> extraParams,
+            Object managementUrl,
+            Object productName) {
+          this.currency = currency;
+          this.extraParams = extraParams;
+          this.managementUrl = managementUrl;
+          this.productName = productName;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Object currency;
+
+          private Map<String, Object> extraParams;
+
+          private Object managementUrl;
+
+          private Object productName;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public SetupIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions build() {
+            return new SetupIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions(
+                this.currency, this.extraParams, this.managementUrl, this.productName);
+          }
+
+          /** Three-letter ISO currency code for the agreement, in lowercase. */
+          public Builder setCurrency(String currency) {
+            this.currency = currency;
+            return this;
+          }
+
+          /** Three-letter ISO currency code for the agreement, in lowercase. */
+          public Builder setCurrency(EmptyParam currency) {
+            this.currency = currency;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * SetupIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * SetupIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /**
+           * HTTPS URL where the customer can manage the agreement. Required for Norwegian
+           * merchants.
+           */
+          public Builder setManagementUrl(String managementUrl) {
+            this.managementUrl = managementUrl;
+            return this;
+          }
+
+          /**
+           * HTTPS URL where the customer can manage the agreement. Required for Norwegian
+           * merchants.
+           */
+          public Builder setManagementUrl(EmptyParam managementUrl) {
+            this.managementUrl = managementUrl;
+            return this;
+          }
+
+          /** Product name displayed when the customer approves the agreement. */
+          public Builder setProductName(String productName) {
+            this.productName = productName;
+            return this;
+          }
+
+          /** Product name displayed when the customer approves the agreement. */
+          public Builder setProductName(EmptyParam productName) {
+            this.productName = productName;
+            return this;
+          }
         }
       }
     }

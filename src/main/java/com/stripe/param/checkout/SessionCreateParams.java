@@ -483,7 +483,9 @@ public class SessionCreateParams extends ApiRequestParams {
    * Describes the type of transaction being performed by Checkout in order to customize relevant
    * text on the page, such as the submit button. {@code submit_type} can only be specified on
    * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
-   * {@code pay} is used. You can't set this parameter if {@code ui_mode} is {@code elements}.
+   * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+   * subscription} mode sessions. You can't set this parameter if {@code ui_mode} is {@code
+   * elements}.
    */
   @SerializedName("submit_type")
   SubmitType submitType;
@@ -1676,7 +1678,9 @@ public class SessionCreateParams extends ApiRequestParams {
      * Describes the type of transaction being performed by Checkout in order to customize relevant
      * text on the page, such as the submit button. {@code submit_type} can only be specified on
      * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
-     * {@code pay} is used. You can't set this parameter if {@code ui_mode} is {@code elements}.
+     * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+     * subscription} mode sessions. You can't set this parameter if {@code ui_mode} is {@code
+     * elements}.
      */
     public Builder setSubmitType(SessionCreateParams.SubmitType submitType) {
       this.submitType = submitType;
@@ -9300,8 +9304,7 @@ public class SessionCreateParams extends ApiRequestParams {
               Map<String, Object> extraParams;
 
               /**
-               * A tax location ID. Depending on the <a
-               * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+               * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
                * code</a>, this is required, optional, or not supported.
                */
               @SerializedName("performance_location")
@@ -9369,8 +9372,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
                 /**
                  * A tax location ID. Depending on the <a
-                 * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
-                 * code</a>, this is required, optional, or not supported.
+                 * href="https://stripe.com/tax/tax-codes">tax code</a>, this is required, optional,
+                 * or not supported.
                  */
                 public Builder setPerformanceLocation(String performanceLocation) {
                   this.performanceLocation = performanceLocation;
@@ -10965,8 +10968,7 @@ public class SessionCreateParams extends ApiRequestParams {
               Map<String, Object> extraParams;
 
               /**
-               * A tax location ID. Depending on the <a
-               * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+               * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
                * code</a>, this is required, optional, or not supported.
                */
               @SerializedName("performance_location")
@@ -11034,8 +11036,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
                 /**
                  * A tax location ID. Depending on the <a
-                 * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
-                 * code</a>, this is required, optional, or not supported.
+                 * href="https://stripe.com/tax/tax-codes">tax code</a>, this is required, optional,
+                 * or not supported.
                  */
                 public Builder setPerformanceLocation(String performanceLocation) {
                   this.performanceLocation = performanceLocation;
@@ -12404,8 +12406,7 @@ public class SessionCreateParams extends ApiRequestParams {
           Map<String, Object> extraParams;
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           @SerializedName("performance_location")
@@ -12470,8 +12471,7 @@ public class SessionCreateParams extends ApiRequestParams {
             }
 
             /**
-             * A tax location ID. Depending on the <a
-             * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+             * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
              * code</a>, this is required, optional, or not supported.
              */
             public Builder setPerformanceLocation(String performanceLocation) {
@@ -29445,10 +29445,11 @@ public class SessionCreateParams extends ApiRequestParams {
     /**
      * A non-negative decimal between 0 and 100, with at most two decimal places. This represents
      * the percentage of the subscription invoice total that will be transferred to the application
-     * owner's Stripe account. To use an application fee percent, the request must be made on behalf
-     * of another account, using the {@code Stripe-Account} header or an OAuth key. For more
-     * information, see the application fees <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * owner's Stripe account. To use an application fee percent, the checkout session must be made
+     * on behalf of another account, using the {@code Stripe-Account} header or an OAuth key, or
+     * have {@code subscription_data.transfer_data.destination} set. For more information, see the
+     * application fees <a
+     * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     @SerializedName("application_fee_percent")
     BigDecimal applicationFeePercent;
@@ -29646,10 +29647,11 @@ public class SessionCreateParams extends ApiRequestParams {
       /**
        * A non-negative decimal between 0 and 100, with at most two decimal places. This represents
        * the percentage of the subscription invoice total that will be transferred to the
-       * application owner's Stripe account. To use an application fee percent, the request must be
-       * made on behalf of another account, using the {@code Stripe-Account} header or an OAuth key.
-       * For more information, see the application fees <a
-       * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+       * application owner's Stripe account. To use an application fee percent, the checkout session
+       * must be made on behalf of another account, using the {@code Stripe-Account} header or an
+       * OAuth key, or have {@code subscription_data.transfer_data.destination} set. For more
+       * information, see the application fees <a
+       * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
        */
       public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
         this.applicationFeePercent = applicationFeePercent;

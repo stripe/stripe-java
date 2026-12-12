@@ -360,10 +360,6 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
   @SerializedName("processing")
   Processing processing;
 
-  /** Options to configure Radar. */
-  @SerializedName("radar_options")
-  RadarOptions radarOptions;
-
   /**
    * Email address that the receipt for the resulting payment will be sent to. If {@code
    * receipt_email} is specified for a payment in live mode, a receipt will be sent regardless of
@@ -2418,6 +2414,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
     @SerializedName("redirect_to_url")
     RedirectToUrl redirectToUrl;
 
+    @SerializedName("swish_await_authorization")
+    SwishAwaitAuthorization swishAwaitAuthorization;
+
     @SerializedName("swish_handle_redirect_or_display_qr_code")
     SwishHandleRedirectOrDisplayQrCode swishHandleRedirectOrDisplayQrCode;
 
@@ -3392,6 +3391,15 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       @SerializedName("url")
       String url;
     }
+
+    /**
+     * For more details about SwishAwaitAuthorization, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SwishAwaitAuthorization extends StripeObject {}
 
     /**
      * For more details about SwishHandleRedirectOrDisplayQrCode, please refer to the <a
@@ -9756,6 +9764,9 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
       @SerializedName("capture_method")
       String captureMethod;
 
+      @SerializedName("mandate_options")
+      MandateOptions mandateOptions;
+
       @SerializedName("payment_details")
       PaymentDetails paymentDetails;
 
@@ -9787,10 +9798,29 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
        * with regional legislation and network rules, such as <a
        * href="https://stripe.com/strong-customer-authentication">SCA</a>.
        *
-       * <p>Equal to {@code none}.
+       * <p>One of {@code none}, or {@code off_session}.
        */
       @SerializedName("setup_future_usage")
       String setupFutureUsage;
+
+      /**
+       * For more details about MandateOptions, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class MandateOptions extends StripeObject {
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        @SerializedName("management_url")
+        String managementUrl;
+
+        /** Product name displayed when the customer approves the agreement. */
+        @SerializedName("product_name")
+        String productName;
+      }
 
       /**
        * For more details about PaymentDetails, please refer to the <a
@@ -10007,19 +10037,6 @@ public class PaymentIntent extends ApiResource implements HasId, MetadataStore<P
         Long completesAt;
       }
     }
-  }
-
-  /** Options to configure Radar. */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class RadarOptions extends StripeObject {
-    /**
-     * The value you provided for whether this transaction starts a free trial. This field is
-     * omitted if you haven't explicitly set it.
-     */
-    @SerializedName("is_free_trial_transaction")
-    Boolean isFreeTrialTransaction;
   }
 
   /**

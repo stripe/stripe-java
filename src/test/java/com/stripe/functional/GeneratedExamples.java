@@ -24759,6 +24759,7 @@ class GeneratedExamples extends BaseStripeTest {
         com.stripe.param.v2.billing.ContractCreateParams.builder()
             .setContractNumber("contract_number")
             .setCurrency("usd")
+            .setCustomer("customer")
             .build();
 
     com.stripe.model.v2.billing.Contract contract =
@@ -25104,7 +25105,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         new TypeToken<
             com.stripe.model.v2.StripeCollection<com.stripe.model.v2.billing.Group>>() {}.getType(),
-        "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+        "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.billing.GroupListParams params =
@@ -25126,7 +25127,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.billing.Group.class,
-        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.billing.GroupCreateParams params =
@@ -25151,7 +25152,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.billing.Group.class,
-        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.billing.GroupRetrieveParams params =
@@ -25177,7 +25178,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.billing.Group.class,
-        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.billing.GroupUpdateParams params =
@@ -25203,7 +25204,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.billing.Group.class,
-        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+        "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.billing.Group group = client.v2().billing().groups().cancel("id_123");
@@ -25661,22 +25662,22 @@ class GeneratedExamples extends BaseStripeTest {
                                     .setPricingPlan("pricing_plan")
                                     .setPricingPlanVersion("pricing_plan_version")
                                     .build())
-                            .setType(
-                                com.stripe.param.v2.billing.IntentCreateParams.Action.Subscribe.Type
-                                    .PRICING_PLAN_SUBSCRIPTION_DETAILS)
-                            .setV1SubscriptionDetails(
+                            .setSubscriptionDetails(
                                 com.stripe.param.v2.billing.IntentCreateParams.Action.Subscribe
-                                    .V1SubscriptionDetails.builder()
+                                    .SubscriptionDetails.builder()
                                     .setDescription("description")
                                     .addItem(
                                         com.stripe.param.v2.billing.IntentCreateParams.Action
-                                            .Subscribe.V1SubscriptionDetails.Item.builder()
+                                            .Subscribe.SubscriptionDetails.Item.builder()
                                             .putMetadata("key", "metadata")
                                             .setPrice("price")
                                             .setQuantity(1285004149L)
                                             .build())
                                     .putMetadata("key", "metadata")
                                     .build())
+                            .setType(
+                                com.stripe.param.v2.billing.IntentCreateParams.Action.Subscribe.Type
+                                    .PRICING_PLAN_SUBSCRIPTION_DETAILS)
                             .build())
                     .setType(com.stripe.param.v2.billing.IntentCreateParams.Action.Type.APPLY)
                     .build())
@@ -30241,6 +30242,145 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
+  public void testV2ExtendExtensionGetServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions",
+        null,
+        null,
+        new TypeToken<
+            com.stripe.model.v2.StripeCollection<
+                com.stripe.model.v2.extend.Extension>>() {}.getType(),
+        "{\"data\":[{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.extend.ExtensionListParams params =
+        com.stripe.param.v2.extend.ExtensionListParams.builder().build();
+
+    com.stripe.model.v2.StripeCollection<com.stripe.model.v2.extend.Extension> stripeCollection =
+        client.v2().extend().extensions().list(params);
+    assertNotNull(stripeCollection);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2ExtendExtensionGet2Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123",
+        null,
+        null,
+        com.stripe.model.v2.extend.Extension.class,
+        "{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.model.v2.extend.Extension extension =
+        client.v2().extend().extensions().retrieve("extension_id_123");
+    assertNotNull(extension);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123",
+        null,
+        null);
+  }
+
+  @Test
+  public void testV2ExtendExtensionsVersionGetServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123/versions",
+        null,
+        null,
+        new TypeToken<
+            com.stripe.model.v2.StripeCollection<
+                com.stripe.model.v2.extend.ExtensionVersion>>() {}.getType(),
+        "{\"data\":[{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.extend.extensions.VersionListParams params =
+        com.stripe.param.v2.extend.extensions.VersionListParams.builder().build();
+
+    com.stripe.model.v2.StripeCollection<com.stripe.model.v2.extend.ExtensionVersion>
+        stripeCollection =
+            client.v2().extend().extensions().versions().list("extension_id_123", params);
+    assertNotNull(stripeCollection);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123/versions",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2ExtendExtensionsVersionGet2Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+        null,
+        null,
+        com.stripe.model.v2.extend.ExtensionVersion.class,
+        "{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.model.v2.extend.ExtensionVersion extensionVersion =
+        client
+            .v2()
+            .extend()
+            .extensions()
+            .versions()
+            .retrieve("extension_id_123", "extension_version_id_123");
+    assertNotNull(extensionVersion);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.GET,
+        "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+        null,
+        null);
+  }
+
+  @Test
+  public void testV2ExtendExtensionsVersionPostServices() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+        null,
+        null,
+        com.stripe.model.v2.extend.ExtensionRun.class,
+        "{\"object\":\"v2.extend.extension_run\",\"account\":\"account\",\"completed_at\":\"1970-01-05T17:45:46.073Z\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension_version\":\"extension_version\",\"id\":\"obj_123\",\"input\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"livemode\":true,\"started_at\":\"1970-01-19T03:34:50.959Z\",\"status\":\"failed\",\"status_details\":{}}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.extend.extensions.VersionInvokeParams params =
+        com.stripe.param.v2.extend.extensions.VersionInvokeParams.builder().build();
+
+    com.stripe.model.v2.extend.ExtensionRun extensionRun =
+        client
+            .v2()
+            .extend()
+            .extensions()
+            .versions()
+            .invoke("extension_id_123", "extension_version_id_123", params);
+    assertNotNull(extensionRun);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+        params.toMap(),
+        null);
+  }
+
+  @Test
   public void testV2ExtendObjectDefinitionGetServices() throws StripeException {
     stubRequest(
         BaseAddress.API,
@@ -30739,7 +30879,7 @@ class GeneratedExamples extends BaseStripeTest {
         new TypeToken<
             com.stripe.model.v2.StripeCollection<
                 com.stripe.model.v2.moneymanagement.CurrencyConversion>>() {}.getType(),
-        "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+        "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.moneymanagement.CurrencyConversionListParams params =
@@ -30765,7 +30905,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.moneymanagement.CurrencyConversion.class,
-        "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+        "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.moneymanagement.CurrencyConversionCreateParams params =
@@ -30802,7 +30942,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.moneymanagement.CurrencyConversion.class,
-        "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+        "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.moneymanagement.CurrencyConversion currencyConversion =
@@ -32189,6 +32329,63 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
+  public void testV2MoneyManagementOutboundSetupIntentPost2Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+        null,
+        null,
+        com.stripe.model.v2.moneymanagement.OutboundSetupIntent.class,
+        "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateFromFinancialConnectionsParams
+        params =
+            com.stripe.param.v2.moneymanagement
+                .OutboundSetupIntentCreateFromFinancialConnectionsParams.builder()
+                .build();
+
+    com.stripe.model.v2.moneymanagement.OutboundSetupIntent outboundSetupIntent =
+        client.v2().moneyManagement().outboundSetupIntents().createFromFinancialConnections(params);
+    assertNotNull(outboundSetupIntent);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2MoneyManagementOutboundSetupIntentPost3Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/money_management/outbound_setup_intents/create_from_token",
+        null,
+        null,
+        com.stripe.model.v2.moneymanagement.OutboundSetupIntent.class,
+        "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateFromTokenParams params =
+        com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateFromTokenParams.builder()
+            .setToken("token")
+            .build();
+
+    com.stripe.model.v2.moneymanagement.OutboundSetupIntent outboundSetupIntent =
+        client.v2().moneyManagement().outboundSetupIntents().createFromToken(params);
+    assertNotNull(outboundSetupIntent);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/money_management/outbound_setup_intents/create_from_token",
+        params.toMap(),
+        null);
+  }
+
+  @Test
   public void testV2MoneyManagementOutboundSetupIntentGet2Services() throws StripeException {
     stubRequest(
         BaseAddress.API,
@@ -32212,7 +32409,7 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
-  public void testV2MoneyManagementOutboundSetupIntentPost2Services() throws StripeException {
+  public void testV2MoneyManagementOutboundSetupIntentPost4Services() throws StripeException {
     stubRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
@@ -32238,7 +32435,7 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
-  public void testV2MoneyManagementOutboundSetupIntentPost3Services() throws StripeException {
+  public void testV2MoneyManagementOutboundSetupIntentPost5Services() throws StripeException {
     stubRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
@@ -34125,7 +34322,7 @@ class GeneratedExamples extends BaseStripeTest {
         new TypeToken<
             com.stripe.model.v2.StripeCollection<
                 com.stripe.model.v2.payments.OffSessionPayment>>() {}.getType(),
-        "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+        "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.payments.OffSessionPaymentListParams params =
@@ -34151,15 +34348,16 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.payments.OffSessionPayment.class,
-        "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.payments.OffSessionPaymentCreateParams params =
         com.stripe.param.v2.payments.OffSessionPaymentCreateParams.builder()
-            .setAmount(new com.stripe.v2.Amount(96, "USD"))
-            .setCadence(
-                com.stripe.param.v2.payments.OffSessionPaymentCreateParams.Cadence.UNSCHEDULED)
-            .setCustomer("customer")
+            .setRetries(
+                com.stripe.param.v2.payments.OffSessionPaymentCreateParams.Retries.builder()
+                    .setEnabled(true)
+                    .setRetryPolicy("retry_policy")
+                    .build())
             .build();
 
     com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
@@ -34182,7 +34380,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.payments.OffSessionPayment.class,
-        "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
@@ -34201,11 +34399,37 @@ class GeneratedExamples extends BaseStripeTest {
     stubRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
+        "/v2/payments/off_session_payments/id_123",
+        null,
+        null,
+        com.stripe.model.v2.payments.OffSessionPayment.class,
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+    StripeClient client = new StripeClient(networkSpy);
+
+    com.stripe.param.v2.payments.OffSessionPaymentUpdateParams params =
+        com.stripe.param.v2.payments.OffSessionPaymentUpdateParams.builder().build();
+
+    com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
+        client.v2().payments().offSessionPayments().update("id_123", params);
+    assertNotNull(offSessionPayment);
+    verifyRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
+        "/v2/payments/off_session_payments/id_123",
+        params.toMap(),
+        null);
+  }
+
+  @Test
+  public void testV2PaymentsOffSessionPaymentPost3Services() throws StripeException {
+    stubRequest(
+        BaseAddress.API,
+        ApiResource.RequestMethod.POST,
         "/v2/payments/off_session_payments/id_123/cancel",
         null,
         null,
         com.stripe.model.v2.payments.OffSessionPayment.class,
-        "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
@@ -34220,7 +34444,7 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
-  public void testV2PaymentsOffSessionPaymentPost3Services() throws StripeException {
+  public void testV2PaymentsOffSessionPaymentPost4Services() throws StripeException {
     stubRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
@@ -34228,7 +34452,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.payments.OffSessionPayment.class,
-        "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
@@ -34243,7 +34467,7 @@ class GeneratedExamples extends BaseStripeTest {
   }
 
   @Test
-  public void testV2PaymentsOffSessionPaymentPost4Services() throws StripeException {
+  public void testV2PaymentsOffSessionPaymentPost5Services() throws StripeException {
     stubRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
@@ -34251,7 +34475,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.payments.OffSessionPayment.class,
-        "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+        "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.payments.OffSessionPayment offSessionPayment =
@@ -35518,6 +35742,11 @@ class GeneratedExamples extends BaseStripeTest {
 
     com.stripe.param.v2.signals.AccountSignalListParams params =
         com.stripe.param.v2.signals.AccountSignalListParams.builder()
+            .setAccountDetails(
+                com.stripe.param.v2.signals.AccountSignalListParams.AccountDetails.builder()
+                    .setAccount("account")
+                    .setCustomer("customer")
+                    .build())
             .addType(com.stripe.param.v2.signals.AccountSignalListParams.Type.ACCOUNT_TAKEOVER)
             .build();
 
@@ -36068,6 +36297,7 @@ class GeneratedExamples extends BaseStripeTest {
         com.stripe.param.v2.billing.ContractCreateParams.builder()
             .setContractNumber("contract_number")
             .setCurrency("usd")
+            .setCustomer("customer")
             .build();
 
     try {
@@ -36119,7 +36349,7 @@ class GeneratedExamples extends BaseStripeTest {
   public void testCannotProceedErrorServices() throws StripeException {
     stubRequestReturnError(
         BaseAddress.API,
-        ApiResource.RequestMethod.POST,
+        ApiResource.RequestMethod.DELETE,
         "/v2/billing/contracts/id_123",
         null,
         null,
@@ -36127,20 +36357,17 @@ class GeneratedExamples extends BaseStripeTest {
         400);
     StripeClient client = new StripeClient(networkSpy);
 
-    com.stripe.param.v2.billing.ContractUpdateParams params =
-        com.stripe.param.v2.billing.ContractUpdateParams.builder().build();
-
     try {
-      client.v2().billing().contracts().update("id_123", params);
+      client.v2().billing().contracts().delete("id_123");
     } catch (CannotProceedException e) {
 
     }
     ;
     verifyRequest(
         BaseAddress.API,
-        ApiResource.RequestMethod.POST,
+        ApiResource.RequestMethod.DELETE,
         "/v2/billing/contracts/id_123",
-        params.toMap(),
+        null,
         null);
   }
 
@@ -36212,25 +36439,20 @@ class GeneratedExamples extends BaseStripeTest {
     stubRequestReturnError(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
-        "/v2/money_management/currency_conversions",
+        "/v2/money_management/financial_accounts",
         null,
         null,
         "{\"error\":{\"type\":\"feature_not_enabled\",\"code\":\"funding_intent_settlement_timing_not_available_for_account_type\"}}",
         400);
     StripeClient client = new StripeClient(networkSpy);
 
-    com.stripe.param.v2.moneymanagement.CurrencyConversionCreateParams params =
-        com.stripe.param.v2.moneymanagement.CurrencyConversionCreateParams.builder()
-            .setFrom(
-                com.stripe.param.v2.moneymanagement.CurrencyConversionCreateParams.From.builder()
-                    .build())
-            .setTo(
-                com.stripe.param.v2.moneymanagement.CurrencyConversionCreateParams.To.builder()
-                    .build())
+    com.stripe.param.v2.moneymanagement.FinancialAccountCreateParams params =
+        com.stripe.param.v2.moneymanagement.FinancialAccountCreateParams.builder()
+            .setType(com.stripe.param.v2.moneymanagement.FinancialAccountCreateParams.Type.CREDIT)
             .build();
 
     try {
-      client.v2().moneyManagement().currencyConversions().create(params);
+      client.v2().moneyManagement().financialAccounts().create(params);
     } catch (FeatureNotEnabledException e) {
 
     }
@@ -36238,7 +36460,7 @@ class GeneratedExamples extends BaseStripeTest {
     verifyRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
-        "/v2/money_management/currency_conversions",
+        "/v2/money_management/financial_accounts",
         params.toMap(),
         null);
   }
@@ -36658,34 +36880,20 @@ class GeneratedExamples extends BaseStripeTest {
     stubRequestReturnError(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
-        "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+        "/v2/core/vault/network_tokens",
         null,
         null,
         "{\"error\":{\"type\":\"service_unavailable\",\"code\":\"financial_account_wallet_export_temporarily_unavailable\"}}",
         400);
     StripeClient client = new StripeClient(networkSpy);
 
-    com.stripe.param.v2.moneymanagement.financialaccounts.WalletExportExportCredentialsParams
-        params =
-            com.stripe.param.v2.moneymanagement.financialaccounts
-                .WalletExportExportCredentialsParams.builder()
-                .setEncryption(
-                    com.stripe.param.v2.moneymanagement.financialaccounts
-                        .WalletExportExportCredentialsParams.Encryption.builder()
-                        .setRecipientPublicKey("recipient_public_key")
-                        .setType(
-                            com.stripe.param.v2.moneymanagement.financialaccounts
-                                .WalletExportExportCredentialsParams.Encryption.Type.HPKE)
-                        .build())
-                .build();
+    com.stripe.param.v2.core.vault.NetworkTokenCreateParams params =
+        com.stripe.param.v2.core.vault.NetworkTokenCreateParams.builder()
+            .setType(com.stripe.param.v2.core.vault.NetworkTokenCreateParams.Type.CARD)
+            .build();
 
     try {
-      client
-          .v2()
-          .moneyManagement()
-          .financialAccounts()
-          .walletExport()
-          .exportCredentials("id_123", params);
+      client.v2().core().vault().networkTokens().create(params);
     } catch (ServiceUnavailableException e) {
 
     }
@@ -36693,7 +36901,7 @@ class GeneratedExamples extends BaseStripeTest {
     verifyRequest(
         BaseAddress.API,
         ApiResource.RequestMethod.POST,
-        "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+        "/v2/core/vault/network_tokens",
         params.toMap(),
         null);
   }

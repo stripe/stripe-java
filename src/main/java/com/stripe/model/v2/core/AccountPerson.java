@@ -545,10 +545,10 @@ public class AccountPerson extends StripeObject implements HasId {
      * {@code mo_bir}, {@code mt_nic}, {@code mv_tin}, {@code mx_rfc}, {@code my_nric}, {@code
      * mz_nuit}, {@code ng_nin}, {@code nl_bsn}, {@code no_nin}, {@code nz_ird}, {@code pa_ruc},
      * {@code pe_dni}, {@code ph_tin}, {@code pk_cnic}, {@code pk_snic}, {@code pl_pesel}, {@code
-     * pt_nif}, {@code py_ruc}, {@code ro_cnp}, {@code sa_tin}, {@code se_pin}, {@code sg_fin},
-     * {@code sg_nric}, {@code si_pin}, {@code sk_dic}, {@code sv_nit}, {@code th_lc}, {@code
-     * th_pin}, {@code tr_tin}, {@code us_itin}, {@code us_itin_last_4}, {@code us_ssn}, {@code
-     * us_ssn_last_4}, {@code uy_dni}, {@code vg_pp}, or {@code za_id}.
+     * pt_nif}, {@code py_ruc}, {@code ro_cnp}, {@code rs_jmbg}, {@code sa_tin}, {@code se_pin},
+     * {@code sg_fin}, {@code sg_nric}, {@code si_pin}, {@code sk_dic}, {@code sv_nit}, {@code
+     * th_lc}, {@code th_pin}, {@code tr_tin}, {@code us_itin}, {@code us_itin_last_4}, {@code
+     * us_ssn}, {@code us_ssn_last_4}, {@code uy_dni}, {@code vg_pp}, or {@code za_id}.
      */
     @SerializedName("type")
     String type;

@@ -138,9 +138,9 @@ public class TaxRate extends ApiResource implements HasId, MetadataStore<TaxRate
   BigDecimal percentage;
 
   /**
-   * Indicates the type of tax rate applied to the taxable amount. This value can be {@code null}
-   * when no tax applies to the location. This field is only present for TaxRates created by Stripe
-   * Tax.
+   * Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe
+   * Tax, this value can be {@code null} when no tax applies to the location. For all other tax
+   * rates, the value is always {@code percentage}.
    *
    * <p>One of {@code flat_amount}, or {@code percentage}.
    */

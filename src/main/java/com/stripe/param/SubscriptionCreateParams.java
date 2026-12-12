@@ -27,8 +27,7 @@ public class SubscriptionCreateParams extends ApiRequestParams {
    * percentage of the subscription invoice total that will be transferred to the application
    * owner's Stripe account. The request must be made by a platform account on a connected account
    * in order to set an application fee percentage. For more information, see the application fees
-   * <a
-   * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+   * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
    */
   @SerializedName("application_fee_percent")
   Object applicationFeePercent;
@@ -541,8 +540,7 @@ public class SubscriptionCreateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
       this.applicationFeePercent = applicationFeePercent;
@@ -554,8 +552,7 @@ public class SubscriptionCreateParams extends ApiRequestParams {
      * the percentage of the subscription invoice total that will be transferred to the application
      * owner's Stripe account. The request must be made by a platform account on a connected account
      * in order to set an application fee percentage. For more information, see the application fees
-     * <a
-     * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+     * <a href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
      */
     public Builder setApplicationFeePercent(EmptyParam applicationFeePercent) {
       this.applicationFeePercent = applicationFeePercent;

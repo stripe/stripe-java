@@ -318,8 +318,8 @@ public class ReceivedDebit extends ApiResource implements HasId {
       String id;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
-       * {@code stripe}.
+       * The rails used to move the funds. A FinancialAccount can only move funds over {@code
+       * stripe}.
        *
        * <p>Equal to {@code stripe}.
        */
@@ -379,7 +379,7 @@ public class ReceivedDebit extends ApiResource implements HasId {
 
     /**
      * Set if the ReceivedDebit is also viewable as an <a
-     * href="https://docs.stripe.com/api#issuing_disputes">Issuing Dispute</a> object.
+     * href="https://docs.stripe.com/api#issuing_transactions">Issuing Transaction</a> object.
      */
     @SerializedName("issuing_transaction")
     String issuingTransaction;

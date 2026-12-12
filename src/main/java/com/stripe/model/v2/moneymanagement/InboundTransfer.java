@@ -72,13 +72,6 @@ public class InboundTransfer extends StripeObject implements HasId {
   String object;
 
   /**
-   * A hosted transaction receipt URL that is provided when money movement is considered regulated
-   * under Stripe's money transmission licenses.
-   */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
-  /**
    * The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
    */
   @SerializedName("statement_descriptor")

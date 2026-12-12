@@ -89,8 +89,8 @@ public class OnrampSession extends ApiResource implements HasId {
    * standalone hosted onramp.
    *
    * <p>Related guide: <a
-   * href="https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url">Mint
-   * a session with a redirect url</a>
+   * href="https://docs.stripe.com/crypto/onramp/stripe-hosted#mint-session-redirect-url">Mint a
+   * session with a redirect URL</a>
    */
   @SerializedName("redirect_url")
   String redirectUrl;

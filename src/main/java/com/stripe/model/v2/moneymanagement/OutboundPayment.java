@@ -103,14 +103,6 @@ public class OutboundPayment extends StripeObject implements HasId {
   @SerializedName("purpose")
   String purpose;
 
-  /**
-   * A link to the Stripe-hosted receipt for this OutboundPayment. The receipt link remains active
-   * for 60 days from the OutboundPayment creation date. After this period, the link will expire and
-   * the receipt url value will be null.
-   */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
   /** Details about the OutboundPayment notification settings for recipient. */
   @SerializedName("recipient_notification")
   RecipientNotification recipientNotification;
@@ -365,7 +357,7 @@ public class OutboundPayment extends StripeObject implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class To extends StripeObject {
-    /** The monetary amount being credited to the destination. */
+    /** The monetary amount being credited to the payout method. */
     @SerializedName("credited")
     Amount credited;
 

@@ -1219,8 +1219,8 @@ public class CalculationCreateParams extends ApiRequestParams {
   @EqualsAndHashCode(callSuper = false)
   public static class LineItem {
     /**
-     * <strong>Required.</strong> A positive integer representing the line item's total price in the
-     * <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
+     * <strong>Required.</strong> A non-negative integer representing the line item's total price in
+     * the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
      * {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
      * calculated on top of this amount.
      */
@@ -1245,9 +1245,8 @@ public class CalculationCreateParams extends ApiRequestParams {
     Map<String, String> metadata;
 
     /**
-     * A tax location ID. Depending on the <a
-     * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
-     * code</a>, this is required, optional, or not supported.
+     * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax code</a>,
+     * this is required, optional, or not supported.
      */
     @SerializedName("performance_location")
     String performanceLocation;
@@ -1358,9 +1357,9 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * <strong>Required.</strong> A positive integer representing the line item's total price in
-       * the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
-       * {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
+       * <strong>Required.</strong> A non-negative integer representing the line item's total price
+       * in the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>.
+       * If {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
        * calculated on top of this amount.
        */
       public Builder setAmount(Long amount) {
@@ -1421,8 +1420,7 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * A tax location ID. Depending on the <a
-       * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+       * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
        * code</a>, this is required, optional, or not supported.
        */
       public Builder setPerformanceLocation(String performanceLocation) {
@@ -2043,9 +2041,10 @@ public class CalculationCreateParams extends ApiRequestParams {
   @EqualsAndHashCode(callSuper = false)
   public static class ShippingCost {
     /**
-     * A positive integer in the <a href="https://docs.stripe.com/currencies#minor-units">smallest
-     * currency unit</a> representing the shipping charge. If {@code tax_behavior=inclusive}, then
-     * this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+     * A non-negative integer in the <a
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> representing
+     * the shipping charge. If {@code tax_behavior=inclusive}, then this amount includes taxes.
+     * Otherwise, taxes are calculated on top of this amount.
      */
     @SerializedName("amount")
     Long amount;
@@ -2118,9 +2117,10 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * A positive integer in the <a href="https://docs.stripe.com/currencies#minor-units">smallest
-       * currency unit</a> representing the shipping charge. If {@code tax_behavior=inclusive}, then
-       * this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+       * A non-negative integer in the <a
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>
+       * representing the shipping charge. If {@code tax_behavior=inclusive}, then this amount
+       * includes taxes. Otherwise, taxes are calculated on top of this amount.
        */
       public Builder setAmount(Long amount) {
         this.amount = amount;

@@ -95,10 +95,6 @@ public class ReceivedDebit extends StripeObject implements HasId {
   @SerializedName("object")
   String object;
 
-  /** A link to the Stripe-hosted receipt for this ReceivedDebit. */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
   /**
    * The time at which the scheduled ReceivedDebit is expected to settle. Represented as a RFC 3339
    * date &amp; time UTC value in millisecond precision, for example: {@code

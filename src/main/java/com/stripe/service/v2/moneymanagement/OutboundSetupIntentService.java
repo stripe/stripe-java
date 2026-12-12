@@ -17,6 +17,8 @@ import com.stripe.net.ApiService;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
 import com.stripe.net.StripeResponseGetter;
+import com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateFromFinancialConnectionsParams;
+import com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateFromTokenParams;
 import com.stripe.param.v2.moneymanagement.OutboundSetupIntentCreateParams;
 import com.stripe.param.v2.moneymanagement.OutboundSetupIntentListParams;
 import com.stripe.param.v2.moneymanagement.OutboundSetupIntentUpdateParams;
@@ -80,6 +82,59 @@ public final class OutboundSetupIntentService extends ApiService {
           InvalidPayoutMethodException, QuotaExceededException,
           ControlledByAlternateResourceException {
     String path = "/v2/money_management/outbound_setup_intents";
+    ApiRequest request =
+        new ApiRequest(
+            BaseAddress.API,
+            ApiResource.RequestMethod.POST,
+            path,
+            ApiRequestParams.paramsToMap(params),
+            options);
+    return this.request(request, OutboundSetupIntent.class);
+  }
+  /** Create an OutboundSetupIntent object. */
+  public OutboundSetupIntent createFromFinancialConnections(
+      OutboundSetupIntentCreateFromFinancialConnectionsParams params)
+      throws StripeException, BlockedByStripeException, QuotaExceededException {
+    return createFromFinancialConnections(params, (RequestOptions) null);
+  }
+  /** Create an OutboundSetupIntent object. */
+  public OutboundSetupIntent createFromFinancialConnections(RequestOptions options)
+      throws StripeException, BlockedByStripeException, QuotaExceededException {
+    return createFromFinancialConnections(
+        (OutboundSetupIntentCreateFromFinancialConnectionsParams) null, options);
+  }
+  /** Create an OutboundSetupIntent object. */
+  public OutboundSetupIntent createFromFinancialConnections()
+      throws StripeException, BlockedByStripeException, QuotaExceededException {
+    return createFromFinancialConnections(
+        (OutboundSetupIntentCreateFromFinancialConnectionsParams) null, (RequestOptions) null);
+  }
+  /** Create an OutboundSetupIntent object. */
+  public OutboundSetupIntent createFromFinancialConnections(
+      OutboundSetupIntentCreateFromFinancialConnectionsParams params, RequestOptions options)
+      throws StripeException, BlockedByStripeException, QuotaExceededException {
+    String path = "/v2/money_management/outbound_setup_intents/create_from_financial_connections";
+    ApiRequest request =
+        new ApiRequest(
+            BaseAddress.API,
+            ApiResource.RequestMethod.POST,
+            path,
+            ApiRequestParams.paramsToMap(params),
+            options);
+    return this.request(request, OutboundSetupIntent.class);
+  }
+  /** Create an OutboundSetupIntent object from a bank account token. */
+  public OutboundSetupIntent createFromToken(OutboundSetupIntentCreateFromTokenParams params)
+      throws StripeException, BlockedByStripeException, InvalidPayoutMethodException,
+          QuotaExceededException {
+    return createFromToken(params, (RequestOptions) null);
+  }
+  /** Create an OutboundSetupIntent object from a bank account token. */
+  public OutboundSetupIntent createFromToken(
+      OutboundSetupIntentCreateFromTokenParams params, RequestOptions options)
+      throws StripeException, BlockedByStripeException, InvalidPayoutMethodException,
+          QuotaExceededException {
+    String path = "/v2/money_management/outbound_setup_intents/create_from_token";
     ApiRequest request =
         new ApiRequest(
             BaseAddress.API,

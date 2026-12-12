@@ -1481,6 +1481,14 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       @SerializedName("collect_config")
       CollectConfig collectConfig;
 
+      /**
+       * Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+       * code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported
+       * currency</a>.
+       */
+      @SerializedName("currency")
+      String currency;
+
       /** Most recent PaymentIntent processed by the reader. */
       @SerializedName("payment_intent")
       @Getter(lombok.AccessLevel.NONE)
@@ -1498,6 +1506,10 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
        */
       @SerializedName("payment_method")
       PaymentMethod paymentMethod;
+
+      /** Represents a surcharge to be displayed on the reader. */
+      @SerializedName("surcharge")
+      Surcharge surcharge;
 
       /** Get ID of expandable {@code paymentIntent} object. */
       public String getPaymentIntent() {
@@ -1531,6 +1543,10 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         @SerializedName("skip_tipping")
         Boolean skipTipping;
 
+        /** Surcharge notice to be displayed to the cardholder on the reader screen. */
+        @SerializedName("surcharge_notice")
+        String surchargeNotice;
+
         /** Represents a per-transaction tipping configuration. */
         @SerializedName("tipping")
         Tipping tipping;
@@ -1548,6 +1564,27 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
           @SerializedName("amount_eligible")
           Long amountEligible;
         }
+      }
+
+      /** Represents a surcharge to be displayed on the reader. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Surcharge extends StripeObject {
+        /**
+         * The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge
+         * validation is disabled.
+         */
+        @SerializedName("maximum_amount")
+        Long maximumAmount;
+
+        /**
+         * Whether a surcharge can be applied to this PaymentIntent.
+         *
+         * <p>One of {@code available}, or {@code unavailable}.
+         */
+        @SerializedName("status")
+        String status;
       }
 
       @Override
@@ -1569,6 +1606,14 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       /** Represents a per-transaction override of a reader configuration. */
       @SerializedName("confirm_config")
       ConfirmConfig confirmConfig;
+
+      /**
+       * Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+       * code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported
+       * currency</a>.
+       */
+      @SerializedName("currency")
+      String currency;
 
       /** Most recent PaymentIntent processed by the reader. */
       @SerializedName("payment_intent")
@@ -1600,12 +1645,52 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class ConfirmConfig extends StripeObject {
+        /** Surcharge amount to be used when confirming the PaymentIntent. */
+        @SerializedName("amount_surcharge")
+        Long amountSurcharge;
+
         /**
          * If the customer doesn't abandon authenticating the payment, they're redirected to this
          * URL after completion.
          */
         @SerializedName("return_url")
         String returnUrl;
+
+        /** Configure surcharge related parameters for the transaction. */
+        @SerializedName("surcharge")
+        Surcharge surcharge;
+
+        /** Represents surcharge configuration for a transaction. */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class Surcharge extends StripeObject {
+          /** Surcharge amount to be used when confirming the PaymentIntent. */
+          @SerializedName("amount")
+          Long amount;
+
+          /** The consent information for the surcharge. */
+          @SerializedName("consent")
+          Consent consent;
+
+          /** Represents surcharge consent configuration for a transaction. */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Consent extends StripeObject {
+            /**
+             * Surcharge amount to be used when confirming the PaymentIntent
+             *
+             * <p>One of {@code disabled}, or {@code enabled}.
+             */
+            @SerializedName("collection")
+            String collection;
+
+            /** The notice to display to the customer when collecting consent for surcharging. */
+            @SerializedName("notice")
+            String notice;
+          }
+        }
       }
 
       @Override

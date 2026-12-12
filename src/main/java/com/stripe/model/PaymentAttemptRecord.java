@@ -91,6 +91,10 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
   @SerializedName("dispute_details")
   DisputeDetails disputeDetails;
 
+  /** Information about why this payment attempt failed. */
+  @SerializedName("failure_details")
+  FailureDetails failureDetails;
+
   /** Unique identifier for the object. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
@@ -850,6 +854,51 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
     }
   }
 
+  /** Details about why a payment attempt failed. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class FailureDetails extends StripeObject {
+    /**
+     * For some errors that could be handled programmatically, a short string indicating the <a
+     * href="https://docs.stripe.com/error-codes">error code</a> reported.
+     */
+    @SerializedName("code")
+    String code;
+
+    /**
+     * The normalized Stripe <a href="https://docs.stripe.com/declines/codes">decline code</a> for
+     * the failure, if available. Adds detail to {@code code}, which is the main reason for the
+     * failure. Mostly present for card declines.
+     */
+    @SerializedName("decline_code")
+    String declineCode;
+
+    /**
+     * A human-readable message providing more details about the error. For card errors, these
+     * messages can be shown to your users.
+     */
+    @SerializedName("message")
+    String message;
+
+    /** The raw decline code reported by the processor. */
+    @SerializedName("processor_decline_code")
+    String processorDeclineCode;
+
+    /** The raw message reported by the processor. */
+    @SerializedName("processor_message")
+    String processorMessage;
+
+    /**
+     * The type of failure that occurred
+     *
+     * <p>One of {@code authentication_failed}, {@code authorization_failed}, {@code
+     * authorization_partially_failed}, or {@code capture_failed}.
+     */
+    @SerializedName("type")
+    String type;
+  }
+
   /** Details about the Payment Method used in this payment attempt. */
   @Getter
   @Setter
@@ -1115,6 +1164,9 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     @SerializedName("wechat")
     Wechat wechat;
@@ -1767,6 +1819,13 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       /** The last four digits of the card. */
       @SerializedName("last4")
       String last4;
+
+      /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+       * example, {@code 5812}.
+       */
+      @SerializedName("mcc")
+      String mcc;
 
       /** True if this payment was marked as MOTO and out of scope for SCA. */
       @SerializedName("moto")
@@ -4625,6 +4684,52 @@ public class PaymentAttemptRecord extends ApiResource implements HasId {
       @Override
       public void setResponseGetter(StripeResponseGetter responseGetter) {
         trySetResponseGetter(mandate, responseGetter);
+      }
+    }
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /** Internal card details. */
+      @SerializedName("card")
+      Card card;
+
+      /** The order reference that will be displayed to customers in the Vipps application. */
+      @SerializedName("reference")
+      String reference;
+
+      /**
+       * For more details about Card, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Card extends StripeObject {
+        /** Brand of the card used in the transaction. */
+        @SerializedName("brand")
+        String brand;
+
+        /** Two-letter ISO code representing the country of the card. */
+        @SerializedName("country")
+        String country;
+
+        /** Two digit number representing the card's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Two digit number representing the card's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** The last 4 digits of the card. */
+        @SerializedName("last4")
+        String last4;
       }
     }
 

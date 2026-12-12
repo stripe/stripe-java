@@ -319,8 +319,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String id;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
-       * {@code stripe}.
+       * The rails used to move the funds. A FinancialAccount can only move funds over {@code
+       * stripe}.
        *
        * <p>Equal to {@code stripe}.
        */
