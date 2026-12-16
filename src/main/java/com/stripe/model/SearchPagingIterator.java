@@ -44,7 +44,7 @@ public class SearchPagingIterator<T> extends ApiResource implements Iterator<T> 
         Map<String, Object> params = new HashMap<>();
 
         // copy all the parameters from the initial request
-        Map<String, Object> initialParams = currentSearchResult.getRequestParams();
+        Map<String, Object> initialParams = currentSearchResult.paginationRequestParams();
         if (initialParams != null) {
           params.putAll(initialParams);
         }
@@ -52,7 +52,7 @@ public class SearchPagingIterator<T> extends ApiResource implements Iterator<T> 
         // then put our new page start in
         params.put("page", this.nextPage);
 
-        this.currentSearchResult = search(params, currentSearchResult.getRequestOptions());
+        this.currentSearchResult = search(params, currentSearchResult.paginationRequestOptions());
         this.nextPage = this.currentSearchResult.getNextPage();
 
         this.currentDataIterator = currentSearchResult.getData().iterator();

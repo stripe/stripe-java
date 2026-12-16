@@ -5,6 +5,7 @@ import com.stripe.net.StripeResponseGetter;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,7 @@ import lombok.Setter;
 public class StripeSearchResult<T> extends StripeObject
     implements StripeSearchResultInterface<T>, StripeActiveObject {
 
+  @Getter(AccessLevel.NONE)
   private transient StripeResponseGetter responseGetter;
 
   String object;
@@ -39,16 +41,27 @@ public class StripeSearchResult<T> extends StripeObject
   @Getter(onMethod_ = {@Override})
   String nextPage;
 
-  @Getter(onMethod_ = {@Override})
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private transient RequestOptions requestOptions;
 
-  @Getter(onMethod_ = {@Override})
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private Map<String, Object> requestParams;
 
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private transient Type pageTypeToken;
+
+  @Override
+  public RequestOptions paginationRequestOptions() {
+    return this.requestOptions;
+  }
+
+  @Override
+  public Map<String, Object> paginationRequestParams() {
+    return this.requestParams;
+  }
 
   public Iterable<T> autoPagingIterable() {
     this.responseGetter.validateRequestOptions(this.requestOptions);

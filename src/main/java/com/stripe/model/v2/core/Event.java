@@ -85,7 +85,8 @@ public class Event extends StripeObject implements HasId, StripeActiveObject {
   @SerializedName("type")
   String type;
 
-  transient StripeResponseGetter responseGetter;
+  @Getter(AccessLevel.NONE)
+  private transient StripeResponseGetter responseGetter;
 
   @Getter(AccessLevel.NONE)
   private transient Authenticator relatedObjectAuthenticator;

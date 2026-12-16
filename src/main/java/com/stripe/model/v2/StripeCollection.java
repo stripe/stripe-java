@@ -59,7 +59,7 @@ public class StripeCollection<T extends StripeObjectInterface> extends StripeObj
   @SerializedName("previous_page_url")
   String previousPageUrl;
 
-  @Getter @Setter private transient RequestOptions requestOptions;
+  @Setter private transient RequestOptions requestOptions;
 
   protected ApiResource.RequestMethod paginationMethod() {
     return ApiResource.RequestMethod.GET;
@@ -87,7 +87,7 @@ public class StripeCollection<T extends StripeObjectInterface> extends StripeObj
     RequestOptions options;
 
     public PagingIterable() {
-      this.options = StripeCollection.this.getRequestOptions();
+      this.options = StripeCollection.this.requestOptions;
     }
 
     public PagingIterable(RequestOptions options) {
