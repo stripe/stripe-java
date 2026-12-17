@@ -185,7 +185,7 @@ public class Feature extends ApiResource implements HasId, MetadataStore<Feature
     String path =
         String.format("/v1/entitlements/features/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Feature.class);
   }
 
@@ -200,7 +200,7 @@ public class Feature extends ApiResource implements HasId, MetadataStore<Feature
         String.format("/v1/entitlements/features/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

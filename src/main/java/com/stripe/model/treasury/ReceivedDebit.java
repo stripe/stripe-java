@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.ReceivedDebitCreateParams;
 import com.stripe.param.treasury.ReceivedDebitListParams;
 import com.stripe.param.treasury.ReceivedDebitRetrieveParams;
@@ -295,8 +294,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -345,8 +345,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(billingDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(billingDetails, visitor);
     }
   }
 
@@ -468,9 +469,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(initiatingPaymentMethodDetails, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(initiatingPaymentMethodDetails, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }

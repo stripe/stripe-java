@@ -209,7 +209,7 @@ public class WebhookEndpoint extends ApiResource implements HasId, MetadataStore
       throws StripeException {
     String path = String.format("/v1/webhook_endpoints/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, WebhookEndpoint.class);
   }
 
@@ -305,7 +305,7 @@ public class WebhookEndpoint extends ApiResource implements HasId, MetadataStore
       throws StripeException {
     String path = String.format("/v1/webhook_endpoints/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, WebhookEndpoint.class);
   }
 
@@ -326,7 +326,7 @@ public class WebhookEndpoint extends ApiResource implements HasId, MetadataStore
     String path = String.format("/v1/webhook_endpoints/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

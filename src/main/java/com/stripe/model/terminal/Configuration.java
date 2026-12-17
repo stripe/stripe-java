@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.terminal.ConfigurationCreateParams;
 import com.stripe.param.terminal.ConfigurationListParams;
 import com.stripe.param.terminal.ConfigurationRetrieveParams;
@@ -169,7 +168,7 @@ public class Configuration extends ApiResource implements HasId {
     String path =
         String.format("/v1/terminal/configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Configuration.class);
   }
 
@@ -258,7 +257,7 @@ public class Configuration extends ApiResource implements HasId {
     String path =
         String.format("/v1/terminal/configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Configuration.class);
   }
 
@@ -274,7 +273,7 @@ public class Configuration extends ApiResource implements HasId {
         String.format("/v1/terminal/configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -316,8 +315,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -354,8 +354,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -454,8 +455,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -492,8 +494,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -530,8 +533,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1144,8 +1148,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1182,8 +1187,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1220,8 +1226,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1258,8 +1265,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1296,8 +1304,9 @@ public class Configuration extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(splashscreen, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(splashscreen, visitor);
     }
   }
 
@@ -1400,17 +1409,17 @@ public class Configuration extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(bbposWisepad3, responseGetter);
-    trySetResponseGetter(bbposWiseposE, responseGetter);
-    trySetResponseGetter(stripeS700, responseGetter);
-    trySetResponseGetter(stripeS710, responseGetter);
-    trySetResponseGetter(stripeT600, responseGetter);
-    trySetResponseGetter(verifoneM425, responseGetter);
-    trySetResponseGetter(verifoneP400, responseGetter);
-    trySetResponseGetter(verifoneP630, responseGetter);
-    trySetResponseGetter(verifoneUx700, responseGetter);
-    trySetResponseGetter(verifoneV660p, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(bbposWisepad3, visitor);
+    visitActiveChild(bbposWiseposE, visitor);
+    visitActiveChild(stripeS700, visitor);
+    visitActiveChild(stripeS710, visitor);
+    visitActiveChild(stripeT600, visitor);
+    visitActiveChild(verifoneM425, visitor);
+    visitActiveChild(verifoneP400, visitor);
+    visitActiveChild(verifoneP630, visitor);
+    visitActiveChild(verifoneUx700, visitor);
+    visitActiveChild(verifoneV660p, visitor);
   }
 }

@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.RefundCancelParams;
 import com.stripe.param.RefundCreateParams;
 import com.stripe.param.RefundExpireParams;
@@ -411,7 +410,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
   public Refund cancel(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/refunds/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Refund.class);
   }
 
@@ -435,7 +434,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
     String path = String.format("/v1/refunds/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -635,7 +634,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
   public Refund update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/refunds/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Refund.class);
   }
 
@@ -659,7 +658,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
     String path = String.format("/v1/refunds/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1477,7 +1476,8 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
           String.format(
               "/v1/test_helpers/refunds/%s/expire", ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Refund.class);
     }
 
@@ -1493,7 +1493,7 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
               "/v1/test_helpers/refunds/%s/expire", ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1504,16 +1504,16 @@ public class Refund extends ApiResource implements MetadataStore<Refund>, Balanc
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(charge, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(failureBalanceTransaction, responseGetter);
-    trySetResponseGetter(paymentIntent, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(sourceTransferReversal, responseGetter);
-    trySetResponseGetter(transferReversal, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(application, visitor);
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(charge, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(failureBalanceTransaction, visitor);
+    visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(sourceTransferReversal, visitor);
+    visitActiveChild(transferReversal, visitor);
   }
 }
