@@ -7,10 +7,12 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 > This changelog only covers the **public preview** releases. Each release builds on the most recent GA release; see those notes in [the GA changelog](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md).
 
+## <a id="35-1-0-beta-1"></a>35.1.0-beta.1 - 2026-12-17
+
 ## <a id="34-3-0-beta-1"></a>34.3.0-beta.1 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.preview`.
 
-* ⚠️ [#2326](https://github.com/stripe/stripe-java/pull/2326) Update generated code
+* ⚠️ [#2326](https://github.com/stripe/stripe-java/pull/2326) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_d01fdd76.change.md -->
   * ⚠️ Remove support for resource `v2.billing.Cadence`
   * Add support for `create` and `refill` test helper methods on resource `capital.FinancingOffer`
   * ⚠️ Remove support for `cancel`, `create`, `list`, `retrieve`, and `update` methods on resource `v2.billing.Cadence`
@@ -32,7 +34,7 @@ This release changes the pinned API version to `2026-11-18.preview`.
 ## <a id="34-2-0-beta-1"></a>34.2.0-beta.1 - 2026-10-29
 This release changes the pinned API version to `2026-10-28.preview`.
 
-* ⚠️ [#2310](https://github.com/stripe/stripe-java/pull/2310) Update generated code
+* ⚠️ [#2310](https://github.com/stripe/stripe-java/pull/2310) Update generated code <!-- .hark/changes/2026-10-29_stripe-openapi_1a8264a8.change.md -->
   * Add support for new resources `PaymentPlan`, `v2.data.QueryRun`, `v2.data.ReportRun`, `v2.data.Report`, and `v2.data.Schema`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `PaymentPlan`
   * Add support for `list` and `retrieve` methods on resources `v2.data.Report` and `v2.data.Schema`
@@ -89,7 +91,7 @@ This release changes the pinned API version to `2026-10-28.preview`.
 ## <a id="34-1-0-beta-1"></a>34.1.0-beta.1 - 2026-09-30
 This release changes the pinned API version to `2026-09-30.preview`.
 
-* ⚠️ [#2279](https://github.com/stripe/stripe-java/pull/2279) Update generated code
+* ⚠️ [#2279](https://github.com/stripe/stripe-java/pull/2279) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_3efb6de1.change.md -->
   * Add support for new resources `radar.BillingEvaluation`, `v2.moneymanagement.FinancialAddressCreditSimulation`, and `v2.moneymanagement.FinancialAddressGeneratedMicrodeposits`
   * ⚠️ Remove support for resources `v2.FinancialAddressCreditSimulation` and `v2.FinancialAddressGeneratedMicrodeposits`
   * Add support for `create` method on resource `radar.BillingEvaluation`
@@ -151,14 +153,14 @@ This release changes the pinned API version to `2026-09-30.preview`.
   * Add support for event notifications `V2SignalsAccountSignalFraudulentMerchantReadyEvent` and `V2SignalsAccountSignalFraudulentWebsiteReadyEvent` with related object `v2.signals.AccountSignal`
   * Add support for error types `InvalidVaultedCredentialException`, `VerificationAttemptFailedException`, `VerificationExpiredException`, and `VerificationNotInitiatedException`
   * ⚠️ Remove support for error type `ControlledByDashboardException`
-* [#2308](https://github.com/stripe/stripe-java/pull/2308) Update generated code
+* [#2308](https://github.com/stripe/stripe-java/pull/2308) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_88841fe4.change.md -->
   * Release specs are identical.
 
 ## <a id="33-5-0-beta-1"></a>33.5.0-beta.1 - 2026-08-26
 This release changes the pinned API version to `2026-08-26.preview`.
 
-* [#2267](https://github.com/stripe/stripe-java/pull/2267) Add non-verified methods to managed handlers
-* ⚠️ [#2273](https://github.com/stripe/stripe-java/pull/2273) Update generated code for beta
+* [#2267](https://github.com/stripe/stripe-java/pull/2267) Add non-verified methods to managed handlers <!-- .hark/changes/2026-08-19_xavdid_add-non-verified.change.md -->
+* ⚠️ [#2273](https://github.com/stripe/stripe-java/pull/2273) Update generated code for beta <!-- .hark/changes/2026-08-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.core.ApprovalRequest`, `v2.signals.AccountActivity`, `v2.signals.AccountEvaluation`, and `v2.signals.AccountSignal`
   * Add support for `list` and `retrieve` methods on resource `v2.signals.AccountSignal`
   * Add support for `create` and `retrieve` methods on resource `v2.signals.AccountEvaluation`
@@ -181,7 +183,7 @@ This release changes the pinned API version to `2026-08-26.preview`.
 ## <a id="33-3-0-beta-1"></a>33.3.0-beta.1 - 2026-07-29
 This release changes the pinned API version to `2026-07-29.preview`.
 
-* ⚠️ [#2242](https://github.com/stripe/stripe-java/pull/2242) Update generated code for beta
+* ⚠️ [#2242](https://github.com/stripe/stripe-java/pull/2242) Update generated code for beta <!-- .hark/changes/2026-07-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `productcatalog.TrialOffer`
   * Add support for `taxItems` on `ChargeCaptureParams.payment_details.car_rental_data[].total.tax`, `ChargeCaptureParams.payment_details.flight_data[].total.tax`, `ChargeCaptureParams.payment_details.lodging_data[].total.tax`, `ChargeUpdateParams.payment_details.car_rental_data[].total.tax`, `ChargeUpdateParams.payment_details.flight_data[].total.tax`, `ChargeUpdateParams.payment_details.lodging_data[].total.tax`, `PaymentIntent.payment_details.car_rental_data[].total.tax`, `PaymentIntent.payment_details.flight_data[].total.tax`, `PaymentIntent.payment_details.lodging_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.flight_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.lodging_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.flight_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.lodging_data[].total.tax`, `PaymentIntentCreateParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentCreateParams.payment_details.flight_data[].total.tax`, `PaymentIntentCreateParams.payment_details.lodging_data[].total.tax`, `PaymentIntentUpdateParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentUpdateParams.payment_details.flight_data[].total.tax`, and `PaymentIntentUpdateParams.payment_details.lodging_data[].total.tax`
   * ⚠️ Remove support for `taxes` on `ChargeCaptureParams.payment_details.car_rental_data[].total.tax`, `ChargeCaptureParams.payment_details.flight_data[].total.tax`, `ChargeCaptureParams.payment_details.lodging_data[].total.tax`, `ChargeUpdateParams.payment_details.car_rental_data[].total.tax`, `ChargeUpdateParams.payment_details.flight_data[].total.tax`, `ChargeUpdateParams.payment_details.lodging_data[].total.tax`, `PaymentIntent.payment_details.car_rental_data[].total.tax`, `PaymentIntent.payment_details.flight_data[].total.tax`, `PaymentIntent.payment_details.lodging_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.flight_data[].total.tax`, `PaymentIntentCaptureParams.payment_details.lodging_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.flight_data[].total.tax`, `PaymentIntentConfirmParams.payment_details.lodging_data[].total.tax`, `PaymentIntentCreateParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentCreateParams.payment_details.flight_data[].total.tax`, `PaymentIntentCreateParams.payment_details.lodging_data[].total.tax`, `PaymentIntentUpdateParams.payment_details.car_rental_data[].total.tax`, `PaymentIntentUpdateParams.payment_details.flight_data[].total.tax`, and `PaymentIntentUpdateParams.payment_details.lodging_data[].total.tax`
@@ -205,7 +207,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
 ## <a id="33-2-0-beta-1"></a>33.2.0-beta.1 - 2026-06-24
 This release changes the pinned API version to `2026-06-24.preview`.
 
-* ⚠️ [#2225](https://github.com/stripe/stripe-java/pull/2225) Update generated code for beta
+* ⚠️ [#2225](https://github.com/stripe/stripe-java/pull/2225) Update generated code for beta <!-- .hark/changes/2026-06-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for `redaction` on `Card`, `Charge`, `Customer`, `PaymentIntent`, `PaymentMethod`, `SetupIntent`, `Source`, `Token`, `checkout.Session`, `issuing.Authorization`, `issuing.Card`, `issuing.Cardholder`, `issuing.Dispute`, and `issuing.Transaction`
   * Add support for `disclaimerVariant` on `capital.FinancingOffer` and `capital.FinancingSummary.details`
   * Add support for `active` on `financialconnections.Account.status_details` and `financialconnections.Authorization.status_details`
@@ -238,7 +240,7 @@ This release changes the pinned API version to `2026-06-24.preview`.
 ## <a id="32-3-0-beta-1"></a>32.3.0-beta.1 - 2026-05-27
 This release changes the pinned API version to `2026-05-27.preview`.
 
-* ⚠️ [#2212](https://github.com/stripe/stripe-java/pull/2212) Update generated code for beta
+* ⚠️ [#2212](https://github.com/stripe/stripe-java/pull/2212) Update generated code for beta <!-- .hark/changes/2026-05-27_mbroshi_update-generated-code.change.md -->
   * Add support for `pause` method on resource `Subscription`
   * Add support for `retrieve` method on resource `v2.iam.ActivityLog`
   * ⚠️ Change type of `productcatalog.TrialOffer.end_behavior.transition.price` from `string` to `expandable($Price)`
@@ -251,7 +253,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * Add support for new value `chaps` on enum `v2.FinancialAddressCreditSimulationCreditParams.network`
 
 ## <a id="32-2-0-beta-2"></a>32.2.0-beta.2 - 2026-04-24
-* ⚠️ [#2210](https://github.com/stripe/stripe-java/pull/2210) Update generated code for beta
+* ⚠️ [#2210](https://github.com/stripe/stripe-java/pull/2210) Update generated code for beta <!-- .hark/changes/2026-04-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.commerce.ProductCatalogImport`, `v2.data.reporting.QueryRun`, `v2.extend.WorkflowRun`, `v2.extend.Workflow`, `v2.iam.ActivityLog`, `v2.network.BusinessProfile`, and `v2.orchestratedcommerce.Agreement`
   * Add support for `confirm`, `create`, `list`, `retrieve`, and `terminate` methods on resource `v2.orchestratedcommerce.Agreement`
   * Add support for `me` and `retrieve` methods on resource `v2.network.BusinessProfile`
@@ -277,7 +279,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
 ## <a id="32-2-0-beta-1"></a>32.2.0-beta.1 - 2026-04-23
 This release changes the pinned API version to `2026-04-22.preview`.
 
-* ⚠️ [#2198](https://github.com/stripe/stripe-java/pull/2198) Update generated code for beta
+* ⚠️ [#2198](https://github.com/stripe/stripe-java/pull/2198) Update generated code for beta <!-- .hark/changes/2026-04-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `sharedpayment.GrantedToken` and `sharedpayment.IssuedToken`
   * Add support for `retrieve` method on resource `sharedpayment.GrantedToken`
   * Add support for `create` and `revoke` test helper methods on resource `sharedpayment.GrantedToken`
@@ -296,7 +298,7 @@ This release changes the pinned API version to `2026-03-25.preview`.
 
 It is built on top of SDK version 32.0.0 which contains breaking changes. Please review the [changelog for 32.0.0](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#3200---2026-03-25) if upgrading from older SDK versions.
 
-* ⚠️ [#2164](https://github.com/stripe/stripe-java/pull/2164) Update generated code for beta
+* ⚠️ [#2164](https://github.com/stripe/stripe-java/pull/2164) Update generated code for beta <!-- .hark/changes/2026-03-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `productcatalog.TrialOffer`, `tax.Location`, and `v2.core.BatchJob`
   * Add support for `create` method on resource `productcatalog.TrialOffer`
   * Add support for `create`, `list`, and `retrieve` methods on resource `tax.Location`
@@ -334,14 +336,14 @@ It is built on top of SDK version 32.0.0 which contains breaking changes. Please
   * Add support for new value `azure_event_grid` on enum `v2.core.EventDestinationCreateParams.type`
   * Add support for new value `currency` on enum `InvalidPaymentMethodException.invalidParam`
   * Add support for event notifications `V2CoreBatchJobBatchFailedEvent`, `V2CoreBatchJobCanceledEvent`, `V2CoreBatchJobCompletedEvent`, `V2CoreBatchJobCreatedEvent`, `V2CoreBatchJobReadyForUploadEvent`, `V2CoreBatchJobTimeoutEvent`, `V2CoreBatchJobUpdatedEvent`, `V2CoreBatchJobUploadTimeoutEvent`, `V2CoreBatchJobValidatingEvent`, and `V2CoreBatchJobValidationFailedEvent` with related object `v2.core.BatchJob`
-* [#2192](https://github.com/stripe/stripe-java/pull/2192) Update generated code for beta
+* [#2192](https://github.com/stripe/stripe-java/pull/2192) Update generated code for beta <!-- .hark/changes/2026-03-24_stripe-openapi_update-generated-code.change.md -->
   * Release specs are identical.
-* [#2194](https://github.com/stripe/stripe-java/pull/2194) Update generated code for beta
+* [#2194](https://github.com/stripe/stripe-java/pull/2194) Update generated code for beta <!-- .hark/changes/2026-03-25_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="31-5-0-beta-1"></a>31.5.0-beta.1 - 2026-02-25
 This release changes the pinned API version to `2026-02-25.preview`.
 
-* [#2150](https://github.com/stripe/stripe-java/pull/2150) Update generated code for beta
+* [#2150](https://github.com/stripe/stripe-java/pull/2150) Update generated code for beta <!-- .hark/changes/2026-02-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for `smartDisputes` on `Account.settings`, `AccountCreateParams.settings`, `AccountUpdateParams.settings`, `v2.core.Account.configuration.merchant`, `v2.core.AccountCreateParams.configuration.merchant`, and `v2.core.AccountUpdateParams.configuration.merchant`
   * Add support for `emailCustomersOnSuccessfulPayment` on `Account.settings.payments`, `AccountCreateParams.settings.payments`, and `AccountUpdateParams.settings.payments`
   * Add support for `managedPayments` on `PaymentIntent`, `SetupIntent`, `Subscription`, `checkout.SessionCreateParams`, and `checkout.Session`
@@ -352,8 +354,8 @@ This release changes the pinned API version to `2026-02-25.preview`.
 ## <a id="31-4-0-beta-1"></a>31.4.0-beta.1 - 2026-01-28
 This release changes the pinned API version to `2026-01-28.preview`.
 
-* [#2129](https://github.com/stripe/stripe-java/pull/2129) Add EventNotificationHandler example
-* [#2145](https://github.com/stripe/stripe-java/pull/2145) Update generated code for beta
+* [#2129](https://github.com/stripe/stripe-java/pull/2129) Add EventNotificationHandler example <!-- .hark/changes/2025-12-16_xavdid_add-eventnotific-example.change.md -->
+* [#2145](https://github.com/stripe/stripe-java/pull/2145) Update generated code for beta <!-- .hark/changes/2026-01-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `financialconnections.Authorization`
   * Add support for `retrieve` method on resource `financialconnections.Authorization`
   * Add support for `detach_payment` method on resource `Invoice`
@@ -378,9 +380,9 @@ This release changes the pinned API version to `2026-01-28.preview`.
 ## <a id="31-2-0-beta-1"></a>31.2.0-beta.1 - 2025-12-16
 This release changes the pinned API version to `2025-12-15.preview`.
 
-* [#2104](https://github.com/stripe/stripe-java/pull/2104) Add EventNotificationHandler
+* [#2104](https://github.com/stripe/stripe-java/pull/2104) Add EventNotificationHandler <!-- .hark/changes/2025-12-16_xavdid_add-eventnotific.change.md -->
   * This is a new, simplified way to handle event notifications (AKA thin event webhooks). Learn more in the docs: https://docs.stripe.com/webhooks/event-notification-handlers
-* [#2117](https://github.com/stripe/stripe-java/pull/2117) Update generated code for beta
+* [#2117](https://github.com/stripe/stripe-java/pull/2117) Update generated code for beta <!-- .hark/changes/2025-12-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `reserve.Hold`, `reserve.Plan`, and `reserve.Release`
   * Add support for `list` and `retrieve` methods on resources `reserve.Hold` and `reserve.Release`
   * Add support for `retrieve` method on resource `reserve.Plan`
@@ -415,7 +417,7 @@ This release changes the pinned API version to `2025-12-15.preview`.
 ## <a id="31-1-0-beta-1"></a>31.1.0-beta.1 - 2025-11-18
 This release changes the pinned API version to `2025-11-17.preview`.
 
-* [#2103](https://github.com/stripe/stripe-java/pull/2103) Update generated code for beta
+* [#2103](https://github.com/stripe/stripe-java/pull/2103) Update generated code for beta <!-- .hark/changes/2025-11-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.core.AccountPersonToken` and `v2.core.AccountToken`
   * Remove support for resource `v2.payments.OffSessionPayment`
   * Add support for `create` and `retrieve` methods on resources `v2.core.AccountPersonToken` and `v2.core.AccountToken`
@@ -446,10 +448,10 @@ This release changes the pinned API version to `2025-11-17.preview`.
 ## <a id="30-2-0-beta-1"></a>30.2.0-beta.1 - 2025-10-29
 This release changes the pinned API version to `2025-10-29.preview`.
 
-* [#2080](https://github.com/stripe/stripe-java/pull/2080) Update generated code for beta
+* [#2080](https://github.com/stripe/stripe-java/pull/2080) Update generated code for beta <!-- .hark/changes/2025-10-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for `lastSeenAt` on `terminal.Reader`
   * Add support for new value `2025-10-29.clover` on enum `WebhookEndpointCreateParams.apiVersion`
-* [#2081](https://github.com/stripe/stripe-java/pull/2081) Update generated code for beta
+* [#2081](https://github.com/stripe/stripe-java/pull/2081) Update generated code for beta <!-- .hark/changes/2025-10-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `update` method on resource `v2.moneymanagement.FinancialAccount`
   * Add support for `confirm_microdeposits`, `list`, and `send_microdeposits` methods on resource `v2.core.vault.UsBankAccount`
   * Add support for `list` method on resource `v2.core.vault.GbBankAccount`
@@ -466,7 +468,7 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for new values `application_custom` and `application_express` on enums `v2.core.AccountCreateParams.defaults.responsibilities.feesCollector` and `v2.core.AccountUpdateParams.defaults.responsibilities.feesCollector`
   * Add support for `v1Id` on `EventsV2MoneyManagementTransactionCreatedEvent`
   * Remove support for thin event `V2BillingBillSettingUpdatedEvent` with related object `v2.billing.BillSetting`
-* [#2092](https://github.com/stripe/stripe-java/pull/2092) Update generated code for beta
+* [#2092](https://github.com/stripe/stripe-java/pull/2092) Update generated code for beta <!-- .hark/changes/2025-10-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `cryptoStorer` on `v2.core.AccountUpdateParams.identity.attestations.terms_of_service`
 
 ## <a id="30-1-0-beta-1"></a>30.1.0-beta.1 - 2025-09-30
@@ -474,7 +476,7 @@ This release changes the pinned API version to `2025-09-30.preview`.
 
 It is built on top of SDK version 30.0.0 which contains breaking changes. Please review the [changelog for 30.0.0](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#3000---2025-09-30) if upgrading from older SDK versions.
 
-* [#2047](https://github.com/stripe/stripe-java/pull/2047) Update generated code for beta
+* [#2047](https://github.com/stripe/stripe-java/pull/2047) Update generated code for beta <!-- .hark/changes/2025-09-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `billing.analytics.MeterUsageRow` and `billing.analytics.MeterUsage`
   * Remove support for resources `billing.MeterUsageRow` and `billing.MeterUsage`
   * Add support for `retrieve` method on resource `billing.analytics.MeterUsage`
@@ -497,7 +499,7 @@ It is built on top of SDK version 30.0.0 which contains breaking changes. Please
   * Add support for `wallet` on `PaymentAttemptRecord.payment_method_details.card` and `PaymentRecord.payment_method_details.card`
   * Add support for `flexible` on `QuotePreviewSubscriptionSchedule.billing_mode`
   * Add support for `billedUntil` on `SubscriptionItem`
-* [#2049](https://github.com/stripe/stripe-java/pull/2049) Update generated code for beta
+* [#2049](https://github.com/stripe/stripe-java/pull/2049) Update generated code for beta <!-- .hark/changes/2025-09-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.billing.BillSettingVersion`, `v2.billing.BillSetting`, `v2.billing.Cadence`, `v2.billing.CollectionSettingVersion`, `v2.billing.CollectionSetting`, and `v2.billing.Profile`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resources `v2.billing.BillSetting`, `v2.billing.CollectionSetting`, and `v2.billing.Profile`
   * Add support for `list` and `retrieve` methods on resources `v2.billing.BillSettingVersion` and `v2.billing.CollectionSettingVersion`
@@ -521,7 +523,7 @@ It is built on top of SDK version 30.0.0 which contains breaking changes. Please
   * Add support for new values `financial_addressses.crypto_wallets`, `holds_currencies.usdc`, `outbound_payments.crypto_wallets`, and `outbound_transfers.crypto_wallets` on enum `EventsV2CoreAccountIncludingConfigurationStorerCapabilityStatusUpdatedEvent.updatedCapability`
   * Add support for thin event `V2BillingBillSettingUpdatedEvent` with related object `v2.billing.BillSetting`
   * Add support for error type `RateLimitException`
-* [#2060](https://github.com/stripe/stripe-java/pull/2060) Update generated code for beta
+* [#2060](https://github.com/stripe/stripe-java/pull/2060) Update generated code for beta <!-- .hark/changes/2025-09-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_cadence` method on resource `Subscription`
   * Add support for `billingCadence` on `InvoiceCreatePreviewParams`, `SubscriptionCreateParams`, `SubscriptionUpdateParams`, and `Subscription`
   * Add support for `billingCadenceDetails` on `Invoice.parent` and `QuotePreviewInvoice.parent`
@@ -529,7 +531,7 @@ It is built on top of SDK version 30.0.0 which contains breaking changes. Please
 ## <a id="29-6-0-beta-1"></a>29.6.0-beta.1 - 2025-08-27
 This release changes the pinned API version to `2025-08-27.preview`.
 
-* [#2029](https://github.com/stripe/stripe-java/pull/2029) Update generated code for beta
+* [#2029](https://github.com/stripe/stripe-java/pull/2029) Update generated code for beta <!-- .hark/changes/2025-08-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
   * Add support for `list` method on resource `Mandate`
   * Add support for `applied` on `v2.core.Account.configuration.customer`, `v2.core.Account.configuration.merchant`, `v2.core.Account.configuration.recipient`, `v2.core.Account.configuration.storer`, `v2.core.AccountUpdateParams.configuration.customer`, `v2.core.AccountUpdateParams.configuration.merchant`, `v2.core.AccountUpdateParams.configuration.recipient`, and `v2.core.AccountUpdateParams.configuration.storer`
@@ -560,14 +562,14 @@ This release changes the pinned API version to `2025-08-27.preview`.
   * Add support for new values `ao_nif`, `az_tin`, `bd_brc`, `bd_etin`, `bd_nid`, `cr_cpf`, `cr_dimex`, `cr_nite`, `do_rcn`, `gt_nit`, `kz_iin`, `mz_nuit`, `pe_dni`, `pk_cnic`, `pk_snic`, and `sa_tin` on enums `v2.core.AccountCreateParams.identity.individual.id_numbers[].type`, `v2.core.AccountUpdateParams.identity.individual.id_numbers[].type`, `v2.core.PersonCreateParams.id_numbers[].type`, and `v2.core.PersonUpdateParams.id_numbers[].type`
 
 ## <a id="29-5-0-beta-2"></a>29.5.0-beta.2 - 2025-08-08
-* [#2031](https://github.com/stripe/stripe-java/pull/2031) Bring back invoice payments APIs that were missing in the public preview SDKs
+* [#2031](https://github.com/stripe/stripe-java/pull/2031) Bring back invoice payments APIs that were missing in the public preview SDKs <!-- .hark/changes/2025-08-08_prathmesh_bring-back-invoice.change.md -->
   * Add support for new resource `InvoicePayment`
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
 
 ## <a id="29-5-0-beta-1"></a>29.5.0-beta.1 - 2025-07-30
 This release changes the pinned API version to `2025-07-30.preview`.
 
-* [#2025](https://github.com/stripe/stripe-java/pull/2025) Update generated code for beta
+* [#2025](https://github.com/stripe/stripe-java/pull/2025) Update generated code for beta <!-- .hark/changes/2025-07-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `billing.MeterUsageRow`, `billing.MeterUsage`, and `terminal.OnboardingLink`
   * Add support for `retrieve` method on resource `billing.MeterUsage`
   * Add support for `create` method on resource `terminal.OnboardingLink`
@@ -593,7 +595,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
   * Remove support for thin event `V2OffSessionPaymentRequiresCaptureEvent` with related object `v2.payments.OffSessionPayment`
 
 ## <a id="29-4-0-beta-2"></a>29.4.0-beta.2 - 2025-07-09
-* [#2026](https://github.com/stripe/stripe-java/pull/2026) Pull in V2 FinancialAccount changes for June release
+* [#2026](https://github.com/stripe/stripe-java/pull/2026) Pull in V2 FinancialAccount changes for June release <!-- .hark/changes/2025-07-09_helenye_pull-v2-financialacc.change.md -->
   * Add support for `close` and `create` methods on resource `v2.moneymanagement.FinancialAccount`
   * Add support for `storer` on `v2.core.Account.configuration`, `v2.core.AccountCreateParams.configuration`, and `v2.core.AccountUpdateParams.configuration`
   * Add support for `statusDetails` on `v2.moneymanagement.FinancialAccount`
@@ -606,7 +608,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
 ## <a id="29-4-0-beta-1"></a>29.4.0-beta.1 - 2025-07-01
 This release changes the pinned API version to `2025-06-30.preview`.
 
-* [#2009](https://github.com/stripe/stripe-java/pull/2009) Update generated code for beta
+* [#2009](https://github.com/stripe/stripe-java/pull/2009) Update generated code for beta <!-- .hark/changes/2025-07-01_stripe-openapi_update-generated-code.change.md -->
   * Change type of `InvoiceCreatePreviewParams.schedule_details.billingMode`, `InvoiceCreatePreviewParams.subscription_details.billingMode`, `Quote.subscription_data.billingMode`, `QuoteCreateParams.subscription_data.billingMode`, `SubscriptionCreateParams.billingMode`, `SubscriptionScheduleCreateParams.billingMode`, and `checkout.SessionCreateParams.subscription_data.billingMode` from `enum('classic'|'flexible')` to `billing_mode`
   * Add support for `submissionMethod` on `Dispute.evidence_details`
   * Add support for `onDemand` and `subscriptions` on `OrderCreateParams.payment.settings.payment_method_options.klarna` and `OrderUpdateParams.payment.settings.payment_method_options.klarna`
@@ -630,15 +632,15 @@ This release changes the pinned API version to `2025-06-30.preview`.
 No changes in this release
 
 ## <a id="29-3-0-beta-2"></a>29.3.0-beta.2 - 2025-06-26
-* [#2006](https://github.com/stripe/stripe-java/pull/2006) Set OPENAPI_VERSION (beta)
-* [#2021](https://github.com/stripe/stripe-java/pull/2021) Pull in OffSessionPayment changes for the May release
+* [#2006](https://github.com/stripe/stripe-java/pull/2006) Set OPENAPI_VERSION (beta) <!-- .hark/changes/2025-05-28_helenye_set-openapiversi-beta.change.md -->
+* [#2021](https://github.com/stripe/stripe-java/pull/2021) Pull in OffSessionPayment changes for the May release <!-- .hark/changes/2025-06-26_mbroshi_pull-offsessionpa-changes.change.md -->
   * Remove support for attempts on V2.Payments.OffSessionPayment
   * Change V2.Payments.OffSessionPaymentCreateParams.transfer_data.amount to be optional
 
 ## <a id="29-3-0-beta-1"></a>29.3.0-beta.1 - 2025-05-29
 This release changes the pinned API version to `2025-05-28.preview`.
 
-* [#1995](https://github.com/stripe/stripe-java/pull/1995) Update generated code for beta
+* [#1995](https://github.com/stripe/stripe-java/pull/1995) Update generated code for beta <!-- .hark/changes/2025-05-27_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Remove support for deprecated previews
@@ -678,7 +680,7 @@ This release changes the pinned API version to `2025-05-28.preview`.
 ## <a id="29-2-0-beta-1"></a>29.2.0-beta.1 - 2025-04-30
 This release changes the pinned API version to `2025-04-30.preview`.
 
-* [#1988](https://github.com/stripe/stripe-java/pull/1988) Update generated code for beta
+* [#1988](https://github.com/stripe/stripe-java/pull/1988) Update generated code for beta <!-- .hark/changes/2025-04-24_stripe-openapi_update-generated-code.change.md -->
 
   This release changes the pinned API version to `2025-04-30.preview`.
 
@@ -688,7 +690,7 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for new value `balance_settings.updated` on enums `WebhookEndpointUpdateParams.enabledEvents`
 
 ## <a id="29-1-0-beta-3"></a>29.1.0-beta.3 - 2025-04-17
-* [#1985](https://github.com/stripe/stripe-java/pull/1985) Update generated code for beta
+* [#1985](https://github.com/stripe/stripe-java/pull/1985) Update generated code for beta <!-- .hark/changes/2025-04-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `FxQuote` and `PaymentIntentAmountDetailsLineItem`
   * Add support for new services `FxQuoteService` (accessed by `StripeClient.fxQuotes()`) and `PaymentIntentAmountDetailsLineItemService` (accessed by `StripeClient.paymentIntents()`)
   * Remove support for service `InvoicePaymentService` (accessed by `StripeClient.invoices()`)
@@ -718,9 +720,9 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for snapshot event `fx_quote.expired` with resource `FxQuote`
 
 ## <a id="29-1-0-beta-2"></a>29.1.0-beta.2 - 2025-04-10
-* [#1974](https://github.com/stripe/stripe-java/pull/1974) Handle external_account field
+* [#1974](https://github.com/stripe/stripe-java/pull/1974) Handle external_account field <!-- .hark/changes/2025-04-08_mbroshi_handle-externalacco-field.change.md -->
   - Changes `externalAccount` field in `ExternalAccountCreateParams` from a `String` to a union type.
-* [#1980](https://github.com/stripe/stripe-java/pull/1980) Update generated code for beta
+* [#1980](https://github.com/stripe/stripe-java/pull/1980) Update generated code for beta <!-- .hark/changes/2025-04-10_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Remove support for values `bank_accounts.local_uk`, `bank_accounts.wire_uk`, `cards_uk`, and `crypto_wallets_v2` from enum `EventsV2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent.updatedCapability`
@@ -816,21 +818,21 @@ This release changes the pinned API version to `2025-03-31.preview`.
   * Change `PaymentRecordReportPaymentParams.paymentReference` to be optional
   * Change type of `PaymentAttemptRecord.payment_method_details.custom` and `PaymentRecord.payment_method_details.custom` from `nullable(PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails)` to `PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails`
 
-* [#1966](https://github.com/stripe/stripe-java/pull/1966) , [#1965](https://github.com/stripe/stripe-java/pull/1965) Update generated code for beta
+* [#1966](https://github.com/stripe/stripe-java/pull/1966) , [#1965](https://github.com/stripe/stripe-java/pull/1965) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1965-update-generated.change.md -->
 
 ### Changes
-* [#1959](https://github.com/stripe/stripe-java/pull/1959) Update AddBetaVersion behavior
+* [#1959](https://github.com/stripe/stripe-java/pull/1959) Update AddBetaVersion behavior <!-- .hark/changes/2025-03-26_mbroshi_update-addbetaversi-behavior.change.md -->
   * `Stripe.AddBetaVersion` will use the highest version number used for a beta feature instead of throwing an `Exception` on a conflict as it had done previously.
 
 ## <a id="28-5-0-beta-1"></a>28.5.0-beta.1 - 2025-03-18
 This release changes the pinned API version to `2025-02-24.acacia`.
 
-* [#1956](https://github.com/stripe/stripe-java/pull/1956) Beta SDK updates between Open API versions 1473 and 1505
+* [#1956](https://github.com/stripe/stripe-java/pull/1956) Beta SDK updates between Open API versions 1473 and 1505 <!-- .hark/changes/2025-03-18_ramya_beta-sdk-updates.change.md -->
   * Add support for `succeed_input_collection` and `timeout_input_collection` test helper methods on resource `Terminal.Reader`
   * Add support for `target_date` on `Order.payment.settings.payment_method_options.acss_debit`, `Order.payment.settings.payment_method_options.sepa_debit`, `OrderCreateParams.payment.settings.payment_method_options.acss_debit`, `OrderCreateParams.payment.settings.payment_method_options.sepa_debit`, `OrderUpdateParams.payment.settings.payment_method_options.acss_debit`, and `OrderUpdateParams.payment.settings.payment_method_options.sepa_debit`
 
 ## <a id="28-4-0-beta-1"></a>28.4.0-beta.1 - 2025-02-07
-* [#1942](https://github.com/stripe/stripe-java/pull/1942) Update generated code for beta
+* [#1942](https://github.com/stripe/stripe-java/pull/1942) Update generated code for beta <!-- .hark/changes/2025-02-07_xavdid_update-generated-code.change.md -->
   * Add support for `rejected_reason` on `Account.risk_controls`
   * Add support for `product_tax_code_selector` on `AccountSessionCreateParams.components`
   * Add support for `prices` on `Billing.CreditGrant.applicability_config.scope`, `billing.CreditBalanceSummaryRetrieveParams.filter.applicability_scope`, and `billing.CreditGrantCreateParams.applicability_config.scope`
@@ -839,13 +841,13 @@ This release changes the pinned API version to `2025-02-24.acacia`.
   * Change type of `TokenCreateParams.person.political_exposure` from `string` to `enum('existing'|'none')`
 
 ## <a id="28-3-0-beta-3"></a>28.3.0-beta.3 - 2025-01-23
-* [#1939](https://github.com/stripe/stripe-java/pull/1939) Update generated code for beta
+* [#1939](https://github.com/stripe/stripe-java/pull/1939) Update generated code for beta <!-- .hark/changes/2025-01-23_stripe-openapi_update-generated-code.change.md -->
   * Remove support for `stripe_account` on `Terminal.Reader.action.collect_payment_method`, `Terminal.Reader.action.confirm_payment_intent`, `Terminal.Reader.action.process_payment_intent`, and `Terminal.Reader.action.refund_payment`
 
 ## <a id="28-3-0-beta-2"></a>28.3.0-beta.2 - 2025-01-17
 This release changes the pinned API version to `2025-01-27.acacia`.
 
-* [#1935](https://github.com/stripe/stripe-java/pull/1935) Update generated code for beta
+* [#1935](https://github.com/stripe/stripe-java/pull/1935) Update generated code for beta <!-- .hark/changes/2025-01-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `pay_by_bank_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `directorship_declaration` on `AccountCreateParams.company`, `AccountUpdateParams.company`, and `TokenCreateParams.account.company`
   * Add support for `proof_of_ultimate_beneficial_ownership` on `AccountCreateParams.documents` and `AccountUpdateParams.documents`
@@ -863,7 +865,7 @@ This release changes the pinned API version to `2025-01-27.acacia`.
   * Add support for new value `2025-01-27.acacia` on enum `WebhookEndpointCreateParams.api_version`
 
 ## <a id="28-3-0-beta-1"></a>28.3.0-beta.1 - 2025-01-09
-* [#1932](https://github.com/stripe/stripe-java/pull/1932) Update generated code for beta
+* [#1932](https://github.com/stripe/stripe-java/pull/1932) Update generated code for beta <!-- .hark/changes/2025-01-09_xavdid_update-generated-code.change.md -->
   * Add support for `close` method on resource `Treasury.FinancialAccount`
   * Add support for `ownership_exemption_reason` on `Account.company`, `AccountCreateParams.company`, `AccountUpdateParams.company`, and `TokenCreateParams.account.company`
   * Add support for `directorship_declaration` on `Account.company`
@@ -885,25 +887,25 @@ This release changes the pinned API version to `2025-01-27.acacia`.
 ## <a id="28-2-0-beta-4"></a>28.2.0-beta.4 - 2024-12-12
 This release changes the pinned API version to `2024-12-18.acacia`.
 
-* [#1929](https://github.com/stripe/stripe-java/pull/1929) Update generated code for beta
+* [#1929](https://github.com/stripe/stripe-java/pull/1929) Update generated code for beta <!-- .hark/changes/2024-12-12_xavdid_update-generated-code.change.md -->
   * Add support for `allow_redisplay` on `Card` and `Source`
   * Add support for new values `am_tin`, `ao_tin`, `ba_tin`, `bb_tin`, `bs_tin`, `cd_nif`, `gn_nif`, `kh_tin`, `me_pib`, `mk_vat`, `mr_nif`, `np_pan`, `sn_ninea`, `sr_fin`, `tj_tin`, `ug_tin`, `zm_tin`, and `zw_tin` on enums `OrderCreateParams.tax_details.tax_ids[].type` and `OrderUpdateParams.tax_details.tax_ids[].type`
   * Remove support for `amount_refunded` on `PaymentRecord`
   * Add support for `account` on `Terminal.Reader.action.collect_payment_method`, `Terminal.Reader.action.confirm_payment_intent`, `Terminal.Reader.action.process_payment_intent`, and `Terminal.Reader.action.refund_payment`
 
 ## <a id="28-2-0-beta-3"></a>28.2.0-beta.3 - 2024-12-06
-* [#1930](https://github.com/stripe/stripe-java/pull/1930) Change types for capital FinancingSummary back to BigDecimal
+* [#1930](https://github.com/stripe/stripe-java/pull/1930) Change types for capital FinancingSummary back to BigDecimal <!-- .hark/changes/2024-12-06_helenye_change-types-capital.change.md -->
   * The type for `Capital.FinancingSummary.Details.advancePaidOutAt`, `Capital.FinancingSummary.Details.repaymentsBeginAt`, `Capital.FinancingSummary.Details.CurrentRepaymentInterval.repaymentsBeginAt` have been changed to `BigDecimal` to reflect the API
 
 ## <a id="28-2-0-beta-2"></a>28.2.0-beta.2 - 2024-12-05
-* [#1926](https://github.com/stripe/stripe-java/pull/1926) Update generated code for beta
+* [#1926](https://github.com/stripe/stripe-java/pull/1926) Update generated code for beta <!-- .hark/changes/2024-12-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `automatic_indirect_tax` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `reference_prefix` on `Checkout.Session.payment_method_options.bacs_debit.mandate_options`, `Checkout.Session.payment_method_options.sepa_debit.mandate_options`, `Order.payment.settings.payment_method_options.sepa_debit.mandate_options`, `OrderCreateParams.payment.settings.payment_method_options.sepa_debit.mandate_options`, `OrderUpdateParams.payment.settings.payment_method_options.sepa_debit.mandate_options`, `PaymentIntent.payment_method_options.bacs_debit.mandate_options`, `PaymentIntent.payment_method_options.sepa_debit.mandate_options`, `PaymentIntentConfirmParams.payment_method_options.bacs_debit.mandate_options`, `PaymentIntentConfirmParams.payment_method_options.sepa_debit.mandate_options`, `PaymentIntentCreateParams.payment_method_options.bacs_debit.mandate_options`, `PaymentIntentCreateParams.payment_method_options.sepa_debit.mandate_options`, `PaymentIntentUpdateParams.payment_method_options.bacs_debit.mandate_options`, `PaymentIntentUpdateParams.payment_method_options.sepa_debit.mandate_options`, `SetupIntent.payment_method_options.bacs_debit.mandate_options`, `SetupIntent.payment_method_options.sepa_debit.mandate_options`, `SetupIntentConfirmParams.payment_method_options.bacs_debit.mandate_options`, `SetupIntentConfirmParams.payment_method_options.sepa_debit.mandate_options`, `SetupIntentCreateParams.payment_method_options.bacs_debit.mandate_options`, `SetupIntentCreateParams.payment_method_options.sepa_debit.mandate_options`, `SetupIntentUpdateParams.payment_method_options.bacs_debit.mandate_options`, `SetupIntentUpdateParams.payment_method_options.sepa_debit.mandate_options`, `checkout.SessionCreateParams.payment_method_options.bacs_debit.mandate_options`, and `checkout.SessionCreateParams.payment_method_options.sepa_debit.mandate_options`
   * Add support for `disabled_reason` on `Invoice.automatic_tax`, `Subscription.automatic_tax`, `SubscriptionSchedule.default_settings.automatic_tax`, and `SubscriptionSchedule.phases[].automatic_tax`
   * Add support for `trial_period_days` on `PaymentLinkUpdateParams.subscription_data`
 
 ## <a id="28-2-0-beta-1"></a>28.2.0-beta.1 - 2024-11-21
-* [#1924](https://github.com/stripe/stripe-java/pull/1924) Update generated code for beta
+* [#1924](https://github.com/stripe/stripe-java/pull/1924) Update generated code for beta <!-- .hark/changes/2024-11-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for `network_advice_code` and `network_decline_code` on `Charge.outcome`, `Invoice.last_finalization_error`, `PaymentIntent.last_payment_error`, `SetupAttempt.setup_error`, `SetupIntent.last_setup_error`, and `StripeError`
   * Add support for `funding` on `Charge.payment_method_details.amazon_pay` and `Charge.payment_method_details.revolut_pay`
   * Add support for `amount_requested` and `partial_authorization` on `Charge.payment_method_details.card`
@@ -917,13 +919,13 @@ This release changes the pinned API version to `2024-12-18.acacia`.
 ## <a id="28-1-0-beta-3"></a>28.1.0-beta.3 - 2024-11-14
 This release changes the pinned API version to `2024-11-20.acacia`.
 
-* [#1922](https://github.com/stripe/stripe-java/pull/1922) Update generated code for beta
+* [#1922](https://github.com/stripe/stripe-java/pull/1922) Update generated code for beta <!-- .hark/changes/2024-11-14_xavdid_update-generated-code.change.md -->
   * Add support for `account_holder_address` and `bank_address` on `FundingInstructions.bank_transfer.financial_addresses[].iban`, `FundingInstructions.bank_transfer.financial_addresses[].sort_code`, `FundingInstructions.bank_transfer.financial_addresses[].spei`, `FundingInstructions.bank_transfer.financial_addresses[].zengin`, `PaymentIntent.next_action.display_bank_transfer_instructions.financial_addresses[].iban`, `PaymentIntent.next_action.display_bank_transfer_instructions.financial_addresses[].sort_code`, `PaymentIntent.next_action.display_bank_transfer_instructions.financial_addresses[].spei`, and `PaymentIntent.next_action.display_bank_transfer_instructions.financial_addresses[].zengin`
   * Add support for `account_holder_name` on `FundingInstructions.bank_transfer.financial_addresses[].spei` and `PaymentIntent.next_action.display_bank_transfer_instructions.financial_addresses[].spei`
   * Add support for new value `subscribe` on enum `PaymentLinkUpdateParams.submit_type`
 
 ## <a id="28-1-0-beta-2"></a>28.1.0-beta.2 - 2024-11-07
-* [#1917](https://github.com/stripe/stripe-java/pull/1917) Update generated code for beta
+* [#1917](https://github.com/stripe/stripe-java/pull/1917) Update generated code for beta <!-- .hark/changes/2024-11-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Issuing.FraudLiabilityDebit`, `PaymentAttemptRecord`, and `PaymentRecord`
   * Add support for `list` and `retrieve` methods on resources `FraudLiabilityDebit` and `PaymentAttemptRecord`
   * Add support for `report_payment_attempt_canceled`, `report_payment_attempt_failed`, `report_payment_attempt_guaranteed`, `report_payment_attempt`, `report_payment`, and `retrieve` methods on resource `PaymentRecord`
@@ -950,9 +952,9 @@ This release changes the pinned API version to `2024-11-20.acacia`.
 ## <a id="28-1-0-beta-1"></a>28.1.0-beta.1 - 2024-10-29
 This release changes the pinned API version to `2024-10-28.acacia`.
 
-* [#1909](https://github.com/stripe/stripe-java/pull/1909) Do not allow setting Stripe.stripeVersion
+* [#1909](https://github.com/stripe/stripe-java/pull/1909) Do not allow setting Stripe.stripeVersion <!-- .hark/changes/2024-10-25_jar_do-allow-setting.change.md -->
   * `Stripe.stripeVersion` is no longer settable. If you were using this to set the beta headers, use the helper method `Stripe.addBetaVersion()` instead.
-* [#1914](https://github.com/stripe/stripe-java/pull/1914) Update generated code for beta
+* [#1914](https://github.com/stripe/stripe-java/pull/1914) Update generated code for beta <!-- .hark/changes/2024-10-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `trigger_action` method on resource `PaymentIntent`
   * Add support for `id_bank_transfer_payments_bca` and `id_bank_transfer_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `bank_bca_onboarding` on `Account.settings`, `AccountCreateParams.settings`, and `AccountUpdateParams.settings`
@@ -961,7 +963,7 @@ This release changes the pinned API version to `2024-10-28.acacia`.
   * Add support for `gopay`, `qris`, and `shopeepay` on `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, and `PaymentMethodConfiguration`
 
 ## <a id="27-2-0-beta-3"></a>27.2.0-beta.3 - 2024-10-18
-* [#1897](https://github.com/stripe/stripe-java/pull/1897) Update generated code for beta
+* [#1897](https://github.com/stripe/stripe-java/pull/1897) Update generated code for beta <!-- .hark/changes/2024-10-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `alma_payments`, `gopay_payments`, `kakao_pay_payments`, `kr_card_payments`, `naver_pay_payments`, `payco_payments`, `qris_payments`, `samsung_pay_payments`, `shopeepay_payments`, `treasury_evolve`, `treasury_fifth_third`, and `treasury_goldman_sachs` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `schedule_at_period_end` on `BillingPortal.Configuration.features.subscription_update`, `billingportal.ConfigurationCreateParams.features.subscription_update`, and `billingportal.ConfigurationUpdateParams.features.subscription_update`
   * Change `billingportal.ConfigurationCreateParams.business_profile` to be optional
@@ -983,7 +985,7 @@ This release changes the pinned API version to `2024-10-28.acacia`.
   * Add support for `bank` on `Treasury.FinancialAccountFeatures.financial_addresses.aba`, `treasury.FinancialAccountCreateParams.features.financial_addresses.aba`, `treasury.FinancialAccountUpdateFeaturesParams.financial_addresses.aba`, and `treasury.FinancialAccountUpdateParams.features.financial_addresses.aba`
 
 ## <a id="27-2-0-beta-2"></a>27.2.0-beta.2 - 2024-10-08
-* [#1872](https://github.com/stripe/stripe-java/pull/1872) Update generated code for beta
+* [#1872](https://github.com/stripe/stripe-java/pull/1872) Update generated code for beta <!-- .hark/changes/2024-10-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `submit_card` test helper method on resource `Issuing.Card`
   * Add support for `groups` on `AccountCreateParams`, `AccountUpdateParams`, and `Account`
   * Add support for `disable_stripe_user_authentication` on `AccountSession.components.account_management.features`, `AccountSession.components.account_onboarding.features`, `AccountSession.components.balances.features`, `AccountSession.components.notification_banner.features`, `AccountSession.components.payouts.features`, `AccountSessionCreateParams.components.account_management.features`, `AccountSessionCreateParams.components.account_onboarding.features`, `AccountSessionCreateParams.components.balances.features`, `AccountSessionCreateParams.components.financial_account.features`, `AccountSessionCreateParams.components.notification_banner.features`, and `AccountSessionCreateParams.components.payouts.features`
@@ -1006,20 +1008,20 @@ This release changes the pinned API version to `2024-10-28.acacia`.
 ## <a id="27-2-0-beta-1"></a>27.2.0-beta.1 - 2024-10-03
 This release changes the pinned API version to `2024-09-30.acacia`.
 
-* [#1888](https://github.com/stripe/stripe-java/pull/1888) Update generated code
+* [#1888](https://github.com/stripe/stripe-java/pull/1888) Update generated code <!-- .hark/changes/2024-10-03_ramya_update-generated-code.change.md -->
   * Add support for `reporting_chart` on `AccountSessionCreateParams.components`
   * Remove support for `from_schedule` on `Quote.subscription_data`
   * Add support for `allow_redisplay` on `terminal.ReaderCollectPaymentMethodParams.collect_config`
 
 ## <a id="26-13-0-beta-1"></a>26.13.0-beta.1 - 2024-09-18
-* [#1870](https://github.com/stripe/stripe-java/pull/1870) Update generated code for beta
+* [#1870](https://github.com/stripe/stripe-java/pull/1870) Update generated code for beta <!-- .hark/changes/2024-09-18_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resource `QuotePhase`
   * Remove support for `list_line_items` and `retrieve` methods on resource `QuotePhase`
   * Add support for `send_money` and `transfer_balance` on `AccountSessionCreateParams.components.financial_account.features`
   * Add support for new value `rechnung` on enums `PaymentLinkCreateParams.payment_method_types[]` and `PaymentLinkUpdateParams.payment_method_types[]`
 
 ## <a id="26-12-0-beta-1"></a>26.12.0-beta.1 - 2024-09-13
-* [#1862](https://github.com/stripe/stripe-java/pull/1862) Update generated code for beta
+* [#1862](https://github.com/stripe/stripe-java/pull/1862) Update generated code for beta <!-- .hark/changes/2024-09-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Issuing.DisputeSettlementDetail` and `Issuing.Settlement`
   * Add support for `list` and `retrieve` methods on resource `DisputeSettlementDetail`
   * Remove support for `list` method on resource `QuotePhase`
@@ -1028,22 +1030,22 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for new values `issuing_dispute_settlement_detail.created`, `issuing_dispute_settlement_detail.updated`, `issuing_settlement.created`, and `issuing_settlement.updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="26-11-0-beta-1"></a>26.11.0-beta.1 - 2024-09-05
-* [#1861](https://github.com/stripe/stripe-java/pull/1861) RawRequest will be on StripeClient only
+* [#1861](https://github.com/stripe/stripe-java/pull/1861) RawRequest will be on StripeClient only <!-- .hark/changes/2024-09-04_ramya_rawrequest-will-stripeclient.change.md -->
   * Remove the deprecated method `Stripe.rawRequest()` and `Stripe.deserialize()` in favor of `StripeClient.rawRequest()` and `StripeClient.deserialize()`
-* [#1853](https://github.com/stripe/stripe-java/pull/1853) Update generated code for beta
+* [#1853](https://github.com/stripe/stripe-java/pull/1853) Update generated code for beta <!-- .hark/changes/2024-08-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Terminal.ReaderCollectedData`
   * Add support for `retrieve` method on resource `ReaderCollectedData`
   * Add support for new value `mb_way` on enum `checkout.SessionCreateParams.payment_method_types[]`
   * Add support for `business_name`, `email`, `phone`, and `tax_ids` on `Checkout.Session.collected_information`
   * Add support for `regulatory_reporting_file` on `Issuing.CreditUnderwritingRecord`, `issuing.CreditUnderwritingRecordCorrectParams`, `issuing.CreditUnderwritingRecordCreateFromProactiveReviewParams`, and `issuing.CreditUnderwritingRecordReportDecisionParams`
   * Remove support for `rechnung` on `PaymentMethodUpdateParams`
-* [#1859](https://github.com/stripe/stripe-java/pull/1859) Update generated code for beta
+* [#1859](https://github.com/stripe/stripe-java/pull/1859) Update generated code for beta <!-- .hark/changes/2024-09-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `recipients` on `AccountSessionCreateParams.components`
   * Add support for new value `mb_way` on enums `PaymentLinkCreateParams.payment_method_types[]` and `PaymentLinkUpdateParams.payment_method_types[]`
   * Add support for new value `billing.meter_error_report.triggered` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="26-9-0-beta-2"></a>26.9.0-beta.2 - 2024-08-22
-* [#1851](https://github.com/stripe/stripe-java/pull/1851) Update generated code for beta
+* [#1851](https://github.com/stripe/stripe-java/pull/1851) Update generated code for beta <!-- .hark/changes/2024-08-22_stripe-openapi_update-generated-code.change.md -->
   * Add support for `mb_way_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `mb_way` on `Charge.payment_method_details`, `ConfirmationToken.payment_method_preview`, `ConfirmationTokenCreateParams.payment_method_data`, `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_data`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_data`, `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_data`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentMethodCreateParams`, `PaymentMethod`, `SetupIntentConfirmParams.payment_method_data`, `SetupIntentCreateParams.payment_method_data`, and `SetupIntentUpdateParams.payment_method_data`
   * Add support for new value `mb_way` on enums `ConfirmationTokenCreateParams.payment_method_data.type`, `PaymentIntentConfirmParams.payment_method_data.type`, `PaymentIntentCreateParams.payment_method_data.type`, `PaymentIntentUpdateParams.payment_method_data.type`, `SetupIntentConfirmParams.payment_method_data.type`, `SetupIntentCreateParams.payment_method_data.type`, and `SetupIntentUpdateParams.payment_method_data.type`
@@ -1053,14 +1055,14 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Remove support for `from_schedule` on `QuoteCreateParams.subscription_data`
 
 ## <a id="26-9-0-beta-1"></a>26.9.0-beta.1 - 2024-08-15
-* [#1848](https://github.com/stripe/stripe-java/pull/1848) Update generated code for beta
+* [#1848](https://github.com/stripe/stripe-java/pull/1848) Update generated code for beta <!-- .hark/changes/2024-08-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_financing_application` and `capital_financing` on `AccountSessionCreateParams.components`
   * Add support for `permissions` on `Checkout.Session` and `checkout.SessionCreateParams`
   * Add support for `collected_information` on `Checkout.Session` and `checkout.SessionUpdateParams`
   * Add support for `shipping_options` on `checkout.SessionUpdateParams`
 
 ## <a id="26-8-0-beta-1"></a>26.8.0-beta.1 - 2024-08-12
-* ⚠️ [#1844](https://github.com/stripe/stripe-java/pull/1844) Update generated code for beta
+* ⚠️ [#1844](https://github.com/stripe/stripe-java/pull/1844) Update generated code for beta <!-- .hark/changes/2024-08-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_financing_application` and `capital_financing` on `AccountSession.components`
   * Add support for `payto` on `Checkout.Session.payment_method_options` and `checkout.SessionCreateParams.payment_method_options`
   * Add support for new value `payto` on enum `checkout.SessionCreateParams.payment_method_types[]`
@@ -1069,7 +1071,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for new value `payto` on enums `PaymentLinkCreateParams.payment_method_types[]` and `PaymentLinkUpdateParams.payment_method_types[]`
 
 ## <a id="26-7-0-beta-1"></a>26.7.0-beta.1 - 2024-08-01
-* [#1842](https://github.com/stripe/stripe-java/pull/1842) Update generated code for beta
+* [#1842](https://github.com/stripe/stripe-java/pull/1842) Update generated code for beta <!-- .hark/changes/2024-08-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_payment` method on resource `Invoice`
   * Add support for `app_install` and `app_viewport` on `AccountSessionCreateParams.components`
   * Remove support for `partner_rejected_details` on `Dispute.evidence_details.enhanced_eligibility.visa_compelling_evidence_3`
@@ -1077,7 +1079,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `last_price_migration_error` on `SubscriptionSchedule` and `Subscription`
 
 ## <a id="26-6-0-beta-1"></a>26.6.0-beta.1 - 2024-07-25
-* [#1834](https://github.com/stripe/stripe-java/pull/1834) Update generated code for beta
+* [#1834](https://github.com/stripe/stripe-java/pull/1834) Update generated code for beta <!-- .hark/changes/2024-07-25_stripe-openapi_update-generated-code.change.md -->
 
   ⚠️ `InvoicePayment.charge` and `InvoicePayment.paymentIntent` were removed in favor of `InvoicePayment.Payment`, which encapsulates both. The `Charge` and `PaymentIntent` fields are now found at `InvoicePayment.Payment.Charge` `InvoicePaymentPayment.paymentIntent`
 
@@ -1090,7 +1092,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `display_name` on `Treasury.FinancialAccount`, `treasury.FinancialAccountCreateParams`, and `treasury.FinancialAccountUpdateParams`
 
 ## <a id="26-3-0-beta-1"></a>26.3.0-beta.1 - 2024-07-05
-* ⚠️ [#1832](https://github.com/stripe/stripe-java/pull/1832) Update generated code for beta
+* ⚠️ [#1832](https://github.com/stripe/stripe-java/pull/1832) Update generated code for beta <!-- .hark/changes/2024-07-05_stripe-openapi_update-generated-code.change.md -->
   * ⚠️ Remove support for `payment_method_update` on `CustomerSession.components.payment_element.features` and `CustomerSessionCreateParams.components.payment_element.features`. Users are expected to completely migrate from using `payment_method_update`.
   * Add support for new resource `FinancialConnections.Institution`
   * Add support for `list` and `retrieve` methods on resource `Institution`
@@ -1101,31 +1103,31 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 ## <a id="26-2-0-beta-1"></a>26.2.0-beta.1 - 2024-06-27
 This release changes the pinned API version to `2024-06-20`.
 
-* [#1824](https://github.com/stripe/stripe-java/pull/1824) Update generated code for beta
+* [#1824](https://github.com/stripe/stripe-java/pull/1824) Update generated code for beta <!-- .hark/changes/2024-06-27_stripe-openapi_update-generated-code.change.md -->
   * Remove support for `payment_method_set_as_default` on `CustomerSession.components.payment_element.features` and `CustomerSessionCreateParams.components.payment_element.features`
   * Add support for new value `ch_uid` on enums `OrderCreateParams.tax_details.tax_ids[].type` and `OrderUpdateParams.tax_details.tax_ids[].type`
 
 ## <a id="25-13-0-beta-1"></a>25.13.0-beta.1 - 2024-06-13
-* [#1819](https://github.com/stripe/stripe-java/pull/1819) Update generated code for beta
+* [#1819](https://github.com/stripe/stripe-java/pull/1819) Update generated code for beta <!-- .hark/changes/2024-06-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new value `de_stn` on enums `OrderCreateParams.tax_details.tax_ids[].type` and `OrderUpdateParams.tax_details.tax_ids[].type`
 
 ## <a id="25-12-0-beta-1"></a>25.12.0-beta.1 - 2024-06-06
-* [#1816](https://github.com/stripe/stripe-java/pull/1816) Update generated code for beta
+* [#1816](https://github.com/stripe/stripe-java/pull/1816) Update generated code for beta <!-- .hark/changes/2024-06-06_stripe-openapi_update-generated-code.change.md -->
   * Add support for `twint` on `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_options`, and `PaymentIntentUpdateParams.payment_method_options`
 
 ## <a id="25-11-0-beta-1"></a>25.11.0-beta.1 - 2024-05-30
-* [#1814](https://github.com/stripe/stripe-java/pull/1814) Update generated code for beta
+* [#1814](https://github.com/stripe/stripe-java/pull/1814) Update generated code for beta <!-- .hark/changes/2024-05-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new values `en-RO` and `ro-RO` on enums `OrderCreateParams.payment.settings.payment_method_options.klarna.preferred_locale` and `OrderUpdateParams.payment.settings.payment_method_options.klarna.preferred_locale`
 
 ## <a id="25-10-0-beta-1"></a>25.10.0-beta.1 - 2024-05-23
-* [#1813](https://github.com/stripe/stripe-java/pull/1813) Update generated code for beta
+* [#1813](https://github.com/stripe/stripe-java/pull/1813) Update generated code for beta <!-- .hark/changes/2024-05-23_stripe-openapi_update-generated-code.change.md -->
   * Change `CreditNoteCreateParams.refunds[].refund`, `CreditNotePreviewLinesParams.refunds[].refund`, and `CreditNotePreviewParams.refunds[].refund` to be optional
 
 ## <a id="25-9-0-beta-1"></a>25.9.0-beta.1 - 2024-05-16
-* [#1802](https://github.com/stripe/stripe-java/pull/1802) Update generated code for beta
+* [#1802](https://github.com/stripe/stripe-java/pull/1802) Update generated code for beta <!-- .hark/changes/2024-05-16_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="25-7-0-beta-1"></a>25.7.0-beta.1 - 2024-05-09
-* [#1800](https://github.com/stripe/stripe-java/pull/1800) Update generated code for beta
+* [#1800](https://github.com/stripe/stripe-java/pull/1800) Update generated code for beta <!-- .hark/changes/2024-05-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for `rechnung_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `rechnung` on `Charge.payment_method_details`, `ConfirmationToken.payment_method_preview`, `ConfirmationTokenCreateParams.payment_method_data`, `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_data`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_data`, `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_data`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentMethodCreateParams`, `PaymentMethodUpdateParams`, `PaymentMethod`, `SetupIntentConfirmParams.payment_method_data`, `SetupIntentCreateParams.payment_method_data`, and `SetupIntentUpdateParams.payment_method_data`
   * Add support for `multibanco` on `Checkout.Session.payment_method_options` and `checkout.SessionCreateParams.payment_method_options`
@@ -1134,12 +1136,12 @@ This release changes the pinned API version to `2024-06-20`.
   * Add support for new value `rechnung` on enums `CustomerListPaymentMethodsParams.type`, `PaymentMethodCreateParams.type`, and `PaymentMethodListParams.type`
 
 ## <a id="25-5-0-beta-1"></a>25.5.0-beta.1 - 2024-04-25
-* [#1783](https://github.com/stripe/stripe-java/pull/1783) Update generated code for beta
+* [#1783](https://github.com/stripe/stripe-java/pull/1783) Update generated code for beta <!-- .hark/changes/2024-04-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_method_settings` on `AccountSessionCreateParams.components`
   * Add support for `cancel_subscription_schedule` on `QuoteCreateParams.lines[]`, `QuoteLine`, and `QuoteUpdateParams.lines[]`
 
 ## <a id="25-4-0-beta-1"></a>25.4.0-beta.1 - 2024-04-18
-* [#1781](https://github.com/stripe/stripe-java/pull/1781) Update generated code for beta
+* [#1781](https://github.com/stripe/stripe-java/pull/1781) Update generated code for beta <!-- .hark/changes/2024-04-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_overview`, `tax_registrations`, and `tax_settings` on `AccountSessionCreateParams.components`
   * Add support for `external_account_collection` on `AccountSessionCreateParams.components.financial_account.features`
   * Add support for `subscription_trial_from_plan` on `InvoiceUpcomingLinesParams` and `InvoiceUpcomingParams`
@@ -1147,7 +1149,7 @@ This release changes the pinned API version to `2024-06-20`.
 ## <a id="25-2-0-beta-1"></a>25.2.0-beta.1 - 2024-04-11
 This release changes the pinned API version to `2024-04-10`.
 
-* [#1777](https://github.com/stripe/stripe-java/pull/1777) Update generated code for beta
+* [#1777](https://github.com/stripe/stripe-java/pull/1777) Update generated code for beta <!-- .hark/changes/2024-04-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `retrieve` method on resources `Entitlements.ActiveEntitlement` and `Entitlements.Feature`
   * Add support for `fees`, `losses`, `requirement_collection`, and `stripe_dashboard` on `AccountCreateParams.controller`
   * Add support for new values `bh_vat`, `kz_bin`, `ng_tin`, and `om_vat` on enums `InvoiceCreatePreviewParams.customer_details.tax_ids[].type`, `OrderCreateParams.tax_details.tax_ids[].type`, and `OrderUpdateParams.tax_details.tax_ids[].type`
@@ -1157,18 +1159,18 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `email`, `numeric`, `phone`, and `text` on `Terminal.Reader.action.collect_inputs.inputs[]`
 
 ## <a id="24-24-0-beta-1"></a>24.24.0-beta.1 - 2024-04-04
-* [#1775](https://github.com/stripe/stripe-java/pull/1775) Update generated code for beta
+* [#1775](https://github.com/stripe/stripe-java/pull/1775) Update generated code for beta <!-- .hark/changes/2024-04-04_stripe-openapi_update-generated-code.change.md -->
   * Add support for `update` method on resource `Entitlements.Feature`
   * Add support for `risk_controls` on `AccountCreateParams`, `AccountUpdateParams`, and `Account`
   * Add support for `promotion_code` on `InvoiceAddLinesParams.lines[].discounts[]`, `InvoiceUpdateLinesParams.lines[].discounts[]`, `QuoteCreateParams.line_items[].discounts[]`, `QuoteCreateParams.lines[].actions[].add_discount`, `QuoteCreateParams.phases[].line_items[].discounts[]`, `QuoteUpdateParams.line_items[].discounts[]`, `QuoteUpdateParams.lines[].actions[].add_discount`, and `QuoteUpdateParams.phases[].line_items[].discounts[]`
 
 ## <a id="24-23-0-beta-1"></a>24.23.0-beta.1 - 2024-03-28
-* [#1771](https://github.com/stripe/stripe-java/pull/1771) Update generated code for beta
+* [#1771](https://github.com/stripe/stripe-java/pull/1771) Update generated code for beta <!-- .hark/changes/2024-03-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `financial_account_transactions`, `financial_account`, `issuing_card`, and `issuing_cards_list` on `AccountSessionCreateParams.components`
   * Remove support for `subscription_billing_cycle_anchor`, `subscription_cancel_at_period_end`, `subscription_cancel_at`, `subscription_cancel_now`, `subscription_default_tax_rates`, `subscription_items`, `subscription_prebilling`, `subscription_proration_behavior`, `subscription_proration_date`, `subscription_resume_at`, `subscription_start_date`, and `subscription_trial_end` on `InvoiceCreatePreviewParams`
 
 ## <a id="24-22-0-beta-1"></a>24.22.0-beta.1 - 2024-03-21
-* [#1766](https://github.com/stripe/stripe-java/pull/1766) Update generated code for beta
+* [#1766](https://github.com/stripe/stripe-java/pull/1766) Update generated code for beta <!-- .hark/changes/2024-03-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Entitlements.ActiveEntitlementSummary` and `Entitlements.ActiveEntitlement`
   * Add support for `list` method on resource `ActiveEntitlement`
   * Add support for `mobilepay` on `ConfirmationToken.payment_method_preview` and `ConfirmationTokenCreateParams.payment_method_data`
@@ -1181,7 +1183,7 @@ This release changes the pinned API version to `2024-04-10`.
   * Remove support for value `customer.entitlement_summary.updated` from enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="24-21-0-beta-1"></a>24.21.0-beta.1 - 2024-03-14
-* [#1765](https://github.com/stripe/stripe-java/pull/1765) Update generated code for beta
+* [#1765](https://github.com/stripe/stripe-java/pull/1765) Update generated code for beta <!-- .hark/changes/2024-03-14_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing.MeterEventAdjustment`, `Billing.MeterEvent`, and `Billing.Meter`
   * Add support for `create`, `deactivate`, `list`, `reactivate`, `retrieve`, and `update` methods on resource `Meter`
   * Add support for `create` method on resources `MeterEventAdjustment` and `MeterEvent`
@@ -1195,12 +1197,12 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `meter` on `PlanCreateParams`, `Plan`, `Price.recurring`, `PriceCreateParams.recurring`, and `PriceListParams.recurring`
 
 ## <a id="24-20-0-beta-1"></a>24.20.0-beta.1 - 2024-03-07
-* [#1757](https://github.com/stripe/stripe-java/pull/1757) Update generated code for beta
+* [#1757](https://github.com/stripe/stripe-java/pull/1757) Update generated code for beta <!-- .hark/changes/2024-03-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for new value `billing_period_end` on enums `QuoteCreateParams.lines[].ends_at.type` and `QuoteUpdateParams.lines[].ends_at.type`
 
 ## <a id="24-19-0-beta-1"></a>24.19.0-beta.1 - 2024-02-29
-* [#1752](https://github.com/stripe/stripe-java/pull/1752) Add helper for setting beta versions
-* [#1751](https://github.com/stripe/stripe-java/pull/1751) Update generated code for beta
+* [#1752](https://github.com/stripe/stripe-java/pull/1752) Add helper for setting beta versions <!-- .hark/changes/2024-02-24_helenye_add-helper-setting.change.md -->
+* [#1751](https://github.com/stripe/stripe-java/pull/1751) Update generated code for beta <!-- .hark/changes/2024-02-29_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resource `Entitlements.Event`
   * Remove support for `quantity` and `type` on `Entitlements.Feature` and `entitlements.FeatureCreateParams`
   * Add support for `livemode` on `Issuing.PersonalizationDesign`
@@ -1208,10 +1210,10 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `enable_customer_cancellation` on `Terminal.Reader.action.collect_payment_method.collect_config` and `terminal.ReaderCollectPaymentMethodParams.collect_config`
 
 ## <a id="24-18-0-beta-1"></a>24.18.0-beta.1 - 2024-02-22
-* [#1749](https://github.com/stripe/stripe-java/pull/1749) Update generated code for beta
+* [#1749](https://github.com/stripe/stripe-java/pull/1749) Update generated code for beta <!-- .hark/changes/2024-02-22_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="24-17-0-beta-1"></a>24.17.0-beta.1 - 2024-02-16
-* [#1746](https://github.com/stripe/stripe-java/pull/1746) Update generated code for beta
+* [#1746](https://github.com/stripe/stripe-java/pull/1746) Update generated code for beta <!-- .hark/changes/2024-02-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payto` and `twint` payment methods across the API
   * Add support for `decrement_authorization` method on resource `PaymentIntent`
   * Add support for `decremental_authorization` on `Charge.payment_method_details.card`
@@ -1220,12 +1222,12 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `request_decremental_authorization` on `PaymentIntent.payment_method_options.card`, `PaymentIntentConfirmParams.payment_method_options.card`, `PaymentIntentCreateParams.payment_method_options.card`, and `PaymentIntentUpdateParams.payment_method_options.card`
 
 ## <a id="24-16-0-beta-1"></a>24.16.0-beta.1 - 2024-02-08
-* [#1743](https://github.com/stripe/stripe-java/pull/1743) Update generated code for beta
+* [#1743](https://github.com/stripe/stripe-java/pull/1743) Update generated code for beta <!-- .hark/changes/2024-02-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_method_options` on `ConfirmationToken`
 
 ## <a id="24-15-0-beta-1"></a>24.15.0-beta.1 - 2024-02-01
-* [#1731](https://github.com/stripe/stripe-java/pull/1731) Beta: report usage of raw_request
-* [#1741](https://github.com/stripe/stripe-java/pull/1741) Update generated code for beta
+* [#1731](https://github.com/stripe/stripe-java/pull/1731) Beta: report usage of raw_request <!-- .hark/changes/2024-01-31_richardm_beta-report-usage.change.md -->
+* [#1741](https://github.com/stripe/stripe-java/pull/1741) Update generated code for beta <!-- .hark/changes/2024-02-02_richardm_update-generated-code.change.md -->
   * Add support for new resources `Entitlements.Event` and `Entitlements.Feature`
   * Add support for `create` method on resource `Event`
   * Add support for `create` and `list` methods on resource `Feature`
@@ -1235,7 +1237,7 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for new value `customer.entitlement_summary.updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="24-14-0-beta-1"></a>24.14.0-beta.1 - 2024-01-25
-* [#1735](https://github.com/stripe/stripe-java/pull/1735) Update generated code for beta
+* [#1735](https://github.com/stripe/stripe-java/pull/1735) Update generated code for beta <!-- .hark/changes/2024-01-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `create_preview` method on resource `Invoice`
   * Add support for `charged_off_at` on `Capital.FinancingOffer`
   * Add support for new values `disabled` and `enabled` on enums `CustomerSessionCreateParams.components.payment_element.features.payment_method_remove`, `CustomerSessionCreateParams.components.payment_element.features.payment_method_save`, `CustomerSessionCreateParams.components.payment_element.features.payment_method_set_as_default`, and `CustomerSessionCreateParams.components.payment_element.features.payment_method_update`
@@ -1246,17 +1248,17 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `promotion_code` on `InvoiceUpcomingLinesParams.schedule_details.amendments[].discount_actions[].add`, `InvoiceUpcomingLinesParams.schedule_details.amendments[].discount_actions[].remove`, `InvoiceUpcomingLinesParams.schedule_details.amendments[].discount_actions[].set`, `InvoiceUpcomingLinesParams.schedule_details.amendments[].item_actions[].add.discounts[]`, `InvoiceUpcomingLinesParams.schedule_details.amendments[].item_actions[].set.discounts[]`, `InvoiceUpcomingLinesParams.schedule_details.phases[].add_invoice_items[].discounts[]`, `InvoiceUpcomingLinesParams.schedule_details.phases[].discounts[]`, `InvoiceUpcomingLinesParams.schedule_details.phases[].items[].discounts[]`, `InvoiceUpcomingLinesParams.subscription_details.items[].discounts[]`, `InvoiceUpcomingLinesParams.subscription_items[].discounts[]`, `InvoiceUpcomingParams.schedule_details.amendments[].discount_actions[].add`, `InvoiceUpcomingParams.schedule_details.amendments[].discount_actions[].remove`, `InvoiceUpcomingParams.schedule_details.amendments[].discount_actions[].set`, `InvoiceUpcomingParams.schedule_details.amendments[].item_actions[].add.discounts[]`, `InvoiceUpcomingParams.schedule_details.amendments[].item_actions[].set.discounts[]`, `InvoiceUpcomingParams.schedule_details.phases[].add_invoice_items[].discounts[]`, `InvoiceUpcomingParams.schedule_details.phases[].discounts[]`, `InvoiceUpcomingParams.schedule_details.phases[].items[].discounts[]`, `InvoiceUpcomingParams.subscription_details.items[].discounts[]`, `InvoiceUpcomingParams.subscription_items[].discounts[]`, `QuoteCreateParams.lines[].actions[].add_item.discounts[]`, `QuoteCreateParams.lines[].actions[].remove_discount`, `QuoteCreateParams.lines[].actions[].set_discounts[]`, `QuoteCreateParams.lines[].actions[].set_items[].discounts[]`, `QuoteCreateParams.phases[].discounts[]`, `QuoteLine.actions[].add_discount`, `QuoteLine.actions[].add_item.discounts[]`, `QuoteLine.actions[].remove_discount`, `QuoteLine.actions[].set_discounts[]`, `QuoteLine.actions[].set_items[].discounts[]`, `QuoteUpdateParams.lines[].actions[].add_item.discounts[]`, `QuoteUpdateParams.lines[].actions[].remove_discount`, `QuoteUpdateParams.lines[].actions[].set_discounts[]`, `QuoteUpdateParams.lines[].actions[].set_items[].discounts[]`, `QuoteUpdateParams.phases[].discounts[]`, `SubscriptionCreateParams.add_invoice_items[].discounts[]`, `SubscriptionCreateParams.discounts[]`, `SubscriptionCreateParams.items[].discounts[]`, `SubscriptionItemCreateParams.discounts[]`, `SubscriptionItemUpdateParams.discounts[]`, `SubscriptionSchedule.phases[].add_invoice_items[].discounts[]`, `SubscriptionSchedule.phases[].discounts[]`, `SubscriptionSchedule.phases[].items[].discounts[]`, `SubscriptionScheduleAmendParams.amendments[].discount_actions[].add`, `SubscriptionScheduleAmendParams.amendments[].discount_actions[].remove`, `SubscriptionScheduleAmendParams.amendments[].discount_actions[].set`, `SubscriptionScheduleAmendParams.amendments[].item_actions[].add.discounts[]`, `SubscriptionScheduleAmendParams.amendments[].item_actions[].set.discounts[]`, `SubscriptionScheduleCreateParams.phases[].add_invoice_items[].discounts[]`, `SubscriptionScheduleCreateParams.phases[].discounts[]`, `SubscriptionScheduleCreateParams.phases[].items[].discounts[]`, `SubscriptionScheduleUpdateParams.phases[].add_invoice_items[].discounts[]`, `SubscriptionScheduleUpdateParams.phases[].discounts[]`, `SubscriptionScheduleUpdateParams.phases[].items[].discounts[]`, `SubscriptionUpdateParams.add_invoice_items[].discounts[]`, `SubscriptionUpdateParams.discounts[]`, and `SubscriptionUpdateParams.items[].discounts[]`
 
 ## <a id="24-13-0-beta-1"></a>24.13.0-beta.1 - 2024-01-18
-* [#1727](https://github.com/stripe/stripe-java/pull/1727) Trim event API version when matching
-* [#1728](https://github.com/stripe/stripe-java/pull/1728) Beta: Stripe.rawRequest -> StripeClient.rawRequest
-* [#1734](https://github.com/stripe/stripe-java/pull/1734) Update generated code for beta
+* [#1727](https://github.com/stripe/stripe-java/pull/1727) Trim event API version when matching <!-- .hark/changes/2024-01-17_anniel_trim-event-api.change.md -->
+* [#1728](https://github.com/stripe/stripe-java/pull/1728) Beta: Stripe.rawRequest -> StripeClient.rawRequest <!-- .hark/changes/2024-01-18_richardm_beta-stripe-rawrequest.change.md -->
+* [#1734](https://github.com/stripe/stripe-java/pull/1734) Update generated code for beta <!-- .hark/changes/2024-01-18_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
 
 ## <a id="24-12-0-beta-1"></a>24.12.0-beta.1 - 2024-01-12
-* ⚠️ [#1717](https://github.com/stripe/stripe-java/pull/1717) Beta: RawApiRequest
+* ⚠️ [#1717](https://github.com/stripe/stripe-java/pull/1717) Beta: RawApiRequest <!-- .hark/changes/2024-01-10_richardm_beta-rawapireques.change.md -->
   * ⚠️ Changed input parameters of `StripeResponseGetter.rawRequest(...)` -- new usage is `StripeResponseGetter.rawRequest(new RawApiRequest(...))`
-* [#1713](https://github.com/stripe/stripe-java/pull/1713) Update generated code for beta
-* [#1714](https://github.com/stripe/stripe-java/pull/1714) Update generated code for beta
+* [#1713](https://github.com/stripe/stripe-java/pull/1713) Update generated code for beta <!-- .hark/changes/2024-01-04_stripe-openapi_update-generated-code.change.md -->
+* [#1714](https://github.com/stripe/stripe-java/pull/1714) Update generated code for beta <!-- .hark/changes/2024-01-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `amount` on `ChargeCaptureParams.payment_details.flight.segments[]`, `ChargeUpdateParams.payment_details.flight.segments[]`, `PaymentIntentCaptureParams.payment_details.flight.segments[]`, `PaymentIntentConfirmParams.payment_details.flight.segments[]`, `PaymentIntentCreateParams.payment_details.flight.segments[]`, and `PaymentIntentUpdateParams.payment_details.flight.segments[]`
   * Add support for `number_of_rooms` and `room_class` on `ChargeCaptureParams.payment_details.lodging`, `ChargeUpdateParams.payment_details.lodging`, `PaymentIntentCaptureParams.payment_details.lodging`, `PaymentIntentConfirmParams.payment_details.lodging`, `PaymentIntentCreateParams.payment_details.lodging`, and `PaymentIntentUpdateParams.payment_details.lodging`
   * Add support for `buy_button` on `CustomerSession.components` and `CustomerSessionCreateParams.components`
@@ -1264,38 +1266,38 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for new values `high_risk_industry`, `insufficient_margin_ratio`, `insufficient_operating_profit`, `insufficient_reserves`, `insufficient_time_in_network`, and `lacking_cash_account` on enums `issuing.CreditUnderwritingRecordCorrectParams.decision.credit_limit_decreased.reasons[]`, `issuing.CreditUnderwritingRecordCorrectParams.decision.credit_line_closed.reasons[]`, `issuing.CreditUnderwritingRecordCreateFromProactiveReviewParams.decision.credit_limit_decreased.reasons[]`, and `issuing.CreditUnderwritingRecordCreateFromProactiveReviewParams.decision.credit_line_closed.reasons[]`
 
 ## <a id="24-11-0-beta-1"></a>24.11.0-beta.1 - 2024-01-04
-* [#1713](https://github.com/stripe/stripe-java/pull/1713) Update generated code for beta
+* [#1713](https://github.com/stripe/stripe-java/pull/1713) Update generated code for beta <!-- .hark/changes/2024-01-04_stripe-openapi_update-generated-code2.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="24-10-0-beta-1"></a>24.10.0-beta.1 - 2023-12-22
-* [#1710](https://github.com/stripe/stripe-java/pull/1710) Update generated code for beta
+* [#1710](https://github.com/stripe/stripe-java/pull/1710) Update generated code for beta <!-- .hark/changes/2023-12-22_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_financing_promotion` on `AccountSession.components` and `AccountSessionCreateParams.components`
   * Change type of `PaymentLink.subscription_data.invoice_settings` from `nullable(PaymentLinksResourceSubscriptionDataInvoiceSettings)` to `PaymentLinksResourceSubscriptionDataInvoiceSettings`
   * Add support for `ship_from_details` on `Tax.Calculation`, `Tax.Transaction`, and `tax.CalculationCreateParams`
 
 ## <a id="24-9-0-beta-1"></a>24.9.0-beta.1 - 2023-12-14
-* [#1706](https://github.com/stripe/stripe-java/pull/1706) Update generated code for beta
+* [#1706](https://github.com/stripe/stripe-java/pull/1706) Update generated code for beta <!-- .hark/changes/2023-12-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for `preview_mode` and `subscription_details` on `InvoiceUpcomingLinesParams` and `InvoiceUpcomingParams`
   * Remove support for `subscription_trial_from_plan` on `InvoiceUpcomingLinesParams` and `InvoiceUpcomingParams`
   * Add support for `billing_behavior`, `end_behavior`, and `proration_behavior` on `InvoiceUpcomingLinesParams.schedule_details` and `InvoiceUpcomingParams.schedule_details`
 
 ## <a id="24-8-0-beta-1"></a>24.8.0-beta.1 - 2023-12-08
-* [#1703](https://github.com/stripe/stripe-java/pull/1703) Update generated code for beta
+* [#1703](https://github.com/stripe/stripe-java/pull/1703) Update generated code for beta <!-- .hark/changes/2023-12-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `retrieve` method on resource `FinancialConnections.Transaction`
   * Remove support for `issuing_card` and `issuing_cards_list` on `AccountSessionCreateParams.components`
   * Add support for `payment_method_remove`, `payment_method_save`, and `payment_method_set_as_default` on `CustomerSession.components.payment_element.features` and `CustomerSessionCreateParams.components.payment_element.features`
   * Remove support for `payment_method_detach` and `payment_method_set_as_customer_default` on `CustomerSession.components.payment_element.features` and `CustomerSessionCreateParams.components.payment_element.features`
 
 ## <a id="24-7-0-beta-1"></a>24.7.0-beta.1 - 2023-11-30
-* [#1695](https://github.com/stripe/stripe-java/pull/1695) Update generated code for beta
+* [#1695](https://github.com/stripe/stripe-java/pull/1695) Update generated code for beta <!-- .hark/changes/2023-11-30_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="24-6-0-beta-1"></a>24.6.0-beta.1 - 2023-11-21
-* [#1691](https://github.com/stripe/stripe-java/pull/1691) Update generated code for beta
+* [#1691](https://github.com/stripe/stripe-java/pull/1691) Update generated code for beta <!-- .hark/changes/2023-11-22_stripe-openapi_update-generated-code.change.md -->
   * Rename `receipient` to `recipient` beneath `PaymentDetails` on `Charge` and `PaymentIntent` APIs.
   * Add support for `components` on `CustomerSessionCreateParams` and `CustomerSession`
 
 ## <a id="24-4-0-beta-1"></a>24.4.0-beta.1 - 2023-11-16
-* [#1682](https://github.com/stripe/stripe-java/pull/1682) Update generated code for beta
+* [#1682](https://github.com/stripe/stripe-java/pull/1682) Update generated code for beta <!-- .hark/changes/2023-11-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for `issuing_card` and `issuing_cards_list` on `AccountSessionCreateParams.components`
   * Add support for `event_details` and `subscription` on `ChargeCaptureParams.payment_details`, `ChargeUpdateParams.payment_details`, `PaymentIntent.payment_details`, `PaymentIntentCaptureParams.payment_details`, `PaymentIntentConfirmParams.payment_details`, `PaymentIntentCreateParams.payment_details`, and `PaymentIntentUpdateParams.payment_details`
   * Add support for `affiliate` and `delivery` on `ChargeCaptureParams.payment_details.car_rental`, `ChargeCaptureParams.payment_details.flight`, `ChargeCaptureParams.payment_details.lodging`, `ChargeUpdateParams.payment_details.car_rental`, `ChargeUpdateParams.payment_details.flight`, `ChargeUpdateParams.payment_details.lodging`, `PaymentIntent.payment_details.car_rental`, `PaymentIntentCaptureParams.payment_details.car_rental`, `PaymentIntentCaptureParams.payment_details.flight`, `PaymentIntentCaptureParams.payment_details.lodging`, `PaymentIntentConfirmParams.payment_details.car_rental`, `PaymentIntentConfirmParams.payment_details.flight`, `PaymentIntentConfirmParams.payment_details.lodging`, `PaymentIntentCreateParams.payment_details.car_rental`, `PaymentIntentCreateParams.payment_details.flight`, `PaymentIntentCreateParams.payment_details.lodging`, `PaymentIntentUpdateParams.payment_details.car_rental`, `PaymentIntentUpdateParams.payment_details.flight`, and `PaymentIntentUpdateParams.payment_details.lodging`
@@ -1304,13 +1306,13 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `created` on `CustomerSession`
 
 ## <a id="24-3-0-beta-1"></a>24.3.0-beta.1 - 2023-11-10
-* [#1681](https://github.com/stripe/stripe-java/pull/1681) Update generated code for beta
+* [#1681](https://github.com/stripe/stripe-java/pull/1681) Update generated code for beta <!-- .hark/changes/2023-11-10_stripe-openapi_update-generated-code.change.md -->
   * Add support for `metadata` on `QuoteCreateParams.phases[]`, `QuotePhase`, and `QuoteUpdateParams.phases[]`
   * Add support for `last_reestimation_details` on `Quote.computed`
   * Add support for new value `quote.reestimate_failed` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="24-2-0-beta-1"></a>24.2.0-beta.1 - 2023-11-02
-* [#1678](https://github.com/stripe/stripe-java/pull/1678) Update generated code for beta
+* [#1678](https://github.com/stripe/stripe-java/pull/1678) Update generated code for beta <!-- .hark/changes/2023-11-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_payment_intent` method on resource `Invoice`
   * Add support for `revolut_pay` on `ConfirmationToken.payment_method_preview`
   * Add support for `refunds` on `CreditNoteCreateParams`, `CreditNotePreviewLinesParams`, `CreditNotePreviewParams`, and `CreditNote`
@@ -1324,7 +1326,7 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for new value `invoice.payment.overpaid` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="24-1-0-beta-2"></a>24.1.0-beta.2 - 2023-10-26
-* [#1675](https://github.com/stripe/stripe-java/pull/1675) Update generated code for beta
+* [#1675](https://github.com/stripe/stripe-java/pull/1675) Update generated code for beta <!-- .hark/changes/2023-10-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Margin`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `Margin`
   * Add support for `subsellers` on `Order.payment.settings.payment_method_options.paypal`, `OrderCreateParams.payment.settings.payment_method_options.paypal`, `OrderUpdateParams.payment.settings.payment_method_options.paypal`, `PaymentIntent.payment_method_options.paypal`, `PaymentIntentConfirmParams.payment_method_options.paypal`, `PaymentIntentCreateParams.payment_method_options.paypal`, `PaymentIntentUpdateParams.payment_method_options.paypal`, `SetupIntent.payment_method_options.paypal`, `SetupIntentConfirmParams.payment_method_options.paypal`, `SetupIntentCreateParams.payment_method_options.paypal`, `SetupIntentUpdateParams.payment_method_options.paypal`, and `checkout.SessionCreateParams.payment_method_options.paypal`
@@ -1345,14 +1347,14 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="24-1-0-beta-1"></a>24.1.0-beta.1 - 2023-10-17
 This release changes the pinned API version to `2023-10-16`.
 
-* [#1673](https://github.com/stripe/stripe-java/pull/1673) Update generated code for beta
+* [#1673](https://github.com/stripe/stripe-java/pull/1673) Update generated code for beta <!-- .hark/changes/2023-10-17_stripe-openapi_update-generated-code.change.md -->
   - Update pinned API version to `2023-10-16`
 
 ## <a id="23-11-0-beta-1"></a>23.11.0-beta.1 - 2023-10-16
-* [#1669](https://github.com/stripe/stripe-java/pull/1669) Update generated code for beta
+* [#1669](https://github.com/stripe/stripe-java/pull/1669) Update generated code for beta <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="23-10-0-beta-1"></a>23.10.0-beta.1 - 2023-10-11
-* [#1667](https://github.com/stripe/stripe-java/pull/1667) Update generated code for beta
+* [#1667](https://github.com/stripe/stripe-java/pull/1667) Update generated code for beta <!-- .hark/changes/2023-10-11_pakrym_update-generated-code.change.md -->
   * Add support for new resources `AccountNotice` and `Issuing.CreditUnderwritingRecord`
   * Add support for `list`, `retrieve`, and `update` methods on resource `AccountNotice`
   * Add support for `correct`, `create_from_application`, `create_from_proactive_review`, `list`, `report_decision`, and `retrieve` methods on resource `CreditUnderwritingRecord`
@@ -1360,10 +1362,10 @@ This release changes the pinned API version to `2023-10-16`.
   * Add support for new values `account_notice.created` and `account_notice.updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="23-9-0-beta-1"></a>23.9.0-beta.1 - 2023-10-05
-* [#1666](https://github.com/stripe/stripe-java/pull/1666) Update generated code for beta
+* [#1666](https://github.com/stripe/stripe-java/pull/1666) Update generated code for beta <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#1661](https://github.com/stripe/stripe-java/pull/1661) Update generated code for beta
+* [#1661](https://github.com/stripe/stripe-java/pull/1661) Update generated code for beta <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code2.change.md -->
   * Add support for `mark_draft` and `mark_stale` methods on resource `Quote`
   * Remove support for `draft_quote` and `mark_stale_quote` methods on resource `Quote`
   * Add support for `liability` on `Checkout.Session.automatic_tax` and `checkout.SessionCreateParams.automatic_tax`
@@ -1374,14 +1376,14 @@ This release changes the pinned API version to `2023-10-16`.
   * Rename `previewInvoiceLines` to `listPreviewInvoiceLines ` on resource `Quote`
 
 ## <a id="23-8-0-beta-1"></a>23.8.0-beta.1 - 2023-09-28
-* [#1656](https://github.com/stripe/stripe-java/pull/1656) Update generated code for beta
+* [#1656](https://github.com/stripe/stripe-java/pull/1656) Update generated code for beta <!-- .hark/changes/2023-09-29_stripe-openapi_update-generated-code.change.md -->
   * Rename resources `Issuing.CardDesign` and `Issuing.CardBundle` to `Issuing.PersonalizationDesign` and `Issuing.PhysicalBundle`
   * Add support for new values `capital_financing_offer` and `capital_financing_reporting` on enum `AccountLinkCreateParams.type`
   * Add support for `features` on `AccountSession.components.payment_details`, `AccountSession.components.payments`, `AccountSession.components.payouts`, `AccountSessionCreateParams.components.account_onboarding`, `AccountSessionCreateParams.components.payment_details`, `AccountSessionCreateParams.components.payments`, and `AccountSessionCreateParams.components.payouts`
   * Add support for `reason` on `Event`
 
 ## <a id="23-7-0-beta-1"></a>23.7.0-beta.1 - 2023-09-21
-* [#1653](https://github.com/stripe/stripe-java/pull/1653) Update generated code for beta
+* [#1653](https://github.com/stripe/stripe-java/pull/1653) Update generated code for beta <!-- .hark/changes/2023-09-21_stripe-openapi_update-generated-code.change.md -->
   * Remove support for `customer` on `ConfirmationToken`
   * Add support for `issuer` on `InvoiceCreateParams`, `InvoiceUpcomingLinesParams`, `InvoiceUpcomingParams`, `InvoiceUpdateParams`, `Invoice`, `Quote.invoice_settings`, `QuoteCreateParams.invoice_settings`, `QuoteUpdateParams.invoice_settings`, `SubscriptionSchedule.default_settings.invoice_settings`, `SubscriptionSchedule.phases[].invoice_settings`, `SubscriptionScheduleCreateParams.default_settings.invoice_settings`, `SubscriptionScheduleCreateParams.phases[].invoice_settings`, `SubscriptionScheduleUpdateParams.default_settings.invoice_settings`, and `SubscriptionScheduleUpdateParams.phases[].invoice_settings`
   * Add support for `on_behalf_of` on `InvoiceUpcomingLinesParams` and `InvoiceUpcomingParams`
@@ -1390,7 +1392,7 @@ This release changes the pinned API version to `2023-10-16`.
   * Add support for `invoice_settings` on `SubscriptionCreateParams` and `SubscriptionUpdateParams`
 
 ## <a id="23-6-0-beta-1"></a>23.6.0-beta.1 - 2023-09-14
-* [#1652](https://github.com/stripe/stripe-java/pull/1652) Update generated code for beta
+* [#1652](https://github.com/stripe/stripe-java/pull/1652) Update generated code for beta <!-- .hark/changes/2023-09-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `ConfirmationToken`
   * Add support for `retrieve` method on resource `ConfirmationToken`
   * Add support for `create` method on resource `Issuing.CardDesign`
@@ -1406,16 +1408,16 @@ This release changes the pinned API version to `2023-10-16`.
   * Add support for new value `issuing_card_design.rejected` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="23-5-0-beta-1"></a>23.5.0-beta.1 - 2023-09-07
-* [#1648](https://github.com/stripe/stripe-java/pull/1648) Update generated code for beta
+* [#1648](https://github.com/stripe/stripe-java/pull/1648) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#1644](https://github.com/stripe/stripe-java/pull/1644) Update generated code for beta
+* [#1644](https://github.com/stripe/stripe-java/pull/1644) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code2.change.md -->
   * Remove support for `submit_card` test helper method on resource `Issuing.Card`
   * Add support for `card_design` on `issuing.CardUpdateParams`
   * Add support for new value `platform_default` on enum `issuing.CardDesignListParams.preference`
 
 ## <a id="23-4-0-beta-1"></a>23.4.0-beta.1 - 2023-08-31
-* [#1639](https://github.com/stripe/stripe-java/pull/1639) Update generated code for beta
+* [#1639](https://github.com/stripe/stripe-java/pull/1639) Update generated code for beta <!-- .hark/changes/2023-09-01_stripe-openapi_update-generated-code.change.md -->
   * Rename `Quote.list_preview_invoices` to `QuotePreviewInvoice.list` and `Quote.list_preview_subscription_schedules` to `QuotePreviewSchedule.list`
   * Add support for `tax_forms` on `Account.settings`, `AccountCreateParams.settings`, and `AccountUpdateParams.settings`
   * Add support for `components` on `AccountSessionCreateParams` and `AccountSession`
@@ -1423,7 +1425,7 @@ This release changes the pinned API version to `2023-10-16`.
 ## <a id="23-0-0-beta-1"></a>23.0.0-beta.1 - 2023-08-24
 This release changes the pinned API version to `2023-08-16`.
 
-* [#1630](https://github.com/stripe/stripe-java/pull/1630) Update generated code for beta
+* [#1630](https://github.com/stripe/stripe-java/pull/1630) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `QuotePreviewInvoice` and `QuotePreviewSchedule`
   * Remove support for `applies_to` on `Invoice` and `SubscriptionSchedule`
   * Add support for `cl`, `co`, `id`, `kr`, `mx`, `my`, `sa`, `th`, `tr`, and `vn` on `Tax.Registration.country_options` and `tax.RegistrationCreateParams.country_options`
@@ -1431,12 +1433,12 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for new value `quote.accept_failed` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-32-0-beta-1"></a>22.32.0-beta.1 - 2023-08-10
-* [#1624](https://github.com/stripe/stripe-java/pull/1624) Update generated code for beta
+* [#1624](https://github.com/stripe/stripe-java/pull/1624) Update generated code for beta <!-- .hark/changes/2023-08-11_stripe-openapi_update-generated-code.change.md -->
   * Add support for `paypal` on `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, and `PaymentMethodConfiguration`
   * Add support for new value `quote.accept_failed` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-31-0-beta-1"></a>22.31.0-beta.1 - 2023-08-03
-* [#1621](https://github.com/stripe/stripe-java/pull/1621) Update generated code for beta
+* [#1621](https://github.com/stripe/stripe-java/pull/1621) Update generated code for beta <!-- .hark/changes/2023-08-03_stripe-openapi_update-generated-code.change.md -->
   * Add support for `submit_card` test helper method on resource `Issuing.Card`
   * Add support for `address_validation` on `Issuing.Card.shipping` and `issuing.CardCreateParams.shipping`
   * Add support for `shipping` on `issuing.CardUpdateParams`
@@ -1446,42 +1448,42 @@ This release changes the pinned API version to `2023-08-16`.
   * Change `tax.FormListParams.payee.type` to be optional
 
 ## <a id="22-30-0-beta-1"></a>22.30.0-beta.1 - 2023-07-27
-* [#1617](https://github.com/stripe/stripe-java/pull/1617) Update generated code for beta
+* [#1617](https://github.com/stripe/stripe-java/pull/1617) Update generated code for beta <!-- .hark/changes/2023-07-28_stripe-openapi_update-generated-code.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="22-28-0-beta-1"></a>22.28.0-beta.1 - 2023-07-13
-* [#1602](https://github.com/stripe/stripe-java/pull/1602) Update generated code for beta
-* [#1605](https://github.com/stripe/stripe-java/pull/1605) Update generated code for beta
+* [#1602](https://github.com/stripe/stripe-java/pull/1602) Update generated code for beta <!-- .hark/changes/2023-07-06_stripe-openapi_update-generated-code.change.md -->
+* [#1605](https://github.com/stripe/stripe-java/pull/1605) Update generated code for beta <!-- .hark/changes/2023-07-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `PaymentMethodConfiguration`
   * Add support for `create`, `list`, `retrieve`, and `update` methods on resource `PaymentMethodConfiguration`
   * Add support for `payment_method_configuration` on `PaymentIntentCreateParams` and `PaymentIntentUpdateParams`
   * Add support for `payment_method_configuration_details` on `PaymentIntent`
 
 ## <a id="22-26-0-beta-1"></a>22.26.0-beta.1 - 2023-06-29
-* [#1598](https://github.com/stripe/stripe-java/pull/1598) Update generated code for beta
+* [#1598](https://github.com/stripe/stripe-java/pull/1598) Update generated code for beta <!-- .hark/changes/2023-06-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for `metadata` on `Invoice.subscription_details`
   * Add support for new values `ad_nrt`, `ar_cuit`, `bo_tin`, `cn_tin`, `co_nit`, `cr_tin`, `do_rcn`, `ec_ruc`, `pe_ruc`, `rs_pib`, `sv_nit`, `uy_ruc`, `ve_rif`, and `vn_tin` on enums `OrderCreateParams.tax_details.tax_ids[].type` and `OrderUpdateParams.tax_details.tax_ids[].type`
 
 ## <a id="22-25-0-beta-1"></a>22.25.0-beta.1 - 2023-06-22
-* [#1590](https://github.com/stripe/stripe-java/pull/1590) Update generated code for beta
+* [#1590](https://github.com/stripe/stripe-java/pull/1590) Update generated code for beta <!-- .hark/changes/2023-06-22_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `CustomerSession`
   * Add support for `create` method on resource `CustomerSession`
   * Change type of `Tax.Registration.country_options.us.type` and `TaxRegistrationCreateParams.country_options.us.type` from `literal('state_sales_tax')` to `enum('local_lease_tax'|'state_sales_tax')`
 
 ## <a id="22-24-0-beta-2"></a>22.24.0-beta.2 - 2023-06-15
-* [#1580](https://github.com/stripe/stripe-java/pull/1580) Update generated code for beta
-* [#1587](https://github.com/stripe/stripe-java/pull/1587) Update generated code for beta
+* [#1580](https://github.com/stripe/stripe-java/pull/1580) Update generated code for beta <!-- .hark/changes/2023-06-13_stripe-openapi_update-generated-code.change.md -->
+* [#1587](https://github.com/stripe/stripe-java/pull/1587) Update generated code for beta <!-- .hark/changes/2023-06-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_details` on `ChargeCaptureParams`, `ChargeUpdateParams`, `PaymentIntentCaptureParams`, `PaymentIntentConfirmParams`, `PaymentIntentCreateParams`, `PaymentIntentUpdateParams`, and `PaymentIntent`
   * Add support for `statement_details` on `PaymentIntent.payment_method_options.card`, `PaymentIntentConfirmParams.payment_method_options.card`, `PaymentIntentCreateParams.payment_method_options.card`, and `PaymentIntentUpdateParams.payment_method_options.card`
 
 ## <a id="22-24-0-beta-1"></a>22.24.0-beta.1 - 2023-06-08
-* [#1576](https://github.com/stripe/stripe-java/pull/1576) Update generated code for beta
+* [#1576](https://github.com/stripe/stripe-java/pull/1576) Update generated code for beta <!-- .hark/changes/2023-06-08_stripe-openapi_update-generated-code.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="22-23-0-beta-1"></a>22.23.0-beta.1 - 2023-06-01
-* [#1553](https://github.com/stripe/stripe-java/pull/1553) Introduce Stripe.rawRequest as a canonical way to request APIs without definitions
+* [#1553](https://github.com/stripe/stripe-java/pull/1553) Introduce Stripe.rawRequest as a canonical way to request APIs without definitions <!-- .hark/changes/2023-06-01_anniel_introduce-stripe-rawrequest.change.md -->
   * Please refer to the [Custom Requests README section](https://github.com/stripe/stripe-java/tree/beta#custom-requests) for usage instructions.
-* [#1575](https://github.com/stripe/stripe-java/pull/1575) Update generated code for beta
+* [#1575](https://github.com/stripe/stripe-java/pull/1575) Update generated code for beta <!-- .hark/changes/2023-06-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for `subscription_details` on `Invoice`
   * Add support for new values `aba` and `swift` on enums `OrderCreateParams.payment.settings.payment_method_options.customer_balance.bank_transfer.requested_address_types[]` and `OrderUpdateParams.payment.settings.payment_method_options.customer_balance.bank_transfer.requested_address_types[]`
   * Add support for new value `us_bank_transfer` on enums `OrderCreateParams.payment.settings.payment_method_options.customer_balance.bank_transfer.type` and `OrderUpdateParams.payment.settings.payment_method_options.customer_balance.bank_transfer.type`
@@ -1493,17 +1495,17 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for new values `customer.subscription.collection_paused` and `customer.subscription.collection_resumed` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-22-0-beta-1"></a>22.22.0-beta.1 - 2023-05-25
-* [#1565](https://github.com/stripe/stripe-java/pull/1565) Update generated code for beta
+* [#1565](https://github.com/stripe/stripe-java/pull/1565) Update generated code for beta <!-- .hark/changes/2023-05-25_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="22-21-0-beta-1"></a>22.21.0-beta.1 - 2023-05-19
-* [#1562](https://github.com/stripe/stripe-java/pull/1562) Update generated code for beta
+* [#1562](https://github.com/stripe/stripe-java/pull/1562) Update generated code for beta <!-- .hark/changes/2023-05-19_stripe-openapi_update-generated-code.change.md -->
   * Add support for `subscribe` and `unsubscribe` methods on resource `FinancialConnections.Account`
   * Add support for `next_refresh_available_at` on `FinancialConnections.Account.balance_refresh`, `FinancialConnections.Account.inferred_balances_refresh`, `FinancialConnections.Account.ownership_refresh`, and `FinancialConnections.Account.transaction_refresh`
   * Add support for `status_details` and `status` on `Tax.Settings`
   * Add support for new value `tax.settings.updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-20-0-beta-1"></a>22.20.0-beta.1 - 2023-05-11
-* [#1561](https://github.com/stripe/stripe-java/pull/1561) Update generated code for beta
+* [#1561](https://github.com/stripe/stripe-java/pull/1561) Update generated code for beta <!-- .hark/changes/2023-05-11_anniel_update-generated-code.change.md -->
   * Add support for `payer_email`, `payer_name`, and `seller_protection` on `Charge.payment_method_details.paypal`
   * Add support for `capture_method`, `preferred_locale`, `reference_id`, and `setup_future_usage` on `CheckoutSessionCreateParams.payment_method_options.paypal`
   * Add support for `reference` on `CheckoutSessionCreateParams.payment_method_options.paypal`, `Order.payment.settings.payment_method_options.paypal`, `OrderCreateParams.payment.settings.payment_method_options.paypal`, `OrderUpdateParams.payment.settings.payment_method_options.paypal`, `PaymentIntent.payment_method_options.paypal`, `PaymentIntentConfirmParams.payment_method_options.paypal`, `PaymentIntentCreateParams.payment_method_options.paypal`, and `PaymentIntentUpdateParams.payment_method_options.paypal`
@@ -1514,11 +1516,11 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `head_office` on `Tax.Settings` and `TaxSettingsUpdateParams`
 
 ## <a id="22-19-0-beta-1"></a>22.19.0-beta.1 - 2023-05-04
-* [#1554](https://github.com/stripe/stripe-java/pull/1554) Update generated code for beta
+* [#1554](https://github.com/stripe/stripe-java/pull/1554) Update generated code for beta <!-- .hark/changes/2023-05-04_stripe-openapi_update-generated-code.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="22-18-0-beta-1"></a>22.18.0-beta.1 - 2023-04-27
-* [#1550](https://github.com/stripe/stripe-java/pull/1550) Update generated code for beta
+* [#1550](https://github.com/stripe/stripe-java/pull/1550) Update generated code for beta <!-- .hark/changes/2023-04-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `billing_cycle_anchor` and `proration_behavior` on `CheckoutSessionCreateParams.subscription_data`
   * Add support for `terminal_id` on `Issuing.Authorization.merchant_data` and `Issuing.Transaction.merchant_data`
   * Add support for `metadata` on `PaymentIntentCaptureParams`
@@ -1527,13 +1529,13 @@ This release changes the pinned API version to `2023-08-16`.
   * Change type of `TaxRegistrationCreateParams.active_from`, `TaxRegistrationUpdateParams.active_from`, and `TaxRegistrationUpdateParams.expires_at` from `longInteger` to `longInteger | literal('now')`
 
 ## <a id="22-17-0-beta-3"></a>22.17.0-beta.3 - 2023-04-20
-* [#1548](https://github.com/stripe/stripe-java/pull/1548) Update generated code for beta
+* [#1548](https://github.com/stripe/stripe-java/pull/1548) Update generated code for beta <!-- .hark/changes/2023-04-20_stripe-openapi_update-generated-code.change.md -->
   * Add support for `zip` on `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_options`, and `PaymentIntentUpdateParams.payment_method_options`
   * Add support for `country_options` on `Tax.Registration` and `TaxRegistrationCreateParams`
   * Remove support for `state` and `type` on `Tax.Registration` and `TaxRegistrationCreateParams`
 
 ## <a id="22-17-0-beta-2"></a>22.17.0-beta.2 - 2023-04-13
-* [#1545](https://github.com/stripe/stripe-java/pull/1545) Update generated code for beta
+* [#1545](https://github.com/stripe/stripe-java/pull/1545) Update generated code for beta <!-- .hark/changes/2023-04-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for `collect_payment_method` and `confirm_payment_intent` methods on resource `Terminal.Reader`
   * Add support for `paypal_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `collect_payment_method` and `confirm_payment_intent` on `Terminal.Reader.action`
@@ -1541,7 +1543,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for new value `terminal.reader.action_updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-17-0-beta-1"></a>22.17.0-beta.1 - 2023-04-06
-* [#1539](https://github.com/stripe/stripe-java/pull/1539) Update generated code for beta
+* [#1539](https://github.com/stripe/stripe-java/pull/1539) Update generated code for beta <!-- .hark/changes/2023-04-06_richardm_update-generated-code.change.md -->
   * Add support for `treasury_transaction` on `CapitalFinancingTransactionListParams`
   * Add support for `transaction` on `Capital.FinancingTransaction.details`
   * Change `IssuingCardholderCreateParams.type` to be optional
@@ -1549,12 +1551,12 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `status_details` on `PaymentMethod.us_bank_account`
 
 ## <a id="22-16-0-beta-1"></a>22.16.0-beta.1 - 2023-03-30
-* [#1537](https://github.com/stripe/stripe-java/pull/1537) Update generated code
+* [#1537](https://github.com/stripe/stripe-java/pull/1537) Update generated code <!-- .hark/changes/2023-03-30_anniel_update-generated-code.change.md -->
   * Add support for new value `ioss` on enum `TaxRegistrationCreateParams.type`
   * Change `TerminalReaderCollectInputsParams.inputs[].custom_text.description` to be optional
 
 ## <a id="22-15-0-beta-1"></a>22.15.0-beta.1 - 2023-03-23
-* [#1535](https://github.com/stripe/stripe-java/pull/1535) Update generated code for beta (new)
+* [#1535](https://github.com/stripe/stripe-java/pull/1535) Update generated code for beta (new) <!-- .hark/changes/2023-03-23_pakrym_update-generated-code.change.md -->
   * Add support for new resources `Tax.CalculationLineItem` and `Tax.TransactionLineItem`
   * Add support for `collect_inputs` method on resource `Terminal.Reader`
   * Add support for `financing_offer` on `Capital.FinancingSummary`
@@ -1568,7 +1570,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `collect_inputs` on `Terminal.Reader.action`
 
 ## <a id="22-14-0-beta-1"></a>22.14.0-beta.1 - 2023-03-16
-* [#1528](https://github.com/stripe/stripe-java/pull/1528) API Updates
+* [#1528](https://github.com/stripe/stripe-java/pull/1528) API Updates <!-- .hark/changes/2023-03-17_richardm_api-updates.change.md -->
   * Add support for `create_from_calculation` method on resource `Tax.Transaction`
   * Add support for `paypal` on `Mandate.payment_method_details`, `SetupAttempt.payment_method_details`, `SetupIntent.payment_method_options`, `SetupIntentConfirmParams.payment_method_options`, `SetupIntentCreateParams.payment_method_options`, and `SetupIntentUpdateParams.payment_method_options`
   * Add support for new value `automatic_async` on enums `OrderCreateParams.payment.settings.payment_method_options.afterpay_clearpay.capture_method`, `OrderCreateParams.payment.settings.payment_method_options.card.capture_method`, `OrderUpdateParams.payment.settings.payment_method_options.afterpay_clearpay.capture_method`, and `OrderUpdateParams.payment.settings.payment_method_options.card.capture_method`
@@ -1579,7 +1581,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Remove support for `tax_summary` on `Tax.Calculation`
 
 ## <a id="22-13-0-beta-1"></a>22.13.0-beta.1 - 2023-03-09
-* [#1524](https://github.com/stripe/stripe-java/pull/1524) API Updates for beta branch
+* [#1524](https://github.com/stripe/stripe-java/pull/1524) API Updates for beta branch <!-- .hark/changes/2023-03-09_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Remove support for `list_transactions` method on resource `Tax.Transaction`
   * Add support for `amendment_start` and `timestamp` on `SubscriptionScheduleAmendParams.prebilling[].bill_from`
@@ -1587,7 +1589,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `tax_behavior` on `Tax.Settings.defaults` and `TaxSettingsUpdateParams.defaults`
 
 ## <a id="22-12-0-beta-2"></a>22.12.0-beta.2 - 2023-03-03
-* [#1522](https://github.com/stripe/stripe-java/pull/1522) API Updates for beta branch
+* [#1522](https://github.com/stripe/stripe-java/pull/1522) API Updates for beta branch <!-- .hark/changes/2023-03-03_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `update_behavior` on `Subscription.prebilling`, `SubscriptionCreateParams.prebilling`, `SubscriptionSchedule.prebilling`, `SubscriptionScheduleCreateParams.prebilling`, `SubscriptionScheduleUpdateParams.prebilling`, and `SubscriptionUpdateParams.prebilling`
   * Add support for `prebilling` on `SubscriptionScheduleAmendParams`
@@ -1596,7 +1598,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Remove support for `tax_breakdown` on `Tax.Calculation`
 
 ## <a id="22-12-0-beta-1"></a>22.12.0-beta.1 - 2023-03-02
-* [#1521](https://github.com/stripe/stripe-java/pull/1521) API Updates for beta branch
+* [#1521](https://github.com/stripe/stripe-java/pull/1521) API Updates for beta branch <!-- .hark/changes/2023-03-02_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new resources `Issuing.CardBundle` and `Issuing.CardDesign`
   * Add support for `list` and `retrieve` methods on resource `CardBundle`
@@ -1606,14 +1608,14 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for new values `issuing_card_design.activated`, `issuing_card_design.deactivated`, and `issuing_card_design.updated` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-11-0-beta-1"></a>22.11.0-beta.1 - 2023-02-23
-* [#1518](https://github.com/stripe/stripe-java/pull/1518) API Updates for beta branch
+* [#1518](https://github.com/stripe/stripe-java/pull/1518) API Updates for beta branch <!-- .hark/changes/2023-02-24_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `manual_entry` on `Checkout.Session.payment_method_options.us_bank_account.financial_connections`, `PaymentIntent.payment_method_options.us_bank_account.financial_connections`, `PaymentIntentConfirmParams.payment_method_options.us_bank_account.financial_connections`, `PaymentIntentCreateParams.payment_method_options.us_bank_account.financial_connections`, `PaymentIntentUpdateParams.payment_method_options.us_bank_account.financial_connections`, `SetupIntent.payment_method_options.us_bank_account.financial_connections`, `SetupIntentConfirmParams.payment_method_options.us_bank_account.financial_connections`, `SetupIntentCreateParams.payment_method_options.us_bank_account.financial_connections`, and `SetupIntentUpdateParams.payment_method_options.us_bank_account.financial_connections`
   * Change `TaxTransactionCreateParams.reference` to be required
   * Add support for new values `capital.financing_offer.accepted`, `capital.financing_offer.canceled`, `capital.financing_offer.created`, `capital.financing_offer.expired`, `capital.financing_offer.fully_repaid`, `capital.financing_offer.paid_out`, `capital.financing_offer.rejected`, and `capital.financing_offer.replacement_created` on enums `WebhookEndpointCreateParams.enabled_events[]` and `WebhookEndpointUpdateParams.enabled_events[]`
 
 ## <a id="22-10-0-beta-1"></a>22.10.0-beta.1 - 2023-02-16
-* [#1516](https://github.com/stripe/stripe-java/pull/1516) API Updates for beta branch
+* [#1516](https://github.com/stripe/stripe-java/pull/1516) API Updates for beta branch <!-- .hark/changes/2023-02-16_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `currency_conversion` on `Checkout.Session`
   * Add support for `limits` on `FinancialConnections.Session` and `FinancialConnectionsSessionCreateParams`
@@ -1622,10 +1624,10 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `reference` on `TaxTransactionCreateParams`
 
 ## <a id="22-9-0-beta-2"></a>22.9.0-beta.2 - 2023-02-15
-* [#1515](https://github.com/stripe/stripe-java/pull/1515) Fix inferred balance beta
+* [#1515](https://github.com/stripe/stripe-java/pull/1515) Fix inferred balance beta <!-- .hark/changes/2023-02-16_richardm_fix-inferred-balance.change.md -->
 
 ## <a id="22-9-0-beta-1"></a>22.9.0-beta.1 - 2023-02-02
-* [#1513](https://github.com/stripe/stripe-java/pull/1513) API Updates for beta branch
+* [#1513](https://github.com/stripe/stripe-java/pull/1513) API Updates for beta branch <!-- .hark/changes/2023-02-02_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `account_number` on `PaymentMethod.us_bank_account`
   * Add support for `inferred_balances_refresh`, `subscriptions`, and `transaction_refresh` on `FinancialConnections.Account`
@@ -1640,24 +1642,24 @@ This release changes the pinned API version to `2023-08-16`.
   * Remove support for `id` on `QuoteCreateParams.lines[].starts_at.line_ends_at`
 
 ## <a id="22-8-0-beta-1"></a>22.8.0-beta.1 - 2023-01-26
-* [#1511](https://github.com/stripe/stripe-java/pull/1511) API Updates for beta branch
+* [#1511](https://github.com/stripe/stripe-java/pull/1511) API Updates for beta branch <!-- .hark/changes/2023-01-27_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `list_transactions` method on resource `Tax.Transaction`
   * Add support for `billing_agreement_id` on `CheckoutSessionCreateParams.payment_method_options.paypal`
   * Change type of `QuoteUpdateParams.subscription_data_overrides` from `array(create_specs)` to `emptyStringable(array(update_specs))`
 
 ## <a id="22-7-0-beta-2"></a>22.7.0-beta.2 - 2023-01-20
-* [#1509](https://github.com/stripe/stripe-java/pull/1509) API Updates for beta branch
+* [#1509](https://github.com/stripe/stripe-java/pull/1509) API Updates for beta branch <!-- .hark/changes/2023-01-20_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Adds support for `set_schedule_end` on `Quote`.
 
 ## <a id="22-7-0-beta-1"></a>22.7.0-beta.1 - 2023-01-19
-* [#1508](https://github.com/stripe/stripe-java/pull/1508) API Updates for beta branch
+* [#1508](https://github.com/stripe/stripe-java/pull/1508) API Updates for beta branch <!-- .hark/changes/2023-01-19_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `Tax.Settings` resource.
 
 ## <a id="22-6-0-beta-2"></a>22.6.0-beta.2 - 2023-01-12
-* [#1506](https://github.com/stripe/stripe-java/pull/1506) API Updates for beta branch
+* [#1506](https://github.com/stripe/stripe-java/pull/1506) API Updates for beta branch <!-- .hark/changes/2023-01-12_richardm_api-updates-beta.change.md -->
   * Add support for new resource `Tax.Registration`
   * Add support for `create`, `list`, and `update` methods on resource `Registration`
   * Add support for `controller` on `AccountCreateParams` and `AccountUpdateParams`
@@ -1669,7 +1671,7 @@ This release changes the pinned API version to `2023-08-16`.
   * Updated stable APIs to the latest version
 
 ## <a id="22-6-0-beta-1"></a>22.6.0-beta.1 - 2023-01-05
-* [#1504](https://github.com/stripe/stripe-java/pull/1504) API Updates for beta branch
+* [#1504](https://github.com/stripe/stripe-java/pull/1504) API Updates for beta branch <!-- .hark/changes/2023-01-05_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `mark_stale_quote` method on resource `Quote`
   * Add support for `duration` and `line_ends_at` on `QuoteCreateParams.subscription_data.bill_on_acceptance.bill_until`, `QuoteCreateParams.subscription_data_overrides[].bill_on_acceptance.bill_until`, `QuoteUpdateParams.subscription_data.bill_on_acceptance.bill_until`, and `QuoteUpdateParams.subscription_data_overrides[].bill_on_acceptance.bill_until`
@@ -1677,12 +1679,12 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `metadata` on `Terminal.Reader.action.refund_payment` and `TerminalReaderRefundPaymentParams`
 
 ## <a id="22-5-0-beta-1"></a>22.5.0-beta.1 - 2022-12-22
-* [#1498](https://github.com/stripe/stripe-java/pull/1498) API Updates for beta branch
+* [#1498](https://github.com/stripe/stripe-java/pull/1498) API Updates for beta branch <!-- .hark/changes/2022-12-22_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Move `TaxCalculation` and `TaxTransaction` to `Tax.Calculation` and `Tax.Transaction`.
 
 ## <a id="22-4-0-beta-1"></a>22.4.0-beta.1 - 2022-12-15
-* [#1493](https://github.com/stripe/stripe-java/pull/1493) API Updates for beta branch
+* [#1493](https://github.com/stripe/stripe-java/pull/1493) API Updates for beta branch <!-- .hark/changes/2022-12-15_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new resources `QuoteLine`, `TaxCalculation`, and `TaxTransaction`
   * Add support for `create` and `list_line_items` methods on resource `TaxCalculation`
@@ -1691,26 +1693,26 @@ This release changes the pinned API version to `2023-08-16`.
 ## <a id="22-3-0-beta-1"></a>22.3.0-beta.1 - 2022-12-08
 This release changes the pinned API version to `2022-11-15`.
 
-* [#1488](https://github.com/stripe/stripe-java/pull/1488) API Updates for beta branch
+* [#1488](https://github.com/stripe/stripe-java/pull/1488) API Updates for beta branch <!-- .hark/changes/2022-12-08_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
-* [#1485](https://github.com/stripe/stripe-java/pull/1485) API Updates for beta branch
+* [#1485](https://github.com/stripe/stripe-java/pull/1485) API Updates for beta branch <!-- .hark/changes/2022-12-08_pakrym_api-updates-beta2.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="21-16-0-beta-1"></a>21.16.0-beta.1 - 2022-11-10
-* [#1475](https://github.com/stripe/stripe-java/pull/1475) API Updates for beta branch
+* [#1475](https://github.com/stripe/stripe-java/pull/1475) API Updates for beta branch <!-- .hark/changes/2022-11-10_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `DiscountEnd` on `Discount`.
   * Add support for `url` on `MerchantData`.
 
 ## <a id="21-14-0-beta-2"></a>21.14.0-beta.2 - 2022-11-02
-* [#1467](https://github.com/stripe/stripe-java/pull/1467) API Updates for beta branch
+* [#1467](https://github.com/stripe/stripe-java/pull/1467) API Updates for beta branch <!-- .hark/changes/2022-11-02_kamil_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `cashappPayments` and `zipPayments` on `Account`, `AccountCreateParams`, `AccountUpdateParams`.
   * Add support for `cashapp` and `zip` on `Charge`, `PaymentMethod`, `PaymentMethodCreateParams`, `PaymentMethodUpdateParams`.
   * Add support for `trialSettings` on `SubscriptionSchedule`.
 
 ## <a id="21-14-0-beta-1"></a>21.14.0-beta.1 - 2022-10-21
-* [#1462](https://github.com/stripe/stripe-java/pull/1462) API Updates for beta branch
+* [#1462](https://github.com/stripe/stripe-java/pull/1462) API Updates for beta branch <!-- .hark/changes/2022-10-22_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new value `revoked` on enum `CapitalFinancingOfferListParams.status`
   * Add support for `paypal` on `Charge.payment_method_details` and `Source`
@@ -1719,43 +1721,43 @@ This release changes the pinned API version to `2022-11-15`.
   * Add support for `tipping` on `Terminal.Reader.action.process_payment_intent.process_config` and `TerminalReaderProcessPaymentIntentParams.process_config`
 
 ## <a id="21-13-0-beta-1"></a>21.13.0-beta.1 - 2022-10-14
-* Add support for new value `upcoming_invoice` on enum `SubscriptionScheduleAmendParams.amendments[].amendment_end.type`
-* Add support for new values `schedule_end` and `upcoming_invoice` on enum `SubscriptionScheduleAmendParams.amendments[].amendment_start.type`
-* Add support for `schedule_settings` on `SubscriptionScheduleAmendParams`
+* Add support for new value `upcoming_invoice` on enum `SubscriptionScheduleAmendParams.amendments[].amendment_end.type` <!-- .hark/changes/2022-10-14_unknown_add-support-new.change.md -->
+* Add support for new values `schedule_end` and `upcoming_invoice` on enum `SubscriptionScheduleAmendParams.amendments[].amendment_start.type` <!-- .hark/changes/2022-10-14_unknown_add-support-new2.change.md -->
+* Add support for `schedule_settings` on `SubscriptionScheduleAmendParams` <!-- .hark/changes/2022-10-14_unknown_add-support-schedulesett.change.md -->
 
 ## <a id="21-12-0-beta-1"></a>21.12.0-beta.1 - 2022-10-07
-* [#1452](https://github.com/stripe/stripe-java/pull/1452) API Updates for beta branch
+* [#1452](https://github.com/stripe/stripe-java/pull/1452) API Updates for beta branch <!-- .hark/changes/2022-10-07_kamil_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add `referenceId` to `Order`, `PaymentIntent, and corresponding params classes.
 
 ## <a id="21-10-0-beta-1"></a>21.10.0-beta.1 - 2022-09-26
-* [#1447](https://github.com/stripe/stripe-java/pull/1447) API Updates for beta branch
+* [#1447](https://github.com/stripe/stripe-java/pull/1447) API Updates for beta branch <!-- .hark/changes/2022-09-26_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add `FinancingOffer`, `FinancingSummary` and `FinancingTransaction` resources.
 
 ## <a id="21-4-0-beta-1"></a>21.4.0-beta.1 - 2022-08-26
-* [#1429](https://github.com/stripe/stripe-java/pull/1429) API Updates for beta branch
+* [#1429](https://github.com/stripe/stripe-java/pull/1429) API Updates for beta branch <!-- .hark/changes/2022-08-25_dcr_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for the beta [Gift Card API](https://stripe.com/docs/gift-cards).
 
 ## <a id="21-3-0-beta-2"></a>21.3.0-beta.2 - 2022-08-23
-* [#1424](https://github.com/stripe/stripe-java/pull/1424) Allow setting Stripe API Version on global configuration.
-* [#1426](https://github.com/stripe/stripe-java/pull/1426) API Updates for beta branch
+* [#1424](https://github.com/stripe/stripe-java/pull/1424) Allow setting Stripe API Version on global configuration. <!-- .hark/changes/2022-08-19_dcr_allow-setting-stripe.change.md -->
+* [#1426](https://github.com/stripe/stripe-java/pull/1426) API Updates for beta branch <!-- .hark/changes/2022-08-23_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - `Stripe-Version` beta headers are not pinned by-default and need to be manually specified, please refer to [beta SDKs README section](https://github.com/stripe/stripe-java/blob/master/README.md#beta-sdks)
 
 ## <a id="21-3-0-beta-1"></a>21.3.0-beta.1 - 2022-08-11
-* [#1417](https://github.com/stripe/stripe-java/pull/1417) API Updates for beta branch
+* [#1417](https://github.com/stripe/stripe-java/pull/1417) API Updates for beta branch <!-- .hark/changes/2022-08-11_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `refundPayment` method to Terminal resource
 
 ## <a id="21-1-0-beta-1"></a>21.1.0-beta.1 - 2022-08-03
-* [#1410](https://github.com/stripe/stripe-java/pull/1410) API Updates for beta branch
+* [#1410](https://github.com/stripe/stripe-java/pull/1410) API Updates for beta branch <!-- .hark/changes/2022-08-03_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Added the `Order` resource support
 
 ## <a id="20-135-0-beta-1"></a>20.135.0-beta.1 - 2022-07-22
-* [#1394](https://github.com/stripe/stripe-java/pull/1394) API Updates for beta branch
+* [#1394](https://github.com/stripe/stripe-java/pull/1394) API Updates for beta branch <!-- .hark/changes/2022-07-19_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `Price.MigrateTo` property
   - Add `SubscriptionSchedule.Amend` method.
@@ -1763,17 +1765,17 @@ This release changes the pinned API version to `2022-11-15`.
   - Add `Quote.SubscriptionData.BillingBehavior`, `BillingCycleAnchor`, `EndBehavior`, `FromSchedule`, `FromSubscription`, `Prebilling`, `ProrationBehavior` properties.
   - Add `Phases` parameter to `Quote.Create`
   - Add `Subscription.Discounts`, `Prebilling` properties.
-* [#1398](https://github.com/stripe/stripe-java/pull/1398) API Updates for beta branch
+* [#1398](https://github.com/stripe/stripe-java/pull/1398) API Updates for beta branch <!-- .hark/changes/2022-07-21_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `QuotePhase` resource
-* [#1400](https://github.com/stripe/stripe-java/pull/1400) API Updates for beta branch
+* [#1400](https://github.com/stripe/stripe-java/pull/1400) API Updates for beta branch <!-- .hark/changes/2022-07-22_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
 
 ## <a id="20-133-0-beta-1"></a>20.133.0-beta.1 - 2022-07-07
-* [#1389](https://github.com/stripe/stripe-java/pull/1389) API Updates for beta branch
+* [#1389](https://github.com/stripe/stripe-java/pull/1389) API Updates for beta branch <!-- .hark/changes/2022-07-07_pakrym_api-updates-beta.change.md -->
   - Include `server_side_confirmation_beta=v1` beta
   - Add `secretKeyConfirmation` to `PaymentIntent`
 
 ## <a id="20-129-0-beta-1"></a>20.129.0-beta.1 - 2022-06-17
-* [#1374](https://github.com/stripe/stripe-java/pull/1374) API Updates for beta branch
+* [#1374](https://github.com/stripe/stripe-java/pull/1374) API Updates for beta branch <!-- .hark/changes/2022-06-17_pakrym_api-updates-beta.change.md -->
   - Add support for NetworkDetails properties on resource ReceivedCredits/ReceivedDebits
