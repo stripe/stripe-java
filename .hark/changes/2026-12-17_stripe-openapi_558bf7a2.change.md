@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-java/pull/2350
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 35.1.0-alpha.1
 ---
 
 * Add support for new resources `v2.extend.ExtensionRun`, `v2.extend.ExtensionVersion`, and `v2.extend.Extension`
