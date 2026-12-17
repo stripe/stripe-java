@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-java/pull/2340
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 35.1.0-beta.2
 ---
 
 * Add support for new resources `v2.billing.ContractTermQuantityChange`, `v2.billing.ContractTerm`, `v2.billing.Contract`, `v2.moneymanagement.CurrencyConversion`, `v2.moneymanagement.FinancialAddressDebitSimulation`, `v2.moneymanagement.SpendingMandate`, and `v2.payments.OffSessionPayment`
