@@ -17,7 +17,7 @@ This release changes the pinned API version to `2024-09-30.acacia`. Please read 
 
 * Adjusted default values for HTTP requests. You can use the old defaults by setting them explicitly. New values are:
   - max retries: `0` -> `2`
-* Add method `parseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.corp.stripe.com/event-destinations#events-overview).  Rename `constructEvent()` method on the same class to `parseSnapshotEvent()` to clearly distinguish between the two kinds of events.
+* Add method `parseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.stripe.com/events/how-events-work#thin-events).  Rename `constructEvent()` method on the same class to `parseSnapshotEvent()` to clearly distinguish between the two kinds of events.
 * Breaking changes to public classes that are meant for internal use only and should not affect you
     * Renamed `setStripeResponseGetter` on `ApiResource` to `setGlobalResponseGetter
     * Added another parameter to FormEncoder.flattenParams()
@@ -33,7 +33,7 @@ This release changes the pinned API version to `2024-09-30.acacia`. Please read 
 * Add support for `custom_unit_amount` on `ProductCreateParams.default_price_data`
 * Add support for `allow_redisplay` on `terminal.ReaderProcessPaymentIntentParams.process_config` and `terminal.ReaderProcessSetupIntentParams`
 * Add support for new value `2024-09-30.acacia` on enum `WebhookEndpointCreateParams.api_version`
-* Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.corp.stripe.com/api-v2-overview)
+* Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.stripe.com/api-v2-overview)
 * Add methods [rawRequest()](https://github.com/stripe/stripe-java/tree/master?tab=readme-ov-file#custom-requests) on the `StripeClient` class that takes a HTTP method type, url and relevant parameters to make requests to the Stripe API that are not yet supported in the SDK.
 
 ### Changes
