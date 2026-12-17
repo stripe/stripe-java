@@ -11,6 +11,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.tax.SettingsRetrieveParams;
 import com.stripe.param.tax.SettingsUpdateParams;
 import java.util.List;
@@ -195,9 +196,8 @@ public class Settings extends ApiResource {
     Address address;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(address, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(address, responseGetter);
     }
   }
 
@@ -244,8 +244,8 @@ public class Settings extends ApiResource {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(headOffice, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(headOffice, responseGetter);
   }
 }

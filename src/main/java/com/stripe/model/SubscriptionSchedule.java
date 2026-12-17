@@ -9,6 +9,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SubscriptionScheduleCancelParams;
 import com.stripe.param.SubscriptionScheduleCreateParams;
 import com.stripe.param.SubscriptionScheduleListParams;
@@ -276,7 +277,7 @@ public class SubscriptionSchedule extends ApiResource
         String.format(
             "/v1/subscription_schedules/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SubscriptionSchedule.class);
   }
 
@@ -302,7 +303,7 @@ public class SubscriptionSchedule extends ApiResource
             "/v1/subscription_schedules/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -440,7 +441,7 @@ public class SubscriptionSchedule extends ApiResource
         String.format(
             "/v1/subscription_schedules/%s/release", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SubscriptionSchedule.class);
   }
 
@@ -470,7 +471,7 @@ public class SubscriptionSchedule extends ApiResource
             "/v1/subscription_schedules/%s/release", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -540,7 +541,7 @@ public class SubscriptionSchedule extends ApiResource
     String path =
         String.format("/v1/subscription_schedules/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SubscriptionSchedule.class);
   }
 
@@ -557,7 +558,7 @@ public class SubscriptionSchedule extends ApiResource
         String.format("/v1/subscription_schedules/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -814,16 +815,14 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(account, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(account, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(liability, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(liability, responseGetter);
       }
     }
 
@@ -990,19 +989,17 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(account, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(account, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
         if (accountTaxIds != null) {
-          accountTaxIds.forEach(x -> visitActiveChild(x, visitor));
+          accountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
-        visitActiveChild(issuer, visitor);
+        trySetResponseGetter(issuer, responseGetter);
       }
     }
 
@@ -1047,20 +1044,18 @@ public class SubscriptionSchedule extends ApiResource
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(destination, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(destination, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(automaticTax, visitor);
-      visitActiveChild(defaultPaymentMethod, visitor);
-      visitActiveChild(invoiceSettings, visitor);
-      visitActiveChild(onBehalfOf, visitor);
-      visitActiveChild(transferData, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(automaticTax, responseGetter);
+      trySetResponseGetter(defaultPaymentMethod, responseGetter);
+      trySetResponseGetter(invoiceSettings, responseGetter);
+      trySetResponseGetter(onBehalfOf, responseGetter);
+      trySetResponseGetter(transferData, responseGetter);
     }
   }
 
@@ -1657,11 +1652,10 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(coupon, visitor);
-          visitActiveChild(discount, visitor);
-          visitActiveChild(promotionCode, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(coupon, responseGetter);
+          trySetResponseGetter(discount, responseGetter);
+          trySetResponseGetter(promotionCode, responseGetter);
         }
       }
 
@@ -1729,14 +1723,13 @@ public class SubscriptionSchedule extends ApiResource
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
         if (discounts != null) {
-          discounts.forEach(x -> visitActiveChild(x, visitor));
+          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
-        visitActiveChild(price, visitor);
+        trySetResponseGetter(price, responseGetter);
         if (taxRates != null) {
-          taxRates.forEach(x -> visitActiveChild(x, visitor));
+          taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
       }
     }
@@ -1810,16 +1803,14 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(account, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(account, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(liability, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(liability, responseGetter);
       }
     }
 
@@ -1930,11 +1921,10 @@ public class SubscriptionSchedule extends ApiResource
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(coupon, visitor);
-        visitActiveChild(discount, visitor);
-        visitActiveChild(promotionCode, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(coupon, responseGetter);
+        trySetResponseGetter(discount, responseGetter);
+        trySetResponseGetter(promotionCode, responseGetter);
       }
     }
 
@@ -2082,19 +2072,17 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(account, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(account, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
         if (accountTaxIds != null) {
-          accountTaxIds.forEach(x -> visitActiveChild(x, visitor));
+          accountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
-        visitActiveChild(issuer, visitor);
+        trySetResponseGetter(issuer, responseGetter);
       }
     }
 
@@ -2281,24 +2269,22 @@ public class SubscriptionSchedule extends ApiResource
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(coupon, visitor);
-          visitActiveChild(discount, visitor);
-          visitActiveChild(promotionCode, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(coupon, responseGetter);
+          trySetResponseGetter(discount, responseGetter);
+          trySetResponseGetter(promotionCode, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
         if (discounts != null) {
-          discounts.forEach(x -> visitActiveChild(x, visitor));
+          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
-        visitActiveChild(plan, visitor);
-        visitActiveChild(price, visitor);
+        trySetResponseGetter(plan, responseGetter);
+        trySetResponseGetter(price, responseGetter);
         if (taxRates != null) {
-          taxRates.forEach(x -> visitActiveChild(x, visitor));
+          taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
       }
     }
@@ -2344,45 +2330,43 @@ public class SubscriptionSchedule extends ApiResource
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(destination, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(destination, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
       if (addInvoiceItems != null) {
-        addInvoiceItems.forEach(x -> visitActiveChild(x, visitor));
+        addInvoiceItems.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
-      visitActiveChild(automaticTax, visitor);
-      visitActiveChild(defaultPaymentMethod, visitor);
+      trySetResponseGetter(automaticTax, responseGetter);
+      trySetResponseGetter(defaultPaymentMethod, responseGetter);
       if (defaultTaxRates != null) {
-        defaultTaxRates.forEach(x -> visitActiveChild(x, visitor));
+        defaultTaxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
       if (discounts != null) {
-        discounts.forEach(x -> visitActiveChild(x, visitor));
+        discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
-      visitActiveChild(invoiceSettings, visitor);
+      trySetResponseGetter(invoiceSettings, responseGetter);
       if (items != null) {
-        items.forEach(x -> visitActiveChild(x, visitor));
+        items.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
-      visitActiveChild(onBehalfOf, visitor);
-      visitActiveChild(transferData, visitor);
+      trySetResponseGetter(onBehalfOf, responseGetter);
+      trySetResponseGetter(transferData, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(application, visitor);
-    visitActiveChild(customer, visitor);
-    visitActiveChild(defaultSettings, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(application, responseGetter);
+    trySetResponseGetter(customer, responseGetter);
+    trySetResponseGetter(defaultSettings, responseGetter);
     if (phases != null) {
-      phases.forEach(x -> visitActiveChild(x, visitor));
+      phases.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
-    visitActiveChild(subscription, visitor);
-    visitActiveChild(testClock, visitor);
+    trySetResponseGetter(subscription, responseGetter);
+    trySetResponseGetter(testClock, responseGetter);
   }
 }

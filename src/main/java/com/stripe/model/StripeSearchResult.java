@@ -92,14 +92,10 @@ public class StripeSearchResult<T> extends StripeObject
   @Override
   public void setResponseGetter(StripeResponseGetter responseGetter) {
     this.responseGetter = responseGetter;
-    StripeActiveObject.super.setResponseGetter(responseGetter);
-  }
 
-  @Override
-  public void forEachActiveChild(java.util.function.Consumer<StripeActiveObject> visitor) {
     if (this.data != null) {
       for (T item : data) {
-        visitActiveChild(item, visitor);
+        trySetResponseGetter(item, responseGetter);
       }
     }
   }

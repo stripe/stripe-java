@@ -29,7 +29,7 @@ public class CreditNoteLineItemCollection extends StripeCollection<CreditNoteLin
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, CreditNoteLineItemCollection.class);
   }
 
@@ -54,7 +54,7 @@ public class CreditNoteLineItemCollection extends StripeCollection<CreditNoteLin
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,

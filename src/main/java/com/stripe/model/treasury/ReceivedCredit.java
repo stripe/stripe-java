@@ -14,6 +14,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.ReceivedCreditCreateParams;
 import com.stripe.param.treasury.ReceivedCreditListParams;
 import com.stripe.param.treasury.ReceivedCreditRetrieveParams;
@@ -295,9 +296,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(address, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(address, responseGetter);
       }
     }
 
@@ -346,9 +346,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(billingDetails, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(billingDetails, responseGetter);
     }
   }
 
@@ -494,19 +493,17 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String type;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(creditReversal, visitor);
-        visitActiveChild(outboundPayment, visitor);
-        visitActiveChild(outboundTransfer, visitor);
-        visitActiveChild(payout, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(creditReversal, responseGetter);
+        trySetResponseGetter(outboundPayment, responseGetter);
+        trySetResponseGetter(outboundTransfer, responseGetter);
+        trySetResponseGetter(payout, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(sourceFlowDetails, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(sourceFlowDetails, responseGetter);
     }
   }
 
@@ -583,10 +580,10 @@ public class ReceivedCredit extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(initiatingPaymentMethodDetails, visitor);
-    visitActiveChild(linkedFlows, visitor);
-    visitActiveChild(transaction, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(initiatingPaymentMethodDetails, responseGetter);
+    trySetResponseGetter(linkedFlows, responseGetter);
+    trySetResponseGetter(transaction, responseGetter);
   }
 }

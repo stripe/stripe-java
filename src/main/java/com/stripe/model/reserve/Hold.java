@@ -8,6 +8,7 @@ import com.stripe.model.HasId;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
 import com.stripe.net.ApiResource;
+import com.stripe.net.StripeResponseGetter;
 import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -209,9 +210,8 @@ public class Hold extends StripeObject implements HasId, StripeActiveObject {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(reservePlan, visitor);
-    visitActiveChild(sourceCharge, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    trySetResponseGetter(reservePlan, responseGetter);
+    trySetResponseGetter(sourceCharge, responseGetter);
   }
 }

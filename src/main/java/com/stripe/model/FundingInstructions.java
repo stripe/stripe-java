@@ -2,6 +2,7 @@
 package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
+import com.stripe.net.StripeResponseGetter;
 import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -151,10 +152,9 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String routingNumber;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
@@ -189,10 +189,9 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String iban;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
@@ -220,10 +219,9 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String sortCode;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
@@ -255,10 +253,9 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String clabe;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
@@ -294,10 +291,9 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String swiftCode;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
@@ -341,37 +337,33 @@ public class FundingInstructions extends StripeObject implements StripeActiveObj
         String branchName;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(accountHolderAddress, visitor);
-          visitActiveChild(bankAddress, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(accountHolderAddress, responseGetter);
+          trySetResponseGetter(bankAddress, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(aba, visitor);
-        visitActiveChild(iban, visitor);
-        visitActiveChild(sortCode, visitor);
-        visitActiveChild(spei, visitor);
-        visitActiveChild(swift, visitor);
-        visitActiveChild(zengin, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(aba, responseGetter);
+        trySetResponseGetter(iban, responseGetter);
+        trySetResponseGetter(sortCode, responseGetter);
+        trySetResponseGetter(spei, responseGetter);
+        trySetResponseGetter(swift, responseGetter);
+        trySetResponseGetter(zengin, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
       if (financialAddresses != null) {
-        financialAddresses.forEach(x -> visitActiveChild(x, visitor));
+        financialAddresses.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(bankTransfer, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    trySetResponseGetter(bankTransfer, responseGetter);
   }
 }

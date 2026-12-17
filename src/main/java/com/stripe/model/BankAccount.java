@@ -9,6 +9,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.BankAccountUpdateOnAccountParams;
 import com.stripe.param.BankAccountUpdateOnCustomerParams;
 import com.stripe.param.BankAccountVerifyParams;
@@ -240,7 +241,7 @@ public class BankAccount extends ApiResource
             "/v1/customers/%s/sources/%s/verify",
             ApiResource.urlEncodeId(this.getCustomer()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, BankAccount.class);
   }
 
@@ -258,7 +259,7 @@ public class BankAccount extends ApiResource
             ApiResource.urlEncodeId(this.getCustomer()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -322,7 +323,7 @@ public class BankAccount extends ApiResource
           null);
     }
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, url, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, url, params, options);
     return getResponseGetter().request(request, BankAccount.class);
   }
 
@@ -374,7 +375,7 @@ public class BankAccount extends ApiResource
           null);
     }
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             url,
@@ -431,7 +432,7 @@ public class BankAccount extends ApiResource
           null);
     }
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             url,
@@ -500,7 +501,7 @@ public class BankAccount extends ApiResource
           null);
     }
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, url, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, url, params, options);
     return getResponseGetter().request(request, BankAccount.class);
   }
 
@@ -765,9 +766,9 @@ public class BankAccount extends ApiResource
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(account, visitor);
-    visitActiveChild(customer, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(account, responseGetter);
+    trySetResponseGetter(customer, responseGetter);
   }
 }

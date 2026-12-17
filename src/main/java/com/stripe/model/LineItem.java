@@ -2,6 +2,7 @@
 package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
+import com.stripe.net.StripeResponseGetter;
 import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -126,9 +127,8 @@ public class LineItem extends StripeObject implements HasId, StripeActiveObject 
     com.stripe.model.Discount discount;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(discount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(discount, responseGetter);
     }
   }
 
@@ -174,21 +174,19 @@ public class LineItem extends StripeObject implements HasId, StripeActiveObject 
     Long taxableAmount;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(rate, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(rate, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
     if (discounts != null) {
-      discounts.forEach(x -> visitActiveChild(x, visitor));
+      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
-    visitActiveChild(price, visitor);
+    trySetResponseGetter(price, responseGetter);
     if (taxes != null) {
-      taxes.forEach(x -> visitActiveChild(x, visitor));
+      taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
   }
 }

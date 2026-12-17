@@ -4,6 +4,7 @@ package com.stripe.model;
 import com.google.gson.annotations.SerializedName;
 import com.stripe.model.billing.CreditBalanceTransaction;
 import com.stripe.net.ApiResource;
+import com.stripe.net.StripeResponseGetter;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -140,9 +141,8 @@ public class CreditNoteLineItem extends StripeObject implements HasId, StripeAct
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(discount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(discount, responseGetter);
     }
   }
 
@@ -219,10 +219,9 @@ public class CreditNoteLineItem extends StripeObject implements HasId, StripeAct
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(creditBalanceTransaction, visitor);
-      visitActiveChild(discount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(creditBalanceTransaction, responseGetter);
+      trySetResponseGetter(discount, responseGetter);
     }
   }
 
@@ -312,33 +311,30 @@ public class CreditNoteLineItem extends StripeObject implements HasId, StripeAct
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(taxRate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(taxRate, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(taxRateDetails, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(taxRateDetails, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
     if (discountAmounts != null) {
-      discountAmounts.forEach(x -> visitActiveChild(x, visitor));
+      discountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (pretaxCreditAmounts != null) {
-      pretaxCreditAmounts.forEach(x -> visitActiveChild(x, visitor));
+      pretaxCreditAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (taxRates != null) {
-      taxRates.forEach(x -> visitActiveChild(x, visitor));
+      taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (taxes != null) {
-      taxes.forEach(x -> visitActiveChild(x, visitor));
+      taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
   }
 }

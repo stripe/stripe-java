@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.FileLinkCreateParams;
 import com.stripe.param.FileLinkListParams;
 import com.stripe.param.FileLinkRetrieveParams;
@@ -209,7 +210,7 @@ public class FileLink extends ApiResource implements HasId, MetadataStore<FileLi
       throws StripeException {
     String path = String.format("/v1/file_links/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FileLink.class);
   }
 
@@ -224,7 +225,7 @@ public class FileLink extends ApiResource implements HasId, MetadataStore<FileLi
     String path = String.format("/v1/file_links/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -234,8 +235,8 @@ public class FileLink extends ApiResource implements HasId, MetadataStore<FileLi
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(file, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(file, responseGetter);
   }
 }

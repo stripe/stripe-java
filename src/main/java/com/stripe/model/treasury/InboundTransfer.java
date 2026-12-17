@@ -14,6 +14,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.InboundTransferCancelParams;
 import com.stripe.param.treasury.InboundTransferCreateParams;
 import com.stripe.param.treasury.InboundTransferFailParams;
@@ -202,7 +203,7 @@ public class InboundTransfer extends ApiResource implements HasId {
         String.format(
             "/v1/treasury/inbound_transfers/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, InboundTransfer.class);
   }
 
@@ -219,7 +220,7 @@ public class InboundTransfer extends ApiResource implements HasId {
             "/v1/treasury/inbound_transfers/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -446,9 +447,8 @@ public class InboundTransfer extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(address, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(address, responseGetter);
       }
     }
 
@@ -530,17 +530,15 @@ public class InboundTransfer extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(mandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(mandate, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(billingDetails, visitor);
-      visitActiveChild(usBankAccount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(billingDetails, responseGetter);
+      trySetResponseGetter(usBankAccount, responseGetter);
     }
   }
 
@@ -611,8 +609,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/inbound_transfers/%s/fail",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          resource.buildApiRequest(
-              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, InboundTransfer.class);
     }
 
@@ -636,7 +633,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          resource.buildApiRequest(
+          new ApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -685,8 +682,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/inbound_transfers/%s/return",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          resource.buildApiRequest(
-              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, InboundTransfer.class);
     }
 
@@ -714,7 +710,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          resource.buildApiRequest(
+          new ApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -758,8 +754,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/inbound_transfers/%s/succeed",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          resource.buildApiRequest(
-              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, InboundTransfer.class);
     }
 
@@ -783,7 +778,7 @@ public class InboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          resource.buildApiRequest(
+          new ApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -794,9 +789,9 @@ public class InboundTransfer extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(originPaymentMethodDetails, visitor);
-    visitActiveChild(transaction, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(originPaymentMethodDetails, responseGetter);
+    trySetResponseGetter(transaction, responseGetter);
   }
 }

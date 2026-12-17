@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.FeeRefundUpdateParams;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -139,7 +140,7 @@ public class FeeRefund extends ApiResource
             "/v1/application_fees/%s/refunds/%s",
             ApiResource.urlEncodeId(this.getFee()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FeeRefund.class);
   }
 
@@ -167,7 +168,7 @@ public class FeeRefund extends ApiResource
             ApiResource.urlEncodeId(this.getFee()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -177,9 +178,9 @@ public class FeeRefund extends ApiResource
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(balanceTransaction, visitor);
-    visitActiveChild(fee, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(balanceTransaction, responseGetter);
+    trySetResponseGetter(fee, responseGetter);
   }
 }

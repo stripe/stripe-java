@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ConfirmationTokenCreateParams;
 import com.stripe.param.ConfirmationTokenRetrieveParams;
 import java.util.List;
@@ -687,9 +688,8 @@ public class ConfirmationToken extends ApiResource implements HasId {
       String taxId;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(address, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(address, responseGetter);
       }
     }
 
@@ -1238,9 +1238,8 @@ public class ConfirmationToken extends ApiResource implements HasId {
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(setupAttempt, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(setupAttempt, responseGetter);
         }
       }
 
@@ -1398,10 +1397,9 @@ public class ConfirmationToken extends ApiResource implements HasId {
           Address shippingAddress;
 
           @Override
-          public void forEachActiveChild(
-              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-            visitActiveChild(billingAddress, visitor);
-            visitActiveChild(shippingAddress, visitor);
+          public void setResponseGetter(StripeResponseGetter responseGetter) {
+            trySetResponseGetter(billingAddress, responseGetter);
+            trySetResponseGetter(shippingAddress, responseGetter);
           }
         }
 
@@ -1453,26 +1451,23 @@ public class ConfirmationToken extends ApiResource implements HasId {
           Address shippingAddress;
 
           @Override
-          public void forEachActiveChild(
-              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-            visitActiveChild(billingAddress, visitor);
-            visitActiveChild(shippingAddress, visitor);
+          public void setResponseGetter(StripeResponseGetter responseGetter) {
+            trySetResponseGetter(billingAddress, responseGetter);
+            trySetResponseGetter(shippingAddress, responseGetter);
           }
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(masterpass, visitor);
-          visitActiveChild(visaCheckout, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(masterpass, responseGetter);
+          trySetResponseGetter(visaCheckout, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedFrom, visitor);
-        visitActiveChild(wallet, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedFrom, responseGetter);
+        trySetResponseGetter(wallet, responseGetter);
       }
     }
 
@@ -2364,17 +2359,15 @@ public class ConfirmationToken extends ApiResource implements HasId {
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(charge, visitor);
-          visitActiveChild(setupAttempt, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(charge, responseGetter);
+          trySetResponseGetter(setupAttempt, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedFrom, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedFrom, responseGetter);
       }
     }
 
@@ -2573,12 +2566,11 @@ public class ConfirmationToken extends ApiResource implements HasId {
     public static class Zip extends StripeObject {}
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(billingDetails, visitor);
-      visitActiveChild(card, visitor);
-      visitActiveChild(customer, visitor);
-      visitActiveChild(sepaDebit, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(billingDetails, responseGetter);
+      trySetResponseGetter(card, responseGetter);
+      trySetResponseGetter(customer, responseGetter);
+      trySetResponseGetter(sepaDebit, responseGetter);
     }
   }
 
@@ -2622,9 +2614,9 @@ public class ConfirmationToken extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(paymentMethodPreview, visitor);
-    visitActiveChild(shipping, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(paymentMethodPreview, responseGetter);
+    trySetResponseGetter(shipping, responseGetter);
   }
 }

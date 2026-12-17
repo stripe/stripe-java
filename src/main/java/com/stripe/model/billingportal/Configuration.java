@@ -15,6 +15,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billingportal.ConfigurationCreateParams;
 import com.stripe.param.billingportal.ConfigurationListParams;
 import com.stripe.param.billingportal.ConfigurationRetrieveParams;
@@ -254,7 +255,7 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
         String.format(
             "/v1/billing_portal/configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Configuration.class);
   }
 
@@ -271,7 +272,7 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
             "/v1/billing_portal/configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -478,18 +479,16 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
           if (feedbackOptions != null) {
-            feedbackOptions.forEach(x -> visitActiveChild(x, visitor));
+            feedbackOptions.forEach(x -> trySetResponseGetter(x, responseGetter));
           }
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(cancellationReason, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(cancellationReason, responseGetter);
       }
     }
 
@@ -689,9 +688,8 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(subscriptionCancel, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(subscriptionCancel, responseGetter);
     }
   }
 
@@ -722,9 +720,9 @@ public class Configuration extends ApiResource implements HasId, MetadataStore<C
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(application, visitor);
-    visitActiveChild(features, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(application, responseGetter);
+    trySetResponseGetter(features, responseGetter);
   }
 }

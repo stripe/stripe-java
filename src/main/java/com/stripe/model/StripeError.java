@@ -2,6 +2,7 @@
 package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
+import com.stripe.net.StripeResponseGetter;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -264,11 +265,10 @@ public class StripeError extends StripeObject implements StripeActiveObject {
   String userMessage;
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(paymentIntent, visitor);
-    visitActiveChild(paymentMethod, visitor);
-    visitActiveChild(setupIntent, visitor);
-    visitActiveChild(source, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    trySetResponseGetter(paymentIntent, responseGetter);
+    trySetResponseGetter(paymentMethod, responseGetter);
+    trySetResponseGetter(setupIntent, responseGetter);
+    trySetResponseGetter(source, responseGetter);
   }
 }

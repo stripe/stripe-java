@@ -10,6 +10,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.radar.ValueListCreateParams;
 import com.stripe.param.radar.ValueListListParams;
 import com.stripe.param.radar.ValueListRetrieveParams;
@@ -157,7 +158,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
       throws StripeException {
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, ValueList.class);
   }
 
@@ -261,7 +262,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
       throws StripeException {
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, ValueList.class);
   }
 
@@ -282,7 +283,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -292,8 +293,8 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(listItems, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(listItems, responseGetter);
   }
 }

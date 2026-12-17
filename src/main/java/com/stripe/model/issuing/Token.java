@@ -11,6 +11,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.TokenListParams;
 import com.stripe.param.issuing.TokenRetrieveParams;
 import com.stripe.param.issuing.TokenUpdateParams;
@@ -197,7 +198,7 @@ public class Token extends ApiResource implements HasId {
   public Token update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/issuing/tokens/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Token.class);
   }
 
@@ -211,7 +212,7 @@ public class Token extends ApiResource implements HasId {
     String path = String.format("/v1/issuing/tokens/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -427,8 +428,8 @@ public class Token extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(card, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(card, responseGetter);
   }
 }

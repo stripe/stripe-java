@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SourceCreateParams;
 import com.stripe.param.SourceDetachParams;
 import com.stripe.param.SourceRetrieveParams;
@@ -275,7 +276,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
             "/v1/customers/%s/sources/%s",
             ApiResource.urlEncodeId(this.getCustomer()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Source.class);
   }
 
@@ -292,7 +293,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
             ApiResource.urlEncodeId(this.getCustomer()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.DELETE,
             path,
@@ -364,7 +365,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
     String path =
         String.format("/v1/sources/%s/source_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, SourceTransactionCollection.class);
   }
 
@@ -381,7 +382,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
         String.format("/v1/sources/%s/source_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -415,7 +416,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
   public Source update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/sources/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Source.class);
   }
 
@@ -443,7 +444,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
     String path = String.format("/v1/sources/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -461,7 +462,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
   public Source verify(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/sources/%s/verify", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Source.class);
   }
 
@@ -475,7 +476,7 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
     String path = String.format("/v1/sources/%s/verify", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1057,10 +1058,9 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
     String verifiedPhone;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(address, visitor);
-      visitActiveChild(verifiedAddress, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(address, responseGetter);
+      trySetResponseGetter(verifiedAddress, responseGetter);
     }
   }
 
@@ -1341,9 +1341,8 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(shipping, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(shipping, responseGetter);
     }
   }
 
@@ -1435,9 +1434,9 @@ public class Source extends ApiResource implements MetadataStore<Source>, Paymen
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(owner, visitor);
-    visitActiveChild(sourceOrder, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(owner, responseGetter);
+    trySetResponseGetter(sourceOrder, responseGetter);
   }
 }

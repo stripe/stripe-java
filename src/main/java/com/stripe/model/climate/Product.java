@@ -10,6 +10,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.climate.ProductListParams;
 import com.stripe.param.climate.ProductRetrieveParams;
 import java.math.BigDecimal;
@@ -174,10 +175,10 @@ public class Product extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
     if (suppliers != null) {
-      suppliers.forEach(x -> visitActiveChild(x, visitor));
+      suppliers.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
   }
 }

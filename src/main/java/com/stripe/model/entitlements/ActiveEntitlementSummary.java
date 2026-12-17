@@ -4,6 +4,7 @@ package com.stripe.model.entitlements;
 import com.google.gson.annotations.SerializedName;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
+import com.stripe.net.StripeResponseGetter;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,8 +38,7 @@ public class ActiveEntitlementSummary extends StripeObject implements StripeActi
   String object;
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(entitlements, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    trySetResponseGetter(entitlements, responseGetter);
   }
 }

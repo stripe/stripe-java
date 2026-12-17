@@ -9,6 +9,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.CustomerBalanceTransactionsParams;
 import com.stripe.param.CustomerCashBalanceTransactionsParams;
 import com.stripe.param.CustomerCreateFundingInstructionsParams;
@@ -300,7 +301,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
         String.format(
             "/v1/customers/%s/balance_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, CustomerBalanceTransactionCollection.class);
   }
 
@@ -324,7 +325,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
             "/v1/customers/%s/balance_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -360,7 +361,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
         String.format(
             "/v1/customers/%s/cash_balance_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, CustomerCashBalanceTransactionCollection.class);
   }
 
@@ -384,7 +385,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
             "/v1/customers/%s/cash_balance_transactions", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -450,7 +451,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
         String.format(
             "/v1/customers/%s/funding_instructions", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FundingInstructions.class);
   }
 
@@ -479,7 +480,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
             "/v1/customers/%s/funding_instructions", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -520,7 +521,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
       throws StripeException {
     String path = String.format("/v1/customers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Customer.class);
   }
 
@@ -539,7 +540,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
       throws StripeException {
     String path = String.format("/v1/customers/%s/discount", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Discount.class);
   }
 
@@ -606,7 +607,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
     String path =
         String.format("/v1/customers/%s/payment_methods", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, PaymentMethodCollection.class);
   }
 
@@ -623,7 +624,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
         String.format("/v1/customers/%s/payment_methods", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -693,7 +694,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
             "/v1/customers/%s/payment_methods/%s",
             ApiResource.urlEncodeId(this.getId()), ApiResource.urlEncodeId(paymentMethod));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, PaymentMethod.class);
   }
 
@@ -713,7 +714,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
             ApiResource.urlEncodeId(this.getId()), ApiResource.urlEncodeId(paymentMethod));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -822,7 +823,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
       throws StripeException {
     String path = String.format("/v1/customers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Customer.class);
   }
 
@@ -863,7 +864,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
     String path = String.format("/v1/customers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -959,9 +960,8 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(defaultPaymentMethod, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(defaultPaymentMethod, responseGetter);
     }
   }
 
@@ -1052,8 +1052,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
               "/v1/test_helpers/customers/%s/fund_cash_balance",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          resource.buildApiRequest(
-              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, CustomerCashBalanceTransaction.class);
     }
 
@@ -1072,7 +1071,7 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          resource.buildApiRequest(
+          new ApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1083,17 +1082,17 @@ public class Customer extends ApiResource implements HasId, MetadataStore<Custom
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(address, visitor);
-    visitActiveChild(cashBalance, visitor);
-    visitActiveChild(defaultSource, visitor);
-    visitActiveChild(discount, visitor);
-    visitActiveChild(invoiceSettings, visitor);
-    visitActiveChild(shipping, visitor);
-    visitActiveChild(sources, visitor);
-    visitActiveChild(subscriptions, visitor);
-    visitActiveChild(taxIds, visitor);
-    visitActiveChild(testClock, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(address, responseGetter);
+    trySetResponseGetter(cashBalance, responseGetter);
+    trySetResponseGetter(defaultSource, responseGetter);
+    trySetResponseGetter(discount, responseGetter);
+    trySetResponseGetter(invoiceSettings, responseGetter);
+    trySetResponseGetter(shipping, responseGetter);
+    trySetResponseGetter(sources, responseGetter);
+    trySetResponseGetter(subscriptions, responseGetter);
+    trySetResponseGetter(taxIds, responseGetter);
+    trySetResponseGetter(testClock, responseGetter);
   }
 }

@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName;
 import com.stripe.model.HasId;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
+import com.stripe.net.StripeResponseGetter;
 import java.time.Instant;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -62,8 +63,7 @@ public class OutboundSetupIntent extends StripeObject implements HasId, StripeAc
   String usageIntent;
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(payoutMethod, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    trySetResponseGetter(payoutMethod, responseGetter);
   }
 }

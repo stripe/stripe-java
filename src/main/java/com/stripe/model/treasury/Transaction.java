@@ -12,6 +12,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.TransactionListParams;
 import com.stripe.param.treasury.TransactionRetrieveParams;
 import java.util.Map;
@@ -367,16 +368,15 @@ public class Transaction extends ApiResource implements HasId {
     String type;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(creditReversal, visitor);
-      visitActiveChild(debitReversal, visitor);
-      visitActiveChild(inboundTransfer, visitor);
-      visitActiveChild(issuingAuthorization, visitor);
-      visitActiveChild(outboundPayment, visitor);
-      visitActiveChild(outboundTransfer, visitor);
-      visitActiveChild(receivedCredit, visitor);
-      visitActiveChild(receivedDebit, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(creditReversal, responseGetter);
+      trySetResponseGetter(debitReversal, responseGetter);
+      trySetResponseGetter(inboundTransfer, responseGetter);
+      trySetResponseGetter(issuingAuthorization, responseGetter);
+      trySetResponseGetter(outboundPayment, responseGetter);
+      trySetResponseGetter(outboundTransfer, responseGetter);
+      trySetResponseGetter(receivedCredit, responseGetter);
+      trySetResponseGetter(receivedDebit, responseGetter);
     }
   }
 
@@ -398,9 +398,9 @@ public class Transaction extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(entries, visitor);
-    visitActiveChild(flowDetails, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(entries, responseGetter);
+    trySetResponseGetter(flowDetails, responseGetter);
   }
 }

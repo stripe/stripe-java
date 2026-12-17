@@ -56,10 +56,9 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
         .build();
   }
 
-  private <T extends StripeObject> T retainScope(T resource, RequestOptions options) {
+  private <T extends StripeObject> T retainScope(T resource) {
     if (resource instanceof StripeActiveObject) {
       ((StripeActiveObject) resource).setResponseGetter(this);
-      ApiResource.retainRequestOptions(resource, options);
     }
     return resource;
   }
@@ -68,8 +67,8 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
   @SuppressWarnings("TypeParameterUnusedInFormals")
   public <T extends StripeObject> T request(ApiRequest request, Type typeToken)
       throws StripeException {
-    RequestOptions options = scope(request.getOptions());
-    return retainScope(delegate.request(request.withOptions(options), typeToken), options);
+    return retainScope(
+        delegate.request(request.withOptions(scope(request.getOptions())), typeToken));
   }
 
   @Override
@@ -93,9 +92,8 @@ public final class ContextScopedStripeResponseGetter implements StripeResponseGe
       RequestOptions options,
       ApiMode apiMode)
       throws StripeException {
-    RequestOptions scoped = scope(options);
     return retainScope(
-        delegate.request(baseAddress, method, path, params, typeToken, scoped, apiMode), scoped);
+        delegate.request(baseAddress, method, path, params, typeToken, scope(options), apiMode));
   }
 
   @Override

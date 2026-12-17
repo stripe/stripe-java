@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PaymentRecordListParams;
 import com.stripe.param.PaymentRecordReportPaymentAttemptCanceledParams;
 import com.stripe.param.PaymentRecordReportPaymentAttemptFailedParams;
@@ -242,7 +243,7 @@ public class PaymentRecord extends ApiResource implements HasId {
         String.format(
             "/v1/payment_records/%s/report_payment_attempt", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -267,7 +268,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_payment_attempt", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -290,7 +291,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_payment_attempt_canceled",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -310,7 +311,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -337,7 +338,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_payment_attempt_failed",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -361,7 +362,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -384,7 +385,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_payment_attempt_guaranteed",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -404,7 +405,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -438,7 +439,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_payment_attempt_informational",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -458,7 +459,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -479,7 +480,7 @@ public class PaymentRecord extends ApiResource implements HasId {
         String.format(
             "/v1/payment_records/%s/report_refund", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentRecord.class);
   }
 
@@ -496,7 +497,7 @@ public class PaymentRecord extends ApiResource implements HasId {
             "/v1/payment_records/%s/report_refund", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1383,10 +1384,9 @@ public class PaymentRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -1425,9 +1425,8 @@ public class PaymentRecord extends ApiResource implements HasId {
       String phone;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(address, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(address, responseGetter);
       }
     }
 
@@ -2423,10 +2422,9 @@ public class PaymentRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -3517,10 +3515,9 @@ public class PaymentRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -3674,9 +3671,8 @@ public class PaymentRecord extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(mandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(mandate, responseGetter);
       }
     }
 
@@ -3733,13 +3729,12 @@ public class PaymentRecord extends ApiResource implements HasId {
     public static class Zip extends StripeObject {}
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(bancontact, visitor);
-      visitActiveChild(billingDetails, visitor);
-      visitActiveChild(ideal, visitor);
-      visitActiveChild(sofort, visitor);
-      visitActiveChild(usBankAccount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(bancontact, responseGetter);
+      trySetResponseGetter(billingDetails, responseGetter);
+      trySetResponseGetter(ideal, responseGetter);
+      trySetResponseGetter(sofort, responseGetter);
+      trySetResponseGetter(usBankAccount, responseGetter);
     }
   }
 
@@ -3798,16 +3793,15 @@ public class PaymentRecord extends ApiResource implements HasId {
     String phone;
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(address, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(address, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(paymentMethodDetails, visitor);
-    visitActiveChild(shippingDetails, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(paymentMethodDetails, responseGetter);
+    trySetResponseGetter(shippingDetails, responseGetter);
   }
 }

@@ -369,8 +369,7 @@ public class Event extends ApiResource implements HasId {
    * {@link EventDataObjectDeserializer#deserializeUnsafe()}.
    */
   public EventDataObjectDeserializer getDataObjectDeserializer() {
-    return new EventDataObjectDeserializer(
-        apiVersion, type, data.object, getResponseGetter(), data.requestOptions);
+    return new EventDataObjectDeserializer(apiVersion, type, data.object, getResponseGetter());
   }
 
   /**
@@ -400,10 +399,6 @@ public class Event extends ApiResource implements HasId {
     @Getter(lombok.AccessLevel.NONE)
     private transient StripeResponseGetter responseGetter;
 
-    @Getter(lombok.AccessLevel.NONE)
-    @Setter(lombok.AccessLevel.NONE)
-    private transient com.stripe.net.RequestOptions requestOptions;
-
     /**
      * @deprecated Deprecated in favor of getting {@code StripeObject} from {@link
      *     Event#getDataObjectDeserializer()} and {@link EventDataObjectDeserializer#getObject()}.
@@ -413,20 +408,12 @@ public class Event extends ApiResource implements HasId {
      */
     @Deprecated
     public StripeObject getObject() {
-      StripeObject resource =
-          StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
-      ApiResource.retainRequestOptions(resource, requestOptions);
-      return resource;
+      return StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
     }
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {
       this.responseGetter = responseGetter;
-    }
-
-    @Override
-    public void setDefaultRequestOptions(com.stripe.net.RequestOptions options) {
-      this.requestOptions = options;
     }
   }
 
@@ -456,8 +443,8 @@ public class Event extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(data, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(data, responseGetter);
   }
 }

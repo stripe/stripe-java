@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SetupAttemptListParams;
 import java.util.List;
 import java.util.Map;
@@ -497,10 +498,9 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -818,9 +818,8 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedCard, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedCard, responseGetter);
       }
     }
 
@@ -933,10 +932,9 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -1159,10 +1157,9 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(generatedSepaDebit, visitor);
-        visitActiveChild(generatedSepaDebitMandate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(generatedSepaDebit, responseGetter);
+        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
       }
     }
 
@@ -1194,24 +1191,23 @@ public class SetupAttempt extends ApiResource implements HasId {
     public static class UsBankAccount extends StripeObject {}
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(bancontact, visitor);
-      visitActiveChild(cardPresent, visitor);
-      visitActiveChild(ideal, visitor);
-      visitActiveChild(sofort, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(bancontact, responseGetter);
+      trySetResponseGetter(cardPresent, responseGetter);
+      trySetResponseGetter(ideal, responseGetter);
+      trySetResponseGetter(sofort, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(application, visitor);
-    visitActiveChild(customer, visitor);
-    visitActiveChild(onBehalfOf, visitor);
-    visitActiveChild(paymentMethod, visitor);
-    visitActiveChild(paymentMethodDetails, visitor);
-    visitActiveChild(setupError, visitor);
-    visitActiveChild(setupIntent, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(application, responseGetter);
+    trySetResponseGetter(customer, responseGetter);
+    trySetResponseGetter(onBehalfOf, responseGetter);
+    trySetResponseGetter(paymentMethod, responseGetter);
+    trySetResponseGetter(paymentMethodDetails, responseGetter);
+    trySetResponseGetter(setupError, responseGetter);
+    trySetResponseGetter(setupIntent, responseGetter);
   }
 }

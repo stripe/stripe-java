@@ -8,6 +8,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.TokenCreateParams;
 import com.stripe.param.TokenRetrieveParams;
 import java.util.Map;
@@ -198,9 +199,9 @@ public class Token extends ApiResource implements HasId {
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(bankAccount, visitor);
-    visitActiveChild(card, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(bankAccount, responseGetter);
+    trySetResponseGetter(card, responseGetter);
   }
 }

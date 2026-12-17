@@ -10,6 +10,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.InvoiceAddLinesParams;
 import com.stripe.param.InvoiceAttachPaymentParams;
 import com.stripe.param.InvoiceCreateParams;
@@ -827,7 +828,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/add_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -846,7 +847,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/add_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -928,7 +929,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/attach_payment", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -970,7 +971,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/attach_payment", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1254,7 +1255,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1290,7 +1291,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1311,7 +1312,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1399,7 +1400,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/mark_uncollectible", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1421,7 +1422,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/mark_uncollectible", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1473,7 +1474,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice pay(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s/pay", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1499,7 +1500,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/pay", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1525,7 +1526,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/remove_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1547,7 +1548,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/remove_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1708,7 +1709,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/send", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1741,7 +1742,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/send", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1781,7 +1782,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1815,7 +1816,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1841,7 +1842,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/update_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1863,7 +1864,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/update_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1932,7 +1933,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1967,7 +1968,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -2063,16 +2064,14 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(account, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(account, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(liability, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(liability, responseGetter);
     }
   }
 
@@ -2193,9 +2192,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(invoice, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(invoice, responseGetter);
     }
   }
 
@@ -2240,9 +2238,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(account, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(account, responseGetter);
     }
   }
 
@@ -2333,16 +2330,14 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(subscription, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(subscription, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(subscriptionDetails, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(subscriptionDetails, responseGetter);
     }
   }
 
@@ -3042,18 +3037,16 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       Long taxableAmount;
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(rate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(rate, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(shippingRate, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(shippingRate, responseGetter);
       if (taxes != null) {
-        taxes.forEach(x -> visitActiveChild(x, visitor));
+        taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
       }
     }
   }
@@ -3184,9 +3177,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(discount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(discount, responseGetter);
     }
   }
 
@@ -3263,10 +3255,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(creditBalanceTransaction, visitor);
-      visitActiveChild(discount, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(creditBalanceTransaction, responseGetter);
+      trySetResponseGetter(discount, responseGetter);
     }
   }
 
@@ -3356,57 +3347,55 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(taxRate, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(taxRate, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(taxRateDetails, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(taxRateDetails, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
     if (accountTaxIds != null) {
-      accountTaxIds.forEach(x -> visitActiveChild(x, visitor));
+      accountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
-    visitActiveChild(application, visitor);
-    visitActiveChild(automaticTax, visitor);
-    visitActiveChild(customer, visitor);
-    visitActiveChild(customerAddress, visitor);
-    visitActiveChild(customerShipping, visitor);
-    visitActiveChild(defaultPaymentMethod, visitor);
-    visitActiveChild(defaultSource, visitor);
+    trySetResponseGetter(application, responseGetter);
+    trySetResponseGetter(automaticTax, responseGetter);
+    trySetResponseGetter(customer, responseGetter);
+    trySetResponseGetter(customerAddress, responseGetter);
+    trySetResponseGetter(customerShipping, responseGetter);
+    trySetResponseGetter(defaultPaymentMethod, responseGetter);
+    trySetResponseGetter(defaultSource, responseGetter);
     if (defaultTaxRates != null) {
-      defaultTaxRates.forEach(x -> visitActiveChild(x, visitor));
+      defaultTaxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (discounts != null) {
-      discounts.forEach(x -> visitActiveChild(x, visitor));
+      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
-    visitActiveChild(fromInvoice, visitor);
-    visitActiveChild(issuer, visitor);
-    visitActiveChild(lastFinalizationError, visitor);
-    visitActiveChild(latestRevision, visitor);
-    visitActiveChild(lines, visitor);
-    visitActiveChild(onBehalfOf, visitor);
-    visitActiveChild(parent, visitor);
-    visitActiveChild(payments, visitor);
-    visitActiveChild(shippingCost, visitor);
-    visitActiveChild(shippingDetails, visitor);
-    visitActiveChild(testClock, visitor);
+    trySetResponseGetter(fromInvoice, responseGetter);
+    trySetResponseGetter(issuer, responseGetter);
+    trySetResponseGetter(lastFinalizationError, responseGetter);
+    trySetResponseGetter(latestRevision, responseGetter);
+    trySetResponseGetter(lines, responseGetter);
+    trySetResponseGetter(onBehalfOf, responseGetter);
+    trySetResponseGetter(parent, responseGetter);
+    trySetResponseGetter(payments, responseGetter);
+    trySetResponseGetter(shippingCost, responseGetter);
+    trySetResponseGetter(shippingDetails, responseGetter);
+    trySetResponseGetter(testClock, responseGetter);
     if (totalDiscountAmounts != null) {
-      totalDiscountAmounts.forEach(x -> visitActiveChild(x, visitor));
+      totalDiscountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (totalPretaxCreditAmounts != null) {
-      totalPretaxCreditAmounts.forEach(x -> visitActiveChild(x, visitor));
+      totalPretaxCreditAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (totalTaxes != null) {
-      totalTaxes.forEach(x -> visitActiveChild(x, visitor));
+      totalTaxes.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
   }
 }

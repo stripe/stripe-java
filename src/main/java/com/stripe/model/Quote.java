@@ -9,6 +9,7 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
+import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.QuoteAcceptParams;
 import com.stripe.param.QuoteCancelParams;
 import com.stripe.param.QuoteCreateParams;
@@ -479,7 +480,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
   public Quote accept(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/quotes/%s/accept", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Quote.class);
   }
 
@@ -493,7 +494,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s/accept", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -521,7 +522,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
   public Quote cancel(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/quotes/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Quote.class);
   }
 
@@ -535,7 +536,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -614,7 +615,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
       throws StripeException {
     String path = String.format("/v1/quotes/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Quote.class);
   }
 
@@ -629,7 +630,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -705,7 +706,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
         String.format(
             "/v1/quotes/%s/computed_upfront_line_items", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, LineItemCollection.class);
   }
 
@@ -734,7 +735,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
             "/v1/quotes/%s/computed_upfront_line_items", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -770,7 +771,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
       throws StripeException {
     String path = String.format("/v1/quotes/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, LineItemCollection.class);
   }
 
@@ -793,7 +794,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -826,7 +827,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
       throws StripeException {
     String path = String.format("/v1/quotes/%s/pdf", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.FILES, ApiResource.RequestMethod.GET, path, params, options);
+        new ApiRequest(BaseAddress.FILES, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().requestStream(request);
   }
 
@@ -846,7 +847,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s/pdf", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.FILES,
             ApiResource.RequestMethod.GET,
             path,
@@ -900,7 +901,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
   public Quote update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/quotes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Quote.class);
   }
 
@@ -914,7 +915,7 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     String path = String.format("/v1/quotes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -996,16 +997,14 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(account, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(account, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(liability, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(liability, responseGetter);
     }
   }
 
@@ -1128,9 +1127,8 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
             com.stripe.model.Discount discount;
 
             @Override
-            public void forEachActiveChild(
-                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-              visitActiveChild(discount, visitor);
+            public void setResponseGetter(StripeResponseGetter responseGetter) {
+              trySetResponseGetter(discount, responseGetter);
             }
           }
 
@@ -1177,35 +1175,31 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
             Long taxableAmount;
 
             @Override
-            public void forEachActiveChild(
-                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-              visitActiveChild(rate, visitor);
+            public void setResponseGetter(StripeResponseGetter responseGetter) {
+              trySetResponseGetter(rate, responseGetter);
             }
           }
 
           @Override
-          public void forEachActiveChild(
-              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          public void setResponseGetter(StripeResponseGetter responseGetter) {
             if (discounts != null) {
-              discounts.forEach(x -> visitActiveChild(x, visitor));
+              discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
             }
             if (taxes != null) {
-              taxes.forEach(x -> visitActiveChild(x, visitor));
+              taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
             }
           }
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(breakdown, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(breakdown, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(totalDetails, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(totalDetails, responseGetter);
       }
     }
 
@@ -1302,9 +1296,8 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
             com.stripe.model.Discount discount;
 
             @Override
-            public void forEachActiveChild(
-                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-              visitActiveChild(discount, visitor);
+            public void setResponseGetter(StripeResponseGetter responseGetter) {
+              trySetResponseGetter(discount, responseGetter);
             }
           }
 
@@ -1351,44 +1344,39 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
             Long taxableAmount;
 
             @Override
-            public void forEachActiveChild(
-                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-              visitActiveChild(rate, visitor);
+            public void setResponseGetter(StripeResponseGetter responseGetter) {
+              trySetResponseGetter(rate, responseGetter);
             }
           }
 
           @Override
-          public void forEachActiveChild(
-              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          public void setResponseGetter(StripeResponseGetter responseGetter) {
             if (discounts != null) {
-              discounts.forEach(x -> visitActiveChild(x, visitor));
+              discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
             }
             if (taxes != null) {
-              taxes.forEach(x -> visitActiveChild(x, visitor));
+              taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
             }
           }
         }
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(breakdown, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(breakdown, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(lineItems, visitor);
-        visitActiveChild(totalDetails, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(lineItems, responseGetter);
+        trySetResponseGetter(totalDetails, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(recurring, visitor);
-      visitActiveChild(upfront, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(recurring, responseGetter);
+      trySetResponseGetter(upfront, responseGetter);
     }
   }
 
@@ -1429,9 +1417,8 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(quote, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(quote, responseGetter);
     }
   }
 
@@ -1523,16 +1510,14 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-        visitActiveChild(account, visitor);
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
+        trySetResponseGetter(account, responseGetter);
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(issuer, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(issuer, responseGetter);
     }
   }
 
@@ -1704,9 +1689,8 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
         com.stripe.model.Discount discount;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(discount, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(discount, responseGetter);
         }
       }
 
@@ -1752,28 +1736,25 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
         Long taxableAmount;
 
         @Override
-        public void forEachActiveChild(
-            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-          visitActiveChild(rate, visitor);
+        public void setResponseGetter(StripeResponseGetter responseGetter) {
+          trySetResponseGetter(rate, responseGetter);
         }
       }
 
       @Override
-      public void forEachActiveChild(
-          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      public void setResponseGetter(StripeResponseGetter responseGetter) {
         if (discounts != null) {
-          discounts.forEach(x -> visitActiveChild(x, visitor));
+          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
         if (taxes != null) {
-          taxes.forEach(x -> visitActiveChild(x, visitor));
+          taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
         }
       }
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(breakdown, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(breakdown, responseGetter);
     }
   }
 
@@ -1825,34 +1806,33 @@ public class Quote extends ApiResource implements HasId, MetadataStore<Quote> {
     }
 
     @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      visitActiveChild(destination, visitor);
+    public void setResponseGetter(StripeResponseGetter responseGetter) {
+      trySetResponseGetter(destination, responseGetter);
     }
   }
 
   @Override
-  public void forEachActiveChild(
-      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-    visitActiveChild(application, visitor);
-    visitActiveChild(automaticTax, visitor);
-    visitActiveChild(computed, visitor);
-    visitActiveChild(customer, visitor);
+  public void setResponseGetter(StripeResponseGetter responseGetter) {
+    super.setResponseGetter(responseGetter);
+    trySetResponseGetter(application, responseGetter);
+    trySetResponseGetter(automaticTax, responseGetter);
+    trySetResponseGetter(computed, responseGetter);
+    trySetResponseGetter(customer, responseGetter);
     if (defaultTaxRates != null) {
-      defaultTaxRates.forEach(x -> visitActiveChild(x, visitor));
+      defaultTaxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
     if (discounts != null) {
-      discounts.forEach(x -> visitActiveChild(x, visitor));
+      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
     }
-    visitActiveChild(fromQuote, visitor);
-    visitActiveChild(invoice, visitor);
-    visitActiveChild(invoiceSettings, visitor);
-    visitActiveChild(lineItems, visitor);
-    visitActiveChild(onBehalfOf, visitor);
-    visitActiveChild(subscription, visitor);
-    visitActiveChild(subscriptionSchedule, visitor);
-    visitActiveChild(testClock, visitor);
-    visitActiveChild(totalDetails, visitor);
-    visitActiveChild(transferData, visitor);
+    trySetResponseGetter(fromQuote, responseGetter);
+    trySetResponseGetter(invoice, responseGetter);
+    trySetResponseGetter(invoiceSettings, responseGetter);
+    trySetResponseGetter(lineItems, responseGetter);
+    trySetResponseGetter(onBehalfOf, responseGetter);
+    trySetResponseGetter(subscription, responseGetter);
+    trySetResponseGetter(subscriptionSchedule, responseGetter);
+    trySetResponseGetter(testClock, responseGetter);
+    trySetResponseGetter(totalDetails, responseGetter);
+    trySetResponseGetter(transferData, responseGetter);
   }
 }

@@ -397,7 +397,7 @@ public class PaymentMethodConfiguration extends ApiResource implements HasId {
         String.format(
             "/v1/payment_method_configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethodConfiguration.class);
   }
 
@@ -416,7 +416,7 @@ public class PaymentMethodConfiguration extends ApiResource implements HasId {
             "/v1/payment_method_configurations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        buildApiRequest(
+        new ApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
