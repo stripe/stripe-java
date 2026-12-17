@@ -5,7 +5,6 @@ import com.google.gson.annotations.SerializedName;
 import com.stripe.model.HasId;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
-import com.stripe.net.StripeResponseGetter;
 import java.time.Instant;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -82,7 +81,8 @@ public class RateCardCustomPricingUnitOverageRate extends StripeObject
   String unitAmount;
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(oneTimeItem, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(oneTimeItem, visitor);
   }
 }

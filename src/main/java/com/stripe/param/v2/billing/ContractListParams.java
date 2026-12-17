@@ -13,7 +13,7 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class ContractListParams extends ApiRequestParams {
-  /** Filter by customer id. */
+  /** Only return contracts for this customer, for example {@code cus_123}. */
   @SerializedName("customer")
   String customer;
 
@@ -26,11 +26,15 @@ public class ContractListParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Additional fields to include in the response. */
+  /**
+   * Extra data to add to the response. The response doesn't contain the contract's terms or billing
+   * settings unless you include them. For example, pass {@code include: ["terms"]} to get the
+   * terms.
+   */
   @SerializedName("include")
   List<ContractListParams.Include> include;
 
-  /** The limit for the number of results per page. */
+  /** The maximum number of contracts to return on one page. */
   @SerializedName("limit")
   Long limit;
 
@@ -63,7 +67,7 @@ public class ContractListParams extends ApiRequestParams {
       return new ContractListParams(this.customer, this.extraParams, this.include, this.limit);
     }
 
-    /** Filter by customer id. */
+    /** Only return contracts for this customer, for example {@code cus_123}. */
     public Builder setCustomer(String customer) {
       this.customer = customer;
       return this;
@@ -121,7 +125,7 @@ public class ContractListParams extends ApiRequestParams {
       return this;
     }
 
-    /** The limit for the number of results per page. */
+    /** The maximum number of contracts to return on one page. */
     public Builder setLimit(Long limit) {
       this.limit = limit;
       return this;
@@ -131,15 +135,6 @@ public class ContractListParams extends ApiRequestParams {
   public enum Include implements ApiRequestParams.EnumParam {
     @SerializedName("billing_settings")
     BILLING_SETTINGS("billing_settings"),
-
-    @SerializedName("one_time_fees")
-    ONE_TIME_FEES("one_time_fees"),
-
-    @SerializedName("pricing_lines")
-    PRICING_LINES("pricing_lines"),
-
-    @SerializedName("pricing_overrides")
-    PRICING_OVERRIDES("pricing_overrides"),
 
     @SerializedName("terms")
     TERMS("terms");

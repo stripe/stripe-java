@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SetupIntentCancelParams;
 import com.stripe.param.SetupIntentConfirmParams;
 import com.stripe.param.SetupIntentCreateParams;
@@ -31,8 +30,8 @@ import lombok.Setter;
  * <p>Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't
  * maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent
  * transitions through multiple <a
- * href="https://docs.stripe.com/payments/intents#intent-statuses">statuses</a> as it guides you
- * through the setup process.
+ * href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">statuses</a> as it
+ * guides you through the setup process.
  *
  * <p>Successful SetupIntents result in payment credentials that are optimized for future payments.
  * For example, cardholders in <a
@@ -236,10 +235,6 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   @SerializedName("payment_method_types")
   List<String> paymentMethodTypes;
 
-  /** Options to configure Radar. */
-  @SerializedName("radar_options")
-  RadarOptions radarOptions;
-
   /**
    * Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
    */
@@ -256,8 +251,8 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   ExpandableField<Mandate> singleUseMandate;
 
   /**
-   * <a href="https://docs.stripe.com/payments/intents#intent-statuses">Status</a> of this
-   * SetupIntent, one of {@code requires_payment_method}, {@code requires_confirmation}, {@code
+   * <a href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">Status</a> of
+   * this SetupIntent, one of {@code requires_payment_method}, {@code requires_confirmation}, {@code
    * requires_action}, {@code processing}, {@code canceled}, or {@code succeeded}.
    */
   @SerializedName("status")
@@ -455,7 +450,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path =
         String.format("/v1/setup_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -487,7 +482,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format("/v1/setup_intents/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -565,7 +560,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path =
         String.format("/v1/setup_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -605,7 +600,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format("/v1/setup_intents/%s/confirm", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -789,7 +784,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
       throws StripeException {
     String path = String.format("/v1/setup_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -804,7 +799,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
     String path = String.format("/v1/setup_intents/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -835,7 +830,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String.format(
             "/v1/setup_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SetupIntent.class);
   }
 
@@ -853,7 +848,7 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
             "/v1/setup_intents/%s/verify_microdeposits", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -925,6 +920,12 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
 
     @SerializedName("redirect_to_url")
     RedirectToUrl redirectToUrl;
+
+    @SerializedName("swish_await_authorization")
+    SwishAwaitAuthorization swishAwaitAuthorization;
+
+    @SerializedName("swish_handle_redirect_or_display_qr_code")
+    SwishHandleRedirectOrDisplayQrCode swishHandleRedirectOrDisplayQrCode;
 
     /**
      * Type of the next action to perform. Refer to the other child attributes under {@code
@@ -1058,6 +1059,68 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
       /** The URL you must redirect your customer to in order to authenticate. */
       @SerializedName("url")
       String url;
+    }
+
+    /**
+     * For more details about SwishAwaitAuthorization, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SwishAwaitAuthorization extends StripeObject {}
+
+    /**
+     * For more details about SwishHandleRedirectOrDisplayQrCode, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class SwishHandleRedirectOrDisplayQrCode extends StripeObject {
+      /**
+       * The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+       */
+      @SerializedName("hosted_instructions_url")
+      String hostedInstructionsUrl;
+
+      /**
+       * The url for mobile redirect based auth (for internal use only and not typically available
+       * in standard API requests).
+       */
+      @SerializedName("mobile_auth_url")
+      String mobileAuthUrl;
+
+      @SerializedName("qr_code")
+      QrCode qrCode;
+
+      /**
+       * For more details about QrCode, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class QrCode extends StripeObject {
+        /**
+         * The raw data string used to generate QR code, it should be used together with QR code
+         * library.
+         */
+        @SerializedName("data")
+        String data;
+
+        /** The timestamp at which the QR code expires. */
+        @SerializedName("expires_at")
+        Long expiresAt;
+
+        /** The image_url_png string used to render QR code. */
+        @SerializedName("image_url_png")
+        String imageUrlPng;
+
+        /** The image_url_svg string used to render QR code. */
+        @SerializedName("image_url_svg")
+        String imageUrlSvg;
+      }
     }
 
     /**
@@ -1217,6 +1280,9 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     /**
      * For more details about AcssDebit, please refer to the <a
@@ -1933,30 +1999,41 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
         String collectionMethod;
       }
     }
-  }
-
-  /**
-   * For more details about RadarOptions, please refer to the <a
-   * href="https://docs.stripe.com/api">API Reference.</a>
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class RadarOptions extends StripeObject {
-    /**
-     * The value you provided for whether this transaction starts a free trial. This field is
-     * omitted if you haven't explicitly set it.
-     */
-    @SerializedName("is_free_trial_transaction")
-    Boolean isFreeTrialTransaction;
 
     /**
-     * A <a href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a snapshot of
-     * the browser metadata and device details that help Radar make more accurate predictions on
-     * your payments.
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
      */
-    @SerializedName("session")
-    String session;
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      @SerializedName("mandate_options")
+      MandateOptions mandateOptions;
+
+      /**
+       * For more details about MandateOptions, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class MandateOptions extends StripeObject {
+        /** Three-letter ISO currency code for the agreement, in lowercase. */
+        @SerializedName("currency")
+        String currency;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        @SerializedName("management_url")
+        String managementUrl;
+
+        /** Product name displayed when the customer approves the agreement. */
+        @SerializedName("product_name")
+        String productName;
+      }
+    }
   }
 
   /**
@@ -2026,15 +2103,15 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(lastSetupError, responseGetter);
-    trySetResponseGetter(latestAttempt, responseGetter);
-    trySetResponseGetter(mandate, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(singleUseMandate, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(application, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(lastSetupError, visitor);
+    visitActiveChild(latestAttempt, visitor);
+    visitActiveChild(mandate, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(singleUseMandate, visitor);
   }
 }

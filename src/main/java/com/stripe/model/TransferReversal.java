@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.TransferReversalUpdateParams;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -199,7 +198,7 @@ public class TransferReversal extends ApiResource
             "/v1/transfers/%s/reversals/%s",
             ApiResource.urlEncodeId(this.getTransfer()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, TransferReversal.class);
   }
 
@@ -227,7 +226,7 @@ public class TransferReversal extends ApiResource
             ApiResource.urlEncodeId(this.getTransfer()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -237,11 +236,11 @@ public class TransferReversal extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(destinationPaymentRefund, responseGetter);
-    trySetResponseGetter(sourceRefund, responseGetter);
-    trySetResponseGetter(transfer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(destinationPaymentRefund, visitor);
+    visitActiveChild(sourceRefund, visitor);
+    visitActiveChild(transfer, visitor);
   }
 }

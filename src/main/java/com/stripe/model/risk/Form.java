@@ -188,24 +188,23 @@ public class Form extends ApiResource implements HasId {
    *
    * <p>Invalid values use {@code invalid_field_for_form_type} and include {@code violations}. Each
    * violation has a public dotted {@code field} path and a {@code reason} of {@code missing_value}
-   * or {@code invalid_value}. Reviewed-field violations include a corrective {@code message};
-   * corrective messages for other Form types are omitted. For an array member, {@code target}
-   * identifies the member’s field path. For a scalar value, {@code target} is explicitly null.
+   * or {@code invalid_value}. Violations include a corrective {@code message}. For an array member,
+   * {@code target} identifies the member’s field path. For a scalar value or unsupported property,
+   * {@code target} is explicitly null.
    *
-   * <p>For example, a reviewed-fields submission with an out-of-date timestamp and an omitted
-   * requested member returns both violations:
+   * <p>An out-of-date timestamp with an unsupported {@code appeal.explanation} property returns
+   * both violations:
    *
    * <p>{@code json { "error": { "type": "invalid_request_error", "code":
    * "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
    * reviewed_fields. See violations for details and corrective actions for these fields:
-   * ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-   * "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-   * "invalid_value", "message": "The attestation timestamp is out of date. Review and attest the
-   * requested information again, then provide the new attestation timestamp.", "target": null }, {
-   * "field": "reviewed_fields.attestation.fields", "reason": "missing_value", "message":
-   * "’defaults.profile.product_description’ is required by subject.fields_to_review but is missing
-   * from reviewed_fields.attestation.fields. Review this information, then include its path in the
-   * attestation.", "target": "defaults.profile.product_description" } ] } } }
+   * ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ { "field":
+   * "reviewed_fields.attestation.attested_at", "reason": "invalid_value", "message": "The
+   * attestation timestamp is out of date. Review and attest the requested information again, then
+   * provide the new attestation timestamp.", "target": null }, { "field": "appeal.explanation",
+   * "reason": "invalid_value", "message": "The property ’appeal.explanation’ is not supported for
+   * Form type ’reviewed_fields’. Remove this property from your submission.", "target": null } ] }
+   * } }
    *
    * <p>A v1 request with no extracted field submissions is rejected before the Form is loaded,
    * including for reviewed-fields Forms. This early error uses {@code form_insufficient_fields} and
@@ -237,24 +236,23 @@ public class Form extends ApiResource implements HasId {
    *
    * <p>Invalid values use {@code invalid_field_for_form_type} and include {@code violations}. Each
    * violation has a public dotted {@code field} path and a {@code reason} of {@code missing_value}
-   * or {@code invalid_value}. Reviewed-field violations include a corrective {@code message};
-   * corrective messages for other Form types are omitted. For an array member, {@code target}
-   * identifies the member’s field path. For a scalar value, {@code target} is explicitly null.
+   * or {@code invalid_value}. Violations include a corrective {@code message}. For an array member,
+   * {@code target} identifies the member’s field path. For a scalar value or unsupported property,
+   * {@code target} is explicitly null.
    *
-   * <p>For example, a reviewed-fields submission with an out-of-date timestamp and an omitted
-   * requested member returns both violations:
+   * <p>An out-of-date timestamp with an unsupported {@code appeal.explanation} property returns
+   * both violations:
    *
    * <p>{@code json { "error": { "type": "invalid_request_error", "code":
    * "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
    * reviewed_fields. See violations for details and corrective actions for these fields:
-   * ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-   * "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-   * "invalid_value", "message": "The attestation timestamp is out of date. Review and attest the
-   * requested information again, then provide the new attestation timestamp.", "target": null }, {
-   * "field": "reviewed_fields.attestation.fields", "reason": "missing_value", "message":
-   * "’defaults.profile.product_description’ is required by subject.fields_to_review but is missing
-   * from reviewed_fields.attestation.fields. Review this information, then include its path in the
-   * attestation.", "target": "defaults.profile.product_description" } ] } } }
+   * ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ { "field":
+   * "reviewed_fields.attestation.attested_at", "reason": "invalid_value", "message": "The
+   * attestation timestamp is out of date. Review and attest the requested information again, then
+   * provide the new attestation timestamp.", "target": null }, { "field": "appeal.explanation",
+   * "reason": "invalid_value", "message": "The property ’appeal.explanation’ is not supported for
+   * Form type ’reviewed_fields’. Remove this property from your submission.", "target": null } ] }
+   * } }
    *
    * <p>A v1 request with no extracted field submissions is rejected before the Form is loaded,
    * including for reviewed-fields Forms. This early error uses {@code form_insufficient_fields} and
@@ -264,7 +262,7 @@ public class Form extends ApiResource implements HasId {
   public Form update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/risk/forms/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Form.class);
   }
 
@@ -289,24 +287,23 @@ public class Form extends ApiResource implements HasId {
    *
    * <p>Invalid values use {@code invalid_field_for_form_type} and include {@code violations}. Each
    * violation has a public dotted {@code field} path and a {@code reason} of {@code missing_value}
-   * or {@code invalid_value}. Reviewed-field violations include a corrective {@code message};
-   * corrective messages for other Form types are omitted. For an array member, {@code target}
-   * identifies the member’s field path. For a scalar value, {@code target} is explicitly null.
+   * or {@code invalid_value}. Violations include a corrective {@code message}. For an array member,
+   * {@code target} identifies the member’s field path. For a scalar value or unsupported property,
+   * {@code target} is explicitly null.
    *
-   * <p>For example, a reviewed-fields submission with an out-of-date timestamp and an omitted
-   * requested member returns both violations:
+   * <p>An out-of-date timestamp with an unsupported {@code appeal.explanation} property returns
+   * both violations:
    *
    * <p>{@code json { "error": { "type": "invalid_request_error", "code":
    * "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
    * reviewed_fields. See violations for details and corrective actions for these fields:
-   * ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-   * "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-   * "invalid_value", "message": "The attestation timestamp is out of date. Review and attest the
-   * requested information again, then provide the new attestation timestamp.", "target": null }, {
-   * "field": "reviewed_fields.attestation.fields", "reason": "missing_value", "message":
-   * "’defaults.profile.product_description’ is required by subject.fields_to_review but is missing
-   * from reviewed_fields.attestation.fields. Review this information, then include its path in the
-   * attestation.", "target": "defaults.profile.product_description" } ] } } }
+   * ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ { "field":
+   * "reviewed_fields.attestation.attested_at", "reason": "invalid_value", "message": "The
+   * attestation timestamp is out of date. Review and attest the requested information again, then
+   * provide the new attestation timestamp.", "target": null }, { "field": "appeal.explanation",
+   * "reason": "invalid_value", "message": "The property ’appeal.explanation’ is not supported for
+   * Form type ’reviewed_fields’. Remove this property from your submission.", "target": null } ] }
+   * } }
    *
    * <p>A v1 request with no extracted field submissions is rejected before the Form is loaded,
    * including for reviewed-fields Forms. This early error uses {@code form_insufficient_fields} and
@@ -338,24 +335,23 @@ public class Form extends ApiResource implements HasId {
    *
    * <p>Invalid values use {@code invalid_field_for_form_type} and include {@code violations}. Each
    * violation has a public dotted {@code field} path and a {@code reason} of {@code missing_value}
-   * or {@code invalid_value}. Reviewed-field violations include a corrective {@code message};
-   * corrective messages for other Form types are omitted. For an array member, {@code target}
-   * identifies the member’s field path. For a scalar value, {@code target} is explicitly null.
+   * or {@code invalid_value}. Violations include a corrective {@code message}. For an array member,
+   * {@code target} identifies the member’s field path. For a scalar value or unsupported property,
+   * {@code target} is explicitly null.
    *
-   * <p>For example, a reviewed-fields submission with an out-of-date timestamp and an omitted
-   * requested member returns both violations:
+   * <p>An out-of-date timestamp with an unsupported {@code appeal.explanation} property returns
+   * both violations:
    *
    * <p>{@code json { "error": { "type": "invalid_request_error", "code":
    * "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
    * reviewed_fields. See violations for details and corrective actions for these fields:
-   * ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-   * "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-   * "invalid_value", "message": "The attestation timestamp is out of date. Review and attest the
-   * requested information again, then provide the new attestation timestamp.", "target": null }, {
-   * "field": "reviewed_fields.attestation.fields", "reason": "missing_value", "message":
-   * "’defaults.profile.product_description’ is required by subject.fields_to_review but is missing
-   * from reviewed_fields.attestation.fields. Review this information, then include its path in the
-   * attestation.", "target": "defaults.profile.product_description" } ] } } }
+   * ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ { "field":
+   * "reviewed_fields.attestation.attested_at", "reason": "invalid_value", "message": "The
+   * attestation timestamp is out of date. Review and attest the requested information again, then
+   * provide the new attestation timestamp.", "target": null }, { "field": "appeal.explanation",
+   * "reason": "invalid_value", "message": "The property ’appeal.explanation’ is not supported for
+   * Form type ’reviewed_fields’. Remove this property from your submission.", "target": null } ] }
+   * } }
    *
    * <p>A v1 request with no extracted field submissions is rejected before the Form is loaded,
    * including for reviewed-fields Forms. This early error uses {@code form_insufficient_fields} and
@@ -366,7 +362,7 @@ public class Form extends ApiResource implements HasId {
     String path = String.format("/v1/risk/forms/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

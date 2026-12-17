@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PricingExperimentResolveParams;
 import com.stripe.param.PricingExperimentRetrieveParams;
 import java.math.BigDecimal;
@@ -89,7 +88,7 @@ public class PricingExperiment extends ApiResource implements HasId {
     String path =
         String.format("/v1/pricing_experiments/%s/resolve", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PricingExperimentAssignment.class);
   }
 
@@ -114,7 +113,7 @@ public class PricingExperiment extends ApiResource implements HasId {
         String.format("/v1/pricing_experiments/%s/resolve", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -200,16 +199,17 @@ public class PricingExperiment extends ApiResource implements HasId {
     Price price;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(price, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(price, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (variants != null) {
-      variants.forEach(x -> trySetResponseGetter(x, responseGetter));
+      variants.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

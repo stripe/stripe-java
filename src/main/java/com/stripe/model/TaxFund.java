@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.TaxFundListParams;
 import com.stripe.param.TaxFundRetrieveParams;
 import java.util.Map;
@@ -224,8 +223,9 @@ public class TaxFund extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(balanceTransaction, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(balanceTransaction, visitor);
       }
     }
 
@@ -244,8 +244,9 @@ public class TaxFund extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(paymentsBalance, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(paymentsBalance, visitor);
     }
   }
 
@@ -300,8 +301,9 @@ public class TaxFund extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(balanceTransaction, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(balanceTransaction, visitor);
       }
     }
 
@@ -320,8 +322,9 @@ public class TaxFund extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(paymentsBalance, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(paymentsBalance, visitor);
     }
   }
 
@@ -360,16 +363,17 @@ public class TaxFund extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(balanceTransaction, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(balanceTransaction, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(destination, responseGetter);
-    trySetResponseGetter(source, responseGetter);
-    trySetResponseGetter(trigger, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(destination, visitor);
+    visitActiveChild(source, visitor);
+    visitActiveChild(trigger, visitor);
   }
 }

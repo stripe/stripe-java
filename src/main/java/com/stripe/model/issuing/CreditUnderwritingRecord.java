@@ -143,7 +143,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             "/v1/issuing/credit_underwriting_records/%s/correct",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditUnderwritingRecord.class);
   }
 
@@ -162,7 +162,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -335,7 +335,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             "/v1/issuing/credit_underwriting_records/%s/report_decision",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditUnderwritingRecord.class);
   }
 
@@ -359,7 +359,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -405,7 +405,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             "/v1/issuing/credit_underwriting_records/%s/report_offer_acceptance",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditUnderwritingRecord.class);
   }
 
@@ -431,7 +431,7 @@ public class CreditUnderwritingRecord extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

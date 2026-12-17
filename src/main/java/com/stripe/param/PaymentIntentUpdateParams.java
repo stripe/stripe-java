@@ -8147,7 +8147,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           @SerializedName("month")
           Long month;
 
-          /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+          /** <strong>Required.</strong> Year of birth (1900 or later). */
           @SerializedName("year")
           Long year;
 
@@ -8220,7 +8220,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               return this;
             }
 
-            /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+            /** <strong>Required.</strong> Year of birth (1900 or later). */
             public Builder setYear(Long year) {
               this.year = year;
               return this;
@@ -27169,6 +27169,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName("routing_number")
       Object routingNumber;
 
+      /**
+       * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as
+       * a payment method.
+       */
+      @SerializedName("token")
+      Object token;
+
       private UsBankAccount(
           AccountHolderType accountHolderType,
           Object accountNumber,
@@ -27176,7 +27183,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           ExternalToken externalToken,
           Map<String, Object> extraParams,
           Object financialConnectionsAccount,
-          Object routingNumber) {
+          Object routingNumber,
+          Object token) {
         this.accountHolderType = accountHolderType;
         this.accountNumber = accountNumber;
         this.accountType = accountType;
@@ -27184,6 +27192,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         this.extraParams = extraParams;
         this.financialConnectionsAccount = financialConnectionsAccount;
         this.routingNumber = routingNumber;
+        this.token = token;
       }
 
       public static Builder builder() {
@@ -27205,6 +27214,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
         private Object routingNumber;
 
+        private Object token;
+
         /** Finalize and obtain parameter instance from this builder. */
         public PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount build() {
           return new PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount(
@@ -27214,7 +27225,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               this.externalToken,
               this.extraParams,
               this.financialConnectionsAccount,
-              this.routingNumber);
+              this.routingNumber,
+              this.token);
         }
 
         /** Account holder type: individual or company. */
@@ -27300,6 +27312,24 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         /** Routing number of the bank account. */
         public Builder setRoutingNumber(EmptyParam routingNumber) {
           this.routingNumber = routingNumber;
+          return this;
+        }
+
+        /**
+         * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use
+         * as a payment method.
+         */
+        public Builder setToken(String token) {
+          this.token = token;
+          return this;
+        }
+
+        /**
+         * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use
+         * as a payment method.
+         */
+        public Builder setToken(EmptyParam token) {
+          this.token = token;
           return this;
         }
       }
@@ -33928,6 +33958,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName("network")
       Network network;
 
+      /** Network Token specific transaction options. */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** Payment details for payment method specific funding fields. */
       @SerializedName("payment_details")
       PaymentDetails paymentDetails;
@@ -34103,6 +34137,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           MandateOptions mandateOptions,
           Boolean moto,
           Network network,
+          NetworkToken networkToken,
           PaymentDetails paymentDetails,
           RequestCardAccountUpdate requestCardAccountUpdate,
           RequestDecrementalAuthorization requestDecrementalAuthorization,
@@ -34130,6 +34165,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         this.mandateOptions = mandateOptions;
         this.moto = moto;
         this.network = network;
+        this.networkToken = networkToken;
         this.paymentDetails = paymentDetails;
         this.requestCardAccountUpdate = requestCardAccountUpdate;
         this.requestDecrementalAuthorization = requestDecrementalAuthorization;
@@ -34172,6 +34208,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         private Boolean moto;
 
         private Network network;
+
+        private NetworkToken networkToken;
 
         private PaymentDetails paymentDetails;
 
@@ -34221,6 +34259,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               this.mandateOptions,
               this.moto,
               this.network,
+              this.networkToken,
               this.paymentDetails,
               this.requestCardAccountUpdate,
               this.requestDecrementalAuthorization,
@@ -34381,6 +34420,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         public Builder setNetwork(
             PaymentIntentUpdateParams.PaymentMethodOptions.Card.Network network) {
           this.network = network;
+          return this;
+        }
+
+        /** Network Token specific transaction options. */
+        public Builder setNetworkToken(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken networkToken) {
+          this.networkToken = networkToken;
           return this;
         }
 
@@ -35371,6 +35417,188 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           private final String value;
 
           SupportedType(String value) {
+            this.value = value;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken {
+        /**
+         * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+         * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from your
+         * Token Service Provider.
+         */
+        @SerializedName("cryptogram")
+        Object cryptogram;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover network
+         * token. This is a 3 to 6 digit one-time value retrieved from your Token Service Provider,
+         * and is the credential those networks use in place of a cryptogram. It is not the card's
+         * CVC.
+         */
+        @SerializedName("dynamic_cvc")
+        Object dynamicCvc;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider along
+         * with a cryptogram for some networks. Please note that if used alongside 3-D Secure, this
+         * ECI should still be the ECI returned by your Token Service Provider.
+         */
+        @SerializedName("electronic_commerce_indicator")
+        ElectronicCommerceIndicator electronicCommerceIndicator;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        private NetworkToken(
+            Object cryptogram,
+            Object dynamicCvc,
+            ElectronicCommerceIndicator electronicCommerceIndicator,
+            Map<String, Object> extraParams) {
+          this.cryptogram = cryptogram;
+          this.dynamicCvc = dynamicCvc;
+          this.electronicCommerceIndicator = electronicCommerceIndicator;
+          this.extraParams = extraParams;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Object cryptogram;
+
+          private Object dynamicCvc;
+
+          private ElectronicCommerceIndicator electronicCommerceIndicator;
+
+          private Map<String, Object> extraParams;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken build() {
+            return new PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken(
+                this.cryptogram,
+                this.dynamicCvc,
+                this.electronicCommerceIndicator,
+                this.extraParams);
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(String cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(EmptyParam cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover
+           * network token. This is a 3 to 6 digit one-time value retrieved from your Token Service
+           * Provider, and is the credential those networks use in place of a cryptogram. It is not
+           * the card's CVC.
+           */
+          public Builder setDynamicCvc(String dynamicCvc) {
+            this.dynamicCvc = dynamicCvc;
+            return this;
+          }
+
+          /**
+           * The dynamic CVC (dCVC) for an externally provisioned American Express or Discover
+           * network token. This is a 3 to 6 digit one-time value retrieved from your Token Service
+           * Provider, and is the credential those networks use in place of a cryptogram. It is not
+           * the card's CVC.
+           */
+          public Builder setDynamicCvc(EmptyParam dynamicCvc) {
+            this.dynamicCvc = dynamicCvc;
+            return this;
+          }
+
+          /**
+           * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider
+           * along with a cryptogram for some networks. Please note that if used alongside 3-D
+           * Secure, this ECI should still be the ECI returned by your Token Service Provider.
+           */
+          public Builder setElectronicCommerceIndicator(
+              PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken
+                      .ElectronicCommerceIndicator
+                  electronicCommerceIndicator) {
+            this.electronicCommerceIndicator = electronicCommerceIndicator;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+        }
+
+        public enum ElectronicCommerceIndicator implements ApiRequestParams.EnumParam {
+          @SerializedName("02")
+          N02("02"),
+
+          @SerializedName("05")
+          N05("05"),
+
+          @SerializedName("06")
+          N06("06"),
+
+          @SerializedName("07")
+          N07("07"),
+
+          @SerializedName("20")
+          N20("20");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          ElectronicCommerceIndicator(String value) {
             this.value = value;
           }
         }
@@ -58630,6 +58858,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /** Details of the Vipps agreement to create. */
+      @SerializedName("mandate_options")
+      MandateOptions mandateOptions;
+
       /** Payment details for payment method specific funding transaction fields. */
       @SerializedName("payment_details")
       PaymentDetails paymentDetails;
@@ -58670,11 +58902,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       private Vipps(
           ApiRequestParams.EnumParam captureMethod,
           Map<String, Object> extraParams,
+          MandateOptions mandateOptions,
           PaymentDetails paymentDetails,
           RequestMulticapture requestMulticapture,
           SetupFutureUsage setupFutureUsage) {
         this.captureMethod = captureMethod;
         this.extraParams = extraParams;
+        this.mandateOptions = mandateOptions;
         this.paymentDetails = paymentDetails;
         this.requestMulticapture = requestMulticapture;
         this.setupFutureUsage = setupFutureUsage;
@@ -58689,6 +58923,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private MandateOptions mandateOptions;
+
         private PaymentDetails paymentDetails;
 
         private RequestMulticapture requestMulticapture;
@@ -58700,6 +58936,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           return new PaymentIntentUpdateParams.PaymentMethodOptions.Vipps(
               this.captureMethod,
               this.extraParams,
+              this.mandateOptions,
               this.paymentDetails,
               this.requestMulticapture,
               this.setupFutureUsage);
@@ -58764,6 +59001,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           return this;
         }
 
+        /** Details of the Vipps agreement to create. */
+        public Builder setMandateOptions(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions mandateOptions) {
+          this.mandateOptions = mandateOptions;
+          return this;
+        }
+
         /** Payment details for payment method specific funding transaction fields. */
         public Builder setPaymentDetails(
             PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.PaymentDetails paymentDetails) {
@@ -58811,6 +59055,115 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
                 setupFutureUsage) {
           this.setupFutureUsage = setupFutureUsage;
           return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class MandateOptions {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        @SerializedName("management_url")
+        Object managementUrl;
+
+        /** Product name displayed when the customer approves the agreement. */
+        @SerializedName("product_name")
+        Object productName;
+
+        private MandateOptions(
+            Map<String, Object> extraParams, Object managementUrl, Object productName) {
+          this.extraParams = extraParams;
+          this.managementUrl = managementUrl;
+          this.productName = productName;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private Object managementUrl;
+
+          private Object productName;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions build() {
+            return new PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions(
+                this.extraParams, this.managementUrl, this.productName);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions#extraParams} for
+           * the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.MandateOptions#extraParams} for
+           * the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /**
+           * HTTPS URL where the customer can manage the agreement. Required for Norwegian
+           * merchants.
+           */
+          public Builder setManagementUrl(String managementUrl) {
+            this.managementUrl = managementUrl;
+            return this;
+          }
+
+          /**
+           * HTTPS URL where the customer can manage the agreement. Required for Norwegian
+           * merchants.
+           */
+          public Builder setManagementUrl(EmptyParam managementUrl) {
+            this.managementUrl = managementUrl;
+            return this;
+          }
+
+          /** Product name displayed when the customer approves the agreement. */
+          public Builder setProductName(String productName) {
+            this.productName = productName;
+            return this;
+          }
+
+          /** Product name displayed when the customer approves the agreement. */
+          public Builder setProductName(EmptyParam productName) {
+            this.productName = productName;
+            return this;
+          }
         }
       }
 
@@ -59107,7 +59460,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       public enum SetupFutureUsage implements ApiRequestParams.EnumParam {
         @SerializedName("none")
-        NONE("none");
+        NONE("none"),
+
+        @SerializedName("off_session")
+        OFF_SESSION("off_session");
 
         @Getter(onMethod_ = {@Override})
         private final String value;

@@ -5,6 +5,7 @@ import com.stripe.exception.BlockedByStripeException;
 import com.stripe.exception.CannotProceedException;
 import com.stripe.exception.MerchantNotGatedException;
 import com.stripe.exception.RateLimitException;
+import com.stripe.exception.ServiceUnavailableException;
 import com.stripe.exception.StripeException;
 import com.stripe.model.v2.core.vault.NetworkToken;
 import com.stripe.net.ApiRequest;
@@ -26,13 +27,13 @@ public final class NetworkTokenService extends ApiService {
   /** Creates a Network Token from raw card data. */
   public NetworkToken create(NetworkTokenCreateParams params)
       throws StripeException, CannotProceedException, BlockedByStripeException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     return create(params, (RequestOptions) null);
   }
   /** Creates a Network Token from raw card data. */
   public NetworkToken create(NetworkTokenCreateParams params, RequestOptions options)
       throws StripeException, CannotProceedException, BlockedByStripeException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     String path = "/v2/core/vault/network_tokens";
     ApiRequest request =
         new ApiRequest(
@@ -46,14 +47,14 @@ public final class NetworkTokenService extends ApiService {
   /** Creates a Network Token from an existing card reference. */
   public NetworkToken createFromCredential(NetworkTokenCreateFromCredentialParams params)
       throws StripeException, CannotProceedException, BlockedByStripeException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     return createFromCredential(params, (RequestOptions) null);
   }
   /** Creates a Network Token from an existing card reference. */
   public NetworkToken createFromCredential(
       NetworkTokenCreateFromCredentialParams params, RequestOptions options)
       throws StripeException, CannotProceedException, BlockedByStripeException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     String path = "/v2/core/vault/network_tokens/create_from_credential";
     ApiRequest request =
         new ApiRequest(
@@ -81,7 +82,7 @@ public final class NetworkTokenService extends ApiService {
    */
   public NetworkToken generateCryptogram(String id, NetworkTokenGenerateCryptogramParams params)
       throws StripeException, RateLimitException, CannotProceedException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     return generateCryptogram(id, params, (RequestOptions) null);
   }
   /**
@@ -90,7 +91,7 @@ public final class NetworkTokenService extends ApiService {
    */
   public NetworkToken generateCryptogram(String id, RequestOptions options)
       throws StripeException, RateLimitException, CannotProceedException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     return generateCryptogram(id, (NetworkTokenGenerateCryptogramParams) null, options);
   }
   /**
@@ -99,7 +100,7 @@ public final class NetworkTokenService extends ApiService {
    */
   public NetworkToken generateCryptogram(String id)
       throws StripeException, RateLimitException, CannotProceedException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     return generateCryptogram(
         id, (NetworkTokenGenerateCryptogramParams) null, (RequestOptions) null);
   }
@@ -110,7 +111,7 @@ public final class NetworkTokenService extends ApiService {
   public NetworkToken generateCryptogram(
       String id, NetworkTokenGenerateCryptogramParams params, RequestOptions options)
       throws StripeException, RateLimitException, CannotProceedException,
-          MerchantNotGatedException {
+          ServiceUnavailableException, MerchantNotGatedException {
     String path =
         String.format(
             "/v2/core/vault/network_tokens/%s/generate_cryptogram", ApiResource.urlEncodeId(id));

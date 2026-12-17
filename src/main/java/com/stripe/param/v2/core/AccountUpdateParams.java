@@ -8064,6 +8064,10 @@ public class AccountUpdateParams extends ApiRequestParams {
         @SerializedName("mobilepay_payments")
         MobilepayPayments mobilepayPayments;
 
+        /** Allow the merchant to process Momo payments. */
+        @SerializedName("momo_payments")
+        MomoPayments momoPayments;
+
         /** Allow the merchant to process Multibanco payments. */
         @SerializedName("multibanco_payments")
         MultibancoPayments multibancoPayments;
@@ -8230,6 +8234,7 @@ public class AccountUpdateParams extends ApiRequestParams {
             LinkPayments linkPayments,
             MbWayPayments mbWayPayments,
             MobilepayPayments mobilepayPayments,
+            MomoPayments momoPayments,
             MultibancoPayments multibancoPayments,
             MxBankTransferPayments mxBankTransferPayments,
             NaverPayPayments naverPayPayments,
@@ -8294,6 +8299,7 @@ public class AccountUpdateParams extends ApiRequestParams {
           this.linkPayments = linkPayments;
           this.mbWayPayments = mbWayPayments;
           this.mobilepayPayments = mobilepayPayments;
+          this.momoPayments = momoPayments;
           this.multibancoPayments = multibancoPayments;
           this.mxBankTransferPayments = mxBankTransferPayments;
           this.naverPayPayments = naverPayPayments;
@@ -8397,6 +8403,8 @@ public class AccountUpdateParams extends ApiRequestParams {
 
           private MobilepayPayments mobilepayPayments;
 
+          private MomoPayments momoPayments;
+
           private MultibancoPayments multibancoPayments;
 
           private MxBankTransferPayments mxBankTransferPayments;
@@ -8496,6 +8504,7 @@ public class AccountUpdateParams extends ApiRequestParams {
                 this.linkPayments,
                 this.mbWayPayments,
                 this.mobilepayPayments,
+                this.momoPayments,
                 this.multibancoPayments,
                 this.mxBankTransferPayments,
                 this.naverPayPayments,
@@ -8794,6 +8803,13 @@ public class AccountUpdateParams extends ApiRequestParams {
               AccountUpdateParams.Configuration.Merchant.Capabilities.MobilepayPayments
                   mobilepayPayments) {
             this.mobilepayPayments = mobilepayPayments;
+            return this;
+          }
+
+          /** Allow the merchant to process Momo payments. */
+          public Builder setMomoPayments(
+              AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments momoPayments) {
+            this.momoPayments = momoPayments;
             return this;
           }
 
@@ -16932,6 +16948,260 @@ public class AccountUpdateParams extends ApiRequestParams {
                  * first `put/putAll` call, and subsequent calls add additional key/value pairs to
                  * the original map. See {@link
                  * AccountUpdateParams.Configuration.Merchant.Capabilities.MobilepayPayments.Protections.PspMigration#extraParams}
+                 * for the field documentation.
+                 */
+                public Builder putAllExtraParam(Map<String, Object> map) {
+                  if (this.extraParams == null) {
+                    this.extraParams = new HashMap<>();
+                  }
+                  this.extraParams.putAll(map);
+                  return this;
+                }
+
+                /** <strong>Required.</strong> To request a protection, pass true. */
+                public Builder setRequested(Boolean requested) {
+                  this.requested = requested;
+                  return this;
+                }
+              }
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class MomoPayments {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** Protection types to request for this capability (e.g. &quot;psp_migration&quot;). */
+          @SerializedName("protections")
+          Protections protections;
+
+          /**
+           * To request a new Capability for an account, pass true. There can be a delay before the
+           * requested Capability becomes active.
+           */
+          @SerializedName("requested")
+          Boolean requested;
+
+          private MomoPayments(
+              Map<String, Object> extraParams, Protections protections, Boolean requested) {
+            this.extraParams = extraParams;
+            this.protections = protections;
+            this.requested = requested;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Protections protections;
+
+            private Boolean requested;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments build() {
+              return new AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments(
+                  this.extraParams, this.protections, this.requested);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments#extraParams} for
+             * the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments#extraParams} for
+             * the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** Protection types to request for this capability (e.g. &quot;psp_migration&quot;). */
+            public Builder setProtections(
+                AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections
+                    protections) {
+              this.protections = protections;
+              return this;
+            }
+
+            /**
+             * To request a new Capability for an account, pass true. There can be a delay before
+             * the requested Capability becomes active.
+             */
+            public Builder setRequested(Boolean requested) {
+              this.requested = requested;
+              return this;
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Protections {
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            /** <strong>Required.</strong> Parameter to request psp_migration protection. */
+            @SerializedName("psp_migration")
+            PspMigration pspMigration;
+
+            private Protections(Map<String, Object> extraParams, PspMigration pspMigration) {
+              this.extraParams = extraParams;
+              this.pspMigration = pspMigration;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private Map<String, Object> extraParams;
+
+              private PspMigration pspMigration;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments
+                      .Protections
+                  build() {
+                return new AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments
+                    .Protections(this.extraParams, this.pspMigration);
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+
+              /** <strong>Required.</strong> Parameter to request psp_migration protection. */
+              public Builder setPspMigration(
+                  AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections
+                          .PspMigration
+                      pspMigration) {
+                this.pspMigration = pspMigration;
+                return this;
+              }
+            }
+
+            @Getter
+            @EqualsAndHashCode(callSuper = false)
+            public static class PspMigration {
+              /**
+               * Map of extra parameters for custom features not available in this client library.
+               * The content in this map is not serialized under this field's
+               * {@code @SerializedName} value. Instead, each key/value pair is serialized as if the
+               * key is a root-level field (serialized) name in this param object. Effectively, this
+               * map is flattened to its parent instance.
+               */
+              @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+              Map<String, Object> extraParams;
+
+              /** <strong>Required.</strong> To request a protection, pass true. */
+              @SerializedName("requested")
+              Boolean requested;
+
+              private PspMigration(Map<String, Object> extraParams, Boolean requested) {
+                this.extraParams = extraParams;
+                this.requested = requested;
+              }
+
+              public static Builder builder() {
+                return new Builder();
+              }
+
+              public static class Builder {
+                private Map<String, Object> extraParams;
+
+                private Boolean requested;
+
+                /** Finalize and obtain parameter instance from this builder. */
+                public AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments
+                        .Protections.PspMigration
+                    build() {
+                  return new AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments
+                      .Protections.PspMigration(this.extraParams, this.requested);
+                }
+
+                /**
+                 * Add a key/value pair to `extraParams` map. A map is initialized for the first
+                 * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+                 * original map. See {@link
+                 * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections.PspMigration#extraParams}
+                 * for the field documentation.
+                 */
+                public Builder putExtraParam(String key, Object value) {
+                  if (this.extraParams == null) {
+                    this.extraParams = new HashMap<>();
+                  }
+                  this.extraParams.put(key, value);
+                  return this;
+                }
+
+                /**
+                 * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+                 * first `put/putAll` call, and subsequent calls add additional key/value pairs to
+                 * the original map. See {@link
+                 * AccountUpdateParams.Configuration.Merchant.Capabilities.MomoPayments.Protections.PspMigration#extraParams}
                  * for the field documentation.
                  */
                 public Builder putAllExtraParam(Map<String, Object> map) {
@@ -64737,7 +65007,7 @@ public class AccountUpdateParams extends ApiRequestParams {
         /**
          * Whether the company’s directors have been provided. Set this Boolean to true after
          * creating all the company’s directors with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("directors")
         Boolean directors;
@@ -64745,7 +65015,7 @@ public class AccountUpdateParams extends ApiRequestParams {
         /**
          * Whether the company’s executives have been provided. Set this Boolean to true after
          * creating all the company’s executives with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("executives")
         Boolean executives;
@@ -64763,7 +65033,7 @@ public class AccountUpdateParams extends ApiRequestParams {
         /**
          * Whether the company’s owners have been provided. Set this Boolean to true after creating
          * all the company’s owners with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("owners")
         Boolean owners;
@@ -64813,7 +65083,7 @@ public class AccountUpdateParams extends ApiRequestParams {
           /**
            * Whether the company’s directors have been provided. Set this Boolean to true after
            * creating all the company’s directors with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setDirectors(Boolean directors) {
             this.directors = directors;
@@ -64823,7 +65093,7 @@ public class AccountUpdateParams extends ApiRequestParams {
           /**
            * Whether the company’s executives have been provided. Set this Boolean to true after
            * creating all the company’s executives with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setExecutives(Boolean executives) {
             this.executives = executives;
@@ -64861,7 +65131,7 @@ public class AccountUpdateParams extends ApiRequestParams {
           /**
            * Whether the company’s owners have been provided. Set this Boolean to true after
            * creating all the company’s owners with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setOwners(Boolean owners) {
             this.owners = owners;
@@ -81770,6 +82040,9 @@ public class AccountUpdateParams extends ApiRequestParams {
 
           @SerializedName("ro_cnp")
           RO_CNP("ro_cnp"),
+
+          @SerializedName("rs_jmbg")
+          RS_JMBG("rs_jmbg"),
 
           @SerializedName("sa_tin")
           SA_TIN("sa_tin"),

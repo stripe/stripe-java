@@ -46,7 +46,13 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
   @SerializedName("return_url")
   String returnUrl;
 
-  /** Seller details of the SharedPaymentIssuedToken, including network_id and external_id. */
+  /**
+   * {% if $features.spt_issuer_scoped_creation_lifecycle %} The recipient of the
+   * SharedPaymentIssuedToken. Omit this parameter or set {@code
+   * seller_details.network_business_profile} to your account's own business profile to create a
+   * token that you resolve yourself. {% else /%} Seller details of the SharedPaymentIssuedToken,
+   * including network_id and external_id. {% /if %}
+   */
   @SerializedName("seller_details")
   SellerDetails sellerDetails;
 
@@ -221,7 +227,13 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Seller details of the SharedPaymentIssuedToken, including network_id and external_id. */
+    /**
+     * {% if $features.spt_issuer_scoped_creation_lifecycle %} The recipient of the
+     * SharedPaymentIssuedToken. Omit this parameter or set {@code
+     * seller_details.network_business_profile} to your account's own business profile to create a
+     * token that you resolve yourself. {% else /%} Seller details of the SharedPaymentIssuedToken,
+     * including network_id and external_id. {% /if %}
+     */
     public Builder setSellerDetails(IssuedTokenCreateParams.SellerDetails sellerDetails) {
       this.sellerDetails = sellerDetails;
       return this;

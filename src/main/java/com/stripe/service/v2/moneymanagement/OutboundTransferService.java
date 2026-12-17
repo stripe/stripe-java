@@ -73,14 +73,14 @@ public final class OutboundTransferService extends ApiService {
   }
   /**
    * Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID
-   * from either the OutboundPayment create or list response.
+   * from either the OutboundTransfer create or list response.
    */
   public OutboundTransfer retrieve(String id) throws StripeException {
     return retrieve(id, (RequestOptions) null);
   }
   /**
    * Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID
-   * from either the OutboundPayment create or list response.
+   * from either the OutboundTransfer create or list response.
    */
   public OutboundTransfer retrieve(String id, RequestOptions options) throws StripeException {
     String path =

@@ -89,8 +89,8 @@ public class OnrampSession extends ApiResource implements HasId {
    * standalone hosted onramp.
    *
    * <p>Related guide: <a
-   * href="https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url">Mint
-   * a session with a redirect url</a>
+   * href="https://docs.stripe.com/crypto/onramp/stripe-hosted#mint-session-redirect-url">Mint a
+   * session with a redirect URL</a>
    */
   @SerializedName("redirect_url")
   String redirectUrl;
@@ -147,7 +147,7 @@ public class OnrampSession extends ApiResource implements HasId {
         String.format(
             "/v1/crypto/onramp_sessions/%s/checkout", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, OnrampSession.class);
   }
 
@@ -174,7 +174,7 @@ public class OnrampSession extends ApiResource implements HasId {
             "/v1/crypto/onramp_sessions/%s/checkout", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -317,7 +317,7 @@ public class OnrampSession extends ApiResource implements HasId {
     String path =
         String.format("/v1/crypto/onramp_sessions/%s/quote", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, OnrampSession.class);
   }
 
@@ -333,7 +333,7 @@ public class OnrampSession extends ApiResource implements HasId {
         String.format("/v1/crypto/onramp_sessions/%s/quote", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

@@ -12,7 +12,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billing.CreditBalanceSummaryRetrieveParams;
 import java.math.BigDecimal;
 import java.util.List;
@@ -227,7 +226,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -366,7 +365,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -374,8 +373,8 @@ public class CreditBalanceSummary extends ApiResource {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
   }
 }

@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.GiftCardActivateParams;
 import com.stripe.param.GiftCardCashoutParams;
 import com.stripe.param.GiftCardCheckBalanceParams;
@@ -119,7 +118,7 @@ public class GiftCard extends ApiResource implements HasId {
     String path =
         String.format("/v1/gift_cards/%s/activate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, GiftCardOperation.class);
   }
 
@@ -135,7 +134,7 @@ public class GiftCard extends ApiResource implements HasId {
         String.format("/v1/gift_cards/%s/activate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -164,7 +163,7 @@ public class GiftCard extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/gift_cards/%s/cashout", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, GiftCardOperation.class);
   }
 
@@ -179,7 +178,7 @@ public class GiftCard extends ApiResource implements HasId {
     String path = String.format("/v1/gift_cards/%s/cashout", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -209,7 +208,7 @@ public class GiftCard extends ApiResource implements HasId {
     String path =
         String.format("/v1/gift_cards/%s/check_balance", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, GiftCardOperation.class);
   }
 
@@ -225,7 +224,7 @@ public class GiftCard extends ApiResource implements HasId {
         String.format("/v1/gift_cards/%s/check_balance", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -278,7 +277,7 @@ public class GiftCard extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/gift_cards/%s/reload", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, GiftCardOperation.class);
   }
 
@@ -293,7 +292,7 @@ public class GiftCard extends ApiResource implements HasId {
     String path = String.format("/v1/gift_cards/%s/reload", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -348,7 +347,7 @@ public class GiftCard extends ApiResource implements HasId {
     String path =
         String.format("/v1/gift_cards/%s/void_operation", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, GiftCardOperation.class);
   }
 
@@ -365,7 +364,7 @@ public class GiftCard extends ApiResource implements HasId {
         String.format("/v1/gift_cards/%s/void_operation", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -375,8 +374,8 @@ public class GiftCard extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(lastOperation, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(lastOperation, visitor);
   }
 }

@@ -44,6 +44,20 @@ public class EventDestination extends StripeObject implements HasId {
   List<String> enabledEvents;
 
   /**
+   * Filters that decide whether an event is delivered to this destination, keyed by event type. An
+   * empty object means every enabled event is delivered.
+   */
+  @SerializedName("event_filters")
+  Map<String, EventDestination.EventFilter> eventFilters;
+
+  /**
+   * The Stripe API version at which every expression in event_filters is compiled and evaluated.
+   * Null until the first filter is added, and retained after every filter is removed.
+   */
+  @SerializedName("event_filters_api_version")
+  String eventFiltersApiVersion;
+
+  /**
    * Whether to deliver as snapshot or thin events.
    *
    * <p>One of {@code snapshot}, or {@code thin}.
@@ -185,6 +199,37 @@ public class EventDestination extends StripeObject implements HasId {
     /** The Azure subscription containing the resource group and partner topic. */
     @SerializedName("azure_subscription_id")
     String azureSubscriptionId;
+  }
+
+  /**
+   * For more details about EventFilter, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class EventFilter extends StripeObject {
+    /**
+     * The language of the filter expression.
+     *
+     * <p>Equal to {@code typescript}.
+     */
+    @SerializedName("language")
+    String language;
+
+    /** The TypeScript expression. Present when language is typescript. */
+    @SerializedName("typescript")
+    Typescript typescript;
+
+    /** The TypeScript expression. Present when language is typescript. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Typescript extends StripeObject {
+      /** TypeScript expression evaluated against the thin event. Must return a boolean. */
+      @SerializedName("source")
+      String source;
+    }
   }
 
   /** Additional lifecycle context for the destination status, when available. */

@@ -3,7 +3,6 @@ package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.stripe.net.ApiResource;
-import com.stripe.net.StripeResponseGetter;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -194,9 +193,10 @@ public class CustomerCashBalanceTransaction extends StripeObject
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(balanceTransaction, responseGetter);
-      trySetResponseGetter(linkedTransaction, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(balanceTransaction, visitor);
+      visitActiveChild(linkedTransaction, visitor);
     }
   }
 
@@ -237,8 +237,9 @@ public class CustomerCashBalanceTransaction extends StripeObject
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(paymentIntent, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(paymentIntent, visitor);
     }
   }
 
@@ -427,8 +428,9 @@ public class CustomerCashBalanceTransaction extends StripeObject
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(refund, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(refund, visitor);
     }
   }
 
@@ -469,8 +471,9 @@ public class CustomerCashBalanceTransaction extends StripeObject
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(balanceTransaction, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(balanceTransaction, visitor);
     }
   }
 
@@ -511,18 +514,20 @@ public class CustomerCashBalanceTransaction extends StripeObject
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(paymentIntent, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(paymentIntent, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(adjustedForOverdraft, responseGetter);
-    trySetResponseGetter(appliedToPayment, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(refundedFromPayment, responseGetter);
-    trySetResponseGetter(transferredToBalance, responseGetter);
-    trySetResponseGetter(unappliedFromPayment, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(adjustedForOverdraft, visitor);
+    visitActiveChild(appliedToPayment, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(refundedFromPayment, visitor);
+    visitActiveChild(transferredToBalance, visitor);
+    visitActiveChild(unappliedFromPayment, visitor);
   }
 }

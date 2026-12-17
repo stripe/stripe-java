@@ -304,9 +304,8 @@ public class BalanceSettingsUpdateParams extends ApiRequestParams {
 
       /**
        * Details on when funds from charges are available, and when they are paid out to an external
-       * account. For details, see our <a
-       * href="https://stripe.com/connect/bank-transfers#payout-information">Setting Bank and Debit
-       * Card Payouts</a> documentation.
+       * account. For details, see <a
+       * href="https://stripe.com/connect/manage-payout-schedule">Manage payout schedule</a>.
        */
       @SerializedName("schedule")
       Schedule schedule;
@@ -542,9 +541,8 @@ public class BalanceSettingsUpdateParams extends ApiRequestParams {
 
         /**
          * Details on when funds from charges are available, and when they are paid out to an
-         * external account. For details, see our <a
-         * href="https://stripe.com/connect/bank-transfers#payout-information">Setting Bank and
-         * Debit Card Payouts</a> documentation.
+         * external account. For details, see <a
+         * href="https://stripe.com/connect/manage-payout-schedule">Manage payout schedule</a>.
          */
         public Builder setSchedule(BalanceSettingsUpdateParams.Payments.Payouts.Schedule schedule) {
           this.schedule = schedule;

@@ -231,11 +231,15 @@ public class Event extends ApiResource implements HasId {
    * subscription_schedule.created}, {@code subscription_schedule.expiring}, {@code
    * subscription_schedule.price_migration_failed}, {@code subscription_schedule.released}, {@code
    * subscription_schedule.updated}, {@code tax.form.updated}, {@code tax.settings.updated}, {@code
-   * tax_rate.created}, {@code tax_rate.updated}, {@code terminal.reader.action_failed}, {@code
-   * terminal.reader.action_succeeded}, {@code terminal.reader.action_updated}, {@code
-   * test_helpers.test_clock.advancing}, {@code test_helpers.test_clock.created}, {@code
-   * test_helpers.test_clock.deleted}, {@code test_helpers.test_clock.internal_failure}, {@code
-   * test_helpers.test_clock.ready}, {@code three_d_secure.authentication.canceled}, {@code
+   * tax_rate.created}, {@code tax_rate.updated}, {@code
+   * terminal.device_asset_version.app_review_approved}, {@code
+   * terminal.device_asset_version.app_review_rejected}, {@code terminal.reader.action_failed},
+   * {@code terminal.reader.action_succeeded}, {@code terminal.reader.action_updated}, {@code
+   * terminal.reader.deployment_deferred}, {@code terminal.reader.deployment_failed}, {@code
+   * terminal.reader.deployment_succeeded}, {@code test_helpers.test_clock.advancing}, {@code
+   * test_helpers.test_clock.created}, {@code test_helpers.test_clock.deleted}, {@code
+   * test_helpers.test_clock.internal_failure}, {@code test_helpers.test_clock.ready}, {@code
+   * three_d_secure.authentication.canceled}, {@code
    * three_d_secure.authentication.challenge_started}, {@code
    * three_d_secure.authentication.errored}, {@code three_d_secure.authentication.failed}, {@code
    * three_d_secure.authentication.requires_challenge}, {@code
@@ -399,7 +403,8 @@ public class Event extends ApiResource implements HasId {
    * {@link EventDataObjectDeserializer#deserializeUnsafe()}.
    */
   public EventDataObjectDeserializer getDataObjectDeserializer() {
-    return new EventDataObjectDeserializer(apiVersion, type, data.object, getResponseGetter());
+    return new EventDataObjectDeserializer(
+        apiVersion, type, data.object, getResponseGetter(), data.requestOptions);
   }
 
   /**
@@ -426,7 +431,12 @@ public class Event extends ApiResource implements HasId {
     @SerializedName("object")
     JsonObject object;
 
+    @Getter(lombok.AccessLevel.NONE)
     private transient StripeResponseGetter responseGetter;
+
+    @Getter(lombok.AccessLevel.NONE)
+    @Setter(lombok.AccessLevel.NONE)
+    private transient com.stripe.net.RequestOptions requestOptions;
 
     /**
      * @deprecated Deprecated in favor of getting {@code StripeObject} from {@link
@@ -437,12 +447,20 @@ public class Event extends ApiResource implements HasId {
      */
     @Deprecated
     public StripeObject getObject() {
-      return StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
+      StripeObject resource =
+          StripeObject.deserializeStripeObject(object, this.responseGetter, ApiMode.V1);
+      ApiResource.retainRequestOptions(resource, requestOptions);
+      return resource;
     }
 
     @Override
     public void setResponseGetter(StripeResponseGetter responseGetter) {
       this.responseGetter = responseGetter;
+    }
+
+    @Override
+    public void setDefaultRequestOptions(com.stripe.net.RequestOptions options) {
+      this.requestOptions = options;
     }
   }
 
@@ -561,8 +579,8 @@ public class Event extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(data, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(data, visitor);
   }
 }

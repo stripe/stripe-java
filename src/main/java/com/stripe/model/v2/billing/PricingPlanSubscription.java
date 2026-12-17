@@ -7,7 +7,6 @@ import com.stripe.model.HasId;
 import com.stripe.model.StringInt64TypeAdapter;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
-import com.stripe.net.StripeResponseGetter;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -559,14 +558,16 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
             BigDecimal value;
 
             @Override
-            public void setResponseGetter(StripeResponseGetter responseGetter) {
-              trySetResponseGetter(customPricingUnitDetails, responseGetter);
+            public void forEachActiveChild(
+                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+              visitActiveChild(customPricingUnitDetails, visitor);
             }
           }
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(customPricingUnit, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(customPricingUnit, visitor);
           }
         }
 
@@ -616,8 +617,9 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(amount, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(amount, visitor);
         }
       }
 
@@ -693,14 +695,16 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
             BigDecimal value;
 
             @Override
-            public void setResponseGetter(StripeResponseGetter responseGetter) {
-              trySetResponseGetter(customPricingUnitDetails, responseGetter);
+            public void forEachActiveChild(
+                java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+              visitActiveChild(customPricingUnitDetails, visitor);
             }
           }
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(customPricingUnit, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(customPricingUnit, visitor);
           }
         }
 
@@ -750,8 +754,9 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(amount, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(amount, visitor);
         }
       }
 
@@ -777,15 +782,17 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(creditGrantDetails, responseGetter);
-        trySetResponseGetter(creditGrantPerTenantDetails, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(creditGrantDetails, visitor);
+        visitActiveChild(creditGrantPerTenantDetails, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(recurringCreditGrantDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(recurringCreditGrantDetails, visitor);
     }
   }
 
@@ -816,9 +823,10 @@ public class PricingPlanSubscription extends StripeObject implements HasId, Stri
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (pricingPlanComponentDetails != null) {
-      pricingPlanComponentDetails.forEach(x -> trySetResponseGetter(x, responseGetter));
+      pricingPlanComponentDetails.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

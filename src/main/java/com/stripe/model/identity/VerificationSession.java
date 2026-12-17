@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.identity.VerificationSessionCancelParams;
 import com.stripe.param.identity.VerificationSessionCreateParams;
 import com.stripe.param.identity.VerificationSessionListParams;
@@ -243,7 +242,7 @@ public class VerificationSession extends ApiResource
         String.format(
             "/v1/identity/verification_sessions/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, VerificationSession.class);
   }
 
@@ -272,7 +271,7 @@ public class VerificationSession extends ApiResource
             "/v1/identity/verification_sessions/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -401,9 +400,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -426,9 +426,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -451,9 +452,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -476,9 +478,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -498,7 +501,7 @@ public class VerificationSession extends ApiResource
         String.format(
             "/v1/identity/verification_sessions/%s/redact", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, VerificationSession.class);
   }
 
@@ -507,9 +510,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -532,9 +536,10 @@ public class VerificationSession extends ApiResource
    * the VerificationSession and all objects related to it, including VerificationReports, Events,
    * request logs, etc.
    *
-   * <p>A VerificationSession object can be redacted when it is in {@code requires_input} or {@code
-   * verified} <a href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
-   * VerificationSession in {@code requires_action} state will automatically cancel it.
+   * <p>A VerificationSession object can be redacted when it is in {@code requires_input}, {@code
+   * verified} or {@code canceled} <a
+   * href="https://stripe.com/docs/identity/how-sessions-work">status</a>. Redacting a
+   * VerificationSession in {@code requires_input} state will automatically cancel it.
    *
    * <p>The redaction process may take up to four days. When the redaction process is in progress,
    * the VerificationSession’s {@code redaction.status} field will be set to {@code processing};
@@ -555,7 +560,7 @@ public class VerificationSession extends ApiResource
             "/v1/identity/verification_sessions/%s/redact", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -646,7 +651,7 @@ public class VerificationSession extends ApiResource
         String.format(
             "/v1/identity/verification_sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, VerificationSession.class);
   }
 
@@ -673,7 +678,7 @@ public class VerificationSession extends ApiResource
             "/v1/identity/verification_sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -967,15 +972,16 @@ public class VerificationSession extends ApiResource
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(lastVerificationReport, responseGetter);
-    trySetResponseGetter(verifiedOutputs, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(lastVerificationReport, visitor);
+    visitActiveChild(verifiedOutputs, visitor);
   }
 }

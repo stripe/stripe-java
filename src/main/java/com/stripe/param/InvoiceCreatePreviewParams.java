@@ -28,6 +28,14 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
   String billingGroup;
 
   /**
+   * The identifier of the contract for which you'd like to retrieve the upcoming invoice. Cannot be
+   * provided when {@code subscription}, {@code schedule}, {@code subscription_details}, {@code
+   * schedule_details}, or {@code billing_group} are provided.
+   */
+  @SerializedName("contract")
+  String contract;
+
+  /**
    * The currency to preview this invoice in. Defaults to that of {@code customer} if not specified.
    */
   @SerializedName("currency")
@@ -149,6 +157,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
   private InvoiceCreatePreviewParams(
       AutomaticTax automaticTax,
       String billingGroup,
+      String contract,
       String currency,
       String customer,
       String customerAccount,
@@ -167,6 +176,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
       SubscriptionDetails subscriptionDetails) {
     this.automaticTax = automaticTax;
     this.billingGroup = billingGroup;
+    this.contract = contract;
     this.currency = currency;
     this.customer = customer;
     this.customerAccount = customerAccount;
@@ -193,6 +203,8 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
     private AutomaticTax automaticTax;
 
     private String billingGroup;
+
+    private String contract;
 
     private String currency;
 
@@ -231,6 +243,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
       return new InvoiceCreatePreviewParams(
           this.automaticTax,
           this.billingGroup,
+          this.contract,
           this.currency,
           this.customer,
           this.customerAccount,
@@ -262,6 +275,16 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
      */
     public Builder setBillingGroup(String billingGroup) {
       this.billingGroup = billingGroup;
+      return this;
+    }
+
+    /**
+     * The identifier of the contract for which you'd like to retrieve the upcoming invoice. Cannot
+     * be provided when {@code subscription}, {@code schedule}, {@code subscription_details}, {@code
+     * schedule_details}, or {@code billing_group} are provided.
+     */
+    public Builder setContract(String contract) {
+      this.contract = contract;
       return this;
     }
 
@@ -2846,7 +2869,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -3194,7 +3217,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
       /**
        * Only required if a <a
-       * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+       * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
        * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
        * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
        * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -3772,7 +3795,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
       /**
        * Only required if a <a
-       * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+       * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
        * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
        * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
        * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -3889,7 +3912,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
         /**
          * Only required if a <a
-         * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+         * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
          * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
          * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
          * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -12681,7 +12704,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
        * application owner's Stripe account. The request must be made by a platform account on a
        * connected account in order to set an application fee percentage. For more information, see
        * the application fees <a
-       * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+       * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
        */
       @SerializedName("application_fee_percent")
       BigDecimal applicationFeePercent;
@@ -12737,7 +12760,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
        * will set the Subscription's <a
        * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
        * default_tax_rates}</a>, which means they will be the Invoice's <a
-       * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+       * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
        * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
        */
       @SerializedName("default_tax_rates")
@@ -13060,7 +13083,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
          * the application owner's Stripe account. The request must be made by a platform account on
          * a connected account in order to set an application fee percentage. For more information,
          * see the application fees <a
-         * href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+         * href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
          */
         public Builder setApplicationFeePercent(BigDecimal applicationFeePercent) {
           this.applicationFeePercent = applicationFeePercent;
@@ -13174,7 +13197,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
          * Rates will set the Subscription's <a
          * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
          * default_tax_rates}</a>, which means they will be the Invoice's <a
-         * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+         * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
          * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
          */
         public Builder setDefaultTaxRates(EmptyParam defaultTaxRates) {
@@ -13187,7 +13210,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
          * Rates will set the Subscription's <a
          * href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates">{@code
          * default_tax_rates}</a>, which means they will be the Invoice's <a
-         * href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates">{@code
+         * href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates">{@code
          * default_tax_rates}</a> for any Invoices issued by the Subscription during this Phase.
          */
         public Builder setDefaultTaxRates(List<String> defaultTaxRates) {
@@ -14562,7 +14585,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
           /**
            * Only required if a <a
-           * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+           * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
            * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
            * price is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive},
            * {@code exclusive}, or {@code unspecified}. Once specified as either {@code inclusive}
@@ -14684,7 +14707,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
             /**
              * Only required if a <a
-             * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+             * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
              * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
              * price is considered inclusive of taxes or exclusive of taxes. One of {@code
              * inclusive}, {@code exclusive}, or {@code unspecified}. Once specified as either
@@ -15951,7 +15974,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
         /**
          * Number of days within which a customer must pay invoices generated by this subscription
          * schedule. This value will be {@code null} for subscription schedules where {@code
-         * billing=charge_automatically}.
+         * collection_method=charge_automatically}.
          */
         @SerializedName("days_until_due")
         Long daysUntilDue;
@@ -16056,7 +16079,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
           /**
            * Number of days within which a customer must pay invoices generated by this subscription
            * schedule. This value will be {@code null} for subscription schedules where {@code
-           * billing=charge_automatically}.
+           * collection_method=charge_automatically}.
            */
           public Builder setDaysUntilDue(Long daysUntilDue) {
             this.daysUntilDue = daysUntilDue;
@@ -17498,7 +17521,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
           /**
            * Only required if a <a
-           * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+           * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
            * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
            * price is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive},
            * {@code exclusive}, or {@code unspecified}. Once specified as either {@code inclusive}
@@ -17634,7 +17657,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
             /**
              * Only required if a <a
-             * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+             * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
              * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
              * price is considered inclusive of taxes or exclusive of taxes. One of {@code
              * inclusive}, {@code exclusive}, or {@code unspecified}. Once specified as either
@@ -21792,7 +21815,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
         /**
          * Only required if a <a
-         * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+         * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
          * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
          * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
          * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -21927,7 +21950,7 @@ public class InvoiceCreatePreviewParams extends ApiRequestParams {
 
           /**
            * Only required if a <a
-           * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+           * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
            * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
            * price is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive},
            * {@code exclusive}, or {@code unspecified}. Once specified as either {@code inclusive}

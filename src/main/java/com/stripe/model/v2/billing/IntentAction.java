@@ -344,7 +344,7 @@ public class IntentAction extends StripeObject implements HasId {
     /**
      * Type of the action details.
      *
-     * <p>One of {@code pricing_plan_subscription_details}, or {@code v1_subscription_details}.
+     * <p>One of {@code pricing_plan_subscription_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
@@ -492,7 +492,7 @@ public class IntentAction extends StripeObject implements HasId {
     /**
      * Type of the action details.
      *
-     * <p>One of {@code pricing_plan_subscription_details}, or {@code v1_subscription_details}.
+     * <p>One of {@code pricing_plan_subscription_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
@@ -720,17 +720,17 @@ public class IntentAction extends StripeObject implements HasId {
     @SerializedName("pricing_plan_subscription_details")
     PricingPlanSubscriptionDetails pricingPlanSubscriptionDetails;
 
+    /** Details for subscribing to a subscription. */
+    @SerializedName("subscription_details")
+    SubscriptionDetails subscriptionDetails;
+
     /**
      * Type of the action details.
      *
-     * <p>One of {@code pricing_plan_subscription_details}, or {@code v1_subscription_details}.
+     * <p>One of {@code pricing_plan_subscription_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
-
-    /** Details for subscribing to a V1 subscription. */
-    @SerializedName("v1_subscription_details")
-    V1SubscriptionDetails v1SubscriptionDetails;
 
     /**
      * When the subscribe action takes effect. If not specified, the default behavior is on_reserve.
@@ -892,11 +892,11 @@ public class IntentAction extends StripeObject implements HasId {
       }
     }
 
-    /** Details for subscribing to a V1 subscription. */
+    /** Details for subscribing to a subscription. */
     @Getter
     @Setter
     @EqualsAndHashCode(callSuper = false)
-    public static class V1SubscriptionDetails extends StripeObject {
+    public static class SubscriptionDetails extends StripeObject {
       /**
        * The subscription’s description, meant to be displayable to the customer. Use this field to
        * optionally store an explanation of the subscription for rendering in Stripe surfaces and
@@ -907,7 +907,7 @@ public class IntentAction extends StripeObject implements HasId {
 
       /** A list of up to 20 subscription items, each with an attached price. */
       @SerializedName("items")
-      List<IntentAction.Subscribe.V1SubscriptionDetails.Item> items;
+      List<IntentAction.Subscribe.SubscriptionDetails.Item> items;
 
       /**
        * Set of key-value pairs that you can attach to an object. This can be useful for storing
@@ -915,6 +915,13 @@ public class IntentAction extends StripeObject implements HasId {
        */
       @SerializedName("metadata")
       Map<String, String> metadata;
+
+      /**
+       * The ID of the created Subscription. This is only present once the Billing Intent is
+       * committed and the Subscription is created.
+       */
+      @SerializedName("subscription")
+      String subscription;
 
       /**
        * For more details about Item, please refer to the <a href="https://docs.stripe.com/api">API

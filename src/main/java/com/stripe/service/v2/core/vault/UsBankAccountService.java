@@ -88,8 +88,8 @@ public final class UsBankAccountService extends ApiService {
     return this.request(request, UsBankAccount.class);
   }
   /**
-   * Update a USBankAccount object. This is limited to supplying a previously empty routing_number
-   * field.
+   * Update a USBankAccount object. This is limited to supplying a previously empty {@code
+   * routing_number} or {@code fedwire_routing_number} field.
    */
   public UsBankAccount update(String id, UsBankAccountUpdateParams params)
       throws StripeException, BlockedByStripeException, InvalidPaymentMethodException,
@@ -97,8 +97,8 @@ public final class UsBankAccountService extends ApiService {
     return update(id, params, (RequestOptions) null);
   }
   /**
-   * Update a USBankAccount object. This is limited to supplying a previously empty routing_number
-   * field.
+   * Update a USBankAccount object. This is limited to supplying a previously empty {@code
+   * routing_number} or {@code fedwire_routing_number} field.
    */
   public UsBankAccount update(String id, RequestOptions options)
       throws StripeException, BlockedByStripeException, InvalidPaymentMethodException,
@@ -106,8 +106,8 @@ public final class UsBankAccountService extends ApiService {
     return update(id, (UsBankAccountUpdateParams) null, options);
   }
   /**
-   * Update a USBankAccount object. This is limited to supplying a previously empty routing_number
-   * field.
+   * Update a USBankAccount object. This is limited to supplying a previously empty {@code
+   * routing_number} or {@code fedwire_routing_number} field.
    */
   public UsBankAccount update(String id)
       throws StripeException, BlockedByStripeException, InvalidPaymentMethodException,
@@ -115,8 +115,8 @@ public final class UsBankAccountService extends ApiService {
     return update(id, (UsBankAccountUpdateParams) null, (RequestOptions) null);
   }
   /**
-   * Update a USBankAccount object. This is limited to supplying a previously empty routing_number
-   * field.
+   * Update a USBankAccount object. This is limited to supplying a previously empty {@code
+   * routing_number} or {@code fedwire_routing_number} field.
    */
   public UsBankAccount update(String id, UsBankAccountUpdateParams params, RequestOptions options)
       throws StripeException, BlockedByStripeException, InvalidPaymentMethodException,

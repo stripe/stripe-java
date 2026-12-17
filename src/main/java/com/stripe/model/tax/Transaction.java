@@ -10,7 +10,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.tax.TransactionCreateFromCalculationParams;
 import com.stripe.param.tax.TransactionCreateReversalParams;
 import com.stripe.param.tax.TransactionListLineItemsParams;
@@ -24,8 +23,9 @@ import lombok.Setter;
 /**
  * A Tax Transaction records the tax collected from or refunded to your customer.
  *
- * <p>Related guide: <a href="https://docs.stripe.com/tax/custom#tax-transaction">Calculate tax in
- * your custom payment flow</a>
+ * <p>Related guide: <a
+ * href="https://docs.stripe.com/tax/payment-intent/custom#tax-transaction">Calculate tax in your
+ * custom payment flow</a>
  */
 @Getter
 @Setter
@@ -225,7 +225,7 @@ public class Transaction extends ApiResource implements HasId {
     String path =
         String.format("/v1/tax/transactions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TransactionLineItemCollection.class);
   }
 
@@ -242,7 +242,7 @@ public class Transaction extends ApiResource implements HasId {
         String.format("/v1/tax/transactions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -662,8 +662,8 @@ public class Transaction extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(lineItems, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(lineItems, visitor);
   }
 }

@@ -1883,13 +1883,48 @@ public class PaymentRecordReportPaymentParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+       * example, {@code 5812}.
+       */
+      @SerializedName("mcc")
+      String mcc;
+
+      /**
+       * Identifies which network this charge was processed on. Can be {@code amex}, {@code
+       * cartes_bancaires}, {@code diners}, {@code discover}, {@code eftpos_au}, {@code interac},
+       * {@code jcb}, {@code link}, {@code mastercard}, {@code unionpay}, {@code visa}, or {@code
+       * unknown}.
+       */
+      @SerializedName("network")
+      Network network;
+
+      /** Advice code from the card network for the failed payment. */
+      @SerializedName("network_advice_code")
+      String networkAdviceCode;
+
+      /** Decline code from the card network for the failed payment. */
+      @SerializedName("network_decline_code")
+      String networkDeclineCode;
+
       /** Populated if this transaction used 3D Secure authentication. */
       @SerializedName("three_d_secure")
       ThreeDSecure threeDSecure;
 
-      private Card(Checks checks, Map<String, Object> extraParams, ThreeDSecure threeDSecure) {
+      private Card(
+          Checks checks,
+          Map<String, Object> extraParams,
+          String mcc,
+          Network network,
+          String networkAdviceCode,
+          String networkDeclineCode,
+          ThreeDSecure threeDSecure) {
         this.checks = checks;
         this.extraParams = extraParams;
+        this.mcc = mcc;
+        this.network = network;
+        this.networkAdviceCode = networkAdviceCode;
+        this.networkDeclineCode = networkDeclineCode;
         this.threeDSecure = threeDSecure;
       }
 
@@ -1902,12 +1937,26 @@ public class PaymentRecordReportPaymentParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private String mcc;
+
+        private Network network;
+
+        private String networkAdviceCode;
+
+        private String networkDeclineCode;
+
         private ThreeDSecure threeDSecure;
 
         /** Finalize and obtain parameter instance from this builder. */
         public PaymentRecordReportPaymentParams.PaymentMethodDetails.Card build() {
           return new PaymentRecordReportPaymentParams.PaymentMethodDetails.Card(
-              this.checks, this.extraParams, this.threeDSecure);
+              this.checks,
+              this.extraParams,
+              this.mcc,
+              this.network,
+              this.networkAdviceCode,
+              this.networkDeclineCode,
+              this.threeDSecure);
         }
 
         /** Verification checks performed on the card. */
@@ -1942,6 +1991,39 @@ public class PaymentRecordReportPaymentParams extends ApiRequestParams {
             this.extraParams = new HashMap<>();
           }
           this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+         * example, {@code 5812}.
+         */
+        public Builder setMcc(String mcc) {
+          this.mcc = mcc;
+          return this;
+        }
+
+        /**
+         * Identifies which network this charge was processed on. Can be {@code amex}, {@code
+         * cartes_bancaires}, {@code diners}, {@code discover}, {@code eftpos_au}, {@code interac},
+         * {@code jcb}, {@code link}, {@code mastercard}, {@code unionpay}, {@code visa}, or {@code
+         * unknown}.
+         */
+        public Builder setNetwork(
+            PaymentRecordReportPaymentParams.PaymentMethodDetails.Card.Network network) {
+          this.network = network;
+          return this;
+        }
+
+        /** Advice code from the card network for the failed payment. */
+        public Builder setNetworkAdviceCode(String networkAdviceCode) {
+          this.networkAdviceCode = networkAdviceCode;
+          return this;
+        }
+
+        /** Decline code from the card network for the failed payment. */
+        public Builder setNetworkDeclineCode(String networkDeclineCode) {
+          this.networkDeclineCode = networkDeclineCode;
           return this;
         }
 
@@ -2445,6 +2527,51 @@ public class PaymentRecordReportPaymentParams extends ApiRequestParams {
           Version(String value) {
             this.value = value;
           }
+        }
+      }
+
+      public enum Network implements ApiRequestParams.EnumParam {
+        @SerializedName("amex")
+        AMEX("amex"),
+
+        @SerializedName("cartes_bancaires")
+        CARTES_BANCAIRES("cartes_bancaires"),
+
+        @SerializedName("diners")
+        DINERS("diners"),
+
+        @SerializedName("discover")
+        DISCOVER("discover"),
+
+        @SerializedName("eftpos_au")
+        EFTPOS_AU("eftpos_au"),
+
+        @SerializedName("interac")
+        INTERAC("interac"),
+
+        @SerializedName("jcb")
+        JCB("jcb"),
+
+        @SerializedName("link")
+        LINK("link"),
+
+        @SerializedName("mastercard")
+        MASTERCARD("mastercard"),
+
+        @SerializedName("unionpay")
+        UNIONPAY("unionpay"),
+
+        @SerializedName("unknown")
+        UNKNOWN("unknown"),
+
+        @SerializedName("visa")
+        VISA("visa");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Network(String value) {
+          this.value = value;
         }
       }
     }

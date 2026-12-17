@@ -85,14 +85,6 @@ public class OutboundTransfer extends StripeObject implements HasId {
   String object;
 
   /**
-   * A link to the Stripe-hosted receipt for this OutboundTransfer. The receipt link remains active
-   * for 60 days from the OutboundTransfer creation date. After this period, the link will expire
-   * and the receipt url value will be null.
-   */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
-  /**
    * The recipient verification id for this OutboundTransfer. Only required for countries with
    * regulatory mandates to verify recipient names before OutboundTransfer creation.
    */
@@ -285,7 +277,7 @@ public class OutboundTransfer extends StripeObject implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class To extends StripeObject {
-    /** The monetary amount being credited to the destination. */
+    /** The monetary amount being credited to the payout method. */
     @SerializedName("credited")
     Amount credited;
 

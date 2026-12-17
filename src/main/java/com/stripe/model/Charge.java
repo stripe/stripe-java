@@ -9,7 +9,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ChargeCaptureParams;
 import com.stripe.param.ChargeCreateParams;
 import com.stripe.param.ChargeListParams;
@@ -586,7 +585,7 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
   public Charge capture(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/charges/%s/capture", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Charge.class);
   }
 
@@ -608,7 +607,7 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     String path = String.format("/v1/charges/%s/capture", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -842,7 +841,7 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
   public Charge update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/charges/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Charge.class);
   }
 
@@ -862,7 +861,7 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     String path = String.format("/v1/charges/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -903,8 +902,9 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     String taxId;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
@@ -1096,8 +1096,9 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(rule, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(rule, visitor);
     }
   }
 
@@ -1353,6 +1354,9 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     @SerializedName("wechat")
     Wechat wechat;
@@ -1832,9 +1836,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -2350,6 +2355,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
         /**
          * Indicates if Stripe used a network token, either user provided or Stripe managed when
          * processing the transaction.
@@ -2781,6 +2802,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
               @Setter
               @EqualsAndHashCode(callSuper = false)
               public static class NetworkToken extends StripeObject {
+                /** Two-digit number representing the network token's expiration month. */
+                @SerializedName("exp_month")
+                Long expMonth;
+
+                /** Four-digit number representing the network token's expiration year. */
+                @SerializedName("exp_year")
+                Long expYear;
+
+                /** Uniquely identifies this particular network token number. */
+                @SerializedName("fingerprint")
+                String fingerprint;
+
+                /** The last four digits of the network token. */
+                @SerializedName("last4")
+                String last4;
+
                 /**
                  * Indicates if Stripe used a network token, either user provided or Stripe managed
                  * when processing the transaction.
@@ -2912,9 +2949,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
           com.stripe.model.Address shippingAddress;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(billingAddress, responseGetter);
-            trySetResponseGetter(shippingAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(billingAddress, visitor);
+            visitActiveChild(shippingAddress, visitor);
           }
         }
 
@@ -2966,23 +3004,26 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
           com.stripe.model.Address shippingAddress;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(billingAddress, responseGetter);
-            trySetResponseGetter(shippingAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(billingAddress, visitor);
+            visitActiveChild(shippingAddress, visitor);
           }
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(masterpass, responseGetter);
-          trySetResponseGetter(visaCheckout, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(masterpass, visitor);
+          visitActiveChild(visaCheckout, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(mandate, responseGetter);
-        trySetResponseGetter(wallet, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(mandate, visitor);
+        visitActiveChild(wallet, visitor);
       }
     }
 
@@ -3868,9 +3909,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -4476,6 +4518,22 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
           @Setter
           @EqualsAndHashCode(callSuper = false)
           public static class NetworkToken extends StripeObject {
+            /** Two-digit number representing the network token's expiration month. */
+            @SerializedName("exp_month")
+            Long expMonth;
+
+            /** Four-digit number representing the network token's expiration year. */
+            @SerializedName("exp_year")
+            Long expYear;
+
+            /** Uniquely identifies this particular network token number. */
+            @SerializedName("fingerprint")
+            String fingerprint;
+
+            /** The last four digits of the network token. */
+            @SerializedName("last4")
+            String last4;
+
             /**
              * Indicates if Stripe used a network token, either user provided or Stripe managed when
              * processing the transaction.
@@ -4899,9 +4957,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(shipping, responseGetter);
-        trySetResponseGetter(verifiedAddress, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(shipping, visitor);
+        visitActiveChild(verifiedAddress, visitor);
       }
     }
 
@@ -5346,9 +5405,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -5408,6 +5468,10 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
        */
       @SerializedName("location")
       String location;
+
+      /** ID of the mandate used for this payment, if any. */
+      @SerializedName("mandate")
+      String mandate;
 
       /** Payer bank reference number for the payment. */
       @SerializedName("payment_reference")
@@ -5559,8 +5623,79 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(mandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(mandate, visitor);
+      }
+    }
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /** Internal card details. */
+      @SerializedName("card")
+      Card card;
+
+      /** ID of the multi-use Mandate created by, or used to make, this Vipps payment. */
+      @SerializedName("mandate")
+      String mandate;
+
+      /** Information about the multicapture capability of the payment method. */
+      @SerializedName("multicapture")
+      Multicapture multicapture;
+
+      /** The order reference that will be displayed to customers in the Vipps application. */
+      @SerializedName("reference")
+      String reference;
+
+      /**
+       * For more details about Card, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Card extends StripeObject {
+        /** Brand of the card used in the transaction. */
+        @SerializedName("brand")
+        String brand;
+
+        /** Two-letter ISO code representing the country of the card. */
+        @SerializedName("country")
+        String country;
+
+        /** Two digit number representing the card's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Two digit number representing the card's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** The last 4 digits of the card. */
+        @SerializedName("last4")
+        String last4;
+      }
+
+      /**
+       * For more details about Multicapture, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Multicapture extends StripeObject {
+        /**
+         * Indicates whether multicapture is supported. Can be {@code available} or {@code
+         * unavailable}.
+         */
+        @SerializedName("status")
+        String status;
       }
     }
 
@@ -5617,13 +5752,14 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     public static class Zip extends StripeObject {}
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(bancontact, responseGetter);
-      trySetResponseGetter(card, responseGetter);
-      trySetResponseGetter(ideal, responseGetter);
-      trySetResponseGetter(paypal, responseGetter);
-      trySetResponseGetter(sofort, responseGetter);
-      trySetResponseGetter(usBankAccount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(bancontact, visitor);
+      visitActiveChild(card, visitor);
+      visitActiveChild(ideal, visitor);
+      visitActiveChild(paypal, visitor);
+      visitActiveChild(sofort, visitor);
+      visitActiveChild(usBankAccount, visitor);
     }
   }
 
@@ -5723,31 +5859,32 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(destination, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(destination, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(allocatedFunds, responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(applicationFee, responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(billingDetails, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(failureBalanceTransaction, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(outcome, responseGetter);
-    trySetResponseGetter(paymentIntent, responseGetter);
-    trySetResponseGetter(paymentMethodDetails, responseGetter);
-    trySetResponseGetter(refunds, responseGetter);
-    trySetResponseGetter(review, responseGetter);
-    trySetResponseGetter(shipping, responseGetter);
-    trySetResponseGetter(source, responseGetter);
-    trySetResponseGetter(sourceTransfer, responseGetter);
-    trySetResponseGetter(transfer, responseGetter);
-    trySetResponseGetter(transferData, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(allocatedFunds, visitor);
+    visitActiveChild(application, visitor);
+    visitActiveChild(applicationFee, visitor);
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(billingDetails, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(failureBalanceTransaction, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(outcome, visitor);
+    visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentMethodDetails, visitor);
+    visitActiveChild(refunds, visitor);
+    visitActiveChild(review, visitor);
+    visitActiveChild(shipping, visitor);
+    visitActiveChild(source, visitor);
+    visitActiveChild(sourceTransfer, visitor);
+    visitActiveChild(transfer, visitor);
+    visitActiveChild(transferData, visitor);
   }
 }

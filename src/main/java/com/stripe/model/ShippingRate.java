@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ShippingRateCreateParams;
 import com.stripe.param.ShippingRateListParams;
 import com.stripe.param.ShippingRateRetrieveParams;
@@ -242,7 +241,7 @@ public class ShippingRate extends ApiResource implements HasId, MetadataStore<Sh
       throws StripeException {
     String path = String.format("/v1/shipping_rates/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, ShippingRate.class);
   }
 
@@ -257,7 +256,7 @@ public class ShippingRate extends ApiResource implements HasId, MetadataStore<Sh
     String path = String.format("/v1/shipping_rates/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -377,8 +376,8 @@ public class ShippingRate extends ApiResource implements HasId, MetadataStore<Sh
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(taxCode, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(taxCode, visitor);
   }
 }

@@ -16,13 +16,13 @@ public interface StripeCollectionInterface<T> extends StripeObjectInterface {
    * Get request options that were used to fetch the collection. This is useful for purposes of
    * pagination.
    */
-  RequestOptions getRequestOptions();
+  RequestOptions paginationRequestOptions();
 
   /**
    * Get request parameters that were used to fetch the collection. This is useful for purposes of
    * pagination.
    */
-  Map<String, Object> getRequestParams();
+  Map<String, Object> paginationRequestParams();
 
   /**
    * Set request options that were used to fetch the collection. This is required for purposes of

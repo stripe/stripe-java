@@ -233,8 +233,8 @@ public class BillSettingCreateParams extends ApiRequestParams {
       Map<String, Object> extraParams;
 
       /**
-       * <strong>Required.</strong> Determines if tax is calculated automatically based on a PTC or
-       * manually based on rules defined by the business. Defaults to &quot;manual&quot;.
+       * <strong>Required.</strong> Determines how tax is calculated. Create and update requests
+       * accept &quot;automatic&quot; or &quot;manual&quot; and default to &quot;manual&quot;.
        */
       @SerializedName("type")
       Type type;
@@ -287,8 +287,8 @@ public class BillSettingCreateParams extends ApiRequestParams {
         }
 
         /**
-         * <strong>Required.</strong> Determines if tax is calculated automatically based on a PTC
-         * or manually based on rules defined by the business. Defaults to &quot;manual&quot;.
+         * <strong>Required.</strong> Determines how tax is calculated. Create and update requests
+         * accept &quot;automatic&quot; or &quot;manual&quot; and default to &quot;manual&quot;.
          */
         public Builder setType(BillSettingCreateParams.Calculation.Tax.Type type) {
           this.type = type;
@@ -301,7 +301,10 @@ public class BillSettingCreateParams extends ApiRequestParams {
         AUTOMATIC("automatic"),
 
         @SerializedName("manual")
-        MANUAL("manual");
+        MANUAL("manual"),
+
+        @SerializedName("off")
+        OFF("off");
 
         @Getter(onMethod_ = {@Override})
         private final String value;

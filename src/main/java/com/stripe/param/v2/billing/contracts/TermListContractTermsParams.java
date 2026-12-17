@@ -20,11 +20,11 @@ public class TermListContractTermsParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Maximum results per page. */
+  /** The maximum number of terms to return on one page. */
   @SerializedName("limit")
   Long limit;
 
-  /** Filter terms by type. */
+  /** Only return terms of this type, for example {@code pricing_override}. */
   @SerializedName("type")
   Type type;
 
@@ -76,13 +76,13 @@ public class TermListContractTermsParams extends ApiRequestParams {
       return this;
     }
 
-    /** Maximum results per page. */
+    /** The maximum number of terms to return on one page. */
     public Builder setLimit(Long limit) {
       this.limit = limit;
       return this;
     }
 
-    /** Filter terms by type. */
+    /** Only return terms of this type, for example {@code pricing_override}. */
     public Builder setType(TermListContractTermsParams.Type type) {
       this.type = type;
       return this;

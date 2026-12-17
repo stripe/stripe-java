@@ -12,7 +12,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.reserve.HoldListParams;
 import com.stripe.param.reserve.HoldRetrieveParams;
 import java.util.List;
@@ -296,9 +295,9 @@ public class Hold extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(reservePlan, responseGetter);
-    trySetResponseGetter(sourceCharge, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(reservePlan, visitor);
+    visitActiveChild(sourceCharge, visitor);
   }
 }

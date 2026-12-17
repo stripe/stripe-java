@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.tax.FormCreateParams;
 import com.stripe.param.tax.FormListParams;
 import com.stripe.param.tax.FormPdfParams;
@@ -161,7 +160,7 @@ public class Form extends ApiResource implements HasId {
     String path =
         String.format("/v1/tax/forms/%s/corrections", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FormCorrection.class);
   }
 
@@ -191,7 +190,7 @@ public class Form extends ApiResource implements HasId {
         String.format("/v1/tax/forms/%s/corrections", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -261,7 +260,7 @@ public class Form extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/tax/forms/%s/pdf", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.FILES, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.FILES, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().requestStream(request);
   }
 
@@ -275,7 +274,7 @@ public class Form extends ApiResource implements HasId {
     String path = String.format("/v1/tax/forms/%s/pdf", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.FILES,
             ApiResource.RequestMethod.GET,
             path,
@@ -520,8 +519,9 @@ public class Form extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(account, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(account, visitor);
     }
   }
 
@@ -1289,9 +1289,9 @@ public class Form extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(correctedBy, responseGetter);
-    trySetResponseGetter(payee, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(correctedBy, visitor);
+    visitActiveChild(payee, visitor);
   }
 }

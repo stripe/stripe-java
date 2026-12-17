@@ -12,6 +12,10 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class CurrencyConversionCreateParams extends ApiRequestParams {
+  /** The type of balance to use for the conversion. Defaults to {@code financial_account}. */
+  @SerializedName("balance_type")
+  BalanceType balanceType;
+
   /**
    * Map of extra parameters for custom features not available in this client library. The content
    * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -22,8 +26,9 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
   Map<String, Object> extraParams;
 
   /**
-   * The ID of the Financial Account in which the Currency Conversion should be created. If omitted,
-   * it will be created in the payments balance.
+   * The ID of the Financial Account in which the Currency Conversion should be created. Required
+   * when {@code balance_type} is {@code financial_account} (the default). Must not be provided when
+   * {@code balance_type} is {@code payments}.
    */
   @SerializedName("financial_account")
   String financialAccount;
@@ -35,7 +40,10 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
   @SerializedName("from")
   From from;
 
-  /** The ID of the <a href="https://docs.stripe.com/api/fx_quotes">FX Quote</a> to use. */
+  /**
+   * The ID of the <a href="https://docs.stripe.com/api/fx_quotes">FX Quote</a> to use to lock the
+   * exchange rate.
+   */
   @SerializedName("fx_quote")
   String fxQuote;
 
@@ -46,7 +54,13 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
   To to;
 
   private CurrencyConversionCreateParams(
-      Map<String, Object> extraParams, String financialAccount, From from, String fxQuote, To to) {
+      BalanceType balanceType,
+      Map<String, Object> extraParams,
+      String financialAccount,
+      From from,
+      String fxQuote,
+      To to) {
+    this.balanceType = balanceType;
     this.extraParams = extraParams;
     this.financialAccount = financialAccount;
     this.from = from;
@@ -59,6 +73,8 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
   }
 
   public static class Builder {
+    private BalanceType balanceType;
+
     private Map<String, Object> extraParams;
 
     private String financialAccount;
@@ -72,7 +88,18 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
     /** Finalize and obtain parameter instance from this builder. */
     public CurrencyConversionCreateParams build() {
       return new CurrencyConversionCreateParams(
-          this.extraParams, this.financialAccount, this.from, this.fxQuote, this.to);
+          this.balanceType,
+          this.extraParams,
+          this.financialAccount,
+          this.from,
+          this.fxQuote,
+          this.to);
+    }
+
+    /** The type of balance to use for the conversion. Defaults to {@code financial_account}. */
+    public Builder setBalanceType(CurrencyConversionCreateParams.BalanceType balanceType) {
+      this.balanceType = balanceType;
+      return this;
     }
 
     /**
@@ -102,8 +129,9 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
     }
 
     /**
-     * The ID of the Financial Account in which the Currency Conversion should be created. If
-     * omitted, it will be created in the payments balance.
+     * The ID of the Financial Account in which the Currency Conversion should be created. Required
+     * when {@code balance_type} is {@code financial_account} (the default). Must not be provided
+     * when {@code balance_type} is {@code payments}.
      */
     public Builder setFinancialAccount(String financialAccount) {
       this.financialAccount = financialAccount;
@@ -119,7 +147,10 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** The ID of the <a href="https://docs.stripe.com/api/fx_quotes">FX Quote</a> to use. */
+    /**
+     * The ID of the <a href="https://docs.stripe.com/api/fx_quotes">FX Quote</a> to use to lock the
+     * exchange rate.
+     */
     public Builder setFxQuote(String fxQuote) {
       this.fxQuote = fxQuote;
       return this;
@@ -313,6 +344,21 @@ public class CurrencyConversionCreateParams extends ApiRequestParams {
         this.extraParams.putAll(map);
         return this;
       }
+    }
+  }
+
+  public enum BalanceType implements ApiRequestParams.EnumParam {
+    @SerializedName("financial_account")
+    FINANCIAL_ACCOUNT("financial_account"),
+
+    @SerializedName("payments")
+    PAYMENTS("payments");
+
+    @Getter(onMethod_ = {@Override})
+    private final String value;
+
+    BalanceType(String value) {
+      this.value = value;
     }
   }
 }

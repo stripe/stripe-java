@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.OrderCreateParams;
 import com.stripe.param.OrderListParams;
 import com.stripe.param.OrderRetrieveParams;
@@ -393,7 +392,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
   public Order submit(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/orders/%s/submit", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Order.class);
   }
 
@@ -419,7 +418,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String path = String.format("/v1/orders/%s/submit", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -445,7 +444,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
   public Order update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/orders/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Order.class);
   }
 
@@ -465,7 +464,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String path = String.format("/v1/orders/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -520,8 +519,9 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String phone;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
@@ -1616,21 +1616,24 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(destination, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(destination, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(transferData, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(transferData, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(paymentIntent, responseGetter);
-      trySetResponseGetter(settings, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(paymentIntent, visitor);
+      visitActiveChild(settings, visitor);
     }
   }
 
@@ -1725,16 +1728,18 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
       Long taxableAmount;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(rate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(rate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingRate, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingRate, visitor);
       if (taxes != null) {
-        taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+        taxes.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -1760,8 +1765,9 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String phone;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
@@ -1894,8 +1900,9 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
         com.stripe.model.Discount discount;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(discount, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(discount, visitor);
         }
       }
 
@@ -1941,41 +1948,44 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
         Long taxableAmount;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(rate, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(rate, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (discounts != null) {
-          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+          discounts.forEach(x -> visitActiveChild(x, visitor));
         }
         if (taxes != null) {
-          taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+          taxes.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(breakdown, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(breakdown, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(billingDetails, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(application, visitor);
+    visitActiveChild(billingDetails, visitor);
+    visitActiveChild(customer, visitor);
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(lineItems, responseGetter);
-    trySetResponseGetter(payment, responseGetter);
-    trySetResponseGetter(shippingCost, responseGetter);
-    trySetResponseGetter(shippingDetails, responseGetter);
-    trySetResponseGetter(totalDetails, responseGetter);
+    visitActiveChild(lineItems, visitor);
+    visitActiveChild(payment, visitor);
+    visitActiveChild(shippingCost, visitor);
+    visitActiveChild(shippingDetails, visitor);
+    visitActiveChild(totalDetails, visitor);
   }
 }

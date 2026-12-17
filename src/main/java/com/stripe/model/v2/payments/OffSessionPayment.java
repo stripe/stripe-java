@@ -30,9 +30,9 @@ public class OffSessionPayment extends StripeObject implements HasId {
   @SerializedName("amount_details")
   AmountDetails amountDetails;
 
-  /** Amount intended to be collected by this payment. */
-  @SerializedName("amount_requested")
-  Amount amountRequested;
+  /** The total amount to collect, including tax when applicable. */
+  @SerializedName("amount_total")
+  Amount amountTotal;
 
   /** The application associated with this OffSessionPayment. */
   @SerializedName("application")
@@ -42,13 +42,9 @@ public class OffSessionPayment extends StripeObject implements HasId {
   @SerializedName("application_fee_amount_requested")
   Amount applicationFeeAmountRequested;
 
-  /**
-   * The frequency of the underlying payment.
-   *
-   * <p>One of {@code recurring}, or {@code unscheduled}.
-   */
-  @SerializedName("cadence")
-  String cadence;
+  /** Details about automatic tax calculation. */
+  @SerializedName("automatic_tax")
+  AutomaticTax automaticTax;
 
   /**
    * Creation time of the OffSessionPayment. Represented as a RFC 3339 date &amp; time UTC value in
@@ -57,9 +53,20 @@ public class OffSessionPayment extends StripeObject implements HasId {
   @SerializedName("created")
   Instant created;
 
-  /** ID of the Customer to which this OffSessionPayment belongs. */
+  /** Three-letter ISO currency code, in lowercase. */
+  @SerializedName("currency")
+  String currency;
+
+  /** ID of the Customer to which this OffSessionPayment belongs, if one exists. */
   @SerializedName("customer")
   String customer;
+
+  /**
+   * ID of the Account representing the customer to which this OffSessionPayment belongs, if one
+   * exists.
+   */
+  @SerializedName("customer_account")
+  String customerAccount;
 
   /** An arbitrary string attached to the object. Often useful for displaying to users. */
   @SerializedName("description")
@@ -68,20 +75,28 @@ public class OffSessionPayment extends StripeObject implements HasId {
   /**
    * The reason why the OffSessionPayment failed.
    *
-   * <p>One of {@code authorization_expired}, {@code exceeded_retry_window}, {@code
-   * no_valid_payment_method}, {@code rejected_by_partner}, or {@code retries_exhausted}.
+   * <p>One of {@code customer_invalid}, {@code exceeded_retry_window}, {@code
+   * no_valid_payment_method}, {@code payment_method_currency_invalid}, {@code rejected_by_partner},
+   * or {@code retries_exhausted}.
    */
   @SerializedName("failure_reason")
   String failureReason;
+
+  /** ID of the FuturePaymentContext associated with this OffSessionPayment, if one exists. */
+  @SerializedName("future_payment_context")
+  String futurePaymentContext;
 
   /** Unique identifier for the object. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
   String id;
 
-  /** The payment error encountered in the previous attempt to authorize the payment. */
-  @SerializedName("last_authorization_attempt_error")
-  String lastAuthorizationAttemptError;
+  /**
+   * The persisted item groups for this OffSessionPayment, in their original order. Null for
+   * raw-amount payments.
+   */
+  @SerializedName("items")
+  List<OffSessionPayment.Item> items;
 
   /** Payment attempt record for the latest attempt, if one exists. */
   @SerializedName("latest_payment_attempt_record")
@@ -137,9 +152,16 @@ public class OffSessionPayment extends StripeObject implements HasId {
   @SerializedName("payments_orchestration")
   PaymentsOrchestration paymentsOrchestration;
 
-  /** Details about the OffSessionPayment retries. */
-  @SerializedName("retry_details")
-  RetryDetails retryDetails;
+  /**
+   * Presentment currency configured on the associated FuturePaymentContext, available regardless of
+   * payment progress. Null when the context has no Adaptive Pricing configuration.
+   */
+  @SerializedName("presentment_details")
+  PresentmentDetails presentmentDetails;
+
+  /** Retry configuration and attempts for this OffSessionPayment. */
+  @SerializedName("retries")
+  Retries retries;
 
   /**
    * Text that appears on the customer's statement as the statement descriptor for a non-card
@@ -161,8 +183,9 @@ public class OffSessionPayment extends StripeObject implements HasId {
   String statementDescriptorSuffix;
 
   /**
-   * Status of this OffSessionPayment, one of {@code pending}, {@code pending_retry}, {@code
-   * processing}, {@code failed}, {@code canceled}, or {@code succeeded}.
+   * Status of this OffSessionPayment, one of {@code pending_initial_attempt}, {@code
+   * pending_retry}, {@code processing}, {@code failed}, {@code canceled}, {@code succeeded}, or
+   * {@code paused}.
    */
   @SerializedName("status")
   String status;
@@ -174,6 +197,10 @@ public class OffSessionPayment extends StripeObject implements HasId {
   /** Test clock that can be used to advance the retry attempts in a sandbox. */
   @SerializedName("test_clock")
   String testClock;
+
+  /** Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments. */
+  @SerializedName("total_details")
+  TotalDetails totalDetails;
 
   /**
    * The data that automatically creates a Transfer after the payment finalizes. Learn more about
@@ -318,6 +345,100 @@ public class OffSessionPayment extends StripeObject implements HasId {
     }
   }
 
+  /** Details about automatic tax calculation. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class AutomaticTax extends StripeObject {
+    /** Whether automatic tax calculation is enabled for this OffSessionPayment. */
+    @SerializedName("enabled")
+    Boolean enabled;
+
+    /**
+     * The account liable for tax. Null when automatic tax is disabled; otherwise, an object with
+     * type set to {@code self}, indicating the account making the API request.
+     */
+    @SerializedName("liability")
+    Liability liability;
+
+    /**
+     * The account liable for tax. Null when automatic tax is disabled; otherwise, an object with
+     * type set to {@code self}, indicating the account making the API request.
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Liability extends StripeObject {
+      /**
+       * The type of account liable for tax.
+       *
+       * <p>Equal to {@code self}.
+       */
+      @SerializedName("type")
+      String type;
+    }
+  }
+
+  /**
+   * For more details about Item, please refer to the <a href="https://docs.stripe.com/api">API
+   * Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Item extends StripeObject {
+    /** The persisted one-time prices in this item group. */
+    @SerializedName("one_time_price")
+    OneTimePrice oneTimePrice;
+
+    /**
+     * The type of item. Currently, only {@code one_time_price} is supported.
+     *
+     * <p>Equal to {@code one_time_price}.
+     */
+    @SerializedName("type")
+    String type;
+
+    /** The persisted one-time prices in this item group. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class OneTimePrice extends StripeObject {
+      /** A description of this item group. */
+      @SerializedName("description")
+      String description;
+
+      /** The resolved price IDs and quantities in their original order. */
+      @SerializedName("items")
+      List<OffSessionPayment.Item.OneTimePrice.InnerItem> items;
+
+      /** Additional information about this item group. */
+      @SerializedName("metadata")
+      Map<String, String> metadata;
+
+      /**
+       * For more details about InnerItem, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class InnerItem extends StripeObject {
+        /** An opaque key for this Price entry, unique within the Off-Session Payment. */
+        @SerializedName("key")
+        String key;
+
+        /** The ID of the resolved one-time Price. */
+        @SerializedName("price")
+        String price;
+
+        /** Quantity of this price in the item group. */
+        @SerializedName("quantity")
+        Long quantity;
+      }
+    }
+  }
+
   /** Details from the latest Payment Attempt Record, if one exists. */
   @Getter
   @Setter
@@ -437,26 +558,52 @@ public class OffSessionPayment extends StripeObject implements HasId {
     Boolean enabled;
   }
 
-  /** Details about the OffSessionPayment retries. */
+  /**
+   * Presentment currency configured on the associated FuturePaymentContext, available regardless of
+   * payment progress. Null when the context has no Adaptive Pricing configuration.
+   */
   @Getter
   @Setter
   @EqualsAndHashCode(callSuper = false)
-  public static class RetryDetails extends StripeObject {
+  public static class PresentmentDetails extends StripeObject {
+    /**
+     * Three-letter ISO currency code configured on the associated FuturePaymentContext, in
+     * lowercase, for example, cad.
+     */
+    @SerializedName("presentment_currency")
+    String presentmentCurrency;
+  }
+
+  /** Retry configuration and attempts for this OffSessionPayment. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Retries extends StripeObject {
     /** Number of authorization attempts so far. */
     @SerializedName("attempts")
     Long attempts;
 
+    /** Whether retries are enabled for this OffSessionPayment. */
+    @SerializedName("enabled")
+    Boolean enabled;
+
     /** The pre-configured retry policy to use for the payment. */
     @SerializedName("retry_policy")
     String retryPolicy;
+  }
 
-    /**
-     * Indicates the strategy for how you want Stripe to retry the payment.
-     *
-     * <p>One of {@code heuristic}, {@code none}, {@code scheduled}, or {@code smart}.
-     */
-    @SerializedName("retry_strategy")
-    String retryStrategy;
+  /** Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class TotalDetails extends StripeObject {
+    /** The subtotal of the items, including any inclusive tax and excluding exclusive tax. */
+    @SerializedName("amount_subtotal")
+    Amount amountSubtotal;
+
+    /** The calculated tax amount, including zero. Null when automatic tax was disabled. */
+    @SerializedName("amount_tax")
+    Amount amountTax;
   }
 
   /**

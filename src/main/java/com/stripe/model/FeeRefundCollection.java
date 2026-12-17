@@ -20,9 +20,8 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(Map<String, Object> params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -35,15 +34,14 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(Map<String, Object> params, RequestOptions options)
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FeeRefund.class);
   }
 
@@ -54,9 +52,8 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(FeeRefundCollectionCreateParams params) throws StripeException {
     return create(params, (RequestOptions) null);
@@ -69,16 +66,15 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(FeeRefundCollectionCreateParams params, RequestOptions options)
       throws StripeException {
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -107,7 +103,7 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, FeeRefundCollection.class);
   }
 
@@ -132,7 +128,7 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -168,7 +164,7 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
       throws StripeException {
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, FeeRefund.class);
   }
 
@@ -183,7 +179,7 @@ public class FeeRefundCollection extends StripeCollection<FeeRefund> {
     String path = String.format("%s/%s", this.getUrl(), ApiResource.urlEncodeId(id));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,

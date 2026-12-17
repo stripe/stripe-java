@@ -174,7 +174,7 @@ public class Program extends ApiResource implements HasId, MetadataStore<Program
   public Program update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/issuing/programs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Program.class);
   }
 
@@ -188,7 +188,7 @@ public class Program extends ApiResource implements HasId, MetadataStore<Program
     String path = String.format("/v1/issuing/programs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

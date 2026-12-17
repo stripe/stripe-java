@@ -9,7 +9,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.CardUpdateOnAccountParams;
 import com.stripe.param.CardUpdateOnCustomerParams;
 import java.util.List;
@@ -366,7 +365,7 @@ public class Card extends ApiResource
           null);
     }
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, url, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, url, params, options);
     return getResponseGetter().request(request, Card.class);
   }
 
@@ -410,7 +409,7 @@ public class Card extends ApiResource
           null);
     }
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             url,
@@ -459,7 +458,7 @@ public class Card extends ApiResource
           null);
     }
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             url,
@@ -526,7 +525,7 @@ public class Card extends ApiResource
           null);
     }
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, url, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, url, params, options);
     return getResponseGetter().request(request, Card.class);
   }
 
@@ -582,9 +581,9 @@ public class Card extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(account, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(account, visitor);
+    visitActiveChild(customer, visitor);
   }
 }

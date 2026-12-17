@@ -18,7 +18,7 @@ public class CardUpdateParams extends ApiRequestParams {
   @SerializedName("cancellation_reason")
   CancellationReason cancellationReason;
 
-  /** Updates the cryptocurrency used to fund this card's existing crypto wallet. */
+  /** Updates this card's existing crypto wallet. */
   @SerializedName("crypto_wallet")
   CryptoWallet cryptoWallet;
 
@@ -76,9 +76,8 @@ public class CardUpdateParams extends ApiRequestParams {
 
   /**
    * Dictates whether authorizations can be approved on this card. May be blocked from activating
-   * cards depending on past-due Cardholder requirements. Defaults to {@code inactive}. If this card
-   * is being canceled because it was lost or stolen, this information should be provided as {@code
-   * cancellation_reason}.
+   * cards depending on past-due Cardholder requirements. If this card is being canceled because it
+   * was lost or stolen, this information should be provided as {@code cancellation_reason}.
    */
   @SerializedName("status")
   Status status;
@@ -162,7 +161,7 @@ public class CardUpdateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Updates the cryptocurrency used to fund this card's existing crypto wallet. */
+    /** Updates this card's existing crypto wallet. */
     public Builder setCryptoWallet(CardUpdateParams.CryptoWallet cryptoWallet) {
       this.cryptoWallet = cryptoWallet;
       return this;
@@ -334,9 +333,8 @@ public class CardUpdateParams extends ApiRequestParams {
 
     /**
      * Dictates whether authorizations can be approved on this card. May be blocked from activating
-     * cards depending on past-due Cardholder requirements. Defaults to {@code inactive}. If this
-     * card is being canceled because it was lost or stolen, this information should be provided as
-     * {@code cancellation_reason}.
+     * cards depending on past-due Cardholder requirements. If this card is being canceled because
+     * it was lost or stolen, this information should be provided as {@code cancellation_reason}.
      */
     public Builder setStatus(CardUpdateParams.Status status) {
       this.status = status;
@@ -347,10 +345,19 @@ public class CardUpdateParams extends ApiRequestParams {
   @Getter
   @EqualsAndHashCode(callSuper = false)
   public static class CryptoWallet {
+    /** Updates the public address of the card's crypto wallet. Omit to keep the current address. */
+    @SerializedName("address")
+    Object address;
+
     /**
-     * <strong>Required.</strong> Updates the crypto wallet's funding currency for subsequent card
-     * movements. This doesn't convert existing balances or change the wallet's address, chain, or
-     * type.
+     * Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+     */
+    @SerializedName("chain")
+    Object chain;
+
+    /**
+     * Updates the crypto wallet's funding currency for subsequent card movements. This doesn't
+     * convert existing balances or change the wallet's type.
      */
     @SerializedName("currency")
     Object currency;
@@ -364,7 +371,10 @@ public class CardUpdateParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
-    private CryptoWallet(Object currency, Map<String, Object> extraParams) {
+    private CryptoWallet(
+        Object address, Object chain, Object currency, Map<String, Object> extraParams) {
+      this.address = address;
+      this.chain = chain;
       this.currency = currency;
       this.extraParams = extraParams;
     }
@@ -374,19 +384,55 @@ public class CardUpdateParams extends ApiRequestParams {
     }
 
     public static class Builder {
+      private Object address;
+
+      private Object chain;
+
       private Object currency;
 
       private Map<String, Object> extraParams;
 
       /** Finalize and obtain parameter instance from this builder. */
       public CardUpdateParams.CryptoWallet build() {
-        return new CardUpdateParams.CryptoWallet(this.currency, this.extraParams);
+        return new CardUpdateParams.CryptoWallet(
+            this.address, this.chain, this.currency, this.extraParams);
       }
 
       /**
-       * <strong>Required.</strong> Updates the crypto wallet's funding currency for subsequent card
-       * movements. This doesn't convert existing balances or change the wallet's address, chain, or
-       * type.
+       * Updates the public address of the card's crypto wallet. Omit to keep the current address.
+       */
+      public Builder setAddress(String address) {
+        this.address = address;
+        return this;
+      }
+
+      /**
+       * Updates the public address of the card's crypto wallet. Omit to keep the current address.
+       */
+      public Builder setAddress(EmptyParam address) {
+        this.address = address;
+        return this;
+      }
+
+      /**
+       * Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+       */
+      public Builder setChain(String chain) {
+        this.chain = chain;
+        return this;
+      }
+
+      /**
+       * Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+       */
+      public Builder setChain(EmptyParam chain) {
+        this.chain = chain;
+        return this;
+      }
+
+      /**
+       * Updates the crypto wallet's funding currency for subsequent card movements. This doesn't
+       * convert existing balances or change the wallet's type.
        */
       public Builder setCurrency(String currency) {
         this.currency = currency;
@@ -394,9 +440,8 @@ public class CardUpdateParams extends ApiRequestParams {
       }
 
       /**
-       * <strong>Required.</strong> Updates the crypto wallet's funding currency for subsequent card
-       * movements. This doesn't convert existing balances or change the wallet's address, chain, or
-       * type.
+       * Updates the crypto wallet's funding currency for subsequent card movements. This doesn't
+       * convert existing balances or change the wallet's type.
        */
       public Builder setCurrency(EmptyParam currency) {
         this.currency = currency;

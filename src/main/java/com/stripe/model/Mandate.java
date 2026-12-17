@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.MandateListParams;
 import com.stripe.param.MandateRetrieveParams;
 import java.util.List;
@@ -318,6 +317,9 @@ public class Mandate extends ApiResource implements HasId {
     @SerializedName("sepa_debit")
     SepaDebit sepaDebit;
 
+    @SerializedName("swish")
+    Swish swish;
+
     @SerializedName("toss_pay")
     TossPay tossPay;
 
@@ -337,6 +339,9 @@ public class Mandate extends ApiResource implements HasId {
 
     @SerializedName("us_bank_account")
     UsBankAccount usBankAccount;
+
+    @SerializedName("vipps")
+    Vipps vipps;
 
     /**
      * For more details about AcssDebit, please refer to the <a
@@ -837,6 +842,15 @@ public class Mandate extends ApiResource implements HasId {
     }
 
     /**
+     * For more details about Swish, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Swish extends StripeObject {}
+
+    /**
      * For more details about TossPay, please refer to the <a href="https://docs.stripe.com/api">API
      * Reference.</a>
      */
@@ -905,6 +919,23 @@ public class Mandate extends ApiResource implements HasId {
       @SerializedName("collection_method")
       String collectionMethod;
     }
+
+    /**
+     * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+     * Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps extends StripeObject {
+      /** HTTPS URL where the customer can manage the agreement. */
+      @SerializedName("management_url")
+      String managementUrl;
+
+      /** Product name displayed when the customer approved the agreement. */
+      @SerializedName("product_name")
+      String productName;
+    }
   }
 
   /**
@@ -925,8 +956,8 @@ public class Mandate extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(paymentMethod, visitor);
   }
 }

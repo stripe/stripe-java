@@ -22,6 +22,13 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
   @SerializedName("amount")
   Long amount;
 
+  /**
+   * Details about ATM activity to simulate. Only allowed when {@code merchant_data.category} is
+   * {@code automated_cash_disburse}.
+   */
+  @SerializedName("atm_data")
+  AtmData atmData;
+
   /** <strong>Required.</strong> Card associated with this transaction. */
   @SerializedName("card")
   String card;
@@ -80,6 +87,7 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
 
   private TransactionCreateForceCaptureParams(
       Long amount,
+      AtmData atmData,
       String card,
       String currency,
       List<String> expand,
@@ -90,6 +98,7 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
       PurchaseDetails purchaseDetails,
       SettlementDetails settlementDetails) {
     this.amount = amount;
+    this.atmData = atmData;
     this.card = card;
     this.currency = currency;
     this.expand = expand;
@@ -107,6 +116,8 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
 
   public static class Builder {
     private Long amount;
+
+    private AtmData atmData;
 
     private String card;
 
@@ -130,6 +141,7 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
     public TransactionCreateForceCaptureParams build() {
       return new TransactionCreateForceCaptureParams(
           this.amount,
+          this.atmData,
           this.card,
           this.currency,
           this.expand,
@@ -148,6 +160,15 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
      */
     public Builder setAmount(Long amount) {
       this.amount = amount;
+      return this;
+    }
+
+    /**
+     * Details about ATM activity to simulate. Only allowed when {@code merchant_data.category} is
+     * {@code automated_cash_disburse}.
+     */
+    public Builder setAtmData(TransactionCreateForceCaptureParams.AtmData atmData) {
+      this.atmData = atmData;
       return this;
     }
 
@@ -262,6 +283,91 @@ public class TransactionCreateForceCaptureParams extends ApiRequestParams {
         TransactionCreateForceCaptureParams.SettlementDetails settlementDetails) {
       this.settlementDetails = settlementDetails;
       return this;
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class AtmData {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    /** The ATM location to simulate, such as a street address or branch descriptor. */
+    @SerializedName("location_descriptor")
+    String locationDescriptor;
+
+    /** The ATM institution or operator name, label, or identifier to simulate. */
+    @SerializedName("name_descriptor")
+    String nameDescriptor;
+
+    private AtmData(
+        Map<String, Object> extraParams, String locationDescriptor, String nameDescriptor) {
+      this.extraParams = extraParams;
+      this.locationDescriptor = locationDescriptor;
+      this.nameDescriptor = nameDescriptor;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      private String locationDescriptor;
+
+      private String nameDescriptor;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public TransactionCreateForceCaptureParams.AtmData build() {
+        return new TransactionCreateForceCaptureParams.AtmData(
+            this.extraParams, this.locationDescriptor, this.nameDescriptor);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * TransactionCreateForceCaptureParams.AtmData#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link TransactionCreateForceCaptureParams.AtmData#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+
+      /** The ATM location to simulate, such as a street address or branch descriptor. */
+      public Builder setLocationDescriptor(String locationDescriptor) {
+        this.locationDescriptor = locationDescriptor;
+        return this;
+      }
+
+      /** The ATM institution or operator name, label, or identifier to simulate. */
+      public Builder setNameDescriptor(String nameDescriptor) {
+        this.nameDescriptor = nameDescriptor;
+        return this;
+      }
     }
   }
 

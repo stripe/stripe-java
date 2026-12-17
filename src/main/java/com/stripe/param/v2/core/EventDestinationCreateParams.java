@@ -31,6 +31,21 @@ public class EventDestinationCreateParams extends ApiRequestParams {
   @SerializedName("enabled_events")
   List<String> enabledEvents;
 
+  /**
+   * Filters keyed by event type. Omit this field or pass an empty object to deliver every enabled
+   * event. Null is invalid.
+   */
+  @SerializedName("event_filters")
+  Map<String, EventDestinationCreateParams.EventFilter> eventFilters;
+
+  /**
+   * Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+   * omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+   * version are accepted.
+   */
+  @SerializedName("event_filters_api_version")
+  String eventFiltersApiVersion;
+
   /** <strong>Required.</strong> Whether to deliver as snapshot or thin events. */
   @SerializedName("event_payload")
   EventPayload eventPayload;
@@ -78,6 +93,14 @@ public class EventDestinationCreateParams extends ApiRequestParams {
   String snapshotApiVersion;
 
   /**
+   * The initial status of the destination. Defaults to {@code enabled}. A destination created as
+   * {@code disabled} receives no delivery attempts until it is enabled. After creation, use the
+   * enable and disable actions to change the status.
+   */
+  @SerializedName("status")
+  Status status;
+
+  /**
    * <strong>Required.</strong> The delivery transport. Chosen when the destination is created and
    * cannot be changed by update.
    */
@@ -96,6 +119,8 @@ public class EventDestinationCreateParams extends ApiRequestParams {
       AzureEventGrid azureEventGrid,
       String description,
       List<String> enabledEvents,
+      Map<String, EventDestinationCreateParams.EventFilter> eventFilters,
+      String eventFiltersApiVersion,
       EventPayload eventPayload,
       List<String> eventsFrom,
       Map<String, Object> extraParams,
@@ -103,12 +128,15 @@ public class EventDestinationCreateParams extends ApiRequestParams {
       Map<String, String> metadata,
       String name,
       String snapshotApiVersion,
+      Status status,
       Type type,
       WebhookEndpoint webhookEndpoint) {
     this.amazonEventbridge = amazonEventbridge;
     this.azureEventGrid = azureEventGrid;
     this.description = description;
     this.enabledEvents = enabledEvents;
+    this.eventFilters = eventFilters;
+    this.eventFiltersApiVersion = eventFiltersApiVersion;
     this.eventPayload = eventPayload;
     this.eventsFrom = eventsFrom;
     this.extraParams = extraParams;
@@ -116,6 +144,7 @@ public class EventDestinationCreateParams extends ApiRequestParams {
     this.metadata = metadata;
     this.name = name;
     this.snapshotApiVersion = snapshotApiVersion;
+    this.status = status;
     this.type = type;
     this.webhookEndpoint = webhookEndpoint;
   }
@@ -133,6 +162,10 @@ public class EventDestinationCreateParams extends ApiRequestParams {
 
     private List<String> enabledEvents;
 
+    private Map<String, EventDestinationCreateParams.EventFilter> eventFilters;
+
+    private String eventFiltersApiVersion;
+
     private EventPayload eventPayload;
 
     private List<String> eventsFrom;
@@ -147,6 +180,8 @@ public class EventDestinationCreateParams extends ApiRequestParams {
 
     private String snapshotApiVersion;
 
+    private Status status;
+
     private Type type;
 
     private WebhookEndpoint webhookEndpoint;
@@ -158,6 +193,8 @@ public class EventDestinationCreateParams extends ApiRequestParams {
           this.azureEventGrid,
           this.description,
           this.enabledEvents,
+          this.eventFilters,
+          this.eventFiltersApiVersion,
           this.eventPayload,
           this.eventsFrom,
           this.extraParams,
@@ -165,6 +202,7 @@ public class EventDestinationCreateParams extends ApiRequestParams {
           this.metadata,
           this.name,
           this.snapshotApiVersion,
+          this.status,
           this.type,
           this.webhookEndpoint);
     }
@@ -211,6 +249,42 @@ public class EventDestinationCreateParams extends ApiRequestParams {
         this.enabledEvents = new ArrayList<>();
       }
       this.enabledEvents.addAll(elements);
+      return this;
+    }
+
+    /**
+     * Add a key/value pair to `eventFilters` map. A map is initialized for the first `put/putAll`
+     * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+     * EventDestinationCreateParams#eventFilters} for the field documentation.
+     */
+    public Builder putEventFilter(String key, EventDestinationCreateParams.EventFilter value) {
+      if (this.eventFilters == null) {
+        this.eventFilters = new HashMap<>();
+      }
+      this.eventFilters.put(key, value);
+      return this;
+    }
+
+    /**
+     * Add all map key/value pairs to `eventFilters` map. A map is initialized for the first
+     * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+     * See {@link EventDestinationCreateParams#eventFilters} for the field documentation.
+     */
+    public Builder putAllEventFilter(Map<String, EventDestinationCreateParams.EventFilter> map) {
+      if (this.eventFilters == null) {
+        this.eventFilters = new HashMap<>();
+      }
+      this.eventFilters.putAll(map);
+      return this;
+    }
+
+    /**
+     * Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+     * omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+     * version are accepted.
+     */
+    public Builder setEventFiltersApiVersion(String eventFiltersApiVersion) {
+      this.eventFiltersApiVersion = eventFiltersApiVersion;
       return this;
     }
 
@@ -336,6 +410,16 @@ public class EventDestinationCreateParams extends ApiRequestParams {
      */
     public Builder setSnapshotApiVersion(String snapshotApiVersion) {
       this.snapshotApiVersion = snapshotApiVersion;
+      return this;
+    }
+
+    /**
+     * The initial status of the destination. Defaults to {@code enabled}. A destination created as
+     * {@code disabled} receives no delivery attempts until it is enabled. After creation, use the
+     * enable and disable actions to change the status.
+     */
+    public Builder setStatus(EventDestinationCreateParams.Status status) {
+      this.status = status;
       return this;
     }
 
@@ -562,6 +646,184 @@ public class EventDestinationCreateParams extends ApiRequestParams {
 
   @Getter
   @EqualsAndHashCode(callSuper = false)
+  public static class EventFilter {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    /** <strong>Required.</strong> The language of the filter expression. */
+    @SerializedName("language")
+    Language language;
+
+    /**
+     * <strong>Required.</strong> The TypeScript expression. Present when language is typescript.
+     */
+    @SerializedName("typescript")
+    Typescript typescript;
+
+    private EventFilter(Map<String, Object> extraParams, Language language, Typescript typescript) {
+      this.extraParams = extraParams;
+      this.language = language;
+      this.typescript = typescript;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      private Language language;
+
+      private Typescript typescript;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public EventDestinationCreateParams.EventFilter build() {
+        return new EventDestinationCreateParams.EventFilter(
+            this.extraParams, this.language, this.typescript);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * EventDestinationCreateParams.EventFilter#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link EventDestinationCreateParams.EventFilter#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+
+      /** <strong>Required.</strong> The language of the filter expression. */
+      public Builder setLanguage(EventDestinationCreateParams.EventFilter.Language language) {
+        this.language = language;
+        return this;
+      }
+
+      /**
+       * <strong>Required.</strong> The TypeScript expression. Present when language is typescript.
+       */
+      public Builder setTypescript(EventDestinationCreateParams.EventFilter.Typescript typescript) {
+        this.typescript = typescript;
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Typescript {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * <strong>Required.</strong> TypeScript expression evaluated against the thin event. Must
+       * return a boolean.
+       */
+      @SerializedName("source")
+      String source;
+
+      private Typescript(Map<String, Object> extraParams, String source) {
+        this.extraParams = extraParams;
+        this.source = source;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private String source;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public EventDestinationCreateParams.EventFilter.Typescript build() {
+          return new EventDestinationCreateParams.EventFilter.Typescript(
+              this.extraParams, this.source);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link EventDestinationCreateParams.EventFilter.Typescript#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link EventDestinationCreateParams.EventFilter.Typescript#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * <strong>Required.</strong> TypeScript expression evaluated against the thin event. Must
+         * return a boolean.
+         */
+        public Builder setSource(String source) {
+          this.source = source;
+          return this;
+        }
+      }
+    }
+
+    public enum Language implements ApiRequestParams.EnumParam {
+      @SerializedName("typescript")
+      TYPESCRIPT("typescript");
+
+      @Getter(onMethod_ = {@Override})
+      private final String value;
+
+      Language(String value) {
+        this.value = value;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
   public static class WebhookEndpoint {
     /**
      * Map of extra parameters for custom features not available in this client library. The content
@@ -662,6 +924,21 @@ public class EventDestinationCreateParams extends ApiRequestParams {
     private final String value;
 
     Include(String value) {
+      this.value = value;
+    }
+  }
+
+  public enum Status implements ApiRequestParams.EnumParam {
+    @SerializedName("disabled")
+    DISABLED("disabled"),
+
+    @SerializedName("enabled")
+    ENABLED("enabled");
+
+    @Getter(onMethod_ = {@Override})
+    private final String value;
+
+    Status(String value) {
       this.value = value;
     }
   }

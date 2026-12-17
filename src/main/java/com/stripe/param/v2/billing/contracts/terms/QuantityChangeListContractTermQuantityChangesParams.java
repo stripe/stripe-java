@@ -20,7 +20,7 @@ public class QuantityChangeListContractTermQuantityChangesParams extends ApiRequ
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** Maximum results per page. */
+  /** The maximum number of quantity changes to return on one page. */
   @SerializedName("limit")
   Long limit;
 
@@ -71,7 +71,7 @@ public class QuantityChangeListContractTermQuantityChangesParams extends ApiRequ
       return this;
     }
 
-    /** Maximum results per page. */
+    /** The maximum number of quantity changes to return on one page. */
     public Builder setLimit(Long limit) {
       this.limit = limit;
       return this;

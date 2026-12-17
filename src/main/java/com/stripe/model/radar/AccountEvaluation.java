@@ -155,7 +155,7 @@ public class AccountEvaluation extends ApiResource implements HasId {
         String.format(
             "/v1/radar/account_evaluations/%s/report_event", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, AccountEvaluation.class);
   }
 
@@ -172,7 +172,7 @@ public class AccountEvaluation extends ApiResource implements HasId {
             "/v1/radar/account_evaluations/%s/report_event", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

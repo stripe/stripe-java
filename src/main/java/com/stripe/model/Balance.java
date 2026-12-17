@@ -163,8 +163,33 @@ public class Balance extends ApiResource {
     @SerializedName("currency")
     String currency;
 
+    /**
+     * Funds eligible for <a
+     * href="https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview">currency
+     * conversion</a>.
+     */
+    @SerializedName("for_currency_conversion")
+    ForCurrencyConversion forCurrencyConversion;
+
     @SerializedName("source_types")
     SourceTypes sourceTypes;
+
+    /**
+     * For more details about ForCurrencyConversion, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ForCurrencyConversion extends StripeObject {
+      /** Balance amount eligible for conversion. */
+      @SerializedName("amount")
+      Long amount;
+
+      /** Supported destination currencies. */
+      @SerializedName("to_currencies")
+      List<String> toCurrencies;
+    }
 
     /**
      * For more details about SourceTypes, please refer to the <a

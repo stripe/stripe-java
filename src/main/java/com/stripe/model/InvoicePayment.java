@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.InvoicePaymentListParams;
 import com.stripe.param.InvoicePaymentRetrieveParams;
 import java.util.Map;
@@ -19,8 +18,8 @@ import lombok.Setter;
 /**
  * Invoice Payments represent payments made against invoices. Invoice Payments can be accessed in
  * two ways: 1. By expanding the {@code payments} field on the <a
- * href="https://docs.stripe.com/api#invoice">Invoice</a> resource. 2. By using the Invoice Payment
- * retrieve and list endpoints.
+ * href="https://stripe.com/api/invoices/object#invoice_object-payments">Invoice</a> resource. 2. By
+ * using the Invoice Payment retrieve and list endpoints.
  *
  * <p>Invoice Payments include the mapping between payment objects, such as Payment Intent, and
  * Invoices. This resource and its endpoints allows you to easily track if a payment is associated
@@ -307,10 +306,11 @@ public class InvoicePayment extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(charge, responseGetter);
-      trySetResponseGetter(paymentIntent, responseGetter);
-      trySetResponseGetter(paymentRecord, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(charge, visitor);
+      visitActiveChild(paymentIntent, visitor);
+      visitActiveChild(paymentRecord, visitor);
     }
   }
 
@@ -332,9 +332,9 @@ public class InvoicePayment extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(invoice, responseGetter);
-    trySetResponseGetter(payment, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(invoice, visitor);
+    visitActiveChild(payment, visitor);
   }
 }

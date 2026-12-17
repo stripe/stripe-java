@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billing.CreditGrantCreateParams;
 import com.stripe.param.billing.CreditGrantExpireParams;
 import com.stripe.param.billing.CreditGrantListParams;
@@ -29,8 +28,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A credit grant is an API resource that documents the allocation of some billing credits to a
- * customer.
+ * A credit grant is an API resource that documents the allocation of billing credits to a customer
+ * you invoice for a metered subscription.
  *
  * <p>Related guide: <a
  * href="https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits">Billing
@@ -224,7 +223,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
     String path =
         String.format("/v1/billing/credit_grants/%s/expire", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditGrant.class);
   }
 
@@ -240,7 +239,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
         String.format("/v1/billing/credit_grants/%s/expire", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -330,7 +329,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
     String path =
         String.format("/v1/billing/credit_grants/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditGrant.class);
   }
 
@@ -346,7 +345,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
         String.format("/v1/billing/credit_grants/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -376,7 +375,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
     String path =
         String.format("/v1/billing/credit_grants/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditGrant.class);
   }
 
@@ -392,7 +391,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
         String.format("/v1/billing/credit_grants/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -501,7 +500,7 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
       @SerializedName("currency")
       String currency;
 
-      /** A positive integer representing the amount. */
+      /** A non-negative integer representing the amount. */
       @SerializedName("value")
       Long value;
     }
@@ -606,9 +605,9 @@ public class CreditGrant extends ApiResource implements HasId, MetadataStore<Cre
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(testClock, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
+    visitActiveChild(testClock, visitor);
   }
 }

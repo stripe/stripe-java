@@ -12,7 +12,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.tax.CertificateCreateParams;
 import com.stripe.param.tax.CertificateListParams;
 import com.stripe.param.tax.CertificateRetrieveParams;
@@ -215,7 +214,7 @@ public class Certificate extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/tax/certificates/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Certificate.class);
   }
 
@@ -312,9 +311,9 @@ public class Certificate extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(file, responseGetter);
-    trySetResponseGetter(taxExemption, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(file, visitor);
+    visitActiveChild(taxExemption, visitor);
   }
 }

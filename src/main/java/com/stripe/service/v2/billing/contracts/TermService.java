@@ -19,22 +19,34 @@ public final class TermService extends ApiService {
     super(responseGetter);
   }
 
-  /** List the terms on a contract, optionally filtered by type. */
+  /**
+   * Returns the terms of a contract. To list only one kind of term, set {@code type}. For example,
+   * set {@code type} to {@code pricing_override} to list only the pricing override terms.
+   */
   public StripeCollection<ContractTerm> listContractTerms(
       String contractId, TermListContractTermsParams params) throws StripeException {
     return listContractTerms(contractId, params, (RequestOptions) null);
   }
-  /** List the terms on a contract, optionally filtered by type. */
+  /**
+   * Returns the terms of a contract. To list only one kind of term, set {@code type}. For example,
+   * set {@code type} to {@code pricing_override} to list only the pricing override terms.
+   */
   public StripeCollection<ContractTerm> listContractTerms(String contractId, RequestOptions options)
       throws StripeException {
     return listContractTerms(contractId, (TermListContractTermsParams) null, options);
   }
-  /** List the terms on a contract, optionally filtered by type. */
+  /**
+   * Returns the terms of a contract. To list only one kind of term, set {@code type}. For example,
+   * set {@code type} to {@code pricing_override} to list only the pricing override terms.
+   */
   public StripeCollection<ContractTerm> listContractTerms(String contractId)
       throws StripeException {
     return listContractTerms(contractId, (TermListContractTermsParams) null, (RequestOptions) null);
   }
-  /** List the terms on a contract, optionally filtered by type. */
+  /**
+   * Returns the terms of a contract. To list only one kind of term, set {@code type}. For example,
+   * set {@code type} to {@code pricing_override} to list only the pricing override terms.
+   */
   public StripeCollection<ContractTerm> listContractTerms(
       String contractId, TermListContractTermsParams params, RequestOptions options)
       throws StripeException {
@@ -49,11 +61,11 @@ public final class TermService extends ApiService {
             options);
     return this.request(request, new TypeToken<StripeCollection<ContractTerm>>() {}.getType());
   }
-  /** Retrieve a term on a contract. */
+  /** Retrieves a term of a contract by its ID. */
   public ContractTerm retrieveContractTerm(String contractId, String id) throws StripeException {
     return retrieveContractTerm(contractId, id, (RequestOptions) null);
   }
-  /** Retrieve a term on a contract. */
+  /** Retrieves a term of a contract by its ID. */
   public ContractTerm retrieveContractTerm(String contractId, String id, RequestOptions options)
       throws StripeException {
     String path =

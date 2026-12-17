@@ -29,8 +29,9 @@ public class TestClockAdvanceParams extends ApiRequestParams {
   /**
    * <strong>Required.</strong> The time to advance the test clock. Must be after the test clock's
    * current frozen time. Cannot be more than two intervals in the future from the shortest
-   * subscription in this test clock. If there are no subscriptions in this test clock, it cannot be
-   * more than two years in the future.
+   * subscription in this test clock. If the test clock has no subscriptions, subscription schedules
+   * or other objects that bill on a recurring interval, it cannot be more than six years (72
+   * months) in the future.
    */
   @SerializedName("frozen_time")
   Long frozenTime;
@@ -113,8 +114,9 @@ public class TestClockAdvanceParams extends ApiRequestParams {
     /**
      * <strong>Required.</strong> The time to advance the test clock. Must be after the test clock's
      * current frozen time. Cannot be more than two intervals in the future from the shortest
-     * subscription in this test clock. If there are no subscriptions in this test clock, it cannot
-     * be more than two years in the future.
+     * subscription in this test clock. If the test clock has no subscriptions, subscription
+     * schedules or other objects that bill on a recurring interval, it cannot be more than six
+     * years (72 months) in the future.
      */
     public Builder setFrozenTime(Long frozenTime) {
       this.frozenTime = frozenTime;
