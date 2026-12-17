@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.climate.OrderCancelParams;
 import com.stripe.param.climate.OrderCreateParams;
 import com.stripe.param.climate.OrderListParams;
@@ -222,7 +221,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String path =
         String.format("/v1/climate/orders/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Order.class);
   }
 
@@ -249,7 +248,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
         String.format("/v1/climate/orders/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -395,7 +394,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
   public Order update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/climate/orders/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Order.class);
   }
 
@@ -409,7 +408,7 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     String path = String.format("/v1/climate/orders/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -486,17 +485,18 @@ public class Order extends ApiResource implements HasId, MetadataStore<Order> {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(supplier, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(supplier, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (deliveryDetails != null) {
-      deliveryDetails.forEach(x -> trySetResponseGetter(x, responseGetter));
+      deliveryDetails.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(product, responseGetter);
+    visitActiveChild(product, visitor);
   }
 }

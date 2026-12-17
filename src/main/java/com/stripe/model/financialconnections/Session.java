@@ -15,7 +15,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.financialconnections.SessionCreateParams;
 import com.stripe.param.financialconnections.SessionRetrieveParams;
 import java.util.List;
@@ -267,9 +266,10 @@ public class Session extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(account, responseGetter);
-      trySetResponseGetter(customer, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(account, visitor);
+      visitActiveChild(customer, visitor);
     }
   }
 
@@ -334,10 +334,10 @@ public class Session extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(accountHolder, responseGetter);
-    trySetResponseGetter(accounts, responseGetter);
-    trySetResponseGetter(bankAccountToken, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(accountHolder, visitor);
+    visitActiveChild(accounts, visitor);
+    visitActiveChild(bankAccountToken, visitor);
   }
 }

@@ -9,7 +9,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.InvoiceLineItemUpdateParams;
 import java.math.BigDecimal;
 import java.util.List;
@@ -232,7 +231,7 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
             "/v1/invoices/%s/lines/%s",
             ApiResource.urlEncodeId(this.getInvoice()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, InvoiceLineItem.class);
   }
 
@@ -262,7 +261,7 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
             ApiResource.urlEncodeId(this.getInvoice()), ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -308,8 +307,9 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -551,9 +551,10 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditBalanceTransaction, responseGetter);
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditBalanceTransaction, visitor);
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -620,14 +621,16 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(price, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(price, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(priceDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(priceDetails, visitor);
     }
   }
 
@@ -717,33 +720,35 @@ public class InvoiceLineItem extends ApiResource implements HasId, MetadataStore
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(taxRate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(taxRate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(taxRateDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(taxRateDetails, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (discountAmounts != null) {
-      discountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discountAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
     if (pretaxCreditAmounts != null) {
-      pretaxCreditAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      pretaxCreditAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(pricing, responseGetter);
-    trySetResponseGetter(subscription, responseGetter);
+    visitActiveChild(pricing, visitor);
+    visitActiveChild(subscription, visitor);
     if (taxes != null) {
-      taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+      taxes.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

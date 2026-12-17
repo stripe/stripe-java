@@ -168,7 +168,7 @@ public class Meter extends ApiResource implements HasId {
     String path =
         String.format("/v1/billing/meters/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Meter.class);
   }
 
@@ -190,7 +190,7 @@ public class Meter extends ApiResource implements HasId {
         String.format("/v1/billing/meters/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -212,7 +212,7 @@ public class Meter extends ApiResource implements HasId {
         String.format(
             "/v1/billing/meters/%s/event_summaries", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, MeterEventSummaryCollection.class);
   }
 
@@ -230,7 +230,7 @@ public class Meter extends ApiResource implements HasId {
             "/v1/billing/meters/%s/event_summaries", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -306,7 +306,7 @@ public class Meter extends ApiResource implements HasId {
     String path =
         String.format("/v1/billing/meters/%s/reactivate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Meter.class);
   }
 
@@ -328,7 +328,7 @@ public class Meter extends ApiResource implements HasId {
         String.format("/v1/billing/meters/%s/reactivate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -380,7 +380,7 @@ public class Meter extends ApiResource implements HasId {
   public Meter update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/billing/meters/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Meter.class);
   }
 
@@ -394,7 +394,7 @@ public class Meter extends ApiResource implements HasId {
     String path = String.format("/v1/billing/meters/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

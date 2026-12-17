@@ -29,7 +29,7 @@ public class InvoiceLineItemCollection extends StripeCollection<InvoiceLineItem>
       throws StripeException {
     String path = this.getUrl();
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, InvoiceLineItemCollection.class);
   }
 
@@ -53,7 +53,7 @@ public class InvoiceLineItemCollection extends StripeCollection<InvoiceLineItem>
     String path = this.getUrl();
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,

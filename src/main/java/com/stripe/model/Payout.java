@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PayoutCancelParams;
 import com.stripe.param.PayoutCreateParams;
 import com.stripe.param.PayoutListParams;
@@ -361,7 +360,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   public Payout cancel(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/payouts/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Payout.class);
   }
 
@@ -381,7 +380,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
     String path = String.format("/v1/payouts/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -619,7 +618,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   public Payout reverse(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/payouts/%s/reverse", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Payout.class);
   }
 
@@ -649,7 +648,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
     String path = String.format("/v1/payouts/%s/reverse", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -675,7 +674,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   public Payout update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/payouts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Payout.class);
   }
 
@@ -695,7 +694,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
     String path = String.format("/v1/payouts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -731,13 +730,13 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(applicationFee, responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(destination, responseGetter);
-    trySetResponseGetter(failureBalanceTransaction, responseGetter);
-    trySetResponseGetter(originalPayout, responseGetter);
-    trySetResponseGetter(reversedBy, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(applicationFee, visitor);
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(destination, visitor);
+    visitActiveChild(failureBalanceTransaction, visitor);
+    visitActiveChild(originalPayout, visitor);
+    visitActiveChild(reversedBy, visitor);
   }
 }
