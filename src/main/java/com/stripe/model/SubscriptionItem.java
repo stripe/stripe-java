@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SubscriptionItemCreateParams;
 import com.stripe.param.SubscriptionItemDeleteParams;
 import com.stripe.param.SubscriptionItemListParams;
@@ -262,7 +261,7 @@ public class SubscriptionItem extends ApiResource
       throws StripeException {
     String path = String.format("/v1/subscription_items/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, SubscriptionItem.class);
   }
 
@@ -283,7 +282,7 @@ public class SubscriptionItem extends ApiResource
     String path = String.format("/v1/subscription_items/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.DELETE,
             path,
@@ -375,7 +374,7 @@ public class SubscriptionItem extends ApiResource
       throws StripeException {
     String path = String.format("/v1/subscription_items/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, SubscriptionItem.class);
   }
 
@@ -390,7 +389,7 @@ public class SubscriptionItem extends ApiResource
     String path = String.format("/v1/subscription_items/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -455,15 +454,15 @@ public class SubscriptionItem extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(plan, responseGetter);
-    trySetResponseGetter(price, responseGetter);
+    visitActiveChild(plan, visitor);
+    visitActiveChild(price, visitor);
     if (taxRates != null) {
-      taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
+      taxRates.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

@@ -4,6 +4,7 @@ import com.stripe.net.*;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -40,6 +41,10 @@ public class StripeCollection<T extends HasId> extends StripeObject
     implements StripeCollectionInterface<T>, StripeActiveObject {
   private transient StripeResponseGetter responseGetter;
 
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  private transient RequestOptions defaultRequestOptions;
+
   String object;
 
   @Getter(onMethod_ = {@Override})
@@ -51,16 +56,31 @@ public class StripeCollection<T extends HasId> extends StripeObject
   @Getter(onMethod_ = {@Override})
   String url;
 
-  @Getter(onMethod_ = {@Override})
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private transient RequestOptions requestOptions;
 
-  @Getter(onMethod_ = {@Override})
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private Map<String, Object> requestParams;
 
+  @Getter(AccessLevel.NONE)
   @Setter(onMethod = @__({@Override}))
   private transient Type pageTypeToken;
+
+  protected StripeResponseGetter getResponseGetter() {
+    return this.responseGetter;
+  }
+
+  @Override
+  public RequestOptions paginationRequestOptions() {
+    return this.requestOptions;
+  }
+
+  @Override
+  public Map<String, Object> paginationRequestParams() {
+    return this.requestParams;
+  }
 
   public Iterable<T> autoPagingIterable() {
     this.responseGetter.validateRequestOptions(this.requestOptions);
@@ -89,12 +109,30 @@ public class StripeCollection<T extends HasId> extends StripeObject
   }
 
   @Override
+  public void setDefaultRequestOptions(RequestOptions options) {
+    this.defaultRequestOptions = options;
+  }
+
+  protected ApiRequest buildApiRequest(
+      BaseAddress baseAddress,
+      ApiResource.RequestMethod method,
+      String path,
+      Map<String, Object> params,
+      RequestOptions options) {
+    return new ApiRequest(baseAddress, method, path, params, options, defaultRequestOptions);
+  }
+
+  @Override
   public void setResponseGetter(StripeResponseGetter responseGetter) {
     this.responseGetter = responseGetter;
+    StripeActiveObject.super.setResponseGetter(responseGetter);
+  }
 
+  @Override
+  public void forEachActiveChild(java.util.function.Consumer<StripeActiveObject> visitor) {
     if (this.data != null) {
       for (T item : data) {
-        trySetResponseGetter(item, responseGetter);
+        visitActiveChild(item, visitor);
       }
     }
   }

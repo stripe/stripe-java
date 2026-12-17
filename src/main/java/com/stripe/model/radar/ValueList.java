@@ -10,7 +10,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.radar.ValueListCreateParams;
 import com.stripe.param.radar.ValueListListParams;
 import com.stripe.param.radar.ValueListRetrieveParams;
@@ -65,8 +64,8 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
   ValueListItemCollection listItems;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -158,7 +157,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
       throws StripeException {
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, ValueList.class);
   }
 
@@ -262,7 +261,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
       throws StripeException {
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, ValueList.class);
   }
 
@@ -283,7 +282,7 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
     String path = String.format("/v1/radar/value_lists/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -293,8 +292,8 @@ public class ValueList extends ApiResource implements HasId, MetadataStore<Value
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(listItems, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(listItems, visitor);
   }
 }

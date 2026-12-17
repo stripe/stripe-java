@@ -157,7 +157,7 @@ public class PayoutMethod extends StripeObject implements HasId {
   @EqualsAndHashCode(callSuper = false)
   public static class BankAccount extends StripeObject {
     /**
-     * The type of bank account (checking or savings).
+     * The type of bank account. {@code futsu} and {@code toza} are Japan-specific types.
      *
      * <p>One of {@code checking}, {@code futsu}, {@code savings}, or {@code toza}.
      */

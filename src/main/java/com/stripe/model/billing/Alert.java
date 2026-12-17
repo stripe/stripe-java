@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billing.AlertActivateParams;
 import com.stripe.param.billing.AlertArchiveParams;
 import com.stripe.param.billing.AlertCreateParams;
@@ -49,8 +48,8 @@ public class Alert extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -102,7 +101,7 @@ public class Alert extends ApiResource implements HasId {
     String path =
         String.format("/v1/billing/alerts/%s/activate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Alert.class);
   }
 
@@ -117,7 +116,7 @@ public class Alert extends ApiResource implements HasId {
         String.format("/v1/billing/alerts/%s/activate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -126,42 +125,60 @@ public class Alert extends ApiResource implements HasId {
     return getResponseGetter().request(request, Alert.class);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive() throws StripeException {
     return archive((Map<String, Object>) null, (RequestOptions) null);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(RequestOptions options) throws StripeException {
     return archive((Map<String, Object>) null, options);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(Map<String, Object> params) throws StripeException {
     return archive(params, (RequestOptions) null);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path =
         String.format("/v1/billing/alerts/%s/archive", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Alert.class);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(AlertArchiveParams params) throws StripeException {
     return archive(params, (RequestOptions) null);
   }
 
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(AlertArchiveParams params, RequestOptions options) throws StripeException {
     String path =
         String.format("/v1/billing/alerts/%s/archive", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -225,7 +242,7 @@ public class Alert extends ApiResource implements HasId {
     String path =
         String.format("/v1/billing/alerts/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Alert.class);
   }
 
@@ -241,7 +258,7 @@ public class Alert extends ApiResource implements HasId {
         String.format("/v1/billing/alerts/%s/deactivate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -408,23 +425,25 @@ public class Alert extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(customer, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(customer, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
       if (filters != null) {
-        filters.forEach(x -> trySetResponseGetter(x, responseGetter));
+        filters.forEach(x -> visitActiveChild(x, visitor));
       }
-      trySetResponseGetter(meter, responseGetter);
+      visitActiveChild(meter, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(usageThreshold, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(usageThreshold, visitor);
   }
 }

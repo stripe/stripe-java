@@ -65,10 +65,6 @@ public class ReceivedDebit extends StripeObject implements HasId {
   @SerializedName("object")
   String object;
 
-  /** A link to the Stripe-hosted receipt for this ReceivedDebit. */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
   /**
    * Open Enum. The status of the ReceivedDebit.
    *
@@ -126,6 +122,10 @@ public class ReceivedDebit extends StripeObject implements HasId {
      */
     @SerializedName("payment_method_type")
     String paymentMethodType;
+
+    /** The ID of the SpendingMandate associated with this debit. */
+    @SerializedName("spending_mandate")
+    String spendingMandate;
 
     /** The statement descriptor set by the originator of the debit. */
     @SerializedName("statement_descriptor")
@@ -227,8 +227,9 @@ public class ReceivedDebit extends StripeObject implements HasId {
       /**
        * Open Enum. The reason for the failure of the ReceivedDebit.
        *
-       * <p>One of {@code capability_inactive}, {@code financial_address_inactive}, {@code
-       * insufficient_funds}, or {@code stripe_rejected}.
+       * <p>One of {@code capability_inactive}, {@code debits_disabled}, {@code
+       * financial_address_inactive}, {@code insufficient_funds}, {@code no_mandate}, {@code
+       * stripe_rejected}, or {@code transaction_limit_exceeded}.
        */
       @SerializedName("reason")
       String reason;

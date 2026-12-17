@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.OutboundTransferCancelParams;
 import com.stripe.param.treasury.OutboundTransferCreateParams;
 import com.stripe.param.treasury.OutboundTransferFailParams;
@@ -44,8 +43,8 @@ import lombok.Setter;
  * funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
  *
  * <p>Simulate OutboundTransfer state changes with the {@code
- * /v1/test_helpers/treasury/outbound_transfers} endpoints. These methods can only be called on test
- * mode objects.
+ * /v1/test_helpers/treasury/outbound_transfers} endpoints. These methods can only be called on
+ * objects in a sandbox.
  *
  * <p>Related guide: <a
  * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers">Moving
@@ -107,8 +106,8 @@ public class OutboundTransfer extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -208,7 +207,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
         String.format(
             "/v1/treasury/outbound_transfers/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, OutboundTransfer.class);
   }
 
@@ -225,7 +224,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
             "/v1/treasury/outbound_transfers/%s/cancel", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -403,8 +402,9 @@ public class OutboundTransfer extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -508,15 +508,17 @@ public class OutboundTransfer extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(mandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(mandate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(billingDetails, responseGetter);
-      trySetResponseGetter(usBankAccount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(billingDetails, visitor);
+      visitActiveChild(usBankAccount, visitor);
     }
   }
 
@@ -633,8 +635,9 @@ public class OutboundTransfer extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(transaction, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(transaction, visitor);
     }
   }
 
@@ -757,7 +760,8 @@ public class OutboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/outbound_transfers/%s",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, OutboundTransfer.class);
     }
 
@@ -781,7 +785,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -825,7 +829,8 @@ public class OutboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/outbound_transfers/%s/fail",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, OutboundTransfer.class);
     }
 
@@ -849,7 +854,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -893,7 +898,8 @@ public class OutboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/outbound_transfers/%s/post",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, OutboundTransfer.class);
     }
 
@@ -917,7 +923,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -962,7 +968,8 @@ public class OutboundTransfer extends ApiResource implements HasId {
               "/v1/test_helpers/treasury/outbound_transfers/%s/return",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, OutboundTransfer.class);
     }
 
@@ -988,7 +995,7 @@ public class OutboundTransfer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -999,10 +1006,10 @@ public class OutboundTransfer extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(destinationPaymentMethodDetails, responseGetter);
-    trySetResponseGetter(returnedDetails, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(destinationPaymentMethodDetails, visitor);
+    visitActiveChild(returnedDetails, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }

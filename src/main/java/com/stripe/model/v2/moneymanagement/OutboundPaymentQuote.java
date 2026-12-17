@@ -133,7 +133,7 @@ public class OutboundPaymentQuote extends StripeObject implements HasId {
        * The network associated with the fee.
        *
        * <p>One of {@code ach}, {@code fedwire}, {@code fps}, {@code local}, {@code rtp}, {@code
-       * sepa}, or {@code swift}.
+       * sepa}, {@code sepa_instant}, or {@code swift}.
        */
       @SerializedName("network")
       String network;
@@ -255,7 +255,7 @@ public class OutboundPaymentQuote extends StripeObject implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class To extends StripeObject {
-    /** The monetary amount being credited to the destination. */
+    /** The monetary amount being credited to the payout method. */
     @SerializedName("credited")
     Amount credited;
 

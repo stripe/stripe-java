@@ -135,7 +135,7 @@ public class MeterEventStreamCreateParams extends ApiRequestParams {
      * corresponding to a meter's {@code customer_mapping.event_payload_key} (default is {@code
      * stripe_customer_id}) and {@code value_settings.event_payload_key} (default is {@code value}).
      * Read more about the <a
-     * href="https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides">payload</a>.
+     * href="https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes">payload</a>.
      */
     @SerializedName("payload")
     Map<String, String> payload;

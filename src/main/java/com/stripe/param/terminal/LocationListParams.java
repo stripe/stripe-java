@@ -13,6 +13,10 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class LocationListParams extends ApiRequestParams {
+  /** If present, filter locations by DeviceDeployGroup ID. */
+  @SerializedName("device_deploy_group")
+  String deviceDeployGroup;
+
   /**
    * A cursor for use in pagination. {@code ending_before} is an object ID that defines your place
    * in the list. For instance, if you make a list request and receive 100 objects, starting with
@@ -52,11 +56,13 @@ public class LocationListParams extends ApiRequestParams {
   String startingAfter;
 
   private LocationListParams(
+      String deviceDeployGroup,
       String endingBefore,
       List<String> expand,
       Map<String, Object> extraParams,
       Long limit,
       String startingAfter) {
+    this.deviceDeployGroup = deviceDeployGroup;
     this.endingBefore = endingBefore;
     this.expand = expand;
     this.extraParams = extraParams;
@@ -69,6 +75,8 @@ public class LocationListParams extends ApiRequestParams {
   }
 
   public static class Builder {
+    private String deviceDeployGroup;
+
     private String endingBefore;
 
     private List<String> expand;
@@ -82,7 +90,18 @@ public class LocationListParams extends ApiRequestParams {
     /** Finalize and obtain parameter instance from this builder. */
     public LocationListParams build() {
       return new LocationListParams(
-          this.endingBefore, this.expand, this.extraParams, this.limit, this.startingAfter);
+          this.deviceDeployGroup,
+          this.endingBefore,
+          this.expand,
+          this.extraParams,
+          this.limit,
+          this.startingAfter);
+    }
+
+    /** If present, filter locations by DeviceDeployGroup ID. */
+    public Builder setDeviceDeployGroup(String deviceDeployGroup) {
+      this.deviceDeployGroup = deviceDeployGroup;
+      return this;
     }
 
     /**

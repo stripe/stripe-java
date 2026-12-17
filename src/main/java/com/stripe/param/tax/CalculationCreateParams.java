@@ -62,11 +62,13 @@ public class CalculationCreateParams extends ApiRequestParams {
   ShippingCost shippingCost;
 
   /**
-   * The calculation uses the tax rules and rates that are in effect at this timestamp. You can use
-   * a date up to 31 days in the past or up to 31 days in the future. If you use a future date,
-   * Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules
-   * and rate that will be in effect on that date. We deploy tax changes before their effective
-   * date, but not within a fixed window.
+   * The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in
+   * seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this
+   * timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates.
+   * You can use a date up to 31 days in the past or up to 31 days in the future. If you use a
+   * future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the
+   * actual rules and rate that will be in effect on that date. We deploy tax changes before their
+   * effective date, but not within a fixed window.
    */
   @SerializedName("tax_date")
   Long taxDate;
@@ -245,11 +247,13 @@ public class CalculationCreateParams extends ApiRequestParams {
     }
 
     /**
-     * The calculation uses the tax rules and rates that are in effect at this timestamp. You can
-     * use a date up to 31 days in the past or up to 31 days in the future. If you use a future
-     * date, Stripe doesn't guarantee that the expected tax rules and rate being used match the
-     * actual rules and rate that will be in effect on that date. We deploy tax changes before their
-     * effective date, but not within a fixed window.
+     * The calculation uses the tax rules and rates that are in effect at this timestamp, expressed
+     * in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this
+     * timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates.
+     * You can use a date up to 31 days in the past or up to 31 days in the future. If you use a
+     * future date, Stripe doesn't guarantee that the expected tax rules and rate being used match
+     * the actual rules and rate that will be in effect on that date. We deploy tax changes before
+     * their effective date, but not within a fixed window.
      */
     public Builder setTaxDate(Long taxDate) {
       this.taxDate = taxDate;
@@ -1215,8 +1219,8 @@ public class CalculationCreateParams extends ApiRequestParams {
   @EqualsAndHashCode(callSuper = false)
   public static class LineItem {
     /**
-     * <strong>Required.</strong> A positive integer representing the line item's total price in the
-     * <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
+     * <strong>Required.</strong> A non-negative integer representing the line item's total price in
+     * the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
      * {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
      * calculated on top of this amount.
      */
@@ -1241,9 +1245,8 @@ public class CalculationCreateParams extends ApiRequestParams {
     Map<String, String> metadata;
 
     /**
-     * A tax location ID. Depending on the <a
-     * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
-     * code</a>, this is required, optional, or not supported.
+     * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax code</a>,
+     * this is required, optional, or not supported.
      */
     @SerializedName("performance_location")
     String performanceLocation;
@@ -1342,9 +1345,9 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * <strong>Required.</strong> A positive integer representing the line item's total price in
-       * the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
-       * {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
+       * <strong>Required.</strong> A non-negative integer representing the line item's total price
+       * in the <a href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>.
+       * If {@code tax_behavior=inclusive}, then this amount includes taxes. Otherwise, taxes are
        * calculated on top of this amount.
        */
       public Builder setAmount(Long amount) {
@@ -1405,8 +1408,7 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * A tax location ID. Depending on the <a
-       * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+       * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
        * code</a>, this is required, optional, or not supported.
        */
       public Builder setPerformanceLocation(String performanceLocation) {
@@ -1746,9 +1748,10 @@ public class CalculationCreateParams extends ApiRequestParams {
   @EqualsAndHashCode(callSuper = false)
   public static class ShippingCost {
     /**
-     * A positive integer in the <a href="https://docs.stripe.com/currencies#minor-units">smallest
-     * currency unit</a> representing the shipping charge. If {@code tax_behavior=inclusive}, then
-     * this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+     * A non-negative integer in the <a
+     * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> representing
+     * the shipping charge. If {@code tax_behavior=inclusive}, then this amount includes taxes.
+     * Otherwise, taxes are calculated on top of this amount.
      */
     @SerializedName("amount")
     Long amount;
@@ -1821,9 +1824,10 @@ public class CalculationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * A positive integer in the <a href="https://docs.stripe.com/currencies#minor-units">smallest
-       * currency unit</a> representing the shipping charge. If {@code tax_behavior=inclusive}, then
-       * this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+       * A non-negative integer in the <a
+       * href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>
+       * representing the shipping charge. If {@code tax_behavior=inclusive}, then this amount
+       * includes taxes. Otherwise, taxes are calculated on top of this amount.
        */
       public Builder setAmount(Long amount) {
         this.amount = amount;

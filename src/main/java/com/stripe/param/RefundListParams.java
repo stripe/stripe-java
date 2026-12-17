@@ -54,6 +54,10 @@ public class RefundListParams extends ApiRequestParams {
   @SerializedName("payment_intent")
   String paymentIntent;
 
+  /** Only return refunds for the PaymentRecord specified by this ID. */
+  @SerializedName("payment_record")
+  String paymentRecord;
+
   /**
    * A cursor for use in pagination. {@code starting_after} is an object ID that defines your place
    * in the list. For instance, if you make a list request and receive 100 objects, ending with
@@ -71,6 +75,7 @@ public class RefundListParams extends ApiRequestParams {
       Map<String, Object> extraParams,
       Long limit,
       String paymentIntent,
+      String paymentRecord,
       String startingAfter) {
     this.charge = charge;
     this.created = created;
@@ -79,6 +84,7 @@ public class RefundListParams extends ApiRequestParams {
     this.extraParams = extraParams;
     this.limit = limit;
     this.paymentIntent = paymentIntent;
+    this.paymentRecord = paymentRecord;
     this.startingAfter = startingAfter;
   }
 
@@ -101,6 +107,8 @@ public class RefundListParams extends ApiRequestParams {
 
     private String paymentIntent;
 
+    private String paymentRecord;
+
     private String startingAfter;
 
     /** Finalize and obtain parameter instance from this builder. */
@@ -113,6 +121,7 @@ public class RefundListParams extends ApiRequestParams {
           this.extraParams,
           this.limit,
           this.paymentIntent,
+          this.paymentRecord,
           this.startingAfter);
     }
 
@@ -209,6 +218,12 @@ public class RefundListParams extends ApiRequestParams {
     /** Only return refunds for the PaymentIntent specified by this ID. */
     public Builder setPaymentIntent(String paymentIntent) {
       this.paymentIntent = paymentIntent;
+      return this;
+    }
+
+    /** Only return refunds for the PaymentRecord specified by this ID. */
+    public Builder setPaymentRecord(String paymentRecord) {
+      this.paymentRecord = paymentRecord;
       return this;
     }
 

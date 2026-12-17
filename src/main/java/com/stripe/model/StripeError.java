@@ -2,7 +2,6 @@
 package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
-import com.stripe.net.StripeResponseGetter;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -38,9 +37,9 @@ public class StripeError extends StripeObject implements StripeActiveObject {
    * balance_invalid_parameter}, {@code bank_account_bad_routing_numbers}, {@code
    * bank_account_declined}, {@code bank_account_exists}, {@code bank_account_restricted}, {@code
    * bank_account_unusable}, {@code bank_account_unverified}, {@code
-   * bank_account_verification_failed}, {@code billing_invalid_mandate}, {@code
-   * bitcoin_upgrade_required}, {@code capability_not_active}, {@code
-   * capture_charge_authorization_expired}, {@code capture_unauthorized_payment}, {@code
+   * bank_account_verification_failed}, {@code billing_cycle_anchor_invalid_timestamp}, {@code
+   * billing_invalid_mandate}, {@code bitcoin_upgrade_required}, {@code capability_not_active},
+   * {@code capture_charge_authorization_expired}, {@code capture_unauthorized_payment}, {@code
    * card_decline_rate_limit_exceeded}, {@code card_declined}, {@code
    * cardholder_phone_number_required}, {@code charge_already_captured}, {@code
    * charge_already_refunded}, {@code charge_disputed}, {@code charge_exceeds_source_limit}, {@code
@@ -227,8 +226,8 @@ public class StripeError extends StripeObject implements StripeActiveObject {
    * <p>Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't
    * maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent
    * transitions through multiple <a
-   * href="https://docs.stripe.com/payments/intents#intent-statuses">statuses</a> as it guides you
-   * through the setup process.
+   * href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">statuses</a> as it
+   * guides you through the setup process.
    *
    * <p>Successful SetupIntents result in payment credentials that are optimized for future
    * payments. For example, cardholders in <a
@@ -268,10 +267,11 @@ public class StripeError extends StripeObject implements StripeActiveObject {
   String userMessage;
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(paymentIntent, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(setupIntent, responseGetter);
-    trySetResponseGetter(source, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(setupIntent, visitor);
+    visitActiveChild(source, visitor);
   }
 }

@@ -11,7 +11,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billing.CreditBalanceSummaryRetrieveParams;
 import java.util.List;
 import java.util.Map;
@@ -42,8 +41,8 @@ public class CreditBalanceSummary extends ApiResource {
   String customerAccount;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -158,7 +157,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -200,7 +199,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -208,8 +207,8 @@ public class CreditBalanceSummary extends ApiResource {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
   }
 }

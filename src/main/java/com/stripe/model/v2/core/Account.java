@@ -118,6 +118,13 @@ public class Account extends StripeObject implements HasId {
   String object;
 
   /**
+   * Information about the rejection of the Account. Null if the platform has not rejected the
+   * Account.
+   */
+  @SerializedName("rejection")
+  Rejection rejection;
+
+  /**
    * Information about the active requirements for the Account, including what information needs to
    * be collected, and by when.
    */
@@ -294,7 +301,7 @@ public class Account extends StripeObject implements HasId {
         public static class Invoice extends StripeObject {
           /**
            * The list of up to 4 default custom fields to be displayed on invoices for this
-           * customer. When updating, pass an empty string to remove previously-defined fields.
+           * customer. When updating, pass an empty array to remove previously-defined fields.
            */
           @SerializedName("custom_fields")
           List<Account.Configuration.Customer.Billing.Invoice.CustomField> customFields;
@@ -820,6 +827,10 @@ public class Account extends StripeObject implements HasId {
         /** Allow the merchant to process US bank transfer payments. */
         @SerializedName("us_bank_transfer_payments")
         UsBankTransferPayments usBankTransferPayments;
+
+        /** Allow the merchant to process Wero payments. */
+        @SerializedName("wero_payments")
+        WeroPayments weroPayments;
 
         /** Allow the merchant to process Zip payments. */
         @SerializedName("zip_payments")
@@ -3742,6 +3753,60 @@ public class Account extends StripeObject implements HasId {
           }
         }
 
+        /** Allow the merchant to process Wero payments. */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class WeroPayments extends StripeObject {
+          /**
+           * The status of the Capability.
+           *
+           * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+           * {@code unsupported}.
+           */
+          @SerializedName("status")
+          String status;
+
+          /**
+           * Additional details about the capability's status. This value is empty when {@code
+           * status} is {@code active}.
+           */
+          @SerializedName("status_details")
+          List<Account.Configuration.Merchant.Capabilities.WeroPayments.StatusDetail> statusDetails;
+
+          /**
+           * For more details about StatusDetail, please refer to the <a
+           * href="https://docs.stripe.com/api">API Reference.</a>
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class StatusDetail extends StripeObject {
+            /**
+             * Machine-readable code explaining the reason for the Capability to be in its current
+             * status.
+             *
+             * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+             * rejected_incomplete_verification}, {@code rejected_listed}, {@code rejected_other},
+             * {@code rejected_platform_fraud}, {@code rejected_platform_other}, {@code
+             * rejected_platform_terms_of_service}, {@code rejected_terms_of_service}, {@code
+             * requirements_past_due}, {@code requirements_pending_verification}, {@code
+             * restricted_other}, {@code unsupported_business}, {@code unsupported_country}, or
+             * {@code unsupported_entity_type}.
+             */
+            @SerializedName("code")
+            String code;
+
+            /**
+             * Machine-readable code explaining how to make the Capability active.
+             *
+             * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+             */
+            @SerializedName("resolution")
+            String resolution;
+          }
+        }
+
         /** Allow the merchant to process Zip payments. */
         @Getter
         @Setter
@@ -5532,6 +5597,13 @@ public class Account extends StripeObject implements HasId {
           Sepa sepa;
 
           /**
+           * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA
+           * instant (real time) rails.
+           */
+          @SerializedName("sepa_instant")
+          SepaInstant sepaInstant;
+
+          /**
            * Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
            */
           @SerializedName("swift")
@@ -5850,6 +5922,64 @@ public class Account extends StripeObject implements HasId {
              */
             @SerializedName("status_details")
             List<Account.Configuration.Recipient.Capabilities.BankAccounts.Sepa.StatusDetail>
+                statusDetails;
+
+            /**
+             * For more details about StatusDetail, please refer to the <a
+             * href="https://docs.stripe.com/api">API Reference.</a>
+             */
+            @Getter
+            @Setter
+            @EqualsAndHashCode(callSuper = false)
+            public static class StatusDetail extends StripeObject {
+              /**
+               * Machine-readable code explaining the reason for the Capability to be in its current
+               * status.
+               *
+               * <p>One of {@code determining_status}, {@code rejected_fraud}, {@code
+               * rejected_incomplete_verification}, {@code rejected_listed}, {@code rejected_other},
+               * {@code rejected_platform_fraud}, {@code rejected_platform_other}, {@code
+               * rejected_platform_terms_of_service}, {@code rejected_terms_of_service}, {@code
+               * requirements_past_due}, {@code requirements_pending_verification}, {@code
+               * restricted_other}, {@code unsupported_business}, {@code unsupported_country}, or
+               * {@code unsupported_entity_type}.
+               */
+              @SerializedName("code")
+              String code;
+
+              /**
+               * Machine-readable code explaining how to make the Capability active.
+               *
+               * <p>One of {@code contact_stripe}, {@code no_resolution}, or {@code provide_info}.
+               */
+              @SerializedName("resolution")
+              String resolution;
+            }
+          }
+
+          /**
+           * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA
+           * instant (real time) rails.
+           */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class SepaInstant extends StripeObject {
+            /**
+             * The status of the Capability.
+             *
+             * <p>One of {@code active}, {@code pending}, {@code rejected}, {@code restricted}, or
+             * {@code unsupported}.
+             */
+            @SerializedName("status")
+            String status;
+
+            /**
+             * Additional details about the capability's status. This value is empty when {@code
+             * status} is {@code active}.
+             */
+            @SerializedName("status_details")
+            List<Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant.StatusDetail>
                 statusDetails;
 
             /**
@@ -6252,6 +6382,15 @@ public class Account extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class Responsibilities extends StripeObject {
       /**
+       * The application that controls this account, relative to the caller. Null when no
+       * application controls the account.
+       *
+       * <p>One of {@code other}, or {@code self}.
+       */
+      @SerializedName("application_controller")
+      String applicationController;
+
+      /**
        * Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe
        * products. For new integrations, setting {@code losses_collector=application} requires
        * {@code fees_collector=application}; legacy Custom and Express accounts can also use {@code
@@ -6477,7 +6616,10 @@ public class Account extends StripeObject implements HasId {
             @SerializedName("inquiry")
             String inquiry;
 
-            /** If {@code resource} is the type, the resource token. */
+            /**
+             * If the type is an API resource, such as {@code person} or {@code payment_method}, the
+             * ID of that resource.
+             */
             @SerializedName("resource")
             String resource;
 
@@ -6519,7 +6661,10 @@ public class Account extends StripeObject implements HasId {
           @SerializedName("inquiry")
           String inquiry;
 
-          /** If {@code resource} is the type, the resource token. */
+          /**
+           * If the type is an API resource, such as {@code person} or {@code payment_method}, the
+           * ID of that resource.
+           */
           @SerializedName("resource")
           String resource;
 
@@ -6694,18 +6839,18 @@ public class Account extends StripeObject implements HasId {
            * amazon_pay_payments}, {@code automatic_indirect_tax}, {@code au_becs_debit_payments},
            * {@code bacs_debit_payments}, {@code bancontact_payments}, {@code bank_accounts.ach},
            * {@code bank_accounts.fedwire}, {@code bank_accounts.fps}, {@code bank_accounts.local},
-           * {@code bank_accounts.rtp}, {@code bank_accounts.sepa}, {@code bank_accounts.swift},
-           * {@code bank_accounts.wire}, {@code billie_payments}, {@code blik_payments}, {@code
-           * blik_recurring_payments}, {@code boleto_payments}, {@code
-           * business_storage.inbound.eur}, {@code business_storage.inbound.gbp}, {@code
-           * business_storage.inbound.usd}, {@code business_storage.outbound.eur}, {@code
-           * business_storage.outbound.gbp}, {@code business_storage.outbound.usd}, {@code cards},
-           * {@code card_payments}, {@code cartes_bancaires_payments}, {@code cashapp_payments},
-           * {@code crypto_wallets}, {@code eps_payments}, {@code
-           * financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
+           * {@code bank_accounts.rtp}, {@code bank_accounts.sepa}, {@code
+           * bank_accounts.sepa_instant}, {@code bank_accounts.swift}, {@code bank_accounts.wire},
+           * {@code billie_payments}, {@code blik_payments}, {@code blik_recurring_payments}, {@code
+           * boleto_payments}, {@code business_storage.inbound.eur}, {@code
+           * business_storage.inbound.gbp}, {@code business_storage.inbound.usd}, {@code
+           * business_storage.outbound.eur}, {@code business_storage.outbound.gbp}, {@code
+           * business_storage.outbound.usd}, {@code cards}, {@code card_payments}, {@code
+           * cartes_bancaires_payments}, {@code cashapp_payments}, {@code crypto_wallets}, {@code
+           * eps_payments}, {@code financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
            * gb_bank_transfer_payments}, {@code grabpay_payments}, {@code holds_currencies.eur},
            * {@code holds_currencies.gbp}, {@code holds_currencies.usd}, {@code ideal_payments},
-           * {@code inbound_transfers.financial_accounts}, {@code jcb_payments}, {@code
+           * {@code inbound_transfers.bank_accounts}, {@code jcb_payments}, {@code
            * jp_bank_transfer_payments}, {@code kakao_pay_payments}, {@code klarna_payments}, {@code
            * konbini_payments}, {@code kr_card_payments}, {@code link_payments}, {@code
            * mb_way_payments}, {@code mobilepay_payments}, {@code multibanco_payments}, {@code
@@ -6720,7 +6865,7 @@ public class Account extends StripeObject implements HasId {
            * samsung_pay_payments}, {@code satispay_payments}, {@code sepa_bank_transfer_payments},
            * {@code sepa_debit_payments}, {@code stripe_balance.payouts}, {@code
            * stripe_balance.stripe_transfers}, {@code swish_payments}, {@code twint_payments},
-           * {@code us_bank_transfer_payments}, or {@code zip_payments}.
+           * {@code us_bank_transfer_payments}, {@code wero_payments}, or {@code zip_payments}.
            */
           @SerializedName("capability")
           String capability;
@@ -6783,7 +6928,10 @@ public class Account extends StripeObject implements HasId {
         @SerializedName("inquiry")
         String inquiry;
 
-        /** If {@code resource} is the type, the resource token. */
+        /**
+         * If the type is an API resource, such as {@code person} or {@code payment_method}, the ID
+         * of that resource.
+         */
         @SerializedName("resource")
         String resource;
 
@@ -6822,17 +6970,17 @@ public class Account extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class Summary extends StripeObject {
       /**
-       * The soonest date and time a requirement on the Account will become {@code past due}.
-       * Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for example:
-       * {@code 2022-09-18T13:22:18.123Z}.
+       * The soonest deadline across the Account's requirements: {@code status} is the strictest
+       * current status of all requirements, and {@code time} is the soonest time a requirement can
+       * impact the Account.
        */
       @SerializedName("minimum_deadline")
       MinimumDeadline minimumDeadline;
 
       /**
-       * The soonest date and time a requirement on the Account will become {@code past due}.
-       * Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for example:
-       * {@code 2022-09-18T13:22:18.123Z}.
+       * The soonest deadline across the Account's requirements: {@code status} is the strictest
+       * current status of all requirements, and {@code time} is the soonest time a requirement can
+       * impact the Account.
        */
       @Getter
       @Setter
@@ -6989,7 +7137,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s directors have been provided. Set this Boolean to true after
          * creating all the company’s directors with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("directors")
         Boolean directors;
@@ -6997,7 +7145,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s executives have been provided. Set this Boolean to true after
          * creating all the company’s executives with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("executives")
         Boolean executives;
@@ -7005,7 +7153,7 @@ public class Account extends StripeObject implements HasId {
         /**
          * Whether the company’s owners have been provided. Set this Boolean to true after creating
          * all the company’s owners with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("owners")
         Boolean owners;
@@ -8394,10 +8542,10 @@ public class Account extends StripeObject implements HasId {
          * {@code jp_inc}, {@code ke_pin}, {@code kz_iin}, {@code li_peid}, {@code lt_ak}, {@code
          * lu_nif}, {@code lv_pk}, {@code mx_rfc}, {@code my_nric}, {@code mz_nuit}, {@code ng_nin},
          * {@code nl_bsn}, {@code no_nin}, {@code nz_ird}, {@code pe_dni}, {@code pk_cnic}, {@code
-         * pk_snic}, {@code pl_pesel}, {@code pt_nif}, {@code ro_cnp}, {@code sa_tin}, {@code
-         * se_pin}, {@code sg_fin}, {@code sg_nric}, {@code sk_dic}, {@code th_lc}, {@code th_pin},
-         * {@code tr_tin}, {@code us_itin}, {@code us_itin_last_4}, {@code us_ssn}, {@code
-         * us_ssn_last_4}, {@code uy_dni}, or {@code za_id}.
+         * pk_snic}, {@code pl_pesel}, {@code pt_nif}, {@code ro_cnp}, {@code rs_jmbg}, {@code
+         * sa_tin}, {@code se_pin}, {@code sg_fin}, {@code sg_nric}, {@code sk_dic}, {@code th_lc},
+         * {@code th_pin}, {@code tr_tin}, {@code us_itin}, {@code us_itin_last_4}, {@code us_ssn},
+         * {@code us_ssn_last_4}, {@code uy_dni}, or {@code za_id}.
          */
         @SerializedName("type")
         String type;
@@ -8587,6 +8735,41 @@ public class Account extends StripeObject implements HasId {
   }
 
   /**
+   * Information about the rejection of the Account. Null if the platform has not rejected the
+   * Account.
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Rejection extends StripeObject {
+    /**
+     * Details about the platform's rejection of the Account. Null if the platform hasn't rejected
+     * the Account.
+     */
+    @SerializedName("platform_rejection")
+    PlatformRejection platformRejection;
+
+    /**
+     * Details about the platform's rejection of the Account. Null if the platform hasn't rejected
+     * the Account.
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class PlatformRejection extends StripeObject {
+      /**
+       * The reason the platform rejected the Account.
+       *
+       * <p>One of {@code credit}, {@code fraud}, {@code fraud_no_intent_to_fulfill}, {@code
+       * fraud_other}, {@code fraud_payment_method_casher}, {@code fraud_payment_method_tester},
+       * {@code other}, or {@code terms_of_service}.
+       */
+      @SerializedName("reason")
+      String reason;
+    }
+  }
+
+  /**
    * Information about the active requirements for the Account, including what information needs to
    * be collected, and by when.
    */
@@ -8771,7 +8954,10 @@ public class Account extends StripeObject implements HasId {
             @SerializedName("inquiry")
             String inquiry;
 
-            /** If {@code resource} is the type, the resource token. */
+            /**
+             * If the type is an API resource, such as {@code person} or {@code payment_method}, the
+             * ID of that resource.
+             */
             @SerializedName("resource")
             String resource;
 
@@ -8813,7 +8999,10 @@ public class Account extends StripeObject implements HasId {
           @SerializedName("inquiry")
           String inquiry;
 
-          /** If {@code resource} is the type, the resource token. */
+          /**
+           * If the type is an API resource, such as {@code person} or {@code payment_method}, the
+           * ID of that resource.
+           */
           @SerializedName("resource")
           String resource;
 
@@ -8988,18 +9177,18 @@ public class Account extends StripeObject implements HasId {
            * amazon_pay_payments}, {@code automatic_indirect_tax}, {@code au_becs_debit_payments},
            * {@code bacs_debit_payments}, {@code bancontact_payments}, {@code bank_accounts.ach},
            * {@code bank_accounts.fedwire}, {@code bank_accounts.fps}, {@code bank_accounts.local},
-           * {@code bank_accounts.rtp}, {@code bank_accounts.sepa}, {@code bank_accounts.swift},
-           * {@code bank_accounts.wire}, {@code billie_payments}, {@code blik_payments}, {@code
-           * blik_recurring_payments}, {@code boleto_payments}, {@code
-           * business_storage.inbound.eur}, {@code business_storage.inbound.gbp}, {@code
-           * business_storage.inbound.usd}, {@code business_storage.outbound.eur}, {@code
-           * business_storage.outbound.gbp}, {@code business_storage.outbound.usd}, {@code cards},
-           * {@code card_payments}, {@code cartes_bancaires_payments}, {@code cashapp_payments},
-           * {@code crypto_wallets}, {@code eps_payments}, {@code
-           * financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
+           * {@code bank_accounts.rtp}, {@code bank_accounts.sepa}, {@code
+           * bank_accounts.sepa_instant}, {@code bank_accounts.swift}, {@code bank_accounts.wire},
+           * {@code billie_payments}, {@code blik_payments}, {@code blik_recurring_payments}, {@code
+           * boleto_payments}, {@code business_storage.inbound.eur}, {@code
+           * business_storage.inbound.gbp}, {@code business_storage.inbound.usd}, {@code
+           * business_storage.outbound.eur}, {@code business_storage.outbound.gbp}, {@code
+           * business_storage.outbound.usd}, {@code cards}, {@code card_payments}, {@code
+           * cartes_bancaires_payments}, {@code cashapp_payments}, {@code crypto_wallets}, {@code
+           * eps_payments}, {@code financial_addresses.bank_accounts}, {@code fpx_payments}, {@code
            * gb_bank_transfer_payments}, {@code grabpay_payments}, {@code holds_currencies.eur},
            * {@code holds_currencies.gbp}, {@code holds_currencies.usd}, {@code ideal_payments},
-           * {@code inbound_transfers.financial_accounts}, {@code jcb_payments}, {@code
+           * {@code inbound_transfers.bank_accounts}, {@code jcb_payments}, {@code
            * jp_bank_transfer_payments}, {@code kakao_pay_payments}, {@code klarna_payments}, {@code
            * konbini_payments}, {@code kr_card_payments}, {@code link_payments}, {@code
            * mb_way_payments}, {@code mobilepay_payments}, {@code multibanco_payments}, {@code
@@ -9014,7 +9203,7 @@ public class Account extends StripeObject implements HasId {
            * samsung_pay_payments}, {@code satispay_payments}, {@code sepa_bank_transfer_payments},
            * {@code sepa_debit_payments}, {@code stripe_balance.payouts}, {@code
            * stripe_balance.stripe_transfers}, {@code swish_payments}, {@code twint_payments},
-           * {@code us_bank_transfer_payments}, or {@code zip_payments}.
+           * {@code us_bank_transfer_payments}, {@code wero_payments}, or {@code zip_payments}.
            */
           @SerializedName("capability")
           String capability;
@@ -9077,7 +9266,10 @@ public class Account extends StripeObject implements HasId {
         @SerializedName("inquiry")
         String inquiry;
 
-        /** If {@code resource} is the type, the resource token. */
+        /**
+         * If the type is an API resource, such as {@code person} or {@code payment_method}, the ID
+         * of that resource.
+         */
         @SerializedName("resource")
         String resource;
 
@@ -9116,17 +9308,17 @@ public class Account extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class Summary extends StripeObject {
       /**
-       * The soonest date and time a requirement on the Account will become {@code past due}.
-       * Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for example:
-       * {@code 2022-09-18T13:22:18.123Z}.
+       * The soonest deadline across the Account's requirements: {@code status} is the strictest
+       * current status of all requirements, and {@code time} is the soonest time a requirement can
+       * impact the Account.
        */
       @SerializedName("minimum_deadline")
       MinimumDeadline minimumDeadline;
 
       /**
-       * The soonest date and time a requirement on the Account will become {@code past due}.
-       * Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for example:
-       * {@code 2022-09-18T13:22:18.123Z}.
+       * The soonest deadline across the Account's requirements: {@code status} is the strictest
+       * current status of all requirements, and {@code time} is the soonest time a requirement can
+       * impact the Account.
        */
       @Getter
       @Setter

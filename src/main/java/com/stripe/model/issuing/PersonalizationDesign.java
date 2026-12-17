@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.PersonalizationDesignActivateParams;
 import com.stripe.param.issuing.PersonalizationDesignCreateParams;
 import com.stripe.param.issuing.PersonalizationDesignDeactivateParams;
@@ -61,8 +60,8 @@ public class PersonalizationDesign extends ApiResource
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -295,7 +294,7 @@ public class PersonalizationDesign extends ApiResource
         String.format(
             "/v1/issuing/personalization_designs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PersonalizationDesign.class);
   }
 
@@ -313,7 +312,7 @@ public class PersonalizationDesign extends ApiResource
             "/v1/issuing/personalization_designs/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -400,32 +399,32 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate() throws StripeException {
       return activate((Map<String, Object>) null, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(RequestOptions options) throws StripeException {
       return activate((Map<String, Object>) null, options);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(Map<String, Object> params) throws StripeException {
       return activate(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -434,13 +433,14 @@ public class PersonalizationDesign extends ApiResource
               "/v1/test_helpers/issuing/personalization_designs/%s/activate",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, PersonalizationDesign.class);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(PersonalizationDesignActivateParams params)
         throws StripeException {
@@ -448,8 +448,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * active}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code active}.
      */
     public PersonalizationDesign activate(
         PersonalizationDesignActivateParams params, RequestOptions options) throws StripeException {
@@ -459,7 +459,7 @@ public class PersonalizationDesign extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -469,32 +469,32 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate() throws StripeException {
       return deactivate((Map<String, Object>) null, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(RequestOptions options) throws StripeException {
       return deactivate((Map<String, Object>) null, options);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(Map<String, Object> params) throws StripeException {
       return deactivate(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -503,13 +503,14 @@ public class PersonalizationDesign extends ApiResource
               "/v1/test_helpers/issuing/personalization_designs/%s/deactivate",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, PersonalizationDesign.class);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(PersonalizationDesignDeactivateParams params)
         throws StripeException {
@@ -517,8 +518,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * inactive}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code inactive}.
      */
     public PersonalizationDesign deactivate(
         PersonalizationDesignDeactivateParams params, RequestOptions options)
@@ -529,7 +530,7 @@ public class PersonalizationDesign extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -539,16 +540,16 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(Map<String, Object> params) throws StripeException {
       return reject(params, (RequestOptions) null);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(Map<String, Object> params, RequestOptions options)
         throws StripeException {
@@ -557,13 +558,14 @@ public class PersonalizationDesign extends ApiResource
               "/v1/test_helpers/issuing/personalization_designs/%s/reject",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, PersonalizationDesign.class);
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(PersonalizationDesignRejectParams params)
         throws StripeException {
@@ -571,8 +573,8 @@ public class PersonalizationDesign extends ApiResource
     }
 
     /**
-     * Updates the {@code status} of the specified testmode personalization design object to {@code
-     * rejected}.
+     * Updates the {@code status} of the specified personalization design object in a sandbox to
+     * {@code rejected}.
      */
     public PersonalizationDesign reject(
         PersonalizationDesignRejectParams params, RequestOptions options) throws StripeException {
@@ -582,7 +584,7 @@ public class PersonalizationDesign extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -593,9 +595,9 @@ public class PersonalizationDesign extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(cardLogo, responseGetter);
-    trySetResponseGetter(physicalBundle, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(cardLogo, visitor);
+    visitActiveChild(physicalBundle, visitor);
   }
 }

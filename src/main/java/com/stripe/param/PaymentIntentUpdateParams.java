@@ -3164,6 +3164,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
     @SerializedName("lodging_data")
     Object lodgingData;
 
+    /** Money services details for this PaymentIntent. */
+    @SerializedName("money_services")
+    Object moneyServices;
+
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3
      * rates.
@@ -3189,6 +3193,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         Object flightData,
         Lodging lodging,
         Object lodgingData,
+        Object moneyServices,
         Object orderReference,
         Subscription subscription) {
       this.carRental = carRental;
@@ -3200,6 +3205,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       this.flightData = flightData;
       this.lodging = lodging;
       this.lodgingData = lodgingData;
+      this.moneyServices = moneyServices;
       this.orderReference = orderReference;
       this.subscription = subscription;
     }
@@ -3227,6 +3233,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       private Object lodgingData;
 
+      private Object moneyServices;
+
       private Object orderReference;
 
       private Subscription subscription;
@@ -3243,6 +3251,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
             this.flightData,
             this.lodging,
             this.lodgingData,
+            this.moneyServices,
             this.orderReference,
             this.subscription);
       }
@@ -3452,6 +3461,19 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       public Builder setLodgingData(
           List<PaymentIntentUpdateParams.PaymentDetails.LodgingData> lodgingData) {
         this.lodgingData = lodgingData;
+        return this;
+      }
+
+      /** Money services details for this PaymentIntent. */
+      public Builder setMoneyServices(
+          PaymentIntentUpdateParams.PaymentDetails.MoneyServices moneyServices) {
+        this.moneyServices = moneyServices;
+        return this;
+      }
+
+      /** Money services details for this PaymentIntent. */
+      public Builder setMoneyServices(EmptyParam moneyServices) {
+        this.moneyServices = moneyServices;
         return this;
       }
 
@@ -5752,7 +5774,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           @SerializedName("month")
           Long month;
 
-          /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+          /** <strong>Required.</strong> Year of birth (1900 or later). */
           @SerializedName("year")
           Long year;
 
@@ -5825,7 +5847,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               return this;
             }
 
-            /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+            /** <strong>Required.</strong> Year of birth (1900 or later). */
             public Builder setYear(Long year) {
               this.year = year;
               return this;
@@ -14337,6 +14359,1248 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
     @Getter
     @EqualsAndHashCode(callSuper = false)
+    public static class MoneyServices {
+      /** Account funding transaction details including sender information. */
+      @SerializedName("account_funding")
+      Object accountFunding;
+
+      /** Inline identity details for the beneficiary of this transaction. */
+      @SerializedName("beneficiary_details")
+      Object beneficiaryDetails;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** The type of money services transaction. */
+      @SerializedName("transaction_type")
+      ApiRequestParams.EnumParam transactionType;
+
+      private MoneyServices(
+          Object accountFunding,
+          Object beneficiaryDetails,
+          Map<String, Object> extraParams,
+          ApiRequestParams.EnumParam transactionType) {
+        this.accountFunding = accountFunding;
+        this.beneficiaryDetails = beneficiaryDetails;
+        this.extraParams = extraParams;
+        this.transactionType = transactionType;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Object accountFunding;
+
+        private Object beneficiaryDetails;
+
+        private Map<String, Object> extraParams;
+
+        private ApiRequestParams.EnumParam transactionType;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentIntentUpdateParams.PaymentDetails.MoneyServices build() {
+          return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices(
+              this.accountFunding, this.beneficiaryDetails, this.extraParams, this.transactionType);
+        }
+
+        /** Account funding transaction details including sender information. */
+        public Builder setAccountFunding(
+            PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding accountFunding) {
+          this.accountFunding = accountFunding;
+          return this;
+        }
+
+        /** Account funding transaction details including sender information. */
+        public Builder setAccountFunding(EmptyParam accountFunding) {
+          this.accountFunding = accountFunding;
+          return this;
+        }
+
+        /** Inline identity details for the beneficiary of this transaction. */
+        public Builder setBeneficiaryDetails(
+            PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails
+                beneficiaryDetails) {
+          this.beneficiaryDetails = beneficiaryDetails;
+          return this;
+        }
+
+        /** Inline identity details for the beneficiary of this transaction. */
+        public Builder setBeneficiaryDetails(EmptyParam beneficiaryDetails) {
+          this.beneficiaryDetails = beneficiaryDetails;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentDetails.MoneyServices#extraParams} for
+         * the field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentDetails.MoneyServices#extraParams} for
+         * the field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The type of money services transaction. */
+        public Builder setTransactionType(
+            PaymentIntentUpdateParams.PaymentDetails.MoneyServices.TransactionType
+                transactionType) {
+          this.transactionType = transactionType;
+          return this;
+        }
+
+        /** The type of money services transaction. */
+        public Builder setTransactionType(EmptyParam transactionType) {
+          this.transactionType = transactionType;
+          return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class AccountFunding {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Inline identity details for the sender of this account funding transaction. */
+        @SerializedName("sender_details")
+        Object senderDetails;
+
+        private AccountFunding(Map<String, Object> extraParams, Object senderDetails) {
+          this.extraParams = extraParams;
+          this.senderDetails = senderDetails;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private Object senderDetails;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding build() {
+            return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding(
+                this.extraParams, this.senderDetails);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding#extraParams} for
+           * the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding#extraParams} for
+           * the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Inline identity details for the sender of this account funding transaction. */
+          public Builder setSenderDetails(
+              PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails
+                  senderDetails) {
+            this.senderDetails = senderDetails;
+            return this;
+          }
+
+          /** Inline identity details for the sender of this account funding transaction. */
+          public Builder setSenderDetails(EmptyParam senderDetails) {
+            this.senderDetails = senderDetails;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class SenderDetails {
+          /** Address. */
+          @SerializedName("address")
+          Address address;
+
+          /** Date of birth. */
+          @SerializedName("date_of_birth")
+          DateOfBirth dateOfBirth;
+
+          /** Email address. */
+          @SerializedName("email")
+          Object email;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** Given (first) name. */
+          @SerializedName("given_name")
+          Object givenName;
+
+          /** Phone number. */
+          @SerializedName("phone")
+          Object phone;
+
+          /** Surname (family name). */
+          @SerializedName("surname")
+          Object surname;
+
+          private SenderDetails(
+              Address address,
+              DateOfBirth dateOfBirth,
+              Object email,
+              Map<String, Object> extraParams,
+              Object givenName,
+              Object phone,
+              Object surname) {
+            this.address = address;
+            this.dateOfBirth = dateOfBirth;
+            this.email = email;
+            this.extraParams = extraParams;
+            this.givenName = givenName;
+            this.phone = phone;
+            this.surname = surname;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Address address;
+
+            private DateOfBirth dateOfBirth;
+
+            private Object email;
+
+            private Map<String, Object> extraParams;
+
+            private Object givenName;
+
+            private Object phone;
+
+            private Object surname;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                    .SenderDetails
+                build() {
+              return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                  .SenderDetails(
+                  this.address,
+                  this.dateOfBirth,
+                  this.email,
+                  this.extraParams,
+                  this.givenName,
+                  this.phone,
+                  this.surname);
+            }
+
+            /** Address. */
+            public Builder setAddress(
+                PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails
+                        .Address
+                    address) {
+              this.address = address;
+              return this;
+            }
+
+            /** Date of birth. */
+            public Builder setDateOfBirth(
+                PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails
+                        .DateOfBirth
+                    dateOfBirth) {
+              this.dateOfBirth = dateOfBirth;
+              return this;
+            }
+
+            /** Email address. */
+            public Builder setEmail(String email) {
+              this.email = email;
+              return this;
+            }
+
+            /** Email address. */
+            public Builder setEmail(EmptyParam email) {
+              this.email = email;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** Given (first) name. */
+            public Builder setGivenName(String givenName) {
+              this.givenName = givenName;
+              return this;
+            }
+
+            /** Given (first) name. */
+            public Builder setGivenName(EmptyParam givenName) {
+              this.givenName = givenName;
+              return this;
+            }
+
+            /** Phone number. */
+            public Builder setPhone(String phone) {
+              this.phone = phone;
+              return this;
+            }
+
+            /** Phone number. */
+            public Builder setPhone(EmptyParam phone) {
+              this.phone = phone;
+              return this;
+            }
+
+            /** Surname (family name). */
+            public Builder setSurname(String surname) {
+              this.surname = surname;
+              return this;
+            }
+
+            /** Surname (family name). */
+            public Builder setSurname(EmptyParam surname) {
+              this.surname = surname;
+              return this;
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Address {
+            /** City, district, suburb, town, or village. */
+            @SerializedName("city")
+            Object city;
+
+            /**
+             * Two-letter country code (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+             */
+            @SerializedName("country")
+            Object country;
+
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            /** Address line 1, such as the street, PO Box, or company name. */
+            @SerializedName("line1")
+            Object line1;
+
+            /** Address line 2, such as the apartment, suite, unit, or building. */
+            @SerializedName("line2")
+            Object line2;
+
+            /** ZIP or postal code. */
+            @SerializedName("postal_code")
+            Object postalCode;
+
+            /**
+             * State, county, province, or region (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+             */
+            @SerializedName("state")
+            Object state;
+
+            private Address(
+                Object city,
+                Object country,
+                Map<String, Object> extraParams,
+                Object line1,
+                Object line2,
+                Object postalCode,
+                Object state) {
+              this.city = city;
+              this.country = country;
+              this.extraParams = extraParams;
+              this.line1 = line1;
+              this.line2 = line2;
+              this.postalCode = postalCode;
+              this.state = state;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private Object city;
+
+              private Object country;
+
+              private Map<String, Object> extraParams;
+
+              private Object line1;
+
+              private Object line2;
+
+              private Object postalCode;
+
+              private Object state;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                      .SenderDetails.Address
+                  build() {
+                return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                    .SenderDetails.Address(
+                    this.city,
+                    this.country,
+                    this.extraParams,
+                    this.line1,
+                    this.line2,
+                    this.postalCode,
+                    this.state);
+              }
+
+              /** City, district, suburb, town, or village. */
+              public Builder setCity(String city) {
+                this.city = city;
+                return this;
+              }
+
+              /** City, district, suburb, town, or village. */
+              public Builder setCity(EmptyParam city) {
+                this.city = city;
+                return this;
+              }
+
+              /**
+               * Two-letter country code (<a
+               * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+               */
+              public Builder setCountry(String country) {
+                this.country = country;
+                return this;
+              }
+
+              /**
+               * Two-letter country code (<a
+               * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+               */
+              public Builder setCountry(EmptyParam country) {
+                this.country = country;
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.Address#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.Address#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+
+              /** Address line 1, such as the street, PO Box, or company name. */
+              public Builder setLine1(String line1) {
+                this.line1 = line1;
+                return this;
+              }
+
+              /** Address line 1, such as the street, PO Box, or company name. */
+              public Builder setLine1(EmptyParam line1) {
+                this.line1 = line1;
+                return this;
+              }
+
+              /** Address line 2, such as the apartment, suite, unit, or building. */
+              public Builder setLine2(String line2) {
+                this.line2 = line2;
+                return this;
+              }
+
+              /** Address line 2, such as the apartment, suite, unit, or building. */
+              public Builder setLine2(EmptyParam line2) {
+                this.line2 = line2;
+                return this;
+              }
+
+              /** ZIP or postal code. */
+              public Builder setPostalCode(String postalCode) {
+                this.postalCode = postalCode;
+                return this;
+              }
+
+              /** ZIP or postal code. */
+              public Builder setPostalCode(EmptyParam postalCode) {
+                this.postalCode = postalCode;
+                return this;
+              }
+
+              /**
+               * State, county, province, or region (<a
+               * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+               */
+              public Builder setState(String state) {
+                this.state = state;
+                return this;
+              }
+
+              /**
+               * State, county, province, or region (<a
+               * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+               */
+              public Builder setState(EmptyParam state) {
+                this.state = state;
+                return this;
+              }
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class DateOfBirth {
+            /** <strong>Required.</strong> Day of birth, between 1 and 31. */
+            @SerializedName("day")
+            Long day;
+
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            /** <strong>Required.</strong> Month of birth, between 1 and 12. */
+            @SerializedName("month")
+            Long month;
+
+            /** <strong>Required.</strong> Four-digit year of birth. */
+            @SerializedName("year")
+            Long year;
+
+            private DateOfBirth(Long day, Map<String, Object> extraParams, Long month, Long year) {
+              this.day = day;
+              this.extraParams = extraParams;
+              this.month = month;
+              this.year = year;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private Long day;
+
+              private Map<String, Object> extraParams;
+
+              private Long month;
+
+              private Long year;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                      .SenderDetails.DateOfBirth
+                  build() {
+                return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding
+                    .SenderDetails.DateOfBirth(this.day, this.extraParams, this.month, this.year);
+              }
+
+              /** <strong>Required.</strong> Day of birth, between 1 and 31. */
+              public Builder setDay(Long day) {
+                this.day = day;
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+
+              /** <strong>Required.</strong> Month of birth, between 1 and 12. */
+              public Builder setMonth(Long month) {
+                this.month = month;
+                return this;
+              }
+
+              /** <strong>Required.</strong> Four-digit year of birth. */
+              public Builder setYear(Long year) {
+                this.year = year;
+                return this;
+              }
+            }
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class BeneficiaryDetails {
+        /**
+         * An opaque identifier for the beneficiary's account (e.g. bank account number, card
+         * first6+last4, or other unique identifier).
+         */
+        @SerializedName("account_reference")
+        Object accountReference;
+
+        /** Address. */
+        @SerializedName("address")
+        Address address;
+
+        /** Date of birth. */
+        @SerializedName("date_of_birth")
+        DateOfBirth dateOfBirth;
+
+        /** Email address. */
+        @SerializedName("email")
+        Object email;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Given (first) name. */
+        @SerializedName("given_name")
+        Object givenName;
+
+        /** Phone number. */
+        @SerializedName("phone")
+        Object phone;
+
+        /** Surname (family name). */
+        @SerializedName("surname")
+        Object surname;
+
+        private BeneficiaryDetails(
+            Object accountReference,
+            Address address,
+            DateOfBirth dateOfBirth,
+            Object email,
+            Map<String, Object> extraParams,
+            Object givenName,
+            Object phone,
+            Object surname) {
+          this.accountReference = accountReference;
+          this.address = address;
+          this.dateOfBirth = dateOfBirth;
+          this.email = email;
+          this.extraParams = extraParams;
+          this.givenName = givenName;
+          this.phone = phone;
+          this.surname = surname;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Object accountReference;
+
+          private Address address;
+
+          private DateOfBirth dateOfBirth;
+
+          private Object email;
+
+          private Map<String, Object> extraParams;
+
+          private Object givenName;
+
+          private Object phone;
+
+          private Object surname;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails build() {
+            return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails(
+                this.accountReference,
+                this.address,
+                this.dateOfBirth,
+                this.email,
+                this.extraParams,
+                this.givenName,
+                this.phone,
+                this.surname);
+          }
+
+          /**
+           * An opaque identifier for the beneficiary's account (e.g. bank account number, card
+           * first6+last4, or other unique identifier).
+           */
+          public Builder setAccountReference(String accountReference) {
+            this.accountReference = accountReference;
+            return this;
+          }
+
+          /**
+           * An opaque identifier for the beneficiary's account (e.g. bank account number, card
+           * first6+last4, or other unique identifier).
+           */
+          public Builder setAccountReference(EmptyParam accountReference) {
+            this.accountReference = accountReference;
+            return this;
+          }
+
+          /** Address. */
+          public Builder setAddress(
+              PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.Address
+                  address) {
+            this.address = address;
+            return this;
+          }
+
+          /** Date of birth. */
+          public Builder setDateOfBirth(
+              PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth
+                  dateOfBirth) {
+            this.dateOfBirth = dateOfBirth;
+            return this;
+          }
+
+          /** Email address. */
+          public Builder setEmail(String email) {
+            this.email = email;
+            return this;
+          }
+
+          /** Email address. */
+          public Builder setEmail(EmptyParam email) {
+            this.email = email;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Given (first) name. */
+          public Builder setGivenName(String givenName) {
+            this.givenName = givenName;
+            return this;
+          }
+
+          /** Given (first) name. */
+          public Builder setGivenName(EmptyParam givenName) {
+            this.givenName = givenName;
+            return this;
+          }
+
+          /** Phone number. */
+          public Builder setPhone(String phone) {
+            this.phone = phone;
+            return this;
+          }
+
+          /** Phone number. */
+          public Builder setPhone(EmptyParam phone) {
+            this.phone = phone;
+            return this;
+          }
+
+          /** Surname (family name). */
+          public Builder setSurname(String surname) {
+            this.surname = surname;
+            return this;
+          }
+
+          /** Surname (family name). */
+          public Builder setSurname(EmptyParam surname) {
+            this.surname = surname;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class Address {
+          /** City, district, suburb, town, or village. */
+          @SerializedName("city")
+          Object city;
+
+          /**
+           * Two-letter country code (<a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO
+           * 3166-1 alpha-2</a>).
+           */
+          @SerializedName("country")
+          Object country;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** Address line 1, such as the street, PO Box, or company name. */
+          @SerializedName("line1")
+          Object line1;
+
+          /** Address line 2, such as the apartment, suite, unit, or building. */
+          @SerializedName("line2")
+          Object line2;
+
+          /** ZIP or postal code. */
+          @SerializedName("postal_code")
+          Object postalCode;
+
+          /**
+           * State, county, province, or region (<a
+           * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+           */
+          @SerializedName("state")
+          Object state;
+
+          private Address(
+              Object city,
+              Object country,
+              Map<String, Object> extraParams,
+              Object line1,
+              Object line2,
+              Object postalCode,
+              Object state) {
+            this.city = city;
+            this.country = country;
+            this.extraParams = extraParams;
+            this.line1 = line1;
+            this.line2 = line2;
+            this.postalCode = postalCode;
+            this.state = state;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Object city;
+
+            private Object country;
+
+            private Map<String, Object> extraParams;
+
+            private Object line1;
+
+            private Object line2;
+
+            private Object postalCode;
+
+            private Object state;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.Address
+                build() {
+              return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails
+                  .Address(
+                  this.city,
+                  this.country,
+                  this.extraParams,
+                  this.line1,
+                  this.line2,
+                  this.postalCode,
+                  this.state);
+            }
+
+            /** City, district, suburb, town, or village. */
+            public Builder setCity(String city) {
+              this.city = city;
+              return this;
+            }
+
+            /** City, district, suburb, town, or village. */
+            public Builder setCity(EmptyParam city) {
+              this.city = city;
+              return this;
+            }
+
+            /**
+             * Two-letter country code (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+             */
+            public Builder setCountry(String country) {
+              this.country = country;
+              return this;
+            }
+
+            /**
+             * Two-letter country code (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
+             */
+            public Builder setCountry(EmptyParam country) {
+              this.country = country;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.Address#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.Address#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** Address line 1, such as the street, PO Box, or company name. */
+            public Builder setLine1(String line1) {
+              this.line1 = line1;
+              return this;
+            }
+
+            /** Address line 1, such as the street, PO Box, or company name. */
+            public Builder setLine1(EmptyParam line1) {
+              this.line1 = line1;
+              return this;
+            }
+
+            /** Address line 2, such as the apartment, suite, unit, or building. */
+            public Builder setLine2(String line2) {
+              this.line2 = line2;
+              return this;
+            }
+
+            /** Address line 2, such as the apartment, suite, unit, or building. */
+            public Builder setLine2(EmptyParam line2) {
+              this.line2 = line2;
+              return this;
+            }
+
+            /** ZIP or postal code. */
+            public Builder setPostalCode(String postalCode) {
+              this.postalCode = postalCode;
+              return this;
+            }
+
+            /** ZIP or postal code. */
+            public Builder setPostalCode(EmptyParam postalCode) {
+              this.postalCode = postalCode;
+              return this;
+            }
+
+            /**
+             * State, county, province, or region (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+             */
+            public Builder setState(String state) {
+              this.state = state;
+              return this;
+            }
+
+            /**
+             * State, county, province, or region (<a
+             * href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2</a>).
+             */
+            public Builder setState(EmptyParam state) {
+              this.state = state;
+              return this;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class DateOfBirth {
+          /** <strong>Required.</strong> Day of birth, between 1 and 31. */
+          @SerializedName("day")
+          Long day;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** <strong>Required.</strong> Month of birth, between 1 and 12. */
+          @SerializedName("month")
+          Long month;
+
+          /** <strong>Required.</strong> Four-digit year of birth. */
+          @SerializedName("year")
+          Long year;
+
+          private DateOfBirth(Long day, Map<String, Object> extraParams, Long month, Long year) {
+            this.day = day;
+            this.extraParams = extraParams;
+            this.month = month;
+            this.year = year;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Long day;
+
+            private Map<String, Object> extraParams;
+
+            private Long month;
+
+            private Long year;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails
+                    .DateOfBirth
+                build() {
+              return new PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails
+                  .DateOfBirth(this.day, this.extraParams, this.month, this.year);
+            }
+
+            /** <strong>Required.</strong> Day of birth, between 1 and 31. */
+            public Builder setDay(Long day) {
+              this.day = day;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** <strong>Required.</strong> Month of birth, between 1 and 12. */
+            public Builder setMonth(Long month) {
+              this.month = month;
+              return this;
+            }
+
+            /** <strong>Required.</strong> Four-digit year of birth. */
+            public Builder setYear(Long year) {
+              this.year = year;
+              return this;
+            }
+          }
+        }
+      }
+
+      public enum TransactionType implements ApiRequestParams.EnumParam {
+        @SerializedName("account_funding")
+        ACCOUNT_FUNDING("account_funding");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        TransactionType(String value) {
+          this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
     public static class Subscription {
       /** Affiliate details for this purchase. */
       @SerializedName("affiliate")
@@ -15178,6 +16442,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
     UsBankAccount usBankAccount;
 
     /**
+     * If this is a {@code vipps} PaymentMethod, this hash contains details about the Vipps payment
+     * method.
+     */
+    @SerializedName("vipps")
+    Vipps vipps;
+
+    /**
      * If this is an {@code wechat_pay} PaymentMethod, this hash contains details about the
      * wechat_pay payment method.
      */
@@ -15265,6 +16536,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         Type type,
         Upi upi,
         UsBankAccount usBankAccount,
+        Vipps vipps,
         WechatPay wechatPay,
         Wero wero,
         Zip zip) {
@@ -15335,6 +16607,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       this.type = type;
       this.upi = upi;
       this.usBankAccount = usBankAccount;
+      this.vipps = vipps;
       this.wechatPay = wechatPay;
       this.wero = wero;
       this.zip = zip;
@@ -15479,6 +16752,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       private UsBankAccount usBankAccount;
 
+      private Vipps vipps;
+
       private WechatPay wechatPay;
 
       private Wero wero;
@@ -15555,6 +16830,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
             this.type,
             this.upi,
             this.usBankAccount,
+            this.vipps,
             this.wechatPay,
             this.wero,
             this.zip);
@@ -16213,6 +17489,15 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       public Builder setUsBankAccount(
           PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount usBankAccount) {
         this.usBankAccount = usBankAccount;
+        return this;
+      }
+
+      /**
+       * If this is a {@code vipps} PaymentMethod, this hash contains details about the Vipps
+       * payment method.
+       */
+      public Builder setVipps(PaymentIntentUpdateParams.PaymentMethodData.Vipps vipps) {
+        this.vipps = vipps;
         return this;
       }
 
@@ -21516,6 +22801,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName("routing_number")
       Object routingNumber;
 
+      /**
+       * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as
+       * a payment method.
+       */
+      @SerializedName("token")
+      Object token;
+
       private UsBankAccount(
           AccountHolderType accountHolderType,
           Object accountNumber,
@@ -21523,7 +22815,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           ExternalToken externalToken,
           Map<String, Object> extraParams,
           Object financialConnectionsAccount,
-          Object routingNumber) {
+          Object routingNumber,
+          Object token) {
         this.accountHolderType = accountHolderType;
         this.accountNumber = accountNumber;
         this.accountType = accountType;
@@ -21531,6 +22824,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         this.extraParams = extraParams;
         this.financialConnectionsAccount = financialConnectionsAccount;
         this.routingNumber = routingNumber;
+        this.token = token;
       }
 
       public static Builder builder() {
@@ -21552,6 +22846,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
         private Object routingNumber;
 
+        private Object token;
+
         /** Finalize and obtain parameter instance from this builder. */
         public PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount build() {
           return new PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount(
@@ -21561,7 +22857,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               this.externalToken,
               this.extraParams,
               this.financialConnectionsAccount,
-              this.routingNumber);
+              this.routingNumber,
+              this.token);
         }
 
         /** Account holder type: individual or company. */
@@ -21647,6 +22944,24 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         /** Routing number of the bank account. */
         public Builder setRoutingNumber(EmptyParam routingNumber) {
           this.routingNumber = routingNumber;
+          return this;
+        }
+
+        /**
+         * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use
+         * as a payment method.
+         */
+        public Builder setToken(String token) {
+          this.token = token;
+          return this;
+        }
+
+        /**
+         * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use
+         * as a payment method.
+         */
+        public Builder setToken(EmptyParam token) {
+          this.token = token;
           return this;
         }
       }
@@ -21786,6 +23101,64 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
         AccountType(String value) {
           this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Vipps {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      private Vipps(Map<String, Object> extraParams) {
+        this.extraParams = extraParams;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentIntentUpdateParams.PaymentMethodData.Vipps build() {
+          return new PaymentIntentUpdateParams.PaymentMethodData.Vipps(this.extraParams);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentMethodData.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentMethodData.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
         }
       }
     }
@@ -22159,6 +23532,9 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       @SerializedName("us_bank_account")
       US_BANK_ACCOUNT("us_bank_account"),
+
+      @SerializedName("vipps")
+      VIPPS("vipps"),
 
       @SerializedName("wechat_pay")
       WECHAT_PAY("wechat_pay"),
@@ -22567,7 +23943,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
     /**
      * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-     * ShopeePay payment method options.
+     * ShopeePay / SPayLater payment method options.
      */
     @SerializedName("shopeepay")
     Object shopeepay;
@@ -22620,6 +23996,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
      */
     @SerializedName("us_bank_account")
     Object usBankAccount;
+
+    /**
+     * If this is a {@code Vipps} PaymentMethod, this sub-hash contains details about the Vipps
+     * payment method options.
+     */
+    @SerializedName("vipps")
+    Object vipps;
 
     /**
      * If this is a {@code wechat_pay} PaymentMethod, this sub-hash contains details about the
@@ -22706,6 +24089,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         Object twint,
         Object upi,
         Object usBankAccount,
+        Object vipps,
         Object wechatPay,
         Object wero,
         Object zip) {
@@ -22772,6 +24156,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       this.twint = twint;
       this.upi = upi;
       this.usBankAccount = usBankAccount;
+      this.vipps = vipps;
       this.wechatPay = wechatPay;
       this.wero = wero;
       this.zip = zip;
@@ -22908,6 +24293,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       private Object usBankAccount;
 
+      private Object vipps;
+
       private Object wechatPay;
 
       private Object wero;
@@ -22980,6 +24367,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
             this.twint,
             this.upi,
             this.usBankAccount,
+            this.vipps,
             this.wechatPay,
             this.wero,
             this.zip);
@@ -23998,7 +25386,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       /**
        * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-       * ShopeePay payment method options.
+       * ShopeePay / SPayLater payment method options.
        */
       public Builder setShopeepay(
           PaymentIntentUpdateParams.PaymentMethodOptions.Shopeepay shopeepay) {
@@ -24008,7 +25396,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
       /**
        * If this is a {@code shopeepay} PaymentMethod, this sub-hash contains details about the
-       * ShopeePay payment method options.
+       * ShopeePay / SPayLater payment method options.
        */
       public Builder setShopeepay(EmptyParam shopeepay) {
         this.shopeepay = shopeepay;
@@ -24140,6 +25528,24 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
        */
       public Builder setUsBankAccount(EmptyParam usBankAccount) {
         this.usBankAccount = usBankAccount;
+        return this;
+      }
+
+      /**
+       * If this is a {@code Vipps} PaymentMethod, this sub-hash contains details about the Vipps
+       * payment method options.
+       */
+      public Builder setVipps(PaymentIntentUpdateParams.PaymentMethodOptions.Vipps vipps) {
+        this.vipps = vipps;
+        return this;
+      }
+
+      /**
+       * If this is a {@code Vipps} PaymentMethod, this sub-hash contains details about the Vipps
+       * payment method options.
+       */
+      public Builder setVipps(EmptyParam vipps) {
+        this.vipps = vipps;
         return this;
       }
 
@@ -27474,6 +28880,14 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName("network")
       Network network;
 
+      /** Network Token specific transaction options. */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
+      /** Payment details for payment method specific funding fields. */
+      @SerializedName("payment_details")
+      PaymentDetails paymentDetails;
+
       /**
        * Request ability to <a
        * href="https://docs.stripe.com/payments/decremental-authorization">decrement the
@@ -27626,6 +29040,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           MandateOptions mandateOptions,
           Boolean moto,
           Network network,
+          NetworkToken networkToken,
+          PaymentDetails paymentDetails,
           RequestDecrementalAuthorization requestDecrementalAuthorization,
           RequestExtendedAuthorization requestExtendedAuthorization,
           RequestIncrementalAuthorization requestIncrementalAuthorization,
@@ -27648,6 +29064,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         this.mandateOptions = mandateOptions;
         this.moto = moto;
         this.network = network;
+        this.networkToken = networkToken;
+        this.paymentDetails = paymentDetails;
         this.requestDecrementalAuthorization = requestDecrementalAuthorization;
         this.requestExtendedAuthorization = requestExtendedAuthorization;
         this.requestIncrementalAuthorization = requestIncrementalAuthorization;
@@ -27683,6 +29101,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         private Boolean moto;
 
         private Network network;
+
+        private NetworkToken networkToken;
+
+        private PaymentDetails paymentDetails;
 
         private RequestDecrementalAuthorization requestDecrementalAuthorization;
 
@@ -27724,6 +29146,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
               this.mandateOptions,
               this.moto,
               this.network,
+              this.networkToken,
+              this.paymentDetails,
               this.requestDecrementalAuthorization,
               this.requestExtendedAuthorization,
               this.requestIncrementalAuthorization,
@@ -27856,6 +29280,20 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
         public Builder setNetwork(
             PaymentIntentUpdateParams.PaymentMethodOptions.Card.Network network) {
           this.network = network;
+          return this;
+        }
+
+        /** Network Token specific transaction options. */
+        public Builder setNetworkToken(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken networkToken) {
+          this.networkToken = networkToken;
+          return this;
+        }
+
+        /** Payment details for payment method specific funding fields. */
+        public Builder setPaymentDetails(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails paymentDetails) {
+          this.paymentDetails = paymentDetails;
           return this;
         }
 
@@ -28731,6 +30169,414 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
           SupportedType(String value) {
             this.value = value;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken {
+        /**
+         * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+         * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from your
+         * Token Service Provider.
+         */
+        @SerializedName("cryptogram")
+        Object cryptogram;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider along
+         * with a cryptogram for some networks. Please note that if used alongside 3-D Secure, this
+         * ECI should still be the ECI returned by your Token Service Provider.
+         */
+        @SerializedName("electronic_commerce_indicator")
+        ElectronicCommerceIndicator electronicCommerceIndicator;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        private NetworkToken(
+            Object cryptogram,
+            ElectronicCommerceIndicator electronicCommerceIndicator,
+            Map<String, Object> extraParams) {
+          this.cryptogram = cryptogram;
+          this.electronicCommerceIndicator = electronicCommerceIndicator;
+          this.extraParams = extraParams;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Object cryptogram;
+
+          private ElectronicCommerceIndicator electronicCommerceIndicator;
+
+          private Map<String, Object> extraParams;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken build() {
+            return new PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken(
+                this.cryptogram, this.electronicCommerceIndicator, this.extraParams);
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(String cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
+           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
+           * your Token Service Provider.
+           */
+          public Builder setCryptogram(EmptyParam cryptogram) {
+            this.cryptogram = cryptogram;
+            return this;
+          }
+
+          /**
+           * The Electronic Commerce Indicator (ECI) is returned by your Token Service Provider
+           * along with a cryptogram for some networks. Please note that if used alongside 3-D
+           * Secure, this ECI should still be the ECI returned by your Token Service Provider.
+           */
+          public Builder setElectronicCommerceIndicator(
+              PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken
+                      .ElectronicCommerceIndicator
+                  electronicCommerceIndicator) {
+            this.electronicCommerceIndicator = electronicCommerceIndicator;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+        }
+
+        public enum ElectronicCommerceIndicator implements ApiRequestParams.EnumParam {
+          @SerializedName("02")
+          N02("02"),
+
+          @SerializedName("05")
+          N05("05"),
+
+          @SerializedName("06")
+          N06("06"),
+
+          @SerializedName("07")
+          N07("07"),
+
+          @SerializedName("20")
+          N20("20");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          ElectronicCommerceIndicator(String value) {
+            this.value = value;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class PaymentDetails {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Money services details for payment method specific funding fields. */
+        @SerializedName("money_services")
+        MoneyServices moneyServices;
+
+        private PaymentDetails(Map<String, Object> extraParams, MoneyServices moneyServices) {
+          this.extraParams = extraParams;
+          this.moneyServices = moneyServices;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private MoneyServices moneyServices;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails build() {
+            return new PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails(
+                this.extraParams, this.moneyServices);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Money services details for payment method specific funding fields. */
+          public Builder setMoneyServices(
+              PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices
+                  moneyServices) {
+            this.moneyServices = moneyServices;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class MoneyServices {
+          /** Payment method specific account funding transaction details. */
+          @SerializedName("account_funding")
+          AccountFunding accountFunding;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          private MoneyServices(AccountFunding accountFunding, Map<String, Object> extraParams) {
+            this.accountFunding = accountFunding;
+            this.extraParams = extraParams;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private AccountFunding accountFunding;
+
+            private Map<String, Object> extraParams;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices
+                build() {
+              return new PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails
+                  .MoneyServices(this.accountFunding, this.extraParams);
+            }
+
+            /** Payment method specific account funding transaction details. */
+            public Builder setAccountFunding(
+                PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices
+                        .AccountFunding
+                    accountFunding) {
+              this.accountFunding = accountFunding;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding
+             * transaction.
+             */
+            @SerializedName("digital_asset_category")
+            DigitalAssetCategory digitalAssetCategory;
+
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            private AccountFunding(
+                DigitalAssetCategory digitalAssetCategory, Map<String, Object> extraParams) {
+              this.digitalAssetCategory = digitalAssetCategory;
+              this.extraParams = extraParams;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private DigitalAssetCategory digitalAssetCategory;
+
+              private Map<String, Object> extraParams;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails
+                      .MoneyServices.AccountFunding
+                  build() {
+                return new PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails
+                    .MoneyServices.AccountFunding(this.digitalAssetCategory, this.extraParams);
+              }
+
+              /**
+               * The category of digital asset being acquired through this account funding
+               * transaction.
+               */
+              public Builder setDigitalAssetCategory(
+                  PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices
+                          .AccountFunding.DigitalAssetCategory
+                      digitalAssetCategory) {
+                this.digitalAssetCategory = digitalAssetCategory;
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+            }
+
+            public enum DigitalAssetCategory implements ApiRequestParams.EnumParam {
+              @SerializedName("blockchain_native")
+              BLOCKCHAIN_NATIVE("blockchain_native"),
+
+              @SerializedName("nft")
+              NFT("nft"),
+
+              @SerializedName("other_non_fiat")
+              OTHER_NON_FIAT("other_non_fiat"),
+
+              @SerializedName("stablecoin")
+              STABLECOIN("stablecoin");
+
+              @Getter(onMethod_ = {@Override})
+              private final String value;
+
+              DigitalAssetCategory(String value) {
+                this.value = value;
+              }
+            }
           }
         }
       }
@@ -29888,6 +31734,10 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /** Payment details for payment method specific funding transaction fields. */
+      @SerializedName("payment_details")
+      PaymentDetails paymentDetails;
+
       /**
        * Request ability to capture this payment beyond the standard <a
        * href="https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity">authorization
@@ -29917,11 +31767,13 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       private CardPresent(
           CaptureMethod captureMethod,
           Map<String, Object> extraParams,
+          PaymentDetails paymentDetails,
           Boolean requestExtendedAuthorization,
           Boolean requestIncrementalAuthorizationSupport,
           Routing routing) {
         this.captureMethod = captureMethod;
         this.extraParams = extraParams;
+        this.paymentDetails = paymentDetails;
         this.requestExtendedAuthorization = requestExtendedAuthorization;
         this.requestIncrementalAuthorizationSupport = requestIncrementalAuthorizationSupport;
         this.routing = routing;
@@ -29936,6 +31788,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private PaymentDetails paymentDetails;
+
         private Boolean requestExtendedAuthorization;
 
         private Boolean requestIncrementalAuthorizationSupport;
@@ -29947,6 +31801,7 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           return new PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent(
               this.captureMethod,
               this.extraParams,
+              this.paymentDetails,
               this.requestExtendedAuthorization,
               this.requestIncrementalAuthorizationSupport,
               this.routing);
@@ -29997,6 +31852,14 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           return this;
         }
 
+        /** Payment details for payment method specific funding transaction fields. */
+        public Builder setPaymentDetails(
+            PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                paymentDetails) {
+          this.paymentDetails = paymentDetails;
+          return this;
+        }
+
         /**
          * Request ability to capture this payment beyond the standard <a
          * href="https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity">authorization
@@ -30029,6 +31892,272 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
             PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.Routing routing) {
           this.routing = routing;
           return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class PaymentDetails {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Money services details for payment method specific funding fields. */
+        @SerializedName("money_services")
+        MoneyServices moneyServices;
+
+        private PaymentDetails(Map<String, Object> extraParams, MoneyServices moneyServices) {
+          this.extraParams = extraParams;
+          this.moneyServices = moneyServices;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private MoneyServices moneyServices;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails build() {
+            return new PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails(
+                this.extraParams, this.moneyServices);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Money services details for payment method specific funding fields. */
+          public Builder setMoneyServices(
+              PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                      .MoneyServices
+                  moneyServices) {
+            this.moneyServices = moneyServices;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class MoneyServices {
+          /** Payment method specific account funding transaction details. */
+          @SerializedName("account_funding")
+          AccountFunding accountFunding;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          private MoneyServices(AccountFunding accountFunding, Map<String, Object> extraParams) {
+            this.accountFunding = accountFunding;
+            this.extraParams = extraParams;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private AccountFunding accountFunding;
+
+            private Map<String, Object> extraParams;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                    .MoneyServices
+                build() {
+              return new PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                  .MoneyServices(this.accountFunding, this.extraParams);
+            }
+
+            /** Payment method specific account funding transaction details. */
+            public Builder setAccountFunding(
+                PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                        .MoneyServices.AccountFunding
+                    accountFunding) {
+              this.accountFunding = accountFunding;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding
+             * transaction.
+             */
+            @SerializedName("digital_asset_category")
+            DigitalAssetCategory digitalAssetCategory;
+
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            private AccountFunding(
+                DigitalAssetCategory digitalAssetCategory, Map<String, Object> extraParams) {
+              this.digitalAssetCategory = digitalAssetCategory;
+              this.extraParams = extraParams;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private DigitalAssetCategory digitalAssetCategory;
+
+              private Map<String, Object> extraParams;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                      .MoneyServices.AccountFunding
+                  build() {
+                return new PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                    .MoneyServices.AccountFunding(this.digitalAssetCategory, this.extraParams);
+              }
+
+              /**
+               * The category of digital asset being acquired through this account funding
+               * transaction.
+               */
+              public Builder setDigitalAssetCategory(
+                  PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails
+                          .MoneyServices.AccountFunding.DigitalAssetCategory
+                      digitalAssetCategory) {
+                this.digitalAssetCategory = digitalAssetCategory;
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+            }
+
+            public enum DigitalAssetCategory implements ApiRequestParams.EnumParam {
+              @SerializedName("blockchain_native")
+              BLOCKCHAIN_NATIVE("blockchain_native"),
+
+              @SerializedName("nft")
+              NFT("nft"),
+
+              @SerializedName("other_non_fiat")
+              OTHER_NON_FIAT("other_non_fiat"),
+
+              @SerializedName("stablecoin")
+              STABLECOIN("stablecoin");
+
+              @Getter(onMethod_ = {@Override})
+              private final String value;
+
+              DigitalAssetCategory(String value) {
+                this.value = value;
+              }
+            }
+          }
         }
       }
 
@@ -48495,6 +50624,199 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
     @Getter
     @EqualsAndHashCode(callSuper = false)
+    public static class Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * <p>If provided, this parameter overrides the behavior of the top-level <a
+       * href="https://stripe.com/api/payment_intents/update#update_payment_intent-capture_method">capture_method</a>
+       * for this payment method type when finalizing the payment with this payment method type.
+       *
+       * <p>If {@code capture_method} is already set on the PaymentIntent, providing an empty value
+       * for this parameter unsets the stored value for this payment method type.
+       */
+      @SerializedName("capture_method")
+      ApiRequestParams.EnumParam captureMethod;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+       * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to the
+       * Customer after the PaymentIntent is confirmed and the customer completes any required
+       * actions. If you don't provide a Customer, you can still <a
+       * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+       * Customer after the transaction completes.
+       *
+       * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe creates
+       * and attaches a <a
+       * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+       * payment method representing the card to the Customer instead.
+       *
+       * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you comply
+       * with regional legislation and network rules, such as <a
+       * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+       *
+       * <p>If you've already set {@code setup_future_usage} and you're performing a request using a
+       * publishable key, you can only update the value from {@code on_session} to {@code
+       * off_session}.
+       */
+      @SerializedName("setup_future_usage")
+      SetupFutureUsage setupFutureUsage;
+
+      private Vipps(
+          ApiRequestParams.EnumParam captureMethod,
+          Map<String, Object> extraParams,
+          SetupFutureUsage setupFutureUsage) {
+        this.captureMethod = captureMethod;
+        this.extraParams = extraParams;
+        this.setupFutureUsage = setupFutureUsage;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private ApiRequestParams.EnumParam captureMethod;
+
+        private Map<String, Object> extraParams;
+
+        private SetupFutureUsage setupFutureUsage;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentIntentUpdateParams.PaymentMethodOptions.Vipps build() {
+          return new PaymentIntentUpdateParams.PaymentMethodOptions.Vipps(
+              this.captureMethod, this.extraParams, this.setupFutureUsage);
+        }
+
+        /**
+         * Controls when the funds are captured from the customer's account.
+         *
+         * <p>If provided, this parameter overrides the behavior of the top-level <a
+         * href="https://stripe.com/api/payment_intents/update#update_payment_intent-capture_method">capture_method</a>
+         * for this payment method type when finalizing the payment with this payment method type.
+         *
+         * <p>If {@code capture_method} is already set on the PaymentIntent, providing an empty
+         * value for this parameter unsets the stored value for this payment method type.
+         */
+        public Builder setCaptureMethod(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.CaptureMethod captureMethod) {
+          this.captureMethod = captureMethod;
+          return this;
+        }
+
+        /**
+         * Controls when the funds are captured from the customer's account.
+         *
+         * <p>If provided, this parameter overrides the behavior of the top-level <a
+         * href="https://stripe.com/api/payment_intents/update#update_payment_intent-capture_method">capture_method</a>
+         * for this payment method type when finalizing the payment with this payment method type.
+         *
+         * <p>If {@code capture_method} is already set on the PaymentIntent, providing an empty
+         * value for this parameter unsets the stored value for this payment method type.
+         */
+        public Builder setCaptureMethod(EmptyParam captureMethod) {
+          this.captureMethod = captureMethod;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentMethodOptions.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentIntentUpdateParams.PaymentMethodOptions.Vipps#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * Indicates that you intend to make future payments with this PaymentIntent's payment
+         * method.
+         *
+         * <p>If you provide a Customer with the PaymentIntent, you can use this parameter to <a
+         * href="https://stripe.com/payments/save-during-payment">attach the payment method</a> to
+         * the Customer after the PaymentIntent is confirmed and the customer completes any required
+         * actions. If you don't provide a Customer, you can still <a
+         * href="https://stripe.com/api/payment_methods/attach">attach</a> the payment method to a
+         * Customer after the transaction completes.
+         *
+         * <p>If the payment method is {@code card_present} and isn't a digital wallet, Stripe
+         * creates and attaches a <a
+         * href="https://stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card">generated_card</a>
+         * payment method representing the card to the Customer instead.
+         *
+         * <p>When processing card payments, Stripe uses {@code setup_future_usage} to help you
+         * comply with regional legislation and network rules, such as <a
+         * href="https://stripe.com/strong-customer-authentication">SCA</a>.
+         *
+         * <p>If you've already set {@code setup_future_usage} and you're performing a request using
+         * a publishable key, you can only update the value from {@code on_session} to {@code
+         * off_session}.
+         */
+        public Builder setSetupFutureUsage(
+            PaymentIntentUpdateParams.PaymentMethodOptions.Vipps.SetupFutureUsage
+                setupFutureUsage) {
+          this.setupFutureUsage = setupFutureUsage;
+          return this;
+        }
+      }
+
+      public enum CaptureMethod implements ApiRequestParams.EnumParam {
+        @SerializedName("manual")
+        MANUAL("manual");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        CaptureMethod(String value) {
+          this.value = value;
+        }
+      }
+
+      public enum SetupFutureUsage implements ApiRequestParams.EnumParam {
+        @SerializedName("none")
+        NONE("none");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        SetupFutureUsage(String value) {
+          this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
     public static class WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or
@@ -50134,6 +52456,9 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
 
     @SerializedName("us_bank_account")
     US_BANK_ACCOUNT("us_bank_account"),
+
+    @SerializedName("vipps")
+    VIPPS("vipps"),
 
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),

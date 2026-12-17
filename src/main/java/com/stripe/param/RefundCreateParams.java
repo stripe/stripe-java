@@ -69,6 +69,10 @@ public class RefundCreateParams extends ApiRequestParams {
   @SerializedName("payment_intent")
   String paymentIntent;
 
+  /** The identifier of the PaymentRecord to refund. */
+  @SerializedName("payment_record")
+  String paymentRecord;
+
   /**
    * String indicating the reason for the refund. If set, possible values are {@code duplicate},
    * {@code fraudulent}, and {@code requested_by_customer}. If you believe the charge to be
@@ -109,6 +113,7 @@ public class RefundCreateParams extends ApiRequestParams {
       Object metadata,
       Origin origin,
       String paymentIntent,
+      String paymentRecord,
       Reason reason,
       Boolean refundApplicationFee,
       Boolean reverseTransfer) {
@@ -122,6 +127,7 @@ public class RefundCreateParams extends ApiRequestParams {
     this.metadata = metadata;
     this.origin = origin;
     this.paymentIntent = paymentIntent;
+    this.paymentRecord = paymentRecord;
     this.reason = reason;
     this.refundApplicationFee = refundApplicationFee;
     this.reverseTransfer = reverseTransfer;
@@ -152,6 +158,8 @@ public class RefundCreateParams extends ApiRequestParams {
 
     private String paymentIntent;
 
+    private String paymentRecord;
+
     private Reason reason;
 
     private Boolean refundApplicationFee;
@@ -171,6 +179,7 @@ public class RefundCreateParams extends ApiRequestParams {
           this.metadata,
           this.origin,
           this.paymentIntent,
+          this.paymentRecord,
           this.reason,
           this.refundApplicationFee,
           this.reverseTransfer);
@@ -323,6 +332,12 @@ public class RefundCreateParams extends ApiRequestParams {
     /** The identifier of the PaymentIntent to refund. */
     public Builder setPaymentIntent(String paymentIntent) {
       this.paymentIntent = paymentIntent;
+      return this;
+    }
+
+    /** The identifier of the PaymentRecord to refund. */
+    public Builder setPaymentRecord(String paymentRecord) {
+      this.paymentRecord = paymentRecord;
       return this;
     }
 
