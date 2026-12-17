@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ApplicationFeeListParams;
 import com.stripe.param.ApplicationFeeRetrieveParams;
 import java.util.Map;
@@ -337,13 +336,13 @@ public class ApplicationFee extends ApiResource implements BalanceTransactionSou
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(account, responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(charge, responseGetter);
-    trySetResponseGetter(originatingTransaction, responseGetter);
-    trySetResponseGetter(refunds, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(account, visitor);
+    visitActiveChild(application, visitor);
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(charge, visitor);
+    visitActiveChild(originatingTransaction, visitor);
+    visitActiveChild(refunds, visitor);
   }
 }

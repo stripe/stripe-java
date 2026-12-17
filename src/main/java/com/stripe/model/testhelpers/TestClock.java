@@ -99,7 +99,7 @@ public class TestClock extends ApiResource implements HasId {
         String.format(
             "/v1/test_helpers/test_clocks/%s/advance", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, TestClock.class);
   }
 
@@ -122,7 +122,7 @@ public class TestClock extends ApiResource implements HasId {
             "/v1/test_helpers/test_clocks/%s/advance", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -186,7 +186,7 @@ public class TestClock extends ApiResource implements HasId {
     String path =
         String.format("/v1/test_helpers/test_clocks/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, TestClock.class);
   }
 

@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.billing.CreditBalanceTransactionListParams;
 import com.stripe.param.billing.CreditBalanceTransactionRetrieveParams;
 import java.util.Map;
@@ -302,14 +301,16 @@ public class CreditBalanceTransaction extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(invoice, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(invoice, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditsApplicationInvoiceVoided, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditsApplicationInvoiceVoided, visitor);
     }
   }
 
@@ -418,23 +419,25 @@ public class CreditBalanceTransaction extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(invoice, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(invoice, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditsApplied, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditsApplied, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(credit, responseGetter);
-    trySetResponseGetter(creditGrant, responseGetter);
-    trySetResponseGetter(debit, responseGetter);
-    trySetResponseGetter(testClock, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(credit, visitor);
+    visitActiveChild(creditGrant, visitor);
+    visitActiveChild(debit, visitor);
+    visitActiveChild(testClock, visitor);
   }
 }

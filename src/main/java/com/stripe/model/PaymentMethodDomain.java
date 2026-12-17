@@ -213,7 +213,7 @@ public class PaymentMethodDomain extends ApiResource implements HasId {
     String path =
         String.format("/v1/payment_method_domains/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethodDomain.class);
   }
 
@@ -229,7 +229,7 @@ public class PaymentMethodDomain extends ApiResource implements HasId {
         String.format("/v1/payment_method_domains/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -312,7 +312,7 @@ public class PaymentMethodDomain extends ApiResource implements HasId {
         String.format(
             "/v1/payment_method_domains/%s/validate", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethodDomain.class);
   }
 
@@ -356,7 +356,7 @@ public class PaymentMethodDomain extends ApiResource implements HasId {
             "/v1/payment_method_domains/%s/validate", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

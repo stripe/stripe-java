@@ -139,15 +139,23 @@ client.v1().customers().list(requestOptions);
 client.v1().customers().retrieve("cus_123456789", requestOptions);
 ```
 
-Pass credentials again when calling an instance method on a returned resource.
-For example, `customer.delete()` uses the client's API key. To use a
-per-request key for both calls, pass it to each one:
+Returned resources keep the per-request credential, Stripe account, and Stripe
+context for instance methods. For example, `customer.delete()` uses the
+credential and account from this retrieve call:
 
 ```java
-RequestOptions credentials = RequestOptions.builder().setApiKey("sk_test_...").build();
-Customer customer = client.v1().customers().retrieve("cus_123456789", credentials);
-customer.delete(credentials);
+RequestOptions accountOptions = RequestOptions.builder()
+    .setApiKey(connectedAccountApiKey)
+    .setStripeAccount(connectedAccountId)
+    .build();
+Customer customer = client.v1().customers().retrieve(customerId, accountOptions);
+customer.delete();
 ```
+
+Options passed to an instance method override the values kept from the original
+request. Other settings, such as the idempotency key and base URL, apply only
+to the call that sets them. To use a different client configuration, call the
+service method on that client.
 
 ### Suppressing Stripe notices
 

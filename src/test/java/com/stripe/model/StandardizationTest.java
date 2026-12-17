@@ -47,7 +47,7 @@ public class StandardizationTest {
           continue;
         }
         // Skip internal methods
-        if (method.getName().startsWith("_")) {
+        if (method.getName().startsWith("_") || method.getName().equals("forEachActiveChild")) {
           continue;
         }
 

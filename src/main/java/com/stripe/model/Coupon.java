@@ -261,7 +261,7 @@ public class Coupon extends ApiResource implements HasId, MetadataStore<Coupon> 
   public Coupon delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/coupons/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Coupon.class);
   }
 
@@ -350,7 +350,7 @@ public class Coupon extends ApiResource implements HasId, MetadataStore<Coupon> 
   public Coupon update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/coupons/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Coupon.class);
   }
 
@@ -370,7 +370,7 @@ public class Coupon extends ApiResource implements HasId, MetadataStore<Coupon> 
     String path = String.format("/v1/coupons/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

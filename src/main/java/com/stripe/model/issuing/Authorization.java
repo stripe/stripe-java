@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.AuthorizationApproveParams;
 import com.stripe.param.issuing.AuthorizationCaptureParams;
 import com.stripe.param.issuing.AuthorizationCreateParams;
@@ -344,7 +343,7 @@ public class Authorization extends ApiResource
         String.format(
             "/v1/issuing/authorizations/%s/approve", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Authorization.class);
   }
 
@@ -377,7 +376,7 @@ public class Authorization extends ApiResource
             "/v1/issuing/authorizations/%s/approve", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -440,7 +439,7 @@ public class Authorization extends ApiResource
         String.format(
             "/v1/issuing/authorizations/%s/decline", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Authorization.class);
   }
 
@@ -473,7 +472,7 @@ public class Authorization extends ApiResource
             "/v1/issuing/authorizations/%s/decline", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -587,7 +586,7 @@ public class Authorization extends ApiResource
     String path =
         String.format("/v1/issuing/authorizations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Authorization.class);
   }
 
@@ -609,7 +608,7 @@ public class Authorization extends ApiResource
         String.format("/v1/issuing/authorizations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1365,7 +1364,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/capture",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1383,7 +1383,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1415,7 +1415,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/expire",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1433,7 +1434,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1461,7 +1462,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/finalize_amount",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1486,7 +1488,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1514,7 +1516,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/fraud_challenges/respond",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1538,7 +1541,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1560,7 +1563,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/increment",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1578,7 +1582,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1610,7 +1614,8 @@ public class Authorization extends ApiResource
               "/v1/test_helpers/issuing/authorizations/%s/reverse",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Authorization.class);
     }
 
@@ -1628,7 +1633,7 @@ public class Authorization extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1639,16 +1644,16 @@ public class Authorization extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (balanceTransactions != null) {
-      balanceTransactions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      balanceTransactions.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(card, responseGetter);
-    trySetResponseGetter(cardholder, responseGetter);
-    trySetResponseGetter(token, responseGetter);
+    visitActiveChild(card, visitor);
+    visitActiveChild(cardholder, visitor);
+    visitActiveChild(token, visitor);
     if (transactions != null) {
-      transactions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      transactions.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }
