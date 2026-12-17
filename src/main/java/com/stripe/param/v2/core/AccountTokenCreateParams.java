@@ -572,7 +572,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s directors have been provided. Set this Boolean to true after
          * creating all the company’s directors with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("directors")
         Boolean directors;
@@ -580,7 +580,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s executives have been provided. Set this Boolean to true after
          * creating all the company’s executives with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("executives")
         Boolean executives;
@@ -598,7 +598,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s owners have been provided. Set this Boolean to true after creating
          * all the company’s owners with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("owners")
         Boolean owners;
@@ -648,7 +648,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s directors have been provided. Set this Boolean to true after
            * creating all the company’s directors with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setDirectors(Boolean directors) {
             this.directors = directors;
@@ -658,7 +658,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s executives have been provided. Set this Boolean to true after
            * creating all the company’s executives with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setExecutives(Boolean executives) {
             this.executives = executives;
@@ -698,7 +698,7 @@ public class AccountTokenCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s owners have been provided. Set this Boolean to true after
            * creating all the company’s owners with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setOwners(Boolean owners) {
             this.owners = owners;
@@ -5139,7 +5139,13 @@ public class AccountTokenCreateParams extends ApiRequestParams {
       @SerializedName("nationalities")
       List<String> nationalities;
 
-      /** The individual's phone number. */
+      /**
+       * The individual's phone number. You can include a country calling code prefixed with {@code
+       * +}, for example {@code +12025550123}, or omit it, for example {@code 2025550123}. Spaces,
+       * hyphens, periods, and parentheses are optional and accepted. Numbers beginning with {@code
+       * +} are checked against the numbering rules for their country calling code, including valid
+       * prefixes and number lengths.
+       */
       @SerializedName("phone")
       String phone;
 
@@ -5501,7 +5507,13 @@ public class AccountTokenCreateParams extends ApiRequestParams {
           return this;
         }
 
-        /** The individual's phone number. */
+        /**
+         * The individual's phone number. You can include a country calling code prefixed with
+         * {@code +}, for example {@code +12025550123}, or omit it, for example {@code 2025550123}.
+         * Spaces, hyphens, periods, and parentheses are optional and accepted. Numbers beginning
+         * with {@code +} are checked against the numbering rules for their country calling code,
+         * including valid prefixes and number lengths.
+         */
         public Builder setPhone(String phone) {
           this.phone = phone;
           return this;
@@ -7458,6 +7470,9 @@ public class AccountTokenCreateParams extends ApiRequestParams {
 
           @SerializedName("ro_cnp")
           RO_CNP("ro_cnp"),
+
+          @SerializedName("rs_jmbg")
+          RS_JMBG("rs_jmbg"),
 
           @SerializedName("sa_tin")
           SA_TIN("sa_tin"),

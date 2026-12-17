@@ -17,6 +17,22 @@ public final class TerminalService extends ApiService {
     return new com.stripe.service.terminal.ConnectionTokenService(this.getResponseGetter());
   }
 
+  public com.stripe.service.terminal.DeployPlanService deployPlans() {
+    return new com.stripe.service.terminal.DeployPlanService(this.getResponseGetter());
+  }
+
+  public com.stripe.service.terminal.DeviceAssetVersionService deviceAssetVersions() {
+    return new com.stripe.service.terminal.DeviceAssetVersionService(this.getResponseGetter());
+  }
+
+  public com.stripe.service.terminal.DeviceAssetService deviceAssets() {
+    return new com.stripe.service.terminal.DeviceAssetService(this.getResponseGetter());
+  }
+
+  public com.stripe.service.terminal.DeviceDeployGroupService deviceDeployGroups() {
+    return new com.stripe.service.terminal.DeviceDeployGroupService(this.getResponseGetter());
+  }
+
   public com.stripe.service.terminal.LocationService locations() {
     return new com.stripe.service.terminal.LocationService(this.getResponseGetter());
   }

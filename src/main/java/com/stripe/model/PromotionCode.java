@@ -41,7 +41,7 @@ public class PromotionCode extends ApiResource implements HasId, MetadataStore<P
   /**
    * The customer-facing code. Regardless of case, this code must be unique across all active
    * promotion codes for each customer. Valid characters are lower case letters (a-z), upper case
-   * letters (A-Z), digits (0-9), and dashes (-).
+   * letters (A-Z), digits (0-9), dashes (-), and underscores (_).
    */
   @SerializedName("code")
   String code;
@@ -70,8 +70,8 @@ public class PromotionCode extends ApiResource implements HasId, MetadataStore<P
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

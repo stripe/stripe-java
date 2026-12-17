@@ -44,10 +44,7 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class InvoiceItem extends ApiResource implements HasId, MetadataStore<InvoiceItem> {
-  /**
-   * Amount (in the {@code currency} specified) of the invoice item. This should always be equal to
-   * {@code unit_amount * quantity}.
-   */
+  /** Amount (in the {@code currency} specified) of the invoice item. */
   @SerializedName("amount")
   Long amount;
 
@@ -117,8 +114,8 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
   List<InvoiceItem.InvoicingRule> invoicingRules;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

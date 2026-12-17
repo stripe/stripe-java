@@ -30,8 +30,8 @@ import lombok.Setter;
  * <p>Create a SetupIntent when you're ready to collect your customer's payment credentials. Don't
  * maintain long-lived, unconfirmed SetupIntents because they might not be valid. The SetupIntent
  * transitions through multiple <a
- * href="https://docs.stripe.com/payments/intents#intent-statuses">statuses</a> as it guides you
- * through the setup process.
+ * href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">statuses</a> as it
+ * guides you through the setup process.
  *
  * <p>Successful SetupIntents result in payment credentials that are optimized for future payments.
  * For example, cardholders in <a
@@ -159,8 +159,8 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   ExpandableField<SetupAttempt> latestAttempt;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -242,8 +242,8 @@ public class SetupIntent extends ApiResource implements HasId, MetadataStore<Set
   ExpandableField<Mandate> singleUseMandate;
 
   /**
-   * <a href="https://docs.stripe.com/payments/intents#intent-statuses">Status</a> of this
-   * SetupIntent, one of {@code requires_payment_method}, {@code requires_confirmation}, {@code
+   * <a href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">Status</a> of
+   * this SetupIntent, one of {@code requires_payment_method}, {@code requires_confirmation}, {@code
    * requires_action}, {@code processing}, {@code canceled}, or {@code succeeded}.
    */
   @SerializedName("status")

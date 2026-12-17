@@ -20,7 +20,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * A test clock enables deterministic control over objects in testmode. With a test clock, you can
+ * A test clock enables deterministic control over objects in a sandbox. With a test clock, you can
  * create objects at a frozen time in the past or future, and advance to a specific future time to
  * observe webhooks and state changes. After the clock advances, you can either validate the current
  * state of your scenario (and test your assumptions), change the current state of your scenario
@@ -52,8 +52,8 @@ public class TestClock extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -83,7 +83,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(Map<String, Object> params) throws StripeException {
     return advance(params, (RequestOptions) null);
@@ -91,7 +91,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -105,7 +105,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(TestClockAdvanceParams params) throws StripeException {
     return advance(params, (RequestOptions) null);
@@ -113,7 +113,7 @@ public class TestClock extends ApiResource implements HasId {
 
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(TestClockAdvanceParams params, RequestOptions options)
       throws StripeException {

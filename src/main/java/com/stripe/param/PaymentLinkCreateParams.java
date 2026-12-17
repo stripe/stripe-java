@@ -3761,7 +3761,7 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
       /**
        * Only required if a <a
-       * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+       * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
        * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
        * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
        * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -3907,7 +3907,7 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
         /**
          * Only required if a <a
-         * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+         * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
          * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
          * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
          * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -4197,8 +4197,7 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
           Map<String, Object> extraParams;
 
           /**
-           * A tax location ID. Depending on the <a
-           * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+           * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
            * code</a>, this is required, optional, or not supported.
            */
           @SerializedName("performance_location")
@@ -4263,8 +4262,7 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
             }
 
             /**
-             * A tax location ID. Depending on the <a
-             * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+             * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
              * code</a>, this is required, optional, or not supported.
              */
             public Builder setPerformanceLocation(String performanceLocation) {
@@ -7902,6 +7900,9 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),
+
+    @SerializedName("wero")
+    WERO("wero"),
 
     @SerializedName("zip")
     ZIP("zip");

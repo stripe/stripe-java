@@ -30,7 +30,7 @@ import lombok.Setter;
 public class MeterEventSummary extends ApiResource implements HasId {
   /**
    * Aggregated value of all the events within {@code start_time} (inclusive) and {@code end_time}
-   * (inclusive). The aggregation strategy is defined on meter via {@code default_aggregation}.
+   * (exclusive). The aggregation strategy is defined on meter via {@code default_aggregation}.
    */
   @SerializedName("aggregated_value")
   BigDecimal aggregatedValue;
@@ -45,8 +45,8 @@ public class MeterEventSummary extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

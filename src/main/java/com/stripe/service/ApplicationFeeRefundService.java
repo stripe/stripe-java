@@ -173,9 +173,8 @@ public final class ApplicationFeeRefundService extends ApiService {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(String id, ApplicationFeeRefundCreateParams params)
       throws StripeException {
@@ -188,9 +187,8 @@ public final class ApplicationFeeRefundService extends ApiService {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(String id, RequestOptions options) throws StripeException {
     return create(id, (ApplicationFeeRefundCreateParams) null, options);
@@ -202,9 +200,8 @@ public final class ApplicationFeeRefundService extends ApiService {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(String id) throws StripeException {
     return create(id, (ApplicationFeeRefundCreateParams) null, (RequestOptions) null);
@@ -216,9 +213,8 @@ public final class ApplicationFeeRefundService extends ApiService {
    * <p>You can optionally refund only part of an application fee. You can do so multiple times,
    * until the entire fee has been refunded.
    *
-   * <p>Once entirely refunded, an application fee can’t be refunded again. This method will raise
-   * an error when called on an already-refunded application fee, or when trying to refund more
-   * money than is left on an application fee.
+   * <p>Once entirely refunded, an application fee can’t be refunded further. This method raises an
+   * error when you pass an {@code amount} greater than what’s left on the application fee.
    */
   public FeeRefund create(
       String id, ApplicationFeeRefundCreateParams params, RequestOptions options)

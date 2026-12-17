@@ -407,8 +407,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   InvoiceLineItemCollection lines;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -530,7 +530,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   /**
    * The status of the invoice, one of {@code draft}, {@code open}, {@code paid}, {@code
    * uncollectible}, or {@code void}. <a
-   * href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn more</a>
+   * href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>
    */
   @SerializedName("status")
   String status;
@@ -1659,7 +1659,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice() throws StripeException {
@@ -1673,7 +1673,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(RequestOptions options) throws StripeException {
@@ -1687,7 +1687,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params) throws StripeException {
@@ -1701,7 +1701,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params, RequestOptions options)
@@ -1719,7 +1719,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params) throws StripeException {
@@ -1733,7 +1733,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params, RequestOptions options)
@@ -1752,9 +1752,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1768,9 +1768,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1787,9 +1787,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1802,9 +1802,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a

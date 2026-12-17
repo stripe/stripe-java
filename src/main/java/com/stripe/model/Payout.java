@@ -124,8 +124,8 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -394,8 +394,8 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
    * href="https://stripe.com/docs/api#balance">Stripe balance</a> must cover the payout amount. If
    * it doesn’t, you receive an “Insufficient Funds” error.
    *
-   * <p>If your API key is in test mode, money won’t actually be sent, though every other action
-   * occurs as if you’re in live mode.
+   * <p>If you use a sandbox API key, Stripe doesn’t send money, though every other action occurs as
+   * if you’re in live mode.
    *
    * <p>If you create a manual payout on a Stripe account that uses multiple payment source types,
    * you need to specify the source type balance that the payout draws from. The <a
@@ -411,8 +411,8 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
    * href="https://stripe.com/docs/api#balance">Stripe balance</a> must cover the payout amount. If
    * it doesn’t, you receive an “Insufficient Funds” error.
    *
-   * <p>If your API key is in test mode, money won’t actually be sent, though every other action
-   * occurs as if you’re in live mode.
+   * <p>If you use a sandbox API key, Stripe doesn’t send money, though every other action occurs as
+   * if you’re in live mode.
    *
    * <p>If you create a manual payout on a Stripe account that uses multiple payment source types,
    * you need to specify the source type balance that the payout draws from. The <a
@@ -432,8 +432,8 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
    * href="https://stripe.com/docs/api#balance">Stripe balance</a> must cover the payout amount. If
    * it doesn’t, you receive an “Insufficient Funds” error.
    *
-   * <p>If your API key is in test mode, money won’t actually be sent, though every other action
-   * occurs as if you’re in live mode.
+   * <p>If you use a sandbox API key, Stripe doesn’t send money, though every other action occurs as
+   * if you’re in live mode.
    *
    * <p>If you create a manual payout on a Stripe account that uses multiple payment source types,
    * you need to specify the source type balance that the payout draws from. The <a
@@ -449,8 +449,8 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
    * href="https://stripe.com/docs/api#balance">Stripe balance</a> must cover the payout amount. If
    * it doesn’t, you receive an “Insufficient Funds” error.
    *
-   * <p>If your API key is in test mode, money won’t actually be sent, though every other action
-   * occurs as if you’re in live mode.
+   * <p>If you use a sandbox API key, Stripe doesn’t send money, though every other action occurs as
+   * if you’re in live mode.
    *
    * <p>If you create a manual payout on a Stripe account that uses multiple payment source types,
    * you need to specify the source type balance that the payout draws from. The <a
