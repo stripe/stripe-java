@@ -40,8 +40,8 @@ public class FxQuote extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -278,7 +278,7 @@ public class FxQuote extends ApiResource implements HasId {
     /**
      * The transaction type for which the FX Quote will be used.
      *
-     * <p>One of {@code payment}, or {@code transfer}.
+     * <p>One of {@code currency_conversion}, {@code payment}, or {@code transfer}.
      */
     @SerializedName("type")
     String type;

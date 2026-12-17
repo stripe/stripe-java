@@ -49,8 +49,8 @@ public class PaymentPlan extends ApiResource implements HasId, MetadataStore<Pay
   List<PaymentPlan.Installment> installments;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -207,7 +207,7 @@ public class PaymentPlan extends ApiResource implements HasId, MetadataStore<Pay
       throws StripeException {
     String path = String.format("/v1/payment_plans/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentPlan.class);
   }
 
@@ -228,7 +228,7 @@ public class PaymentPlan extends ApiResource implements HasId, MetadataStore<Pay
     String path = String.format("/v1/payment_plans/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

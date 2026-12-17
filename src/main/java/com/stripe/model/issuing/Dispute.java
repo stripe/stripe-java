@@ -15,7 +15,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.DisputeCreateParams;
 import com.stripe.param.issuing.DisputeListParams;
 import com.stripe.param.issuing.DisputeRetrieveParams;
@@ -68,8 +67,8 @@ public class Dispute extends ApiResource
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -332,7 +331,7 @@ public class Dispute extends ApiResource
     String path =
         String.format("/v1/issuing/disputes/%s/submit", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Dispute.class);
   }
 
@@ -357,7 +356,7 @@ public class Dispute extends ApiResource
         String.format("/v1/issuing/disputes/%s/submit", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -385,7 +384,7 @@ public class Dispute extends ApiResource
   public Dispute update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/issuing/disputes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Dispute.class);
   }
 
@@ -407,7 +406,7 @@ public class Dispute extends ApiResource
     String path = String.format("/v1/issuing/disputes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -542,8 +541,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -679,11 +679,12 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
-        trySetResponseGetter(cardStatement, responseGetter);
-        trySetResponseGetter(cashReceipt, responseGetter);
-        trySetResponseGetter(checkImage, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
+        visitActiveChild(cardStatement, visitor);
+        visitActiveChild(cashReceipt, visitor);
+        visitActiveChild(checkImage, visitor);
       }
     }
 
@@ -731,8 +732,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -801,8 +803,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -850,8 +853,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -915,8 +919,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -976,8 +981,9 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
@@ -1037,21 +1043,23 @@ public class Dispute extends ApiResource
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(additionalDocumentation, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(additionalDocumentation, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(canceled, responseGetter);
-      trySetResponseGetter(duplicate, responseGetter);
-      trySetResponseGetter(fraudulent, responseGetter);
-      trySetResponseGetter(merchandiseNotAsDescribed, responseGetter);
-      trySetResponseGetter(noValidAuthorization, responseGetter);
-      trySetResponseGetter(notReceived, responseGetter);
-      trySetResponseGetter(other, responseGetter);
-      trySetResponseGetter(serviceNotAsDescribed, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(canceled, visitor);
+      visitActiveChild(duplicate, visitor);
+      visitActiveChild(fraudulent, visitor);
+      visitActiveChild(merchandiseNotAsDescribed, visitor);
+      visitActiveChild(noValidAuthorization, visitor);
+      visitActiveChild(notReceived, visitor);
+      visitActiveChild(other, visitor);
+      visitActiveChild(serviceNotAsDescribed, visitor);
     }
   }
 
@@ -1096,12 +1104,12 @@ public class Dispute extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (balanceTransactions != null) {
-      balanceTransactions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      balanceTransactions.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(evidence, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+    visitActiveChild(evidence, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }

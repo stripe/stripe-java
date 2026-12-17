@@ -9,7 +9,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.InvoiceItemCreateParams;
 import com.stripe.param.InvoiceItemListParams;
 import com.stripe.param.InvoiceItemRetrieveParams;
@@ -45,10 +44,7 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class InvoiceItem extends ApiResource implements HasId, MetadataStore<InvoiceItem> {
-  /**
-   * Amount (in the {@code currency} specified) of the invoice item. This should always be equal to
-   * {@code unit_amount * quantity}.
-   */
+  /** Amount (in the {@code currency} specified) of the invoice item. */
   @SerializedName("amount")
   Long amount;
 
@@ -118,8 +114,8 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
   List<InvoiceItem.InvoicingRule> invoicingRules;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -419,7 +415,7 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
       throws StripeException {
     String path = String.format("/v1/invoiceitems/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, InvoiceItem.class);
   }
 
@@ -524,7 +520,7 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
       throws StripeException {
     String path = String.format("/v1/invoiceitems/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, InvoiceItem.class);
   }
 
@@ -545,7 +541,7 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
     String path = String.format("/v1/invoiceitems/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -579,6 +575,10 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class Parent extends StripeObject {
+    /** Details about the contract that generated this invoice item. */
+    @SerializedName("contract_details")
+    ContractDetails contractDetails;
+
     /** Details about the subscription that generated this invoice item. */
     @SerializedName("subscription_details")
     SubscriptionDetails subscriptionDetails;
@@ -586,10 +586,51 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
     /**
      * The type of parent that generated this invoice item
      *
-     * <p>Equal to {@code subscription_details}.
+     * <p>One of {@code contract_details}, or {@code subscription_details}.
      */
     @SerializedName("type")
     String type;
+
+    /**
+     * For more details about ContractDetails, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ContractDetails extends StripeObject {
+      /** The contract that generated this invoice item. */
+      @SerializedName("contract")
+      String contract;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not
+       * recorded.
+       */
+      @SerializedName("terms")
+      List<InvoiceItem.Parent.ContractDetails.Term> terms;
+
+      /**
+       * For more details about Term, please refer to the <a href="https://docs.stripe.com/api">API
+       * Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Term extends StripeObject {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         *
+         * <p>One of {@code override}, or {@code source}.
+         */
+        @SerializedName("role")
+        String role;
+
+        /** The contract term applied to this item. */
+        @SerializedName("term")
+        String term;
+      }
+    }
 
     /**
      * For more details about SubscriptionDetails, please refer to the <a
@@ -692,14 +733,16 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(price, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(price, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(priceDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(priceDetails, visitor);
     }
   }
 
@@ -811,35 +854,37 @@ public class InvoiceItem extends ApiResource implements HasId, MetadataStore<Inv
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(discount, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(discount, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
       if (discountAmounts != null) {
-        discountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+        discountAmounts.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(invoice, responseGetter);
+    visitActiveChild(invoice, visitor);
     if (margins != null) {
-      margins.forEach(x -> trySetResponseGetter(x, responseGetter));
+      margins.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(pricing, responseGetter);
-    trySetResponseGetter(prorationDetails, responseGetter);
+    visitActiveChild(pricing, visitor);
+    visitActiveChild(prorationDetails, visitor);
     if (taxRates != null) {
-      taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
+      taxRates.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(testClock, responseGetter);
+    visitActiveChild(testClock, visitor);
   }
 }

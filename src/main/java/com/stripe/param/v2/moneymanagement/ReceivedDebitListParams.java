@@ -29,10 +29,16 @@ public class ReceivedDebitListParams extends ApiRequestParams {
   @SerializedName("limit")
   Long limit;
 
-  private ReceivedDebitListParams(Created created, Map<String, Object> extraParams, Long limit) {
+  /** Filter by the SpendingMandate ID. */
+  @SerializedName("spending_mandate")
+  String spendingMandate;
+
+  private ReceivedDebitListParams(
+      Created created, Map<String, Object> extraParams, Long limit, String spendingMandate) {
     this.created = created;
     this.extraParams = extraParams;
     this.limit = limit;
+    this.spendingMandate = spendingMandate;
   }
 
   public static Builder builder() {
@@ -46,9 +52,12 @@ public class ReceivedDebitListParams extends ApiRequestParams {
 
     private Long limit;
 
+    private String spendingMandate;
+
     /** Finalize and obtain parameter instance from this builder. */
     public ReceivedDebitListParams build() {
-      return new ReceivedDebitListParams(this.created, this.extraParams, this.limit);
+      return new ReceivedDebitListParams(
+          this.created, this.extraParams, this.limit, this.spendingMandate);
     }
 
     /** Filter ReceivedDebits by their creation time. */
@@ -86,6 +95,12 @@ public class ReceivedDebitListParams extends ApiRequestParams {
     /** The page limit. */
     public Builder setLimit(Long limit) {
       this.limit = limit;
+      return this;
+    }
+
+    /** Filter by the SpendingMandate ID. */
+    public Builder setSpendingMandate(String spendingMandate) {
+      this.spendingMandate = spendingMandate;
       return this;
     }
   }

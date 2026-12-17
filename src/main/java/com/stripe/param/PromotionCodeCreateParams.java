@@ -20,7 +20,7 @@ public class PromotionCodeCreateParams extends ApiRequestParams {
   /**
    * The customer-facing code. Regardless of case, this code must be unique across all active
    * promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper
-   * case letters (A-Z), digits (0-9), and dashes (-).
+   * case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
    *
    * <p>If left blank, we will generate one automatically.
    */
@@ -47,7 +47,7 @@ public class PromotionCodeCreateParams extends ApiRequestParams {
 
   /**
    * The timestamp at which this promotion code will expire. If the coupon has specified a {@code
-   * redeems_by}, then this value cannot be after the coupon's {@code redeems_by}.
+   * redeem_by}, then this value cannot be after the coupon's {@code redeem_by}.
    */
   @SerializedName("expires_at")
   Long expiresAt;
@@ -163,7 +163,7 @@ public class PromotionCodeCreateParams extends ApiRequestParams {
     /**
      * The customer-facing code. Regardless of case, this code must be unique across all active
      * promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper
-     * case letters (A-Z), digits (0-9), and dashes (-).
+     * case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
      *
      * <p>If left blank, we will generate one automatically.
      */
@@ -218,7 +218,7 @@ public class PromotionCodeCreateParams extends ApiRequestParams {
 
     /**
      * The timestamp at which this promotion code will expire. If the coupon has specified a {@code
-     * redeems_by}, then this value cannot be after the coupon's {@code redeems_by}.
+     * redeem_by}, then this value cannot be after the coupon's {@code redeem_by}.
      */
     public Builder setExpiresAt(Long expiresAt) {
       this.expiresAt = expiresAt;

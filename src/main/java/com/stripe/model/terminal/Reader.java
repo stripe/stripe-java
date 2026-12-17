@@ -19,7 +19,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.terminal.ReaderCancelActionParams;
 import com.stripe.param.terminal.ReaderCollectInputsParams;
 import com.stripe.param.terminal.ReaderCollectPaymentMethodParams;
@@ -37,6 +36,7 @@ import com.stripe.param.terminal.ReaderTimeoutInputCollectionParams;
 import com.stripe.param.terminal.ReaderUpdateParams;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -58,6 +58,35 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   /** Always true for a deleted object. */
   @SerializedName("deleted")
   Boolean deleted;
+
+  /** Details about the last deployment for this Reader. */
+  @SerializedName("deployment_details")
+  DeploymentDetails deploymentDetails;
+
+  /** The DeviceDeployGroup which this reader belongs to. */
+  @SerializedName("device_deploy_group")
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  ExpandableField<DeviceDeployGroup> deviceDeployGroup;
+
+  /**
+   * The reported device health of the reader. Device health is currently available only for smart
+   * readers. {@code needs_attention} indicates a reported security issue. Informational only,
+   * reports can originate from unauthenticated devices, so this field should not be used to block
+   * payments or money movement.
+   *
+   * <p>One of {@code needs_attention}, {@code no_issues_detected}, or {@code unavailable}.
+   */
+  @SerializedName("device_health")
+  String deviceHealth;
+
+  /**
+   * The reported conditions affecting the reader's device health. Empty when device health is
+   * unavailable or no conditions are reported. Informational only, reports can originate from
+   * unauthenticated devices, so this field should not be used to block payments or money movement.
+   */
+  @SerializedName("device_health_details")
+  List<Reader.DeviceHealthDetail> deviceHealthDetails;
 
   /** The current software version of the reader. */
   @SerializedName("device_sw_version")
@@ -93,6 +122,12 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   String label;
 
   /**
+   * The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+   */
+  @SerializedName("last_reported_at")
+  Long lastReportedAt;
+
+  /**
    * The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds
    * since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field
    * uses milliseconds.
@@ -101,8 +136,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   Long lastSeenAt;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -134,6 +169,10 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   @SerializedName("serial_number")
   String serialNumber;
 
+  /** A description of software versions on this reader. */
+  @SerializedName("software")
+  Software software;
+
   /**
    * The networking status of the reader. This value is {@code null} for mobile readers. We do not
    * recommend using this field in flows that may block taking payments.
@@ -142,6 +181,25 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
    */
   @SerializedName("status")
   String status;
+
+  /** Get ID of expandable {@code deviceDeployGroup} object. */
+  public String getDeviceDeployGroup() {
+    return (this.deviceDeployGroup != null) ? this.deviceDeployGroup.getId() : null;
+  }
+
+  public void setDeviceDeployGroup(String id) {
+    this.deviceDeployGroup = ApiResource.setExpandableFieldId(id, this.deviceDeployGroup);
+  }
+
+  /** Get expanded {@code deviceDeployGroup}. */
+  public DeviceDeployGroup getDeviceDeployGroupObject() {
+    return (this.deviceDeployGroup != null) ? this.deviceDeployGroup.getExpanded() : null;
+  }
+
+  public void setDeviceDeployGroupObject(DeviceDeployGroup expandableObject) {
+    this.deviceDeployGroup =
+        new ExpandableField<DeviceDeployGroup>(expandableObject.getId(), expandableObject);
+  }
 
   /** Get ID of expandable {@code location} object. */
   public String getLocation() {
@@ -199,7 +257,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         String.format(
             "/v1/terminal/readers/%s/cancel_action", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -224,7 +282,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/cancel_action", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -253,7 +311,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         String.format(
             "/v1/terminal/readers/%s/collect_inputs", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -278,7 +336,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/collect_inputs", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -310,7 +368,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/collect_payment_method",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -339,7 +397,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -369,7 +427,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/confirm_payment_intent",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -396,7 +454,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -458,7 +516,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   public Reader delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/terminal/readers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -517,7 +575,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/process_payment_intent",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -544,7 +602,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -573,7 +631,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         String.format(
             "/v1/terminal/readers/%s/process_setup_intent", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -598,7 +656,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/process_setup_intent", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -645,7 +703,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         String.format(
             "/v1/terminal/readers/%s/refund_payment", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -670,7 +728,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/refund_payment", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -731,7 +789,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         String.format(
             "/v1/terminal/readers/%s/set_reader_display", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -754,7 +812,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
             "/v1/terminal/readers/%s/set_reader_display", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -780,7 +838,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   public Reader update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/terminal/readers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Reader.class);
   }
 
@@ -800,7 +858,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
     String path = String.format("/v1/terminal/readers/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1102,6 +1160,14 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       @SerializedName("collect_config")
       CollectConfig collectConfig;
 
+      /**
+       * Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+       * code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported
+       * currency</a>.
+       */
+      @SerializedName("currency")
+      String currency;
+
       /** Most recent PaymentIntent processed by the reader. */
       @SerializedName("payment_intent")
       @Getter(lombok.AccessLevel.NONE)
@@ -1119,6 +1185,10 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
        */
       @SerializedName("payment_method")
       PaymentMethod paymentMethod;
+
+      /** Represents a surcharge to be displayed on the reader. */
+      @SerializedName("surcharge")
+      Surcharge surcharge;
 
       /** Get ID of expandable {@code paymentIntent} object. */
       public String getPaymentIntent() {
@@ -1152,6 +1222,10 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         @SerializedName("skip_tipping")
         Boolean skipTipping;
 
+        /** Surcharge notice to be displayed to the cardholder on the reader screen. */
+        @SerializedName("surcharge_notice")
+        String surchargeNotice;
+
         /** Represents a per-transaction tipping configuration. */
         @SerializedName("tipping")
         Tipping tipping;
@@ -1171,10 +1245,32 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         }
       }
 
+      /** Represents a surcharge to be displayed on the reader. */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Surcharge extends StripeObject {
+        /**
+         * The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge
+         * validation is disabled.
+         */
+        @SerializedName("maximum_amount")
+        Long maximumAmount;
+
+        /**
+         * Whether a surcharge can be applied to this PaymentIntent.
+         *
+         * <p>One of {@code available}, or {@code unavailable}.
+         */
+        @SerializedName("status")
+        String status;
+      }
+
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(paymentIntent, responseGetter);
-        trySetResponseGetter(paymentMethod, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(paymentIntent, visitor);
+        visitActiveChild(paymentMethod, visitor);
       }
     }
 
@@ -1190,6 +1286,14 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       /** Represents a per-transaction override of a reader configuration. */
       @SerializedName("confirm_config")
       ConfirmConfig confirmConfig;
+
+      /**
+       * Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+       * code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported
+       * currency</a>.
+       */
+      @SerializedName("currency")
+      String currency;
 
       /** Most recent PaymentIntent processed by the reader. */
       @SerializedName("payment_intent")
@@ -1221,17 +1325,58 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class ConfirmConfig extends StripeObject {
+        /** Surcharge amount to be used when confirming the PaymentIntent. */
+        @SerializedName("amount_surcharge")
+        Long amountSurcharge;
+
         /**
          * If the customer doesn't abandon authenticating the payment, they're redirected to this
          * URL after completion.
          */
         @SerializedName("return_url")
         String returnUrl;
+
+        /** Configure surcharge related parameters for the transaction. */
+        @SerializedName("surcharge")
+        Surcharge surcharge;
+
+        /** Represents surcharge configuration for a transaction. */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class Surcharge extends StripeObject {
+          /** Surcharge amount to be used when confirming the PaymentIntent. */
+          @SerializedName("amount")
+          Long amount;
+
+          /** The consent information for the surcharge. */
+          @SerializedName("consent")
+          Consent consent;
+
+          /** Represents surcharge consent configuration for a transaction. */
+          @Getter
+          @Setter
+          @EqualsAndHashCode(callSuper = false)
+          public static class Consent extends StripeObject {
+            /**
+             * Surcharge amount to be used when confirming the PaymentIntent
+             *
+             * <p>One of {@code disabled}, or {@code enabled}.
+             */
+            @SerializedName("collection")
+            String collection;
+
+            /** The notice to display to the customer when collecting consent for surcharging. */
+            @SerializedName("notice")
+            String notice;
+          }
+        }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(paymentIntent, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(paymentIntent, visitor);
       }
     }
 
@@ -1353,8 +1498,9 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(paymentIntent, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(paymentIntent, visitor);
       }
     }
 
@@ -1411,8 +1557,9 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(setupIntent, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(setupIntent, visitor);
       }
     }
 
@@ -1552,10 +1699,11 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(charge, responseGetter);
-        trySetResponseGetter(paymentIntent, responseGetter);
-        trySetResponseGetter(refund, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(charge, visitor);
+        visitActiveChild(paymentIntent, visitor);
+        visitActiveChild(refund, visitor);
       }
     }
 
@@ -1632,13 +1780,117 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(apiError, responseGetter);
-      trySetResponseGetter(collectPaymentMethod, responseGetter);
-      trySetResponseGetter(confirmPaymentIntent, responseGetter);
-      trySetResponseGetter(processPaymentIntent, responseGetter);
-      trySetResponseGetter(processSetupIntent, responseGetter);
-      trySetResponseGetter(refundPayment, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(apiError, visitor);
+      visitActiveChild(collectPaymentMethod, visitor);
+      visitActiveChild(confirmPaymentIntent, visitor);
+      visitActiveChild(processPaymentIntent, visitor);
+      visitActiveChild(processSetupIntent, visitor);
+      visitActiveChild(refundPayment, visitor);
+    }
+  }
+
+  /** Details about the last deployment for this Reader. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class DeploymentDetails extends StripeObject {
+    /**
+     * The result of the update
+     *
+     * <p>One of {@code deferred_battery_insufficient}, {@code deferred_user}, {@code
+     * failed_download}, {@code failed_install}, {@code failed_unknown}, {@code pending}, {@code
+     * served}, or {@code success}.
+     */
+    @SerializedName("completion_status")
+    String completionStatus;
+
+    /** The DeployPlan this reader most recently checked for updates against. */
+    @SerializedName("latest_deploy_plan")
+    String latestDeployPlan;
+  }
+
+  /**
+   * For more details about DeviceHealthDetail, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class DeviceHealthDetail extends StripeObject {
+    /**
+     * The type of condition affecting the reader's device health.
+     *
+     * <p>Equal to {@code unrecoverable_tamper}.
+     */
+    @SerializedName("type")
+    String type;
+  }
+
+  /** Represents an upstream software bundle installed on this reader. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Software extends StripeObject implements StripeActiveObject {
+    /** list of installed android apks on this reader. */
+    @SerializedName("device_asset_versions")
+    List<ExpandableField<DeviceAssetVersion>> deviceAssetVersions;
+
+    /** A description of software versions on this reader. */
+    @SerializedName("version")
+    String version;
+
+    /** Get IDs of expandable {@code deviceAssetVersions} object list. */
+    public List<String> getDeviceAssetVersions() {
+      return (this.deviceAssetVersions != null)
+          ? this.deviceAssetVersions.stream().map(x -> x.getId()).collect(Collectors.toList())
+          : null;
+    }
+
+    public void setDeviceAssetVersions(List<String> ids) {
+      if (ids == null) {
+        this.deviceAssetVersions = null;
+        return;
+      }
+      if (this.deviceAssetVersions != null
+          && this.deviceAssetVersions.stream()
+              .map(x -> x.getId())
+              .collect(Collectors.toList())
+              .equals(ids)) {
+        // noop if the ids are equal to what are already present
+        return;
+      }
+      this.deviceAssetVersions =
+          (ids != null)
+              ? ids.stream()
+                  .map(id -> new ExpandableField<DeviceAssetVersion>(id, null))
+                  .collect(Collectors.toList())
+              : null;
+    }
+
+    /** Get expanded {@code deviceAssetVersions}. */
+    public List<DeviceAssetVersion> getDeviceAssetVersionObjects() {
+      return (this.deviceAssetVersions != null)
+          ? this.deviceAssetVersions.stream().map(x -> x.getExpanded()).collect(Collectors.toList())
+          : null;
+    }
+
+    public void setDeviceAssetVersionObjects(List<DeviceAssetVersion> objs) {
+      this.deviceAssetVersions =
+          objs != null
+              ? objs.stream()
+                  .map(x -> new ExpandableField<DeviceAssetVersion>(x.getId(), x))
+                  .collect(Collectors.toList())
+              : null;
+    }
+
+    @Override
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      if (deviceAssetVersions != null) {
+        deviceAssetVersions.forEach(x -> visitActiveChild(x, visitor));
+      }
     }
   }
 
@@ -1688,7 +1940,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               "/v1/test_helpers/terminal/readers/%s/present_payment_method",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Reader.class);
     }
 
@@ -1713,7 +1966,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1745,7 +1998,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               "/v1/test_helpers/terminal/readers/%s/succeed_input_collection",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Reader.class);
     }
 
@@ -1764,7 +2018,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1804,7 +2058,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               "/v1/test_helpers/terminal/readers/%s/timeout_input_collection",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Reader.class);
     }
 
@@ -1827,7 +2082,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1838,9 +2093,11 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(action, responseGetter);
-    trySetResponseGetter(location, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(action, visitor);
+    visitActiveChild(deviceDeployGroup, visitor);
+    visitActiveChild(location, visitor);
+    visitActiveChild(software, visitor);
   }
 }

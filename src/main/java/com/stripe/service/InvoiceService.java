@@ -83,9 +83,9 @@ public final class InvoiceService extends ApiService {
   }
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -97,9 +97,9 @@ public final class InvoiceService extends ApiService {
   }
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -111,9 +111,9 @@ public final class InvoiceService extends ApiService {
   }
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -125,9 +125,9 @@ public final class InvoiceService extends ApiService {
   }
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -545,7 +545,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice, InvoiceSendInvoiceParams params)
@@ -559,7 +559,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice, RequestOptions options) throws StripeException {
@@ -572,7 +572,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(String invoice) throws StripeException {
@@ -585,7 +585,7 @@ public final class InvoiceService extends ApiService {
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(

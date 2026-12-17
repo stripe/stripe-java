@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.SetupAttemptListParams;
 import java.util.List;
 import java.util.Map;
@@ -84,8 +83,8 @@ public class SetupAttempt extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -504,9 +503,10 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -624,6 +624,13 @@ public class SetupAttempt extends ApiResource implements HasId {
       @SerializedName("network")
       String network;
 
+      /**
+       * If this card has network token credentials, this contains the details of the network token
+       * credentials.
+       */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** Populated if this authorization used 3D Secure authentication. */
       @SerializedName("three_d_secure")
       ThreeDSecure threeDSecure;
@@ -660,6 +667,38 @@ public class SetupAttempt extends ApiResource implements HasId {
          */
         @SerializedName("cvc_check")
         String cvcCheck;
+      }
+
+      /**
+       * For more details about NetworkToken, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken extends StripeObject {
+        /** Two-digit number representing the network token's expiration month. */
+        @SerializedName("exp_month")
+        Long expMonth;
+
+        /** Four-digit number representing the network token's expiration year. */
+        @SerializedName("exp_year")
+        Long expYear;
+
+        /** Uniquely identifies this particular network token number. */
+        @SerializedName("fingerprint")
+        String fingerprint;
+
+        /** The last four digits of the network token. */
+        @SerializedName("last4")
+        String last4;
+
+        /**
+         * Indicates if Stripe used a network token, either user provided or Stripe managed when
+         * processing the transaction.
+         */
+        @SerializedName("used")
+        Boolean used;
       }
 
       /**
@@ -824,8 +863,9 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedCard, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedCard, visitor);
       }
     }
 
@@ -971,9 +1011,10 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -1196,9 +1237,10 @@ public class SetupAttempt extends ApiResource implements HasId {
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(generatedSepaDebit, responseGetter);
-        trySetResponseGetter(generatedSepaDebitMandate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(generatedSepaDebit, visitor);
+        visitActiveChild(generatedSepaDebitMandate, visitor);
       }
     }
 
@@ -1239,23 +1281,24 @@ public class SetupAttempt extends ApiResource implements HasId {
     public static class UsBankAccount extends StripeObject {}
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(bancontact, responseGetter);
-      trySetResponseGetter(cardPresent, responseGetter);
-      trySetResponseGetter(ideal, responseGetter);
-      trySetResponseGetter(sofort, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(bancontact, visitor);
+      visitActiveChild(cardPresent, visitor);
+      visitActiveChild(ideal, visitor);
+      visitActiveChild(sofort, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(paymentMethod, responseGetter);
-    trySetResponseGetter(paymentMethodDetails, responseGetter);
-    trySetResponseGetter(setupError, responseGetter);
-    trySetResponseGetter(setupIntent, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(application, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(paymentMethod, visitor);
+    visitActiveChild(paymentMethodDetails, visitor);
+    visitActiveChild(setupError, visitor);
+    visitActiveChild(setupIntent, visitor);
   }
 }

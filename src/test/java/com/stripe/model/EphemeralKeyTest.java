@@ -21,6 +21,6 @@ public class EphemeralKeyTest extends BaseStripeTest {
   public void testRawJson() {
     final String jsonString = "{\"foo\":5,\"bar\":[\"baz\",null]}";
     final EphemeralKey key = ApiResource.GSON.fromJson(jsonString, EphemeralKey.class);
-    assertEquals(jsonString, key.getRawJson());
+    assertEquals(jsonString, key.rawJson());
   }
 }

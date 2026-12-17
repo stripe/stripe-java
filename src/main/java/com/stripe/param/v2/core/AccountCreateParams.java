@@ -2339,6 +2339,10 @@ public class AccountCreateParams extends ApiRequestParams {
         @SerializedName("us_bank_transfer_payments")
         UsBankTransferPayments usBankTransferPayments;
 
+        /** Allow the merchant to process Wero payments. */
+        @SerializedName("wero_payments")
+        WeroPayments weroPayments;
+
         /** Allow the merchant to process Zip payments. */
         @SerializedName("zip_payments")
         ZipPayments zipPayments;
@@ -2397,6 +2401,7 @@ public class AccountCreateParams extends ApiRequestParams {
             SwishPayments swishPayments,
             TwintPayments twintPayments,
             UsBankTransferPayments usBankTransferPayments,
+            WeroPayments weroPayments,
             ZipPayments zipPayments) {
           this.achDebitPayments = achDebitPayments;
           this.acssDebitPayments = acssDebitPayments;
@@ -2451,6 +2456,7 @@ public class AccountCreateParams extends ApiRequestParams {
           this.swishPayments = swishPayments;
           this.twintPayments = twintPayments;
           this.usBankTransferPayments = usBankTransferPayments;
+          this.weroPayments = weroPayments;
           this.zipPayments = zipPayments;
         }
 
@@ -2565,6 +2571,8 @@ public class AccountCreateParams extends ApiRequestParams {
 
           private UsBankTransferPayments usBankTransferPayments;
 
+          private WeroPayments weroPayments;
+
           private ZipPayments zipPayments;
 
           /** Finalize and obtain parameter instance from this builder. */
@@ -2623,6 +2631,7 @@ public class AccountCreateParams extends ApiRequestParams {
                 this.swishPayments,
                 this.twintPayments,
                 this.usBankTransferPayments,
+                this.weroPayments,
                 this.zipPayments);
           }
 
@@ -3052,6 +3061,13 @@ public class AccountCreateParams extends ApiRequestParams {
               AccountCreateParams.Configuration.Merchant.Capabilities.UsBankTransferPayments
                   usBankTransferPayments) {
             this.usBankTransferPayments = usBankTransferPayments;
+            return this;
+          }
+
+          /** Allow the merchant to process Wero payments. */
+          public Builder setWeroPayments(
+              AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments weroPayments) {
+            this.weroPayments = weroPayments;
             return this;
           }
 
@@ -7282,6 +7298,87 @@ public class AccountCreateParams extends ApiRequestParams {
              * original map. See {@link
              * AccountCreateParams.Configuration.Merchant.Capabilities.UsBankTransferPayments#extraParams}
              * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /**
+             * <strong>Required.</strong> To request a new Capability for an account, pass true.
+             * There can be a delay before the requested Capability becomes active.
+             */
+            public Builder setRequested(Boolean requested) {
+              this.requested = requested;
+              return this;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class WeroPayments {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /**
+           * <strong>Required.</strong> To request a new Capability for an account, pass true. There
+           * can be a delay before the requested Capability becomes active.
+           */
+          @SerializedName("requested")
+          Boolean requested;
+
+          private WeroPayments(Map<String, Object> extraParams, Boolean requested) {
+            this.extraParams = extraParams;
+            this.requested = requested;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Boolean requested;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments build() {
+              return new AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments(
+                  this.extraParams, this.requested);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments#extraParams} for
+             * the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments#extraParams} for
+             * the field documentation.
              */
             public Builder putAllExtraParam(Map<String, Object> map) {
               if (this.extraParams == null) {
@@ -12237,6 +12334,13 @@ public class AccountCreateParams extends ApiRequestParams {
           Sepa sepa;
 
           /**
+           * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA
+           * instant (real time) rails.
+           */
+          @SerializedName("sepa_instant")
+          SepaInstant sepaInstant;
+
+          /**
            * Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
            */
           @SerializedName("swift")
@@ -12250,6 +12354,7 @@ public class AccountCreateParams extends ApiRequestParams {
               Local local,
               Rtp rtp,
               Sepa sepa,
+              SepaInstant sepaInstant,
               Swift swift) {
             this.ach = ach;
             this.extraParams = extraParams;
@@ -12258,6 +12363,7 @@ public class AccountCreateParams extends ApiRequestParams {
             this.local = local;
             this.rtp = rtp;
             this.sepa = sepa;
+            this.sepaInstant = sepaInstant;
             this.swift = swift;
           }
 
@@ -12280,6 +12386,8 @@ public class AccountCreateParams extends ApiRequestParams {
 
             private Sepa sepa;
 
+            private SepaInstant sepaInstant;
+
             private Swift swift;
 
             /** Finalize and obtain parameter instance from this builder. */
@@ -12292,6 +12400,7 @@ public class AccountCreateParams extends ApiRequestParams {
                   this.local,
                   this.rtp,
                   this.sepa,
+                  this.sepaInstant,
                   this.swift);
             }
 
@@ -12383,6 +12492,17 @@ public class AccountCreateParams extends ApiRequestParams {
             public Builder setSepa(
                 AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Sepa sepa) {
               this.sepa = sepa;
+              return this;
+            }
+
+            /**
+             * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA
+             * instant (real time) rails.
+             */
+            public Builder setSepaInstant(
+                AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant
+                    sepaInstant) {
+              this.sepaInstant = sepaInstant;
               return this;
             }
 
@@ -12867,6 +12987,89 @@ public class AccountCreateParams extends ApiRequestParams {
                * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
                * original map. See {@link
                * AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Sepa#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+
+              /**
+               * <strong>Required.</strong> To request a new Capability for an account, pass true.
+               * There can be a delay before the requested Capability becomes active.
+               */
+              public Builder setRequested(Boolean requested) {
+                this.requested = requested;
+                return this;
+              }
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class SepaInstant {
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            /**
+             * <strong>Required.</strong> To request a new Capability for an account, pass true.
+             * There can be a delay before the requested Capability becomes active.
+             */
+            @SerializedName("requested")
+            Boolean requested;
+
+            private SepaInstant(Map<String, Object> extraParams, Boolean requested) {
+              this.extraParams = extraParams;
+              this.requested = requested;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private Map<String, Object> extraParams;
+
+              private Boolean requested;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts
+                      .SepaInstant
+                  build() {
+                return new AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts
+                    .SepaInstant(this.extraParams, this.requested);
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant#extraParams}
                * for the field documentation.
                */
               public Builder putAllExtraParam(Map<String, Object> map) {
@@ -14534,7 +14737,7 @@ public class AccountCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s directors have been provided. Set this Boolean to true after
          * creating all the company’s directors with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("directors")
         Boolean directors;
@@ -14542,7 +14745,7 @@ public class AccountCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s executives have been provided. Set this Boolean to true after
          * creating all the company’s executives with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("executives")
         Boolean executives;
@@ -14560,7 +14763,7 @@ public class AccountCreateParams extends ApiRequestParams {
         /**
          * Whether the company’s owners have been provided. Set this Boolean to true after creating
          * all the company’s owners with the <a
-         * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+         * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
          */
         @SerializedName("owners")
         Boolean owners;
@@ -14610,7 +14813,7 @@ public class AccountCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s directors have been provided. Set this Boolean to true after
            * creating all the company’s directors with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setDirectors(Boolean directors) {
             this.directors = directors;
@@ -14620,7 +14823,7 @@ public class AccountCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s executives have been provided. Set this Boolean to true after
            * creating all the company’s executives with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setExecutives(Boolean executives) {
             this.executives = executives;
@@ -14658,7 +14861,7 @@ public class AccountCreateParams extends ApiRequestParams {
           /**
            * Whether the company’s owners have been provided. Set this Boolean to true after
            * creating all the company’s owners with the <a
-           * href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+           * href="https://docs.stripe.com/api/v2/core/persons/create">Persons API</a>.
            */
           public Builder setOwners(Boolean owners) {
             this.owners = owners;
@@ -21732,6 +21935,9 @@ public class AccountCreateParams extends ApiRequestParams {
 
           @SerializedName("ro_cnp")
           RO_CNP("ro_cnp"),
+
+          @SerializedName("rs_jmbg")
+          RS_JMBG("rs_jmbg"),
 
           @SerializedName("sa_tin")
           SA_TIN("sa_tin"),

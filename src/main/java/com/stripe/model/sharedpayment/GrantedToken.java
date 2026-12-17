@@ -12,7 +12,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.sharedpayment.GrantedTokenCreateParams;
 import com.stripe.param.sharedpayment.GrantedTokenRetrieveParams;
 import com.stripe.param.sharedpayment.GrantedTokenRevokeParams;
@@ -62,8 +61,8 @@ public class GrantedToken extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -227,8 +226,9 @@ public class GrantedToken extends ApiResource implements HasId {
       String taxId;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -500,9 +500,10 @@ public class GrantedToken extends ApiResource implements HasId {
           Address shippingAddress;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(billingAddress, responseGetter);
-            trySetResponseGetter(shippingAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(billingAddress, visitor);
+            visitActiveChild(shippingAddress, visitor);
           }
         }
 
@@ -554,22 +555,25 @@ public class GrantedToken extends ApiResource implements HasId {
           Address shippingAddress;
 
           @Override
-          public void setResponseGetter(StripeResponseGetter responseGetter) {
-            trySetResponseGetter(billingAddress, responseGetter);
-            trySetResponseGetter(shippingAddress, responseGetter);
+          public void forEachActiveChild(
+              java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+            visitActiveChild(billingAddress, visitor);
+            visitActiveChild(shippingAddress, visitor);
           }
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(masterpass, responseGetter);
-          trySetResponseGetter(visaCheckout, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(masterpass, visitor);
+          visitActiveChild(visaCheckout, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(wallet, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(wallet, visitor);
       }
     }
 
@@ -626,9 +630,10 @@ public class GrantedToken extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(billingDetails, responseGetter);
-      trySetResponseGetter(card, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(billingDetails, visitor);
+      visitActiveChild(card, visitor);
     }
   }
 
@@ -887,7 +892,8 @@ public class GrantedToken extends ApiResource implements HasId {
               "/v1/test_helpers/shared_payment/granted_tokens/%s/revoke",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, GrantedToken.class);
     }
 
@@ -911,7 +917,7 @@ public class GrantedToken extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -922,8 +928,8 @@ public class GrantedToken extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(paymentMethodDetails, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(paymentMethodDetails, visitor);
   }
 }

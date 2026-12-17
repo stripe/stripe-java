@@ -641,14 +641,27 @@ public class PaymentMethodUpdateParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
+    /**
+     * Updates the network token's expiration. The network token number can't be updated; create a
+     * new PaymentMethod instead.
+     */
+    @SerializedName("network_token")
+    NetworkToken networkToken;
+
     /** Contains information about card networks used to process the payment. */
     @SerializedName("networks")
     Networks networks;
 
-    private Card(Long expMonth, Long expYear, Map<String, Object> extraParams, Networks networks) {
+    private Card(
+        Long expMonth,
+        Long expYear,
+        Map<String, Object> extraParams,
+        NetworkToken networkToken,
+        Networks networks) {
       this.expMonth = expMonth;
       this.expYear = expYear;
       this.extraParams = extraParams;
+      this.networkToken = networkToken;
       this.networks = networks;
     }
 
@@ -663,12 +676,14 @@ public class PaymentMethodUpdateParams extends ApiRequestParams {
 
       private Map<String, Object> extraParams;
 
+      private NetworkToken networkToken;
+
       private Networks networks;
 
       /** Finalize and obtain parameter instance from this builder. */
       public PaymentMethodUpdateParams.Card build() {
         return new PaymentMethodUpdateParams.Card(
-            this.expMonth, this.expYear, this.extraParams, this.networks);
+            this.expMonth, this.expYear, this.extraParams, this.networkToken, this.networks);
       }
 
       /** Two-digit number representing the card's expiration month. */
@@ -709,10 +724,104 @@ public class PaymentMethodUpdateParams extends ApiRequestParams {
         return this;
       }
 
+      /**
+       * Updates the network token's expiration. The network token number can't be updated; create a
+       * new PaymentMethod instead.
+       */
+      public Builder setNetworkToken(PaymentMethodUpdateParams.Card.NetworkToken networkToken) {
+        this.networkToken = networkToken;
+        return this;
+      }
+
       /** Contains information about card networks used to process the payment. */
       public Builder setNetworks(PaymentMethodUpdateParams.Card.Networks networks) {
         this.networks = networks;
         return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NetworkToken {
+      /** Two-digit number representing the card's expiration month. */
+      @SerializedName("exp_month")
+      Long expMonth;
+
+      /** Four-digit number representing the card's expiration year. */
+      @SerializedName("exp_year")
+      Long expYear;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      private NetworkToken(Long expMonth, Long expYear, Map<String, Object> extraParams) {
+        this.expMonth = expMonth;
+        this.expYear = expYear;
+        this.extraParams = extraParams;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Long expMonth;
+
+        private Long expYear;
+
+        private Map<String, Object> extraParams;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentMethodUpdateParams.Card.NetworkToken build() {
+          return new PaymentMethodUpdateParams.Card.NetworkToken(
+              this.expMonth, this.expYear, this.extraParams);
+        }
+
+        /** Two-digit number representing the card's expiration month. */
+        public Builder setExpMonth(Long expMonth) {
+          this.expMonth = expMonth;
+          return this;
+        }
+
+        /** Four-digit number representing the card's expiration year. */
+        public Builder setExpYear(Long expYear) {
+          this.expYear = expYear;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentMethodUpdateParams.Card.NetworkToken#extraParams} for the field
+         * documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentMethodUpdateParams.Card.NetworkToken#extraParams} for the field
+         * documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
       }
     }
 

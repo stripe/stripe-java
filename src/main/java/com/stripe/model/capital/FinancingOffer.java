@@ -81,8 +81,8 @@ public class FinancingOffer extends ApiResource implements HasId {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -223,7 +223,7 @@ public class FinancingOffer extends ApiResource implements HasId {
             "/v1/capital/financing_offers/%s/mark_delivered",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FinancingOffer.class);
   }
 
@@ -248,7 +248,7 @@ public class FinancingOffer extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -434,7 +434,8 @@ public class FinancingOffer extends ApiResource implements HasId {
               "/v1/test_helpers/capital/financing_offers/%s/refill",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, FinancingOffer.class);
     }
 
@@ -452,7 +453,7 @@ public class FinancingOffer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,

@@ -4,7 +4,6 @@ package com.stripe.model.billing;
 import com.google.gson.annotations.SerializedName;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
-import com.stripe.net.StripeResponseGetter;
 import java.math.BigDecimal;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -31,8 +30,8 @@ public class AlertTriggered extends StripeObject implements StripeActiveObject {
   String customer;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -50,7 +49,8 @@ public class AlertTriggered extends StripeObject implements StripeActiveObject {
   BigDecimal value;
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(alert, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(alert, visitor);
   }
 }

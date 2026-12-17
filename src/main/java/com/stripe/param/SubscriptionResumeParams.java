@@ -213,14 +213,23 @@ public class SubscriptionResumeParams extends ApiRequestParams {
     Map<String, Object> extraParams;
 
     /**
+     * A Unix timestamp within one price interval of the current time. For subscriptions with
+     * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+     * when {@code type} is {@code timestamp}.
+     */
+    @SerializedName("timestamp")
+    Long timestamp;
+
+    /**
      * <strong>Required.</strong> Determines how the billing cycle anchor changes when the
      * subscription resumes.
      */
     @SerializedName("type")
     Type type;
 
-    private BillingCycleAnchor(Map<String, Object> extraParams, Type type) {
+    private BillingCycleAnchor(Map<String, Object> extraParams, Long timestamp, Type type) {
       this.extraParams = extraParams;
+      this.timestamp = timestamp;
       this.type = type;
     }
 
@@ -231,11 +240,14 @@ public class SubscriptionResumeParams extends ApiRequestParams {
     public static class Builder {
       private Map<String, Object> extraParams;
 
+      private Long timestamp;
+
       private Type type;
 
       /** Finalize and obtain parameter instance from this builder. */
       public SubscriptionResumeParams.BillingCycleAnchor build() {
-        return new SubscriptionResumeParams.BillingCycleAnchor(this.extraParams, this.type);
+        return new SubscriptionResumeParams.BillingCycleAnchor(
+            this.extraParams, this.timestamp, this.type);
       }
 
       /**
@@ -266,6 +278,16 @@ public class SubscriptionResumeParams extends ApiRequestParams {
       }
 
       /**
+       * A Unix timestamp within one price interval of the current time. For subscriptions with
+       * multiple items, Stripe considers the smallest interval among recurring prices. Only valid
+       * when {@code type} is {@code timestamp}.
+       */
+      public Builder setTimestamp(Long timestamp) {
+        this.timestamp = timestamp;
+        return this;
+      }
+
+      /**
        * <strong>Required.</strong> Determines how the billing cycle anchor changes when the
        * subscription resumes.
        */
@@ -278,6 +300,9 @@ public class SubscriptionResumeParams extends ApiRequestParams {
     public enum Type implements ApiRequestParams.EnumParam {
       @SerializedName("now")
       NOW("now"),
+
+      @SerializedName("timestamp")
+      TIMESTAMP("timestamp"),
 
       @SerializedName("unchanged")
       UNCHANGED("unchanged");

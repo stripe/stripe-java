@@ -3,7 +3,6 @@ package com.stripe.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.stripe.net.ApiResource;
-import com.stripe.net.StripeResponseGetter;
 import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
@@ -265,10 +264,11 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(coupon, responseGetter);
-        trySetResponseGetter(discount, responseGetter);
-        trySetResponseGetter(promotionCode, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(coupon, visitor);
+        visitActiveChild(discount, visitor);
+        visitActiveChild(promotionCode, visitor);
       }
     }
 
@@ -447,10 +447,11 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(coupon, responseGetter);
-          trySetResponseGetter(discount, responseGetter);
-          trySetResponseGetter(promotionCode, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(coupon, visitor);
+          visitActiveChild(discount, visitor);
+          visitActiveChild(promotionCode, visitor);
         }
       }
 
@@ -479,13 +480,14 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (discounts != null) {
-          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+          discounts.forEach(x -> visitActiveChild(x, visitor));
         }
-        trySetResponseGetter(price, responseGetter);
+        visitActiveChild(price, visitor);
         if (taxRates != null) {
-          taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
+          taxRates.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
@@ -599,10 +601,11 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(coupon, responseGetter);
-        trySetResponseGetter(discount, responseGetter);
-        trySetResponseGetter(promotionCode, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(coupon, visitor);
+        visitActiveChild(discount, visitor);
+        visitActiveChild(promotionCode, visitor);
       }
     }
 
@@ -639,8 +642,9 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(price, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(price, visitor);
       }
     }
 
@@ -753,10 +757,11 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(coupon, responseGetter);
-        trySetResponseGetter(discount, responseGetter);
-        trySetResponseGetter(promotionCode, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(coupon, visitor);
+        visitActiveChild(discount, visitor);
+        visitActiveChild(promotionCode, visitor);
       }
     }
 
@@ -935,10 +940,11 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(coupon, responseGetter);
-          trySetResponseGetter(discount, responseGetter);
-          trySetResponseGetter(promotionCode, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(coupon, visitor);
+          visitActiveChild(discount, visitor);
+          visitActiveChild(promotionCode, visitor);
         }
       }
 
@@ -967,28 +973,30 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (discounts != null) {
-          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+          discounts.forEach(x -> visitActiveChild(x, visitor));
         }
-        trySetResponseGetter(price, responseGetter);
+        visitActiveChild(price, visitor);
         if (taxRates != null) {
-          taxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
+          taxRates.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(addDiscount, responseGetter);
-      trySetResponseGetter(addItem, responseGetter);
-      trySetResponseGetter(removeDiscount, responseGetter);
-      trySetResponseGetter(removeItem, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(addDiscount, visitor);
+      visitActiveChild(addItem, visitor);
+      visitActiveChild(removeDiscount, visitor);
+      visitActiveChild(removeItem, visitor);
       if (setDiscounts != null) {
-        setDiscounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+        setDiscounts.forEach(x -> visitActiveChild(x, visitor));
       }
       if (setItems != null) {
-        setItems.forEach(x -> trySetResponseGetter(x, responseGetter));
+        setItems.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -1265,9 +1273,10 @@ public class QuoteLine extends StripeObject implements HasId, StripeActiveObject
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (actions != null) {
-      actions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      actions.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

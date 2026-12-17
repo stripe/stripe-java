@@ -183,7 +183,7 @@ public class PayoutIntent extends StripeObject implements HasId {
        * The network associated with the fee.
        *
        * <p>One of {@code ach}, {@code fedwire}, {@code fps}, {@code local}, {@code rtp}, {@code
-       * sepa}, or {@code swift}.
+       * sepa}, {@code sepa_instant}, or {@code swift}.
        */
       @SerializedName("network")
       String network;
@@ -378,6 +378,13 @@ public class PayoutIntent extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class HandleFailure extends StripeObject {
       /**
+       * A human-readable message with more detail about the failure, such as the limit that was
+       * exceeded and how to resolve it.
+       */
+      @SerializedName("failure_message")
+      String failureMessage;
+
+      /**
        * Open Enum. The reason for the failure.
        *
        * <p>One of {@code account_not_configured_as_recipient}, {@code
@@ -393,7 +400,7 @@ public class PayoutIntent extends StripeObject implements HasId {
        * payout_method_restricted}, {@code payout_method_unsupported}, {@code
        * payout_method_usage_frequency_limit_exceeded}, {@code recalled}, {@code
        * recipient_capability_not_active}, {@code review_rejected}, {@code to_destination_invalid},
-       * or {@code unknown_failure}.
+       * {@code transaction_limit_exceeded}, or {@code unknown_failure}.
        */
       @SerializedName("failure_reason")
       String failureReason;

@@ -15,7 +15,7 @@ import lombok.Getter;
 public class PaymentIntentRetrieveParams extends ApiRequestParams {
   /**
    * The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve
-   * the source.
+   * the PaymentIntent.
    */
   @SerializedName("client_secret")
   String clientSecret;
@@ -58,7 +58,7 @@ public class PaymentIntentRetrieveParams extends ApiRequestParams {
 
     /**
      * The client secret of the PaymentIntent. We require it if you use a publishable key to
-     * retrieve the source.
+     * retrieve the PaymentIntent.
      */
     public Builder setClientSecret(String clientSecret) {
       this.clientSecret = clientSecret;

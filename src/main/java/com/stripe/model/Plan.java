@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PlanCreateParams;
 import com.stripe.param.PlanListParams;
 import com.stripe.param.PlanRetrieveParams;
@@ -110,8 +109,8 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
   Long intervalCount;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -182,8 +181,9 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
   /**
    * Configures how the quantity per period should be determined. Can be either {@code metered} or
    * {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when adding it
-   * to a subscription. {@code metered} aggregates the total usage based on usage records. Defaults
-   * to {@code licensed}.
+   * to a subscription. {@code metered} bills the total usage reported for the period, such as meter
+   * events sent to the <a href="https://docs.stripe.com/api/billing/meter">meter</a> attached to
+   * the price. Defaults to {@code licensed}.
    */
   @SerializedName("usage_type")
   String usageType;
@@ -275,7 +275,7 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
   public Plan delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/plans/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Plan.class);
   }
 
@@ -366,7 +366,7 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
   public Plan update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/plans/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Plan.class);
   }
 
@@ -388,7 +388,7 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
     String path = String.format("/v1/plans/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -448,8 +448,8 @@ public class Plan extends ApiResource implements HasId, MetadataStore<Plan> {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(product, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(product, visitor);
   }
 }

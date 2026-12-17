@@ -32,7 +32,11 @@ public class BatchJobCreateParams extends ApiRequestParams {
   @SerializedName("notification_suppression")
   NotificationSuppression notificationSuppression;
 
-  /** <strong>Required.</strong> Allows the user to skip validation. */
+  /**
+   * <strong>Required.</strong> Set to {@code false} to have Stripe validate your input file before
+   * executing any requests. Set to {@code true} to skip that file validation. Individual requests
+   * can still fail.
+   */
   @SerializedName("skip_validation")
   Boolean skipValidation;
 
@@ -139,7 +143,11 @@ public class BatchJobCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** <strong>Required.</strong> Allows the user to skip validation. */
+    /**
+     * <strong>Required.</strong> Set to {@code false} to have Stripe validate your input file
+     * before executing any requests. Set to {@code true} to skip that file validation. Individual
+     * requests can still fail.
+     */
     public Builder setSkipValidation(Boolean skipValidation) {
       this.skipValidation = skipValidation;
       return this;

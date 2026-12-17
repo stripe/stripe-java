@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PaymentMethodAttachParams;
 import com.stripe.param.PaymentMethodCreateParams;
 import com.stripe.param.PaymentMethodDetachParams;
@@ -171,8 +170,8 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
   Link link;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -315,7 +314,8 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
    * {@code pix}, {@code promptpay}, {@code qris}, {@code rechnung}, {@code revolut_pay}, {@code
    * samsung_pay}, {@code satispay}, {@code scalapay}, {@code sepa_debit}, {@code sequra}, {@code
    * shopeepay}, {@code sofort}, {@code stripe_balance}, {@code sunbit}, {@code swish}, {@code
-   * twint}, {@code upi}, {@code us_bank_account}, {@code wechat_pay}, {@code wero}, or {@code zip}.
+   * twint}, {@code upi}, {@code us_bank_account}, {@code vipps}, {@code wechat_pay}, {@code wero},
+   * or {@code zip}.
    */
   @SerializedName("type")
   String type;
@@ -325,6 +325,9 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
 
   @SerializedName("us_bank_account")
   UsBankAccount usBankAccount;
+
+  @SerializedName("vipps")
+  Vipps vipps;
 
   @SerializedName("wechat_pay")
   WechatPay wechatPay;
@@ -438,7 +441,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     String path =
         String.format("/v1/payment_methods/%s/attach", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethod.class);
   }
 
@@ -486,7 +489,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
         String.format("/v1/payment_methods/%s/attach", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -602,7 +605,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     String path =
         String.format("/v1/payment_methods/%s/detach", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethod.class);
   }
 
@@ -624,7 +627,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
         String.format("/v1/payment_methods/%s/detach", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -741,7 +744,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
       throws StripeException {
     String path = String.format("/v1/payment_methods/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentMethod.class);
   }
 
@@ -760,7 +763,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     String path = String.format("/v1/payment_methods/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -948,8 +951,9 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     String taxId;
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
@@ -1083,6 +1087,13 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     /** The last four digits of the card. */
     @SerializedName("last4")
     String last4;
+
+    /**
+     * If this card has a network token credential, this contains the details of the network token
+     * credential.
+     */
+    @SerializedName("network_token")
+    NetworkToken networkToken;
 
     /** Contains information about card networks that can be used to process the payment. */
     @SerializedName("networks")
@@ -1495,9 +1506,52 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(setupAttempt, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(setupAttempt, visitor);
       }
+    }
+
+    /**
+     * For more details about NetworkToken, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NetworkToken extends StripeObject {
+      /** Two-digit number representing the network token's expiration month. */
+      @SerializedName("exp_month")
+      Long expMonth;
+
+      /** Four-digit number representing the network token's expiration year. */
+      @SerializedName("exp_year")
+      Long expYear;
+
+      /** Uniquely identifies this particular network token number. */
+      @SerializedName("fingerprint")
+      String fingerprint;
+
+      /** The last four digits of the network token. */
+      @SerializedName("last4")
+      String last4;
+
+      /**
+       * The source integration type of the network token.
+       *
+       * <p>One of {@code stripe_managed}, or {@code user_provided}.
+       */
+      @SerializedName("source")
+      String source;
+
+      /**
+       * The status of the network token.
+       *
+       * <p>One of {@code active}, {@code failed}, {@code inactive}, {@code provisioning}, or {@code
+       * revoked}.
+       */
+      @SerializedName("status")
+      String status;
     }
 
     /**
@@ -1652,9 +1706,10 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
         Address shippingAddress;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(billingAddress, responseGetter);
-          trySetResponseGetter(shippingAddress, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(billingAddress, visitor);
+          visitActiveChild(shippingAddress, visitor);
         }
       }
 
@@ -1704,23 +1759,26 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
         Address shippingAddress;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(billingAddress, responseGetter);
-          trySetResponseGetter(shippingAddress, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(billingAddress, visitor);
+          visitActiveChild(shippingAddress, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(masterpass, responseGetter);
-        trySetResponseGetter(visaCheckout, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(masterpass, visitor);
+        visitActiveChild(visaCheckout, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(generatedFrom, responseGetter);
-      trySetResponseGetter(wallet, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(generatedFrom, visitor);
+      visitActiveChild(wallet, visitor);
     }
   }
 
@@ -2767,15 +2825,17 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(charge, responseGetter);
-        trySetResponseGetter(setupAttempt, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(charge, visitor);
+        visitActiveChild(setupAttempt, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(generatedFrom, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(generatedFrom, visitor);
     }
   }
 
@@ -2982,6 +3042,15 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
   }
 
   /**
+   * For more details about Vipps, please refer to the <a href="https://docs.stripe.com/api">API
+   * Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Vipps extends StripeObject {}
+
+  /**
    * For more details about WechatPay, please refer to the <a href="https://docs.stripe.com/api">API
    * Reference.</a>
    */
@@ -3009,12 +3078,12 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
   public static class Zip extends StripeObject {}
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(billingDetails, responseGetter);
-    trySetResponseGetter(card, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(latestActiveMandate, responseGetter);
-    trySetResponseGetter(sepaDebit, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(billingDetails, visitor);
+    visitActiveChild(card, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(latestActiveMandate, visitor);
+    visitActiveChild(sepaDebit, visitor);
   }
 }

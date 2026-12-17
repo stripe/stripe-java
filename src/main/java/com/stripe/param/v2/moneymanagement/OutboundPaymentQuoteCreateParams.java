@@ -307,10 +307,10 @@ public class OutboundPaymentQuoteCreateParams extends ApiRequestParams {
   public static class To {
     /**
      * Describes the currency to send to the recipient. If included, this currency must match a
-     * currency supported by the destination. Can be omitted in the following cases: - destination
-     * only supports one currency - destination supports multiple currencies and one of the
-     * currencies matches the FA currency - destination supports multiple currencies and one of the
-     * currencies matches the presentment currency Note - when both FA currency and presentment
+     * currency supported by the payout method. Can be omitted in the following cases: - payout
+     * method only supports one currency - payout method supports multiple currencies and one of the
+     * currencies matches the FA currency - payout method supports multiple currencies and one of
+     * the currencies matches the presentment currency Note - when both FA currency and presentment
      * currency are supported, we pick the FA currency to minimize FX.
      */
     @SerializedName("currency")
@@ -377,10 +377,10 @@ public class OutboundPaymentQuoteCreateParams extends ApiRequestParams {
 
       /**
        * Describes the currency to send to the recipient. If included, this currency must match a
-       * currency supported by the destination. Can be omitted in the following cases: - destination
-       * only supports one currency - destination supports multiple currencies and one of the
-       * currencies matches the FA currency - destination supports multiple currencies and one of
-       * the currencies matches the presentment currency Note - when both FA currency and
+       * currency supported by the payout method. Can be omitted in the following cases: - payout
+       * method only supports one currency - payout method supports multiple currencies and one of
+       * the currencies matches the FA currency - payout method supports multiple currencies and one
+       * of the currencies matches the presentment currency Note - when both FA currency and
        * presentment currency are supported, we pick the FA currency to minimize FX.
        */
       public Builder setCurrency(String currency) {
@@ -858,6 +858,9 @@ public class OutboundPaymentQuoteCreateParams extends ApiRequestParams {
 
           @SerializedName("sepa")
           SEPA("sepa"),
+
+          @SerializedName("sepa_instant")
+          SEPA_INSTANT("sepa_instant"),
 
           @SerializedName("swift")
           SWIFT("swift");

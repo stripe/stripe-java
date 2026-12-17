@@ -141,8 +141,9 @@ public class PlanCreateParams extends ApiRequestParams {
   /**
    * Configures how the quantity per period should be determined. Can be either {@code metered} or
    * {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when adding it
-   * to a subscription. {@code metered} aggregates the total usage based on usage records. Defaults
-   * to {@code licensed}.
+   * to a subscription. {@code metered} bills the total usage reported for the period, such as meter
+   * events sent to the <a href="https://docs.stripe.com/api/billing/meter">meter</a> attached to
+   * the price. Defaults to {@code licensed}.
    */
   @SerializedName("usage_type")
   UsageType usageType;
@@ -513,8 +514,9 @@ public class PlanCreateParams extends ApiRequestParams {
     /**
      * Configures how the quantity per period should be determined. Can be either {@code metered} or
      * {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when adding
-     * it to a subscription. {@code metered} aggregates the total usage based on usage records.
-     * Defaults to {@code licensed}.
+     * it to a subscription. {@code metered} bills the total usage reported for the period, such as
+     * meter events sent to the <a href="https://docs.stripe.com/api/billing/meter">meter</a>
+     * attached to the price. Defaults to {@code licensed}.
      */
     public Builder setUsageType(PlanCreateParams.UsageType usageType) {
       this.usageType = usageType;
@@ -771,8 +773,7 @@ public class PlanCreateParams extends ApiRequestParams {
       Map<String, Object> extraParams;
 
       /**
-       * A tax location ID. Depending on the <a
-       * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+       * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
        * code</a>, this is required, optional, or not supported.
        */
       @SerializedName("performance_location")
@@ -835,8 +836,7 @@ public class PlanCreateParams extends ApiRequestParams {
         }
 
         /**
-         * A tax location ID. Depending on the <a
-         * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+         * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
          * code</a>, this is required, optional, or not supported.
          */
         public Builder setPerformanceLocation(String performanceLocation) {

@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PriceCreateParams;
 import com.stripe.param.PriceListParams;
 import com.stripe.param.PriceRetrieveParams;
@@ -95,8 +94,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -145,7 +144,7 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
   /**
    * Only required if a <a
-   * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+   * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
    * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
    * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
    * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -269,8 +268,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
   /**
    * Returns a list of your active prices, excluding <a
-   * href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline prices</a>.
-   * For the list of inactive prices, set {@code active} to false.
+   * href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
+   * prices</a>. For the list of inactive prices, set {@code active} to false.
    */
   public static PriceCollection list(Map<String, Object> params) throws StripeException {
     return list(params, (RequestOptions) null);
@@ -278,8 +277,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
   /**
    * Returns a list of your active prices, excluding <a
-   * href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline prices</a>.
-   * For the list of inactive prices, set {@code active} to false.
+   * href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
+   * prices</a>. For the list of inactive prices, set {@code active} to false.
    */
   public static PriceCollection list(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -291,8 +290,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
   /**
    * Returns a list of your active prices, excluding <a
-   * href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline prices</a>.
-   * For the list of inactive prices, set {@code active} to false.
+   * href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
+   * prices</a>. For the list of inactive prices, set {@code active} to false.
    */
   public static PriceCollection list(PriceListParams params) throws StripeException {
     return list(params, (RequestOptions) null);
@@ -300,8 +299,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
   /**
    * Returns a list of your active prices, excluding <a
-   * href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline prices</a>.
-   * For the list of inactive prices, set {@code active} to false.
+   * href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
+   * prices</a>. For the list of inactive prices, set {@code active} to false.
    */
   public static PriceCollection list(PriceListParams params, RequestOptions options)
       throws StripeException {
@@ -430,7 +429,7 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
   public Price update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/prices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Price.class);
   }
 
@@ -450,7 +449,7 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
     String path = String.format("/v1/prices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -476,7 +475,7 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -651,8 +650,9 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
     /**
      * Configures how the quantity per period should be determined. Can be either {@code metered} or
      * {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when adding
-     * it to a subscription. {@code metered} aggregates the total usage based on usage records.
-     * Defaults to {@code licensed}.
+     * it to a subscription. {@code metered} bills the total usage reported for the period, such as
+     * meter events sent to the <a href="https://docs.stripe.com/api/billing/meter">meter</a>
+     * attached to the price. Defaults to {@code licensed}.
      */
     @SerializedName("usage_type")
     String usageType;
@@ -709,8 +709,8 @@ public class Price extends ApiResource implements HasId, MetadataStore<Price> {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(product, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(product, visitor);
   }
 }

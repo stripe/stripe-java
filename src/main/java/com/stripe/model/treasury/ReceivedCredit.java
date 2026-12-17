@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.ReceivedCreditCreateParams;
 import com.stripe.param.treasury.ReceivedCreditListParams;
 import com.stripe.param.treasury.ReceivedCreditRetrieveParams;
@@ -91,8 +90,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
   LinkedFlows linkedFlows;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -300,8 +299,9 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -319,8 +319,8 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String id;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
-       * {@code stripe}.
+       * The rails used to move the funds. A FinancialAccount can only move funds over {@code
+       * stripe}.
        *
        * <p>Equal to {@code stripe}.
        */
@@ -350,8 +350,9 @@ public class ReceivedCredit extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(billingDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(billingDetails, visitor);
     }
   }
 
@@ -438,7 +439,7 @@ public class ReceivedCredit extends ApiResource implements HasId {
        *
        * <p>Simulate OutboundPayment state changes with the {@code
        * /v1/test_helpers/treasury/outbound_payments} endpoints. These methods can only be called on
-       * test mode objects.
+       * objects in a sandbox.
        *
        * <p>Related guide: <a
        * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments">Moving
@@ -465,7 +466,7 @@ public class ReceivedCredit extends ApiResource implements HasId {
        *
        * <p>Simulate OutboundTransfer state changes with the {@code
        * /v1/test_helpers/treasury/outbound_transfers} endpoints. These methods can only be called
-       * on test mode objects.
+       * on objects in a sandbox.
        *
        * <p>Related guide: <a
        * href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers">Moving
@@ -497,17 +498,19 @@ public class ReceivedCredit extends ApiResource implements HasId {
       String type;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(creditReversal, responseGetter);
-        trySetResponseGetter(outboundPayment, responseGetter);
-        trySetResponseGetter(outboundTransfer, responseGetter);
-        trySetResponseGetter(payout, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(creditReversal, visitor);
+        visitActiveChild(outboundPayment, visitor);
+        visitActiveChild(outboundTransfer, visitor);
+        visitActiveChild(payout, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(sourceFlowDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(sourceFlowDetails, visitor);
     }
   }
 
@@ -618,10 +621,10 @@ public class ReceivedCredit extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(initiatingPaymentMethodDetails, responseGetter);
-    trySetResponseGetter(linkedFlows, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(initiatingPaymentMethodDetails, visitor);
+    visitActiveChild(linkedFlows, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }
