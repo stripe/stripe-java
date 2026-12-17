@@ -9,7 +9,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.CreditNoteCreateParams;
 import com.stripe.param.CreditNoteListParams;
 import com.stripe.param.CreditNotePreviewParams;
@@ -559,7 +558,7 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
       throws StripeException {
     String path = String.format("/v1/credit_notes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditNote.class);
   }
 
@@ -574,7 +573,7 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
     String path = String.format("/v1/credit_notes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -615,7 +614,7 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
       throws StripeException {
     String path = String.format("/v1/credit_notes/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CreditNote.class);
   }
 
@@ -636,7 +635,7 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
     String path = String.format("/v1/credit_notes/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -682,8 +681,9 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -760,9 +760,10 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditBalanceTransaction, responseGetter);
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditBalanceTransaction, visitor);
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -829,8 +830,9 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(refund, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(refund, visitor);
     }
   }
 
@@ -925,16 +927,18 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
       Long taxableAmount;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(rate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(rate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingRate, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingRate, visitor);
       if (taxes != null) {
-        taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+        taxes.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -1025,36 +1029,38 @@ public class CreditNote extends ApiResource implements HasId, MetadataStore<Cred
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(taxRate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(taxRate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(taxRateDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(taxRateDetails, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(customerBalanceTransaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
+    visitActiveChild(customerBalanceTransaction, visitor);
     if (discountAmounts != null) {
-      discountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discountAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(invoice, responseGetter);
-    trySetResponseGetter(lines, responseGetter);
+    visitActiveChild(invoice, visitor);
+    visitActiveChild(lines, visitor);
     if (pretaxCreditAmounts != null) {
-      pretaxCreditAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      pretaxCreditAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
     if (refunds != null) {
-      refunds.forEach(x -> trySetResponseGetter(x, responseGetter));
+      refunds.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(shippingCost, responseGetter);
+    visitActiveChild(shippingCost, visitor);
     if (totalTaxes != null) {
-      totalTaxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+      totalTaxes.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

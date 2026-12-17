@@ -51,8 +51,7 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
 
   /**
    * The signals to return in the Payment Evaluation response. Must include {@code
-   * fraudulent_payment}. If omitted for a tokenized card payment, the default signals are {@code
-   * fraudulent_payment}, {@code fraudulent_dispute}, and {@code early_fraud_warning}.
+   * fraudulent_payment}. If omitted, defaults to requesting only {@code fraudulent_payment}.
    */
   @SerializedName("requested_signals")
   List<PaymentEvaluationCreateParams.RequestedSignal> requestedSignals;
@@ -1408,6 +1407,10 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
       @SerializedName("card")
       Card card;
 
+      /** Inline Cash App Pay details. */
+      @SerializedName("cashapp")
+      Cashapp cashapp;
+
       /**
        * Map of extra parameters for custom features not available in this client library. The
        * content in this map is not serialized under this field's {@code @SerializedName} value.
@@ -1421,15 +1424,31 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
       @SerializedName("payment_method")
       String paymentMethod;
 
+      /** Inline PayPal details. */
+      @SerializedName("paypal")
+      Paypal paypal;
+
+      /**
+       * Type of the inline payment method details. Required when {@code payment_method} is omitted.
+       */
+      @SerializedName("type")
+      Type type;
+
       private PaymentMethodDetails(
           BillingDetails billingDetails,
           Card card,
+          Cashapp cashapp,
           Map<String, Object> extraParams,
-          String paymentMethod) {
+          String paymentMethod,
+          Paypal paypal,
+          Type type) {
         this.billingDetails = billingDetails;
         this.card = card;
+        this.cashapp = cashapp;
         this.extraParams = extraParams;
         this.paymentMethod = paymentMethod;
+        this.paypal = paypal;
+        this.type = type;
       }
 
       public static Builder builder() {
@@ -1441,14 +1460,26 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
 
         private Card card;
 
+        private Cashapp cashapp;
+
         private Map<String, Object> extraParams;
 
         private String paymentMethod;
 
+        private Paypal paypal;
+
+        private Type type;
+
         /** Finalize and obtain parameter instance from this builder. */
         public PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails build() {
           return new PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails(
-              this.billingDetails, this.card, this.extraParams, this.paymentMethod);
+              this.billingDetails,
+              this.card,
+              this.cashapp,
+              this.extraParams,
+              this.paymentMethod,
+              this.paypal,
+              this.type);
         }
 
         /** Billing information associated with the payment evaluation. */
@@ -1463,6 +1494,13 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
         public Builder setCard(
             PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Card card) {
           this.card = card;
+          return this;
+        }
+
+        /** Inline Cash App Pay details. */
+        public Builder setCashapp(
+            PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Cashapp cashapp) {
+          this.cashapp = cashapp;
           return this;
         }
 
@@ -1499,6 +1537,23 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
         /** <strong>Required.</strong> ID of the payment method used in this payment evaluation. */
         public Builder setPaymentMethod(String paymentMethod) {
           this.paymentMethod = paymentMethod;
+          return this;
+        }
+
+        /** Inline PayPal details. */
+        public Builder setPaypal(
+            PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Paypal paypal) {
+          this.paypal = paypal;
+          return this;
+        }
+
+        /**
+         * Type of the inline payment method details. Required when {@code payment_method} is
+         * omitted.
+         */
+        public Builder setType(
+            PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Type type) {
+          this.type = type;
           return this;
         }
       }
@@ -1948,6 +2003,243 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
             this.number = number;
             return this;
           }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Cashapp {
+        /**
+         * <strong>Required.</strong> A unique and immutable identifier assigned by Cash App to
+         * every buyer.
+         */
+        @SerializedName("buyer_id")
+        String buyerId;
+
+        /** A public identifier for buyers using Cash App. */
+        @SerializedName("cashtag")
+        String cashtag;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        private Cashapp(String buyerId, String cashtag, Map<String, Object> extraParams) {
+          this.buyerId = buyerId;
+          this.cashtag = cashtag;
+          this.extraParams = extraParams;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private String buyerId;
+
+          private String cashtag;
+
+          private Map<String, Object> extraParams;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Cashapp build() {
+            return new PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Cashapp(
+                this.buyerId, this.cashtag, this.extraParams);
+          }
+
+          /**
+           * <strong>Required.</strong> A unique and immutable identifier assigned by Cash App to
+           * every buyer.
+           */
+          public Builder setBuyerId(String buyerId) {
+            this.buyerId = buyerId;
+            return this;
+          }
+
+          /** A public identifier for buyers using Cash App. */
+          public Builder setCashtag(String cashtag) {
+            this.cashtag = cashtag;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Cashapp#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Cashapp#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class Paypal {
+        /** Two-letter ISO code representing the buyer's country. */
+        @SerializedName("country")
+        String country;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** <strong>Required.</strong> PayPal account owner's email. */
+        @SerializedName("payer_email")
+        String payerEmail;
+
+        /**
+         * <strong>Required.</strong> PayPal account PayerID. This identifier uniquely identifies
+         * the PayPal customer.
+         */
+        @SerializedName("payer_id")
+        String payerId;
+
+        /** PayPal account owner's full name. */
+        @SerializedName("payer_name")
+        String payerName;
+
+        private Paypal(
+            String country,
+            Map<String, Object> extraParams,
+            String payerEmail,
+            String payerId,
+            String payerName) {
+          this.country = country;
+          this.extraParams = extraParams;
+          this.payerEmail = payerEmail;
+          this.payerId = payerId;
+          this.payerName = payerName;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private String country;
+
+          private Map<String, Object> extraParams;
+
+          private String payerEmail;
+
+          private String payerId;
+
+          private String payerName;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Paypal build() {
+            return new PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Paypal(
+                this.country, this.extraParams, this.payerEmail, this.payerId, this.payerName);
+          }
+
+          /** Two-letter ISO code representing the buyer's country. */
+          public Builder setCountry(String country) {
+            this.country = country;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Paypal#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails.Paypal#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** <strong>Required.</strong> PayPal account owner's email. */
+          public Builder setPayerEmail(String payerEmail) {
+            this.payerEmail = payerEmail;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> PayPal account PayerID. This identifier uniquely identifies
+           * the PayPal customer.
+           */
+          public Builder setPayerId(String payerId) {
+            this.payerId = payerId;
+            return this;
+          }
+
+          /** PayPal account owner's full name. */
+          public Builder setPayerName(String payerName) {
+            this.payerName = payerName;
+            return this;
+          }
+        }
+      }
+
+      public enum Type implements ApiRequestParams.EnumParam {
+        @SerializedName("card")
+        CARD("card"),
+
+        @SerializedName("cashapp")
+        CASHAPP("cashapp"),
+
+        @SerializedName("paypal")
+        PAYPAL("paypal");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Type(String value) {
+          this.value = value;
         }
       }
     }

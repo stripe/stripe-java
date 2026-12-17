@@ -11,7 +11,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.DebitReversalCreateParams;
 import com.stripe.param.treasury.DebitReversalListParams;
 import com.stripe.param.treasury.DebitReversalRetrieveParams;
@@ -268,14 +267,14 @@ public class DebitReversal extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class StatusTransitions extends StripeObject {
-    /** Timestamp describing when the DebitReversal changed status to {@code completed}. */
+    /** Timestamp describing when the DebitReversal reached its final status. */
     @SerializedName("completed_at")
     Long completedAt;
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(transaction, visitor);
   }
 }

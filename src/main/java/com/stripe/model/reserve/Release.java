@@ -14,7 +14,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.reserve.ReleaseListParams;
 import com.stripe.param.reserve.ReleaseRetrieveParams;
 import java.util.Map;
@@ -306,17 +305,18 @@ public class Release extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(dispute, responseGetter);
-      trySetResponseGetter(refund, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(dispute, visitor);
+      visitActiveChild(refund, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(reserveHold, responseGetter);
-    trySetResponseGetter(reservePlan, responseGetter);
-    trySetResponseGetter(sourceTransaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(reserveHold, visitor);
+    visitActiveChild(reservePlan, visitor);
+    visitActiveChild(sourceTransaction, visitor);
   }
 }

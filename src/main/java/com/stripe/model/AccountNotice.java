@@ -198,7 +198,7 @@ public class AccountNotice extends ApiResource implements HasId, MetadataStore<A
       throws StripeException {
     String path = String.format("/v1/account_notices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, AccountNotice.class);
   }
 
@@ -213,7 +213,7 @@ public class AccountNotice extends ApiResource implements HasId, MetadataStore<A
     String path = String.format("/v1/account_notices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

@@ -161,7 +161,7 @@ public class CustomerEvaluation extends ApiResource implements HasId {
         String.format(
             "/v1/radar/customer_evaluations/%s/report", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, CustomerEvaluation.class);
   }
 
@@ -178,7 +178,7 @@ public class CustomerEvaluation extends ApiResource implements HasId {
             "/v1/radar/customer_evaluations/%s/report", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

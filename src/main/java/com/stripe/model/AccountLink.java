@@ -25,6 +25,13 @@ import lombok.Setter;
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class AccountLink extends ApiResource {
+  /**
+   * The collection options requested for this link. Present for {@code account_onboarding} and
+   * {@code account_update} links.
+   */
+  @SerializedName("collection_options")
+  CollectionOptions collectionOptions;
+
   /** Time at which the object was created. Measured in seconds since the Unix epoch. */
   @SerializedName("created")
   Long created;
@@ -89,5 +96,21 @@ public class AccountLink extends ApiResource {
             ApiRequestParams.paramsToMap(params),
             options);
     return getGlobalResponseGetter().request(request, AccountLink.class);
+  }
+
+  /**
+   * For more details about CollectionOptions, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class CollectionOptions extends StripeObject {
+    /**
+     * Whether the platform asked Connect Onboarding to collect external account information from
+     * the connected account. Defaults to {@code true} when not specified.
+     */
+    @SerializedName("external_account_collection")
+    Boolean externalAccountCollection;
   }
 }

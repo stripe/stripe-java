@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.capital.FinancingOfferCreateParams;
 import com.stripe.param.capital.FinancingOfferListParams;
 import com.stripe.param.capital.FinancingOfferMarkDeliveredParams;
@@ -240,7 +239,7 @@ public class FinancingOffer extends ApiResource implements HasId {
             "/v1/capital/financing_offers/%s/mark_delivered",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FinancingOffer.class);
   }
 
@@ -265,7 +264,7 @@ public class FinancingOffer extends ApiResource implements HasId {
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -476,11 +475,12 @@ public class FinancingOffer extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(financingAgreement, responseGetter);
-      trySetResponseGetter(stateSalesBasedFinancingAgreement, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(financingAgreement, visitor);
+      visitActiveChild(stateSalesBasedFinancingAgreement, visitor);
       if (transferAgreements != null) {
-        transferAgreements.forEach(x -> trySetResponseGetter(x, responseGetter));
+        transferAgreements.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -588,7 +588,8 @@ public class FinancingOffer extends ApiResource implements HasId {
               "/v1/test_helpers/capital/financing_offers/%s/refill",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, FinancingOffer.class);
     }
 
@@ -606,7 +607,7 @@ public class FinancingOffer extends ApiResource implements HasId {
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -617,8 +618,8 @@ public class FinancingOffer extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(financingDocuments, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(financingDocuments, visitor);
   }
 }

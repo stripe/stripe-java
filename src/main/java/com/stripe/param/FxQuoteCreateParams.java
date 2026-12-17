@@ -486,6 +486,9 @@ public class FxQuoteCreateParams extends ApiRequestParams {
     }
 
     public enum Type implements ApiRequestParams.EnumParam {
+      @SerializedName("currency_conversion")
+      CURRENCY_CONVERSION("currency_conversion"),
+
       @SerializedName("payment")
       PAYMENT("payment"),
 

@@ -7,7 +7,6 @@ import com.stripe.model.HasId;
 import com.stripe.model.StringInt64TypeAdapter;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
-import com.stripe.net.StripeResponseGetter;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -220,7 +219,8 @@ public class LicenseFee extends StripeObject implements HasId, StripeActiveObjec
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    trySetResponseGetter(licensedItem, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(licensedItem, visitor);
   }
 }

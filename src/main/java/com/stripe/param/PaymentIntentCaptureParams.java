@@ -76,15 +76,15 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
   Object paymentDetails;
 
   /**
-   * Text that appears on the customer's statement as the statement descriptor for a non-card
-   * charge. This value overrides the account's default statement descriptor. For information about
-   * requirements, including the 22-character limit, see <a
+   * For a non-card charge, text that appears on the customer's statement as the statement
+   * descriptor. This value overrides the account's default statement descriptor. For information
+   * about requirements, including the 22-character limit, see <a
    * href="https://docs.stripe.com/get-started/account/statement-descriptors">the Statement
    * Descriptor docs</a>.
    *
-   * <p>Setting this value for a card charge returns an error. For card charges, set the <a
-   * href="https://docs.stripe.com/get-started/account/statement-descriptors#dynamic">statement_descriptor_suffix</a>
-   * instead.
+   * <p>For a card charge, this value is ignored unless neither this request nor the PaymentIntent
+   * specifies a {@code statement_descriptor_suffix}, in which case this value is used as the
+   * suffix.
    */
   @SerializedName("statement_descriptor")
   String statementDescriptor;
@@ -339,15 +339,15 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
     }
 
     /**
-     * Text that appears on the customer's statement as the statement descriptor for a non-card
-     * charge. This value overrides the account's default statement descriptor. For information
+     * For a non-card charge, text that appears on the customer's statement as the statement
+     * descriptor. This value overrides the account's default statement descriptor. For information
      * about requirements, including the 22-character limit, see <a
      * href="https://docs.stripe.com/get-started/account/statement-descriptors">the Statement
      * Descriptor docs</a>.
      *
-     * <p>Setting this value for a card charge returns an error. For card charges, set the <a
-     * href="https://docs.stripe.com/get-started/account/statement-descriptors#dynamic">statement_descriptor_suffix</a>
-     * instead.
+     * <p>For a card charge, this value is ignored unless neither this request nor the PaymentIntent
+     * specifies a {@code statement_descriptor_suffix}, in which case this value is used as the
+     * suffix.
      */
     public Builder setStatementDescriptor(String statementDescriptor) {
       this.statementDescriptor = statementDescriptor;
@@ -6568,7 +6568,7 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
           @SerializedName("month")
           Long month;
 
-          /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+          /** <strong>Required.</strong> Year of birth (1900 or later). */
           @SerializedName("year")
           Long year;
 
@@ -6641,7 +6641,7 @@ public class PaymentIntentCaptureParams extends ApiRequestParams {
               return this;
             }
 
-            /** <strong>Required.</strong> Year of birth (must be greater than 1900). */
+            /** <strong>Required.</strong> Year of birth (1900 or later). */
             public Builder setYear(Long year) {
               this.year = year;
               return this;

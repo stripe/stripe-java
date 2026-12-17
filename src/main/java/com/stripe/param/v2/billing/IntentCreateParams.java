@@ -2385,8 +2385,8 @@ public class IntentCreateParams extends ApiRequestParams {
         @SerializedName("pricing_plan_subscription_details")
         PRICING_PLAN_SUBSCRIPTION_DETAILS("pricing_plan_subscription_details"),
 
-        @SerializedName("v1_subscription_details")
-        V1_SUBSCRIPTION_DETAILS("v1_subscription_details");
+        @SerializedName("subscription_details")
+        SUBSCRIPTION_DETAILS("subscription_details");
 
         @Getter(onMethod_ = {@Override})
         private final String value;
@@ -3454,8 +3454,8 @@ public class IntentCreateParams extends ApiRequestParams {
         @SerializedName("pricing_plan_subscription_details")
         PRICING_PLAN_SUBSCRIPTION_DETAILS("pricing_plan_subscription_details"),
 
-        @SerializedName("v1_subscription_details")
-        V1_SUBSCRIPTION_DETAILS("v1_subscription_details");
+        @SerializedName("subscription_details")
+        SUBSCRIPTION_DETAILS("subscription_details");
 
         @Getter(onMethod_ = {@Override})
         private final String value;
@@ -3715,27 +3715,27 @@ public class IntentCreateParams extends ApiRequestParams {
       @SerializedName("pricing_plan_subscription_details")
       PricingPlanSubscriptionDetails pricingPlanSubscriptionDetails;
 
+      /** Details for subscribing to a subscription. */
+      @SerializedName("subscription_details")
+      SubscriptionDetails subscriptionDetails;
+
       /** <strong>Required.</strong> Type of the action details. */
       @SerializedName("type")
       Type type;
-
-      /** Details for subscribing to a v1 subscription. */
-      @SerializedName("v1_subscription_details")
-      V1SubscriptionDetails v1SubscriptionDetails;
 
       private Subscribe(
           CollectAt collectAt,
           EffectiveAt effectiveAt,
           Map<String, Object> extraParams,
           PricingPlanSubscriptionDetails pricingPlanSubscriptionDetails,
-          Type type,
-          V1SubscriptionDetails v1SubscriptionDetails) {
+          SubscriptionDetails subscriptionDetails,
+          Type type) {
         this.collectAt = collectAt;
         this.effectiveAt = effectiveAt;
         this.extraParams = extraParams;
         this.pricingPlanSubscriptionDetails = pricingPlanSubscriptionDetails;
+        this.subscriptionDetails = subscriptionDetails;
         this.type = type;
-        this.v1SubscriptionDetails = v1SubscriptionDetails;
       }
 
       public static Builder builder() {
@@ -3751,9 +3751,9 @@ public class IntentCreateParams extends ApiRequestParams {
 
         private PricingPlanSubscriptionDetails pricingPlanSubscriptionDetails;
 
-        private Type type;
+        private SubscriptionDetails subscriptionDetails;
 
-        private V1SubscriptionDetails v1SubscriptionDetails;
+        private Type type;
 
         /** Finalize and obtain parameter instance from this builder. */
         public IntentCreateParams.Action.Subscribe build() {
@@ -3762,8 +3762,8 @@ public class IntentCreateParams extends ApiRequestParams {
               this.effectiveAt,
               this.extraParams,
               this.pricingPlanSubscriptionDetails,
-              this.type,
-              this.v1SubscriptionDetails);
+              this.subscriptionDetails,
+              this.type);
         }
 
         /** When the invoice is collected. If not specified, defaults to on_effective_at. */
@@ -3817,16 +3817,16 @@ public class IntentCreateParams extends ApiRequestParams {
           return this;
         }
 
-        /** <strong>Required.</strong> Type of the action details. */
-        public Builder setType(IntentCreateParams.Action.Subscribe.Type type) {
-          this.type = type;
+        /** Details for subscribing to a subscription. */
+        public Builder setSubscriptionDetails(
+            IntentCreateParams.Action.Subscribe.SubscriptionDetails subscriptionDetails) {
+          this.subscriptionDetails = subscriptionDetails;
           return this;
         }
 
-        /** Details for subscribing to a v1 subscription. */
-        public Builder setV1SubscriptionDetails(
-            IntentCreateParams.Action.Subscribe.V1SubscriptionDetails v1SubscriptionDetails) {
-          this.v1SubscriptionDetails = v1SubscriptionDetails;
+        /** <strong>Required.</strong> Type of the action details. */
+        public Builder setType(IntentCreateParams.Action.Subscribe.Type type) {
+          this.type = type;
           return this;
         }
       }
@@ -4731,7 +4731,7 @@ public class IntentCreateParams extends ApiRequestParams {
 
       @Getter
       @EqualsAndHashCode(callSuper = false)
-      public static class V1SubscriptionDetails {
+      public static class SubscriptionDetails {
         /**
          * The subscription’s description, meant to be displayable to the customer. Use this field
          * to optionally store an explanation of the subscription for rendering in Stripe surfaces
@@ -4755,7 +4755,7 @@ public class IntentCreateParams extends ApiRequestParams {
          * price.
          */
         @SerializedName("items")
-        List<IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item> items;
+        List<IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item> items;
 
         /**
          * Set of key-value pairs that you can attach to an object. This can be useful for storing
@@ -4764,10 +4764,10 @@ public class IntentCreateParams extends ApiRequestParams {
         @SerializedName("metadata")
         Map<String, String> metadata;
 
-        private V1SubscriptionDetails(
+        private SubscriptionDetails(
             String description,
             Map<String, Object> extraParams,
-            List<IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item> items,
+            List<IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item> items,
             Map<String, String> metadata) {
           this.description = description;
           this.extraParams = extraParams;
@@ -4784,13 +4784,13 @@ public class IntentCreateParams extends ApiRequestParams {
 
           private Map<String, Object> extraParams;
 
-          private List<IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item> items;
+          private List<IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item> items;
 
           private Map<String, String> metadata;
 
           /** Finalize and obtain parameter instance from this builder. */
-          public IntentCreateParams.Action.Subscribe.V1SubscriptionDetails build() {
-            return new IntentCreateParams.Action.Subscribe.V1SubscriptionDetails(
+          public IntentCreateParams.Action.Subscribe.SubscriptionDetails build() {
+            return new IntentCreateParams.Action.Subscribe.SubscriptionDetails(
                 this.description, this.extraParams, this.items, this.metadata);
           }
 
@@ -4807,7 +4807,7 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add a key/value pair to `extraParams` map. A map is initialized for the first
            * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
-           * map. See {@link IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#extraParams}
+           * map. See {@link IntentCreateParams.Action.Subscribe.SubscriptionDetails#extraParams}
            * for the field documentation.
            */
           public Builder putExtraParam(String key, Object value) {
@@ -4821,7 +4821,7 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
            * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
-           * map. See {@link IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#extraParams}
+           * map. See {@link IntentCreateParams.Action.Subscribe.SubscriptionDetails#extraParams}
            * for the field documentation.
            */
           public Builder putAllExtraParam(Map<String, Object> map) {
@@ -4835,11 +4835,11 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add an element to `items` list. A list is initialized for the first `add/addAll` call,
            * and subsequent calls adds additional elements to the original list. See {@link
-           * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#items} for the field
+           * IntentCreateParams.Action.Subscribe.SubscriptionDetails#items} for the field
            * documentation.
            */
           public Builder addItem(
-              IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item element) {
+              IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item element) {
             if (this.items == null) {
               this.items = new ArrayList<>();
             }
@@ -4850,11 +4850,11 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add all elements to `items` list. A list is initialized for the first `add/addAll`
            * call, and subsequent calls adds additional elements to the original list. See {@link
-           * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#items} for the field
+           * IntentCreateParams.Action.Subscribe.SubscriptionDetails#items} for the field
            * documentation.
            */
           public Builder addAllItem(
-              List<IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item> elements) {
+              List<IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item> elements) {
             if (this.items == null) {
               this.items = new ArrayList<>();
             }
@@ -4865,8 +4865,8 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add a key/value pair to `metadata` map. A map is initialized for the first `put/putAll`
            * call, and subsequent calls add additional key/value pairs to the original map. See
-           * {@link IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#metadata} for the
-           * field documentation.
+           * {@link IntentCreateParams.Action.Subscribe.SubscriptionDetails#metadata} for the field
+           * documentation.
            */
           public Builder putMetadata(String key, String value) {
             if (this.metadata == null) {
@@ -4879,7 +4879,7 @@ public class IntentCreateParams extends ApiRequestParams {
           /**
            * Add all map key/value pairs to `metadata` map. A map is initialized for the first
            * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
-           * map. See {@link IntentCreateParams.Action.Subscribe.V1SubscriptionDetails#metadata} for
+           * map. See {@link IntentCreateParams.Action.Subscribe.SubscriptionDetails#metadata} for
            * the field documentation.
            */
           public Builder putAllMetadata(Map<String, String> map) {
@@ -4944,8 +4944,8 @@ public class IntentCreateParams extends ApiRequestParams {
             private Long quantity;
 
             /** Finalize and obtain parameter instance from this builder. */
-            public IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item build() {
-              return new IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item(
+            public IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item build() {
+              return new IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item(
                   this.extraParams, this.metadata, this.price, this.quantity);
             }
 
@@ -4953,7 +4953,7 @@ public class IntentCreateParams extends ApiRequestParams {
              * Add a key/value pair to `extraParams` map. A map is initialized for the first
              * `put/putAll` call, and subsequent calls add additional key/value pairs to the
              * original map. See {@link
-             * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item#extraParams} for the
+             * IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item#extraParams} for the
              * field documentation.
              */
             public Builder putExtraParam(String key, Object value) {
@@ -4968,7 +4968,7 @@ public class IntentCreateParams extends ApiRequestParams {
              * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
              * `put/putAll` call, and subsequent calls add additional key/value pairs to the
              * original map. See {@link
-             * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item#extraParams} for the
+             * IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item#extraParams} for the
              * field documentation.
              */
             public Builder putAllExtraParam(Map<String, Object> map) {
@@ -4983,8 +4983,8 @@ public class IntentCreateParams extends ApiRequestParams {
              * Add a key/value pair to `metadata` map. A map is initialized for the first
              * `put/putAll` call, and subsequent calls add additional key/value pairs to the
              * original map. See {@link
-             * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item#metadata} for the
-             * field documentation.
+             * IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item#metadata} for the field
+             * documentation.
              */
             public Builder putMetadata(String key, String value) {
               if (this.metadata == null) {
@@ -4998,8 +4998,8 @@ public class IntentCreateParams extends ApiRequestParams {
              * Add all map key/value pairs to `metadata` map. A map is initialized for the first
              * `put/putAll` call, and subsequent calls add additional key/value pairs to the
              * original map. See {@link
-             * IntentCreateParams.Action.Subscribe.V1SubscriptionDetails.Item#metadata} for the
-             * field documentation.
+             * IntentCreateParams.Action.Subscribe.SubscriptionDetails.Item#metadata} for the field
+             * documentation.
              */
             public Builder putAllMetadata(Map<String, String> map) {
               if (this.metadata == null) {
@@ -5043,8 +5043,8 @@ public class IntentCreateParams extends ApiRequestParams {
         @SerializedName("pricing_plan_subscription_details")
         PRICING_PLAN_SUBSCRIPTION_DETAILS("pricing_plan_subscription_details"),
 
-        @SerializedName("v1_subscription_details")
-        V1_SUBSCRIPTION_DETAILS("v1_subscription_details");
+        @SerializedName("subscription_details")
+        SUBSCRIPTION_DETAILS("subscription_details");
 
         @Getter(onMethod_ = {@Override})
         private final String value;

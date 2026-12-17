@@ -24,9 +24,18 @@ public class InboundTransferFailParams extends ApiRequestParams {
   @SerializedName("failure_reason")
   FailureReason failureReason;
 
-  private InboundTransferFailParams(Map<String, Object> extraParams, FailureReason failureReason) {
+  /**
+   * The ACH return code to simulate, such as {@code R01}. Supported only for ACH InboundTransfers.
+   * When {@code failure_reason} is omitted, it's derived from this code.
+   */
+  @SerializedName("return_code")
+  String returnCode;
+
+  private InboundTransferFailParams(
+      Map<String, Object> extraParams, FailureReason failureReason, String returnCode) {
     this.extraParams = extraParams;
     this.failureReason = failureReason;
+    this.returnCode = returnCode;
   }
 
   public static Builder builder() {
@@ -38,9 +47,11 @@ public class InboundTransferFailParams extends ApiRequestParams {
 
     private FailureReason failureReason;
 
+    private String returnCode;
+
     /** Finalize and obtain parameter instance from this builder. */
     public InboundTransferFailParams build() {
-      return new InboundTransferFailParams(this.extraParams, this.failureReason);
+      return new InboundTransferFailParams(this.extraParams, this.failureReason, this.returnCode);
     }
 
     /**
@@ -72,6 +83,15 @@ public class InboundTransferFailParams extends ApiRequestParams {
     /** The failure reason to attach to the failed InboundTransfer. */
     public Builder setFailureReason(InboundTransferFailParams.FailureReason failureReason) {
       this.failureReason = failureReason;
+      return this;
+    }
+
+    /**
+     * The ACH return code to simulate, such as {@code R01}. Supported only for ACH
+     * InboundTransfers. When {@code failure_reason} is omitted, it's derived from this code.
+     */
+    public Builder setReturnCode(String returnCode) {
+      this.returnCode = returnCode;
       return this;
     }
   }

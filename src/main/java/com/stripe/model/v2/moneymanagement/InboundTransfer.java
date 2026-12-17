@@ -72,13 +72,6 @@ public class InboundTransfer extends StripeObject implements HasId {
   String object;
 
   /**
-   * A hosted transaction receipt URL that is provided when money movement is considered regulated
-   * under Stripe's money transmission licenses.
-   */
-  @SerializedName("receipt_url")
-  String receiptUrl;
-
-  /**
    * The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
    */
   @SerializedName("statement_descriptor")
@@ -249,6 +242,10 @@ public class InboundTransfer extends StripeObject implements HasId {
        */
       @SerializedName("failure_reason")
       String failureReason;
+
+      /** The return code reported by the bank, such as {@code R01}. */
+      @SerializedName("return_code")
+      String returnCode;
     }
 
     /**
@@ -273,6 +270,10 @@ public class InboundTransfer extends StripeObject implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class BankDebitReturned extends StripeObject {
+      /** The return code reported by the bank, such as {@code R02}. */
+      @SerializedName("return_code")
+      String returnCode;
+
       /**
        * Open Enum. The return reason for the returned InboundTransfer.
        *

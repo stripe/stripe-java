@@ -70,8 +70,8 @@ public class OutboundPaymentCreateParams extends ApiRequestParams {
 
   /**
    * The description that appears on the receiving end for an OutboundPayment (for example, on a
-   * bank statement). Must be between 3 and 22 characters long for most destinations (500 for
-   * FinancialAccount destinations), and not contain profanity.
+   * bank statement). Must be between 3 and 22 characters long for most payout methods (500 for
+   * FinancialAccount payout methods), and not contain profanity.
    */
   @SerializedName("statement_descriptor")
   String statementDescriptor;
@@ -266,8 +266,8 @@ public class OutboundPaymentCreateParams extends ApiRequestParams {
 
     /**
      * The description that appears on the receiving end for an OutboundPayment (for example, on a
-     * bank statement). Must be between 3 and 22 characters long for most destinations (500 for
-     * FinancialAccount destinations), and not contain profanity.
+     * bank statement). Must be between 3 and 22 characters long for most payout methods (500 for
+     * FinancialAccount payout methods), and not contain profanity.
      */
     public Builder setStatementDescriptor(String statementDescriptor) {
       this.statementDescriptor = statementDescriptor;
@@ -734,11 +734,11 @@ public class OutboundPaymentCreateParams extends ApiRequestParams {
   public static class To {
     /**
      * Describes the currency to send to the recipient. If included, this currency must match a
-     * currency supported by the destination. Can be omitted in the following cases: - destination
-     * only supports one currency - destination supports multiple currencies and one matches {@code
-     * from.currency} - destination supports multiple currencies and one matches {@code
-     * amount.currency} When both {@code from.currency} and {@code amount.currency} are supported,
-     * Stripe selects {@code from.currency} to minimize currency conversion.
+     * currency supported by the payout method. Can be omitted in the following cases: - payout
+     * method only supports one currency - payout method supports multiple currencies and one
+     * matches {@code from.currency} - payout method supports multiple currencies and one matches
+     * {@code amount.currency} When both {@code from.currency} and {@code amount.currency} are
+     * supported, Stripe selects {@code from.currency} to minimize currency conversion.
      */
     @SerializedName("currency")
     String currency;
@@ -804,11 +804,11 @@ public class OutboundPaymentCreateParams extends ApiRequestParams {
 
       /**
        * Describes the currency to send to the recipient. If included, this currency must match a
-       * currency supported by the destination. Can be omitted in the following cases: - destination
-       * only supports one currency - destination supports multiple currencies and one matches
-       * {@code from.currency} - destination supports multiple currencies and one matches {@code
-       * amount.currency} When both {@code from.currency} and {@code amount.currency} are supported,
-       * Stripe selects {@code from.currency} to minimize currency conversion.
+       * currency supported by the payout method. Can be omitted in the following cases: - payout
+       * method only supports one currency - payout method supports multiple currencies and one
+       * matches {@code from.currency} - payout method supports multiple currencies and one matches
+       * {@code amount.currency} When both {@code from.currency} and {@code amount.currency} are
+       * supported, Stripe selects {@code from.currency} to minimize currency conversion.
        */
       public Builder setCurrency(String currency) {
         this.currency = currency;

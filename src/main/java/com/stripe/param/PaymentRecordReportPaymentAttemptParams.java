@@ -18,6 +18,10 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
   @SerializedName("canceled")
   Canceled canceled;
 
+  /** Indicates whether the customer was present in your checkout flow during this payment. */
+  @SerializedName("customer_presence")
+  CustomerPresence customerPresence;
+
   /** An arbitrary string attached to the object. Often useful for displaying to users. */
   @SerializedName("description")
   String description;
@@ -73,6 +77,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
 
   private PaymentRecordReportPaymentAttemptParams(
       Canceled canceled,
+      CustomerPresence customerPresence,
       String description,
       List<String> expand,
       Map<String, Object> extraParams,
@@ -84,6 +89,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
       PaymentMethodDetails paymentMethodDetails,
       ShippingDetails shippingDetails) {
     this.canceled = canceled;
+    this.customerPresence = customerPresence;
     this.description = description;
     this.expand = expand;
     this.extraParams = extraParams;
@@ -102,6 +108,8 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
 
   public static class Builder {
     private Canceled canceled;
+
+    private CustomerPresence customerPresence;
 
     private String description;
 
@@ -127,6 +135,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
     public PaymentRecordReportPaymentAttemptParams build() {
       return new PaymentRecordReportPaymentAttemptParams(
           this.canceled,
+          this.customerPresence,
           this.description,
           this.expand,
           this.extraParams,
@@ -142,6 +151,13 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
     /** Information about the payment attempt cancelation. */
     public Builder setCanceled(PaymentRecordReportPaymentAttemptParams.Canceled canceled) {
       this.canceled = canceled;
+      return this;
+    }
+
+    /** Indicates whether the customer was present in your checkout flow during this payment. */
+    public Builder setCustomerPresence(
+        PaymentRecordReportPaymentAttemptParams.CustomerPresence customerPresence) {
+      this.customerPresence = customerPresence;
       return this;
     }
 
@@ -1621,13 +1637,48 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+       * example, {@code 5812}.
+       */
+      @SerializedName("mcc")
+      String mcc;
+
+      /**
+       * Identifies which network this charge was processed on. Can be {@code amex}, {@code
+       * cartes_bancaires}, {@code diners}, {@code discover}, {@code eftpos_au}, {@code interac},
+       * {@code jcb}, {@code link}, {@code mastercard}, {@code unionpay}, {@code visa}, or {@code
+       * unknown}.
+       */
+      @SerializedName("network")
+      Network network;
+
+      /** Advice code from the card network for the failed payment. */
+      @SerializedName("network_advice_code")
+      String networkAdviceCode;
+
+      /** Decline code from the card network for the failed payment. */
+      @SerializedName("network_decline_code")
+      String networkDeclineCode;
+
       /** Populated if this transaction used 3D Secure authentication. */
       @SerializedName("three_d_secure")
       ThreeDSecure threeDSecure;
 
-      private Card(Checks checks, Map<String, Object> extraParams, ThreeDSecure threeDSecure) {
+      private Card(
+          Checks checks,
+          Map<String, Object> extraParams,
+          String mcc,
+          Network network,
+          String networkAdviceCode,
+          String networkDeclineCode,
+          ThreeDSecure threeDSecure) {
         this.checks = checks;
         this.extraParams = extraParams;
+        this.mcc = mcc;
+        this.network = network;
+        this.networkAdviceCode = networkAdviceCode;
+        this.networkDeclineCode = networkDeclineCode;
         this.threeDSecure = threeDSecure;
       }
 
@@ -1640,12 +1691,26 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private String mcc;
+
+        private Network network;
+
+        private String networkAdviceCode;
+
+        private String networkDeclineCode;
+
         private ThreeDSecure threeDSecure;
 
         /** Finalize and obtain parameter instance from this builder. */
         public PaymentRecordReportPaymentAttemptParams.PaymentMethodDetails.Card build() {
           return new PaymentRecordReportPaymentAttemptParams.PaymentMethodDetails.Card(
-              this.checks, this.extraParams, this.threeDSecure);
+              this.checks,
+              this.extraParams,
+              this.mcc,
+              this.network,
+              this.networkAdviceCode,
+              this.networkDeclineCode,
+              this.threeDSecure);
         }
 
         /** Verification checks performed on the card. */
@@ -1682,6 +1747,39 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
             this.extraParams = new HashMap<>();
           }
           this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+         * example, {@code 5812}.
+         */
+        public Builder setMcc(String mcc) {
+          this.mcc = mcc;
+          return this;
+        }
+
+        /**
+         * Identifies which network this charge was processed on. Can be {@code amex}, {@code
+         * cartes_bancaires}, {@code diners}, {@code discover}, {@code eftpos_au}, {@code interac},
+         * {@code jcb}, {@code link}, {@code mastercard}, {@code unionpay}, {@code visa}, or {@code
+         * unknown}.
+         */
+        public Builder setNetwork(
+            PaymentRecordReportPaymentAttemptParams.PaymentMethodDetails.Card.Network network) {
+          this.network = network;
+          return this;
+        }
+
+        /** Advice code from the card network for the failed payment. */
+        public Builder setNetworkAdviceCode(String networkAdviceCode) {
+          this.networkAdviceCode = networkAdviceCode;
+          return this;
+        }
+
+        /** Decline code from the card network for the failed payment. */
+        public Builder setNetworkDeclineCode(String networkDeclineCode) {
+          this.networkDeclineCode = networkDeclineCode;
           return this;
         }
 
@@ -2193,6 +2291,51 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
           }
         }
       }
+
+      public enum Network implements ApiRequestParams.EnumParam {
+        @SerializedName("amex")
+        AMEX("amex"),
+
+        @SerializedName("cartes_bancaires")
+        CARTES_BANCAIRES("cartes_bancaires"),
+
+        @SerializedName("diners")
+        DINERS("diners"),
+
+        @SerializedName("discover")
+        DISCOVER("discover"),
+
+        @SerializedName("eftpos_au")
+        EFTPOS_AU("eftpos_au"),
+
+        @SerializedName("interac")
+        INTERAC("interac"),
+
+        @SerializedName("jcb")
+        JCB("jcb"),
+
+        @SerializedName("link")
+        LINK("link"),
+
+        @SerializedName("mastercard")
+        MASTERCARD("mastercard"),
+
+        @SerializedName("unionpay")
+        UNIONPAY("unionpay"),
+
+        @SerializedName("unknown")
+        UNKNOWN("unknown"),
+
+        @SerializedName("visa")
+        VISA("visa");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Network(String value) {
+          this.value = value;
+        }
+      }
     }
 
     @Getter
@@ -2640,6 +2783,21 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
           return this;
         }
       }
+    }
+  }
+
+  public enum CustomerPresence implements ApiRequestParams.EnumParam {
+    @SerializedName("off_session")
+    OFF_SESSION("off_session"),
+
+    @SerializedName("on_session")
+    ON_SESSION("on_session");
+
+    @Getter(onMethod_ = {@Override})
+    private final String value;
+
+    CustomerPresence(String value) {
+      this.value = value;
     }
   }
 

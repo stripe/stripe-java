@@ -278,7 +278,7 @@ public class FxQuote extends ApiResource implements HasId {
     /**
      * The transaction type for which the FX Quote will be used.
      *
-     * <p>One of {@code payment}, or {@code transfer}.
+     * <p>One of {@code currency_conversion}, {@code payment}, or {@code transfer}.
      */
     @SerializedName("type")
     String type;

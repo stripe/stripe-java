@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.PaymentLocationCreateParams;
 import com.stripe.param.PaymentLocationListParams;
 import com.stripe.param.PaymentLocationRetrieveParams;
@@ -120,7 +119,7 @@ public class PaymentLocation extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/payment_locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, PaymentLocation.class);
   }
 
@@ -204,7 +203,7 @@ public class PaymentLocation extends ApiResource implements HasId {
       throws StripeException {
     String path = String.format("/v1/payment_locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, PaymentLocation.class);
   }
 
@@ -219,7 +218,7 @@ public class PaymentLocation extends ApiResource implements HasId {
     String path = String.format("/v1/payment_locations/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -288,8 +287,8 @@ public class PaymentLocation extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(address, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(address, visitor);
   }
 }

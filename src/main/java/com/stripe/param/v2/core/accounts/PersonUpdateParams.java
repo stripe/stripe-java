@@ -2751,6 +2751,9 @@ public class PersonUpdateParams extends ApiRequestParams {
       @SerializedName("ro_cnp")
       RO_CNP("ro_cnp"),
 
+      @SerializedName("rs_jmbg")
+      RS_JMBG("rs_jmbg"),
+
       @SerializedName("sa_tin")
       SA_TIN("sa_tin"),
 

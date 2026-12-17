@@ -10,7 +10,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.identity.BlocklistEntryCreateParams;
 import com.stripe.param.identity.BlocklistEntryDisableParams;
 import com.stripe.param.identity.BlocklistEntryListParams;
@@ -268,7 +267,7 @@ public class BlocklistEntry extends ApiResource implements HasId {
         String.format(
             "/v1/identity/blocklist_entries/%s/disable", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, BlocklistEntry.class);
   }
 
@@ -305,7 +304,7 @@ public class BlocklistEntry extends ApiResource implements HasId {
             "/v1/identity/blocklist_entries/%s/disable", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -437,9 +436,9 @@ public class BlocklistEntry extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(verificationReport, responseGetter);
-    trySetResponseGetter(verificationSession, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(verificationReport, visitor);
+    visitActiveChild(verificationSession, visitor);
   }
 }

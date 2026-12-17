@@ -70,10 +70,10 @@ public class BillSettingVersion extends StripeObject implements HasId {
     @EqualsAndHashCode(callSuper = false)
     public static class Tax extends StripeObject {
       /**
-       * Determines if tax is calculated automatically based on a PTC or manually based on rules
-       * defined by the business. Defaults to &quot;manual&quot;.
+       * Determines how tax is calculated. Create and update requests accept &quot;automatic&quot;
+       * or &quot;manual&quot; and default to &quot;manual&quot;.
        *
-       * <p>One of {@code automatic}, or {@code manual}.
+       * <p>One of {@code automatic}, {@code manual}, or {@code off}.
        */
       @SerializedName("type")
       String type;

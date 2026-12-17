@@ -16,9 +16,12 @@ import lombok.Getter;
 public class AuthorizationApproveParams extends ApiRequestParams {
   /**
    * If the authorization's {@code pending_request.is_amount_controllable} property is {@code true},
-   * you may provide this value to control how much to hold for the authorization. Must be positive
-   * (use <a href="https://docs.stripe.com/api/issuing/authorizations/decline">{@code decline}</a>
-   * to decline an authorization request).
+   * you may provide this value to approve a lower amount than {@code pending_request.amount}. Must
+   * be positive (use <a href="https://docs.stripe.com/api/issuing/authorizations/decline">{@code
+   * decline}</a> to decline an authorization request). If you provide a higher amount, Stripe
+   * approves the requested amount, except for <a
+   * href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+   * dispenser status checks</a>.
    */
   @SerializedName("amount")
   Long amount;
@@ -74,9 +77,13 @@ public class AuthorizationApproveParams extends ApiRequestParams {
 
     /**
      * If the authorization's {@code pending_request.is_amount_controllable} property is {@code
-     * true}, you may provide this value to control how much to hold for the authorization. Must be
-     * positive (use <a href="https://docs.stripe.com/api/issuing/authorizations/decline">{@code
-     * decline}</a> to decline an authorization request).
+     * true}, you may provide this value to approve a lower amount than {@code
+     * pending_request.amount}. Must be positive (use <a
+     * href="https://docs.stripe.com/api/issuing/authorizations/decline">{@code decline}</a> to
+     * decline an authorization request). If you provide a higher amount, Stripe approves the
+     * requested amount, except for <a
+     * href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+     * dispenser status checks</a>.
      */
     public Builder setAmount(Long amount) {
       this.amount = amount;

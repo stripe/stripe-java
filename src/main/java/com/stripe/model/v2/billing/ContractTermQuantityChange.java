@@ -10,23 +10,29 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * A quantity change records the number of units of a licensed {@code recurring_price} term from a
+ * point in time. For example, if a customer starts with 50 seats and later adds 10 seats, the term
+ * has two quantity changes: 50 from the term's start, and 60 from the time that the customer added
+ * the seats.
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)
 public class ContractTermQuantityChange extends StripeObject implements HasId {
-  /** The ID of the parent contract. */
+  /** The ID of the contract that the term belongs to. */
   @SerializedName("contract")
   String contract;
 
-  /** When this quantity change was created. */
+  /** Time at which the quantity change was created. */
   @SerializedName("created")
   Instant created;
 
-  /** When the quantity change takes effect. */
+  /** The time from which {@code quantity} applies. */
   @SerializedName("effective_at")
   Instant effectiveAt;
 
-  /** The ID of the quantity change. */
+  /** Unique identifier for the quantity change. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
   String id;
@@ -47,11 +53,14 @@ public class ContractTermQuantityChange extends StripeObject implements HasId {
   @SerializedName("object")
   String object;
 
-  /** The quantity at the effective time. */
+  /**
+   * The number of units from {@code effective_at}, as a decimal string. For example, {@code "60"}
+   * for 60 seats.
+   */
   @SerializedName("quantity")
   BigDecimal quantity;
 
-  /** The ID of the recurring-price term. */
+  /** The ID of the {@code recurring_price} term that the quantity change belongs to. */
   @SerializedName("term")
   String term;
 }

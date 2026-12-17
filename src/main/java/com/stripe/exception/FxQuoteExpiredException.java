@@ -6,7 +6,7 @@ import com.stripe.model.StripeError;
 import com.stripe.model.StripeObject;
 import com.stripe.net.StripeResponseGetter;
 
-/** Returned when the provided FX quote has already expired. */
+/** The provided FX quote has already expired. */
 public final class FxQuoteExpiredException extends ApiException {
   private static final long serialVersionUID = 2L;
 

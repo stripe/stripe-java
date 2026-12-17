@@ -15,9 +15,9 @@ import lombok.Getter;
 @EqualsAndHashCode(callSuper = false)
 public class PaymentRecordReportRefundParams extends ApiRequestParams {
   /**
-   * A positive integer in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest
-   * currency unit</a> representing how much of this payment to refund. Can refund only up to the
-   * remaining, unrefunded amount of the payment.
+   * The amount to refund, as an object with {@code currency} and a positive integer {@code value}
+   * in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.
+   * Can refund only up to the remaining, unrefunded amount of the payment.
    */
   @SerializedName("amount")
   Amount amount;
@@ -144,9 +144,9 @@ public class PaymentRecordReportRefundParams extends ApiRequestParams {
     }
 
     /**
-     * A positive integer in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest
-     * currency unit</a> representing how much of this payment to refund. Can refund only up to the
-     * remaining, unrefunded amount of the payment.
+     * The amount to refund, as an object with {@code currency} and a positive integer {@code value}
+     * in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.
+     * Can refund only up to the remaining, unrefunded amount of the payment.
      */
     public Builder setAmount(PaymentRecordReportRefundParams.Amount amount) {
       this.amount = amount;

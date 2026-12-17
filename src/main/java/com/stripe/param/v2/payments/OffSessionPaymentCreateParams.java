@@ -14,10 +14,6 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class OffSessionPaymentCreateParams extends ApiRequestParams {
-  /** <strong>Required.</strong> Amount intended to be collected by this payment. */
-  @SerializedName("amount")
-  Amount amount;
-
   /** Provides industry-specific information about the amount. */
   @SerializedName("amount_details")
   AmountDetails amountDetails;
@@ -29,13 +25,28 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   @SerializedName("application_fee_amount")
   Amount applicationFeeAmount;
 
-  /** <strong>Required.</strong> The frequency of the underlying payment. */
-  @SerializedName("cadence")
-  Cadence cadence;
+  /** Settings for automatic tax calculation. You can only use this parameter with {@code items}. */
+  @SerializedName("automatic_tax")
+  AutomaticTax automaticTax;
 
-  /** <strong>Required.</strong> ID of the Customer to which this OffSessionPayment belongs. */
+  /** Three-letter ISO currency code, in lowercase. */
+  @SerializedName("currency")
+  String currency;
+
+  /**
+   * ID of the Customer to which this OffSessionPayment belongs. Provide exactly one of customer or
+   * customer_account.
+   */
   @SerializedName("customer")
   String customer;
+
+  /**
+   * ID of the Account representing the customer to which this OffSessionPayment belongs. Provide
+   * exactly one of customer or customer_account. Payment methods attached to other Accounts cannot
+   * be used with this OffSessionPayment.
+   */
+  @SerializedName("customer_account")
+  String customerAccount;
 
   /** An arbitrary string attached to the object. Often useful for displaying to users. */
   @SerializedName("description")
@@ -50,9 +61,23 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
+  /**
+   * ID of the FuturePaymentContext associated with this OffSessionPayment. Provide {@code items}
+   * when you set this parameter.
+   */
+  @SerializedName("future_payment_context")
+  String futurePaymentContext;
+
   /** Additional fields to include in the response. */
   @SerializedName("include")
   List<OffSessionPaymentCreateParams.Include> include;
+
+  /**
+   * A list of items the customer will purchase. Provide exactly one of {@code raw_amount} or {@code
+   * items}.
+   */
+  @SerializedName("items")
+  List<OffSessionPaymentCreateParams.Item> items;
 
   /**
    * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach
@@ -91,9 +116,16 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   @SerializedName("payments_orchestration")
   PaymentsOrchestration paymentsOrchestration;
 
-  /** Details about the OffSessionPayment retries. */
-  @SerializedName("retry_details")
-  RetryDetails retryDetails;
+  /**
+   * The amount to collect without itemization. Provide exactly one of {@code raw_amount} or {@code
+   * items}.
+   */
+  @SerializedName("raw_amount")
+  RawAmount rawAmount;
+
+  /** <strong>Required.</strong> Retry configuration for this OffSessionPayment. */
+  @SerializedName("retries")
+  Retries retries;
 
   /**
    * Text that appears on the customer's statement as the statement descriptor for a non-card
@@ -131,14 +163,17 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   TransferData transferData;
 
   private OffSessionPaymentCreateParams(
-      Amount amount,
       AmountDetails amountDetails,
       Amount applicationFeeAmount,
-      Cadence cadence,
+      AutomaticTax automaticTax,
+      String currency,
       String customer,
+      String customerAccount,
       String description,
       Map<String, Object> extraParams,
+      String futurePaymentContext,
       List<OffSessionPaymentCreateParams.Include> include,
+      List<OffSessionPaymentCreateParams.Item> items,
       Map<String, String> metadata,
       String onBehalfOf,
       PaymentDetails paymentDetails,
@@ -146,20 +181,24 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       PaymentMethodData paymentMethodData,
       PaymentMethodOptions paymentMethodOptions,
       PaymentsOrchestration paymentsOrchestration,
-      RetryDetails retryDetails,
+      RawAmount rawAmount,
+      Retries retries,
       String statementDescriptor,
       String statementDescriptorSuffix,
       String targetDate,
       String testClock,
       TransferData transferData) {
-    this.amount = amount;
     this.amountDetails = amountDetails;
     this.applicationFeeAmount = applicationFeeAmount;
-    this.cadence = cadence;
+    this.automaticTax = automaticTax;
+    this.currency = currency;
     this.customer = customer;
+    this.customerAccount = customerAccount;
     this.description = description;
     this.extraParams = extraParams;
+    this.futurePaymentContext = futurePaymentContext;
     this.include = include;
+    this.items = items;
     this.metadata = metadata;
     this.onBehalfOf = onBehalfOf;
     this.paymentDetails = paymentDetails;
@@ -167,7 +206,8 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
     this.paymentMethodData = paymentMethodData;
     this.paymentMethodOptions = paymentMethodOptions;
     this.paymentsOrchestration = paymentsOrchestration;
-    this.retryDetails = retryDetails;
+    this.rawAmount = rawAmount;
+    this.retries = retries;
     this.statementDescriptor = statementDescriptor;
     this.statementDescriptorSuffix = statementDescriptorSuffix;
     this.targetDate = targetDate;
@@ -180,21 +220,27 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   }
 
   public static class Builder {
-    private Amount amount;
-
     private AmountDetails amountDetails;
 
     private Amount applicationFeeAmount;
 
-    private Cadence cadence;
+    private AutomaticTax automaticTax;
+
+    private String currency;
 
     private String customer;
+
+    private String customerAccount;
 
     private String description;
 
     private Map<String, Object> extraParams;
 
+    private String futurePaymentContext;
+
     private List<OffSessionPaymentCreateParams.Include> include;
+
+    private List<OffSessionPaymentCreateParams.Item> items;
 
     private Map<String, String> metadata;
 
@@ -210,7 +256,9 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
 
     private PaymentsOrchestration paymentsOrchestration;
 
-    private RetryDetails retryDetails;
+    private RawAmount rawAmount;
+
+    private Retries retries;
 
     private String statementDescriptor;
 
@@ -225,14 +273,17 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
     /** Finalize and obtain parameter instance from this builder. */
     public OffSessionPaymentCreateParams build() {
       return new OffSessionPaymentCreateParams(
-          this.amount,
           this.amountDetails,
           this.applicationFeeAmount,
-          this.cadence,
+          this.automaticTax,
+          this.currency,
           this.customer,
+          this.customerAccount,
           this.description,
           this.extraParams,
+          this.futurePaymentContext,
           this.include,
+          this.items,
           this.metadata,
           this.onBehalfOf,
           this.paymentDetails,
@@ -240,18 +291,13 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
           this.paymentMethodData,
           this.paymentMethodOptions,
           this.paymentsOrchestration,
-          this.retryDetails,
+          this.rawAmount,
+          this.retries,
           this.statementDescriptor,
           this.statementDescriptorSuffix,
           this.targetDate,
           this.testClock,
           this.transferData);
-    }
-
-    /** <strong>Required.</strong> Amount intended to be collected by this payment. */
-    public Builder setAmount(Amount amount) {
-      this.amount = amount;
-      return this;
     }
 
     /** Provides industry-specific information about the amount. */
@@ -269,15 +315,36 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** <strong>Required.</strong> The frequency of the underlying payment. */
-    public Builder setCadence(OffSessionPaymentCreateParams.Cadence cadence) {
-      this.cadence = cadence;
+    /**
+     * Settings for automatic tax calculation. You can only use this parameter with {@code items}.
+     */
+    public Builder setAutomaticTax(OffSessionPaymentCreateParams.AutomaticTax automaticTax) {
+      this.automaticTax = automaticTax;
       return this;
     }
 
-    /** <strong>Required.</strong> ID of the Customer to which this OffSessionPayment belongs. */
+    /** Three-letter ISO currency code, in lowercase. */
+    public Builder setCurrency(String currency) {
+      this.currency = currency;
+      return this;
+    }
+
+    /**
+     * ID of the Customer to which this OffSessionPayment belongs. Provide exactly one of customer
+     * or customer_account.
+     */
     public Builder setCustomer(String customer) {
       this.customer = customer;
+      return this;
+    }
+
+    /**
+     * ID of the Account representing the customer to which this OffSessionPayment belongs. Provide
+     * exactly one of customer or customer_account. Payment methods attached to other Accounts
+     * cannot be used with this OffSessionPayment.
+     */
+    public Builder setCustomerAccount(String customerAccount) {
+      this.customerAccount = customerAccount;
       return this;
     }
 
@@ -314,6 +381,15 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
     }
 
     /**
+     * ID of the FuturePaymentContext associated with this OffSessionPayment. Provide {@code items}
+     * when you set this parameter.
+     */
+    public Builder setFuturePaymentContext(String futurePaymentContext) {
+      this.futurePaymentContext = futurePaymentContext;
+      return this;
+    }
+
+    /**
      * Add an element to `include` list. A list is initialized for the first `add/addAll` call, and
      * subsequent calls adds additional elements to the original list. See {@link
      * OffSessionPaymentCreateParams#include} for the field documentation.
@@ -336,6 +412,32 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
         this.include = new ArrayList<>();
       }
       this.include.addAll(elements);
+      return this;
+    }
+
+    /**
+     * Add an element to `items` list. A list is initialized for the first `add/addAll` call, and
+     * subsequent calls adds additional elements to the original list. See {@link
+     * OffSessionPaymentCreateParams#items} for the field documentation.
+     */
+    public Builder addItem(OffSessionPaymentCreateParams.Item element) {
+      if (this.items == null) {
+        this.items = new ArrayList<>();
+      }
+      this.items.add(element);
+      return this;
+    }
+
+    /**
+     * Add all elements to `items` list. A list is initialized for the first `add/addAll` call, and
+     * subsequent calls adds additional elements to the original list. See {@link
+     * OffSessionPaymentCreateParams#items} for the field documentation.
+     */
+    public Builder addAllItem(List<OffSessionPaymentCreateParams.Item> elements) {
+      if (this.items == null) {
+        this.items = new ArrayList<>();
+      }
+      this.items.addAll(elements);
       return this;
     }
 
@@ -407,9 +509,18 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Details about the OffSessionPayment retries. */
-    public Builder setRetryDetails(OffSessionPaymentCreateParams.RetryDetails retryDetails) {
-      this.retryDetails = retryDetails;
+    /**
+     * The amount to collect without itemization. Provide exactly one of {@code raw_amount} or
+     * {@code items}.
+     */
+    public Builder setRawAmount(OffSessionPaymentCreateParams.RawAmount rawAmount) {
+      this.rawAmount = rawAmount;
+      return this;
+    }
+
+    /** <strong>Required.</strong> Retry configuration for this OffSessionPayment. */
+    public Builder setRetries(OffSessionPaymentCreateParams.Retries retries) {
+      this.retries = retries;
       return this;
     }
 
@@ -1051,6 +1162,957 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
 
   @Getter
   @EqualsAndHashCode(callSuper = false)
+  public static class AutomaticTax {
+    /**
+     * <strong>Required.</strong> Whether to automatically calculate taxes for this
+     * OffSessionPayment.
+     */
+    @SerializedName("enabled")
+    Boolean enabled;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private AutomaticTax(Boolean enabled, Map<String, Object> extraParams) {
+      this.enabled = enabled;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Boolean enabled;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public OffSessionPaymentCreateParams.AutomaticTax build() {
+        return new OffSessionPaymentCreateParams.AutomaticTax(this.enabled, this.extraParams);
+      }
+
+      /**
+       * <strong>Required.</strong> Whether to automatically calculate taxes for this
+       * OffSessionPayment.
+       */
+      public Builder setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * OffSessionPaymentCreateParams.AutomaticTax#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link OffSessionPaymentCreateParams.AutomaticTax#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Item {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    /** <strong>Required.</strong> Configuration for the one-time price item. */
+    @SerializedName("one_time_price")
+    OneTimePrice oneTimePrice;
+
+    /**
+     * <strong>Required.</strong> The type of item. Currently, only {@code one_time_price} is
+     * supported.
+     */
+    @SerializedName("type")
+    Type type;
+
+    private Item(Map<String, Object> extraParams, OneTimePrice oneTimePrice, Type type) {
+      this.extraParams = extraParams;
+      this.oneTimePrice = oneTimePrice;
+      this.type = type;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      private OneTimePrice oneTimePrice;
+
+      private Type type;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public OffSessionPaymentCreateParams.Item build() {
+        return new OffSessionPaymentCreateParams.Item(
+            this.extraParams, this.oneTimePrice, this.type);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * OffSessionPaymentCreateParams.Item#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link OffSessionPaymentCreateParams.Item#extraParams} for the field documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+
+      /** <strong>Required.</strong> Configuration for the one-time price item. */
+      public Builder setOneTimePrice(OffSessionPaymentCreateParams.Item.OneTimePrice oneTimePrice) {
+        this.oneTimePrice = oneTimePrice;
+        return this;
+      }
+
+      /**
+       * <strong>Required.</strong> The type of item. Currently, only {@code one_time_price} is
+       * supported.
+       */
+      public Builder setType(OffSessionPaymentCreateParams.Item.Type type) {
+        this.type = type;
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class OneTimePrice {
+      /** A description of this item group. */
+      @SerializedName("description")
+      String description;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * <strong>Required.</strong> The list of one-time prices and quantities the customer will
+       * purchase. Contains 1 to 10 items.
+       */
+      @SerializedName("items")
+      List<OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem> items;
+
+      /**
+       * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can
+       * attach to this item group. This can be useful for storing additional information about the
+       * item group in a structured format.
+       */
+      @SerializedName("metadata")
+      Map<String, String> metadata;
+
+      private OneTimePrice(
+          String description,
+          Map<String, Object> extraParams,
+          List<OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem> items,
+          Map<String, String> metadata) {
+        this.description = description;
+        this.extraParams = extraParams;
+        this.items = items;
+        this.metadata = metadata;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private String description;
+
+        private Map<String, Object> extraParams;
+
+        private List<OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem> items;
+
+        private Map<String, String> metadata;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public OffSessionPaymentCreateParams.Item.OneTimePrice build() {
+          return new OffSessionPaymentCreateParams.Item.OneTimePrice(
+              this.description, this.extraParams, this.items, this.metadata);
+        }
+
+        /** A description of this item group. */
+        public Builder setDescription(String description) {
+          this.description = description;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link OffSessionPaymentCreateParams.Item.OneTimePrice#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link OffSessionPaymentCreateParams.Item.OneTimePrice#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * Add an element to `items` list. A list is initialized for the first `add/addAll` call,
+         * and subsequent calls adds additional elements to the original list. See {@link
+         * OffSessionPaymentCreateParams.Item.OneTimePrice#items} for the field documentation.
+         */
+        public Builder addItem(OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem element) {
+          if (this.items == null) {
+            this.items = new ArrayList<>();
+          }
+          this.items.add(element);
+          return this;
+        }
+
+        /**
+         * Add all elements to `items` list. A list is initialized for the first `add/addAll` call,
+         * and subsequent calls adds additional elements to the original list. See {@link
+         * OffSessionPaymentCreateParams.Item.OneTimePrice#items} for the field documentation.
+         */
+        public Builder addAllItem(
+            List<OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem> elements) {
+          if (this.items == null) {
+            this.items = new ArrayList<>();
+          }
+          this.items.addAll(elements);
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `metadata` map. A map is initialized for the first `put/putAll`
+         * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+         * OffSessionPaymentCreateParams.Item.OneTimePrice#metadata} for the field documentation.
+         */
+        public Builder putMetadata(String key, String value) {
+          if (this.metadata == null) {
+            this.metadata = new HashMap<>();
+          }
+          this.metadata.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `metadata` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link OffSessionPaymentCreateParams.Item.OneTimePrice#metadata} for the field
+         * documentation.
+         */
+        public Builder putAllMetadata(Map<String, String> map) {
+          if (this.metadata == null) {
+            this.metadata = new HashMap<>();
+          }
+          this.metadata.putAll(map);
+          return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class InnerItem {
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /**
+         * The ID of an existing one-time <a href="https://docs.stripe.com/api/prices">Price</a>.
+         * Provide exactly one of {@code price} or {@code price_data}.
+         */
+        @SerializedName("price")
+        String price;
+
+        /**
+         * Data used to generate a new one-time <a
+         * href="https://docs.stripe.com/api/prices">Price</a> object inline. Provide exactly one of
+         * {@code price} or {@code price_data}.
+         */
+        @SerializedName("price_data")
+        PriceData priceData;
+
+        /** <strong>Required.</strong> Quantity for this item. */
+        @SerializedName("quantity")
+        Long quantity;
+
+        private InnerItem(
+            Map<String, Object> extraParams, String price, PriceData priceData, Long quantity) {
+          this.extraParams = extraParams;
+          this.price = price;
+          this.priceData = priceData;
+          this.quantity = quantity;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private Map<String, Object> extraParams;
+
+          private String price;
+
+          private PriceData priceData;
+
+          private Long quantity;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem build() {
+            return new OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem(
+                this.extraParams, this.price, this.priceData, this.quantity);
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem#extraParams}
+           * for the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem#extraParams}
+           * for the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /**
+           * The ID of an existing one-time <a href="https://docs.stripe.com/api/prices">Price</a>.
+           * Provide exactly one of {@code price} or {@code price_data}.
+           */
+          public Builder setPrice(String price) {
+            this.price = price;
+            return this;
+          }
+
+          /**
+           * Data used to generate a new one-time <a
+           * href="https://docs.stripe.com/api/prices">Price</a> object inline. Provide exactly one
+           * of {@code price} or {@code price_data}.
+           */
+          public Builder setPriceData(
+              OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData priceData) {
+            this.priceData = priceData;
+            return this;
+          }
+
+          /** <strong>Required.</strong> Quantity for this item. */
+          public Builder setQuantity(Long quantity) {
+            this.quantity = quantity;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class PriceData {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /**
+           * The ID of the <a href="https://docs.stripe.com/api/products">Product</a> that this <a
+           * href="https://docs.stripe.com/api/prices">Price</a> will belong to. Provide exactly one
+           * of {@code product} or {@code product_data}.
+           */
+          @SerializedName("product")
+          String product;
+
+          /**
+           * Data used to generate a new <a href="https://docs.stripe.com/api/products">Product</a>
+           * object inline. Provide exactly one of {@code product} or {@code product_data}.
+           */
+          @SerializedName("product_data")
+          ProductData productData;
+
+          /**
+           * Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One
+           * of {@code inclusive}, {@code exclusive}, or {@code unspecified}.
+           */
+          @SerializedName("tax_behavior")
+          TaxBehavior taxBehavior;
+
+          /**
+           * <strong>Required.</strong> The amount to charge per unit and its currency. Specify
+           * {@code value} as a non-negative integer in the currency's minor unit (for example,
+           * {@code 100} for USD 1.00).
+           */
+          @SerializedName("unit_amount")
+          Amount unitAmount;
+
+          private PriceData(
+              Map<String, Object> extraParams,
+              String product,
+              ProductData productData,
+              TaxBehavior taxBehavior,
+              Amount unitAmount) {
+            this.extraParams = extraParams;
+            this.product = product;
+            this.productData = productData;
+            this.taxBehavior = taxBehavior;
+            this.unitAmount = unitAmount;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private String product;
+
+            private ProductData productData;
+
+            private TaxBehavior taxBehavior;
+
+            private Amount unitAmount;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData build() {
+              return new OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData(
+                  this.extraParams,
+                  this.product,
+                  this.productData,
+                  this.taxBehavior,
+                  this.unitAmount);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData#extraParams} for
+             * the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData#extraParams} for
+             * the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /**
+             * The ID of the <a href="https://docs.stripe.com/api/products">Product</a> that this <a
+             * href="https://docs.stripe.com/api/prices">Price</a> will belong to. Provide exactly
+             * one of {@code product} or {@code product_data}.
+             */
+            public Builder setProduct(String product) {
+              this.product = product;
+              return this;
+            }
+
+            /**
+             * Data used to generate a new <a
+             * href="https://docs.stripe.com/api/products">Product</a> object inline. Provide
+             * exactly one of {@code product} or {@code product_data}.
+             */
+            public Builder setProductData(
+                OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData
+                    productData) {
+              this.productData = productData;
+              return this;
+            }
+
+            /**
+             * Specifies whether the price is considered inclusive of taxes or exclusive of taxes.
+             * One of {@code inclusive}, {@code exclusive}, or {@code unspecified}.
+             */
+            public Builder setTaxBehavior(
+                OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.TaxBehavior
+                    taxBehavior) {
+              this.taxBehavior = taxBehavior;
+              return this;
+            }
+
+            /**
+             * <strong>Required.</strong> The amount to charge per unit and its currency. Specify
+             * {@code value} as a non-negative integer in the currency's minor unit (for example,
+             * {@code 100} for USD 1.00).
+             */
+            public Builder setUnitAmount(Amount unitAmount) {
+              this.unitAmount = unitAmount;
+              return this;
+            }
+          }
+
+          @Getter
+          @EqualsAndHashCode(callSuper = false)
+          public static class ProductData {
+            /**
+             * The product's description, meant to be displayable to the customer. Use this field to
+             * optionally store a long form explanation of the product being sold for your own
+             * rendering purposes.
+             */
+            @SerializedName("description")
+            String description;
+
+            /**
+             * Map of extra parameters for custom features not available in this client library. The
+             * content in this map is not serialized under this field's {@code @SerializedName}
+             * value. Instead, each key/value pair is serialized as if the key is a root-level field
+             * (serialized) name in this param object. Effectively, this map is flattened to its
+             * parent instance.
+             */
+            @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+            Map<String, Object> extraParams;
+
+            /**
+             * A list of URLs of images for this product, meant to be displayable to the customer.
+             */
+            @SerializedName("images")
+            List<String> images;
+
+            /**
+             * Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you
+             * can attach to the product. This can be useful for storing additional information
+             * about the product in a structured format.
+             */
+            @SerializedName("metadata")
+            Map<String, String> metadata;
+
+            /**
+             * <strong>Required.</strong> The product's name, meant to be displayable to the
+             * customer.
+             */
+            @SerializedName("name")
+            String name;
+
+            /**
+             * Tax details for this product, including the <a
+             * href="https://docs.stripe.com/tax/tax-codes">tax code</a> and an optional performance
+             * location.
+             */
+            @SerializedName("tax_details")
+            TaxDetails taxDetails;
+
+            /** A label that represents units of this product, such as seats or licenses. */
+            @SerializedName("unit_label")
+            String unitLabel;
+
+            private ProductData(
+                String description,
+                Map<String, Object> extraParams,
+                List<String> images,
+                Map<String, String> metadata,
+                String name,
+                TaxDetails taxDetails,
+                String unitLabel) {
+              this.description = description;
+              this.extraParams = extraParams;
+              this.images = images;
+              this.metadata = metadata;
+              this.name = name;
+              this.taxDetails = taxDetails;
+              this.unitLabel = unitLabel;
+            }
+
+            public static Builder builder() {
+              return new Builder();
+            }
+
+            public static class Builder {
+              private String description;
+
+              private Map<String, Object> extraParams;
+
+              private List<String> images;
+
+              private Map<String, String> metadata;
+
+              private String name;
+
+              private TaxDetails taxDetails;
+
+              private String unitLabel;
+
+              /** Finalize and obtain parameter instance from this builder. */
+              public OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData
+                  build() {
+                return new OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData
+                    .ProductData(
+                    this.description,
+                    this.extraParams,
+                    this.images,
+                    this.metadata,
+                    this.name,
+                    this.taxDetails,
+                    this.unitLabel);
+              }
+
+              /**
+               * The product's description, meant to be displayable to the customer. Use this field
+               * to optionally store a long form explanation of the product being sold for your own
+               * rendering purposes.
+               */
+              public Builder setDescription(String description) {
+                this.description = description;
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `extraParams` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#extraParams}
+               * for the field documentation.
+               */
+              public Builder putExtraParam(String key, Object value) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+               * first `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#extraParams}
+               * for the field documentation.
+               */
+              public Builder putAllExtraParam(Map<String, Object> map) {
+                if (this.extraParams == null) {
+                  this.extraParams = new HashMap<>();
+                }
+                this.extraParams.putAll(map);
+                return this;
+              }
+
+              /**
+               * Add an element to `images` list. A list is initialized for the first `add/addAll`
+               * call, and subsequent calls adds additional elements to the original list. See
+               * {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#images}
+               * for the field documentation.
+               */
+              public Builder addImage(String element) {
+                if (this.images == null) {
+                  this.images = new ArrayList<>();
+                }
+                this.images.add(element);
+                return this;
+              }
+
+              /**
+               * Add all elements to `images` list. A list is initialized for the first `add/addAll`
+               * call, and subsequent calls adds additional elements to the original list. See
+               * {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#images}
+               * for the field documentation.
+               */
+              public Builder addAllImage(List<String> elements) {
+                if (this.images == null) {
+                  this.images = new ArrayList<>();
+                }
+                this.images.addAll(elements);
+                return this;
+              }
+
+              /**
+               * Add a key/value pair to `metadata` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#metadata}
+               * for the field documentation.
+               */
+              public Builder putMetadata(String key, String value) {
+                if (this.metadata == null) {
+                  this.metadata = new HashMap<>();
+                }
+                this.metadata.put(key, value);
+                return this;
+              }
+
+              /**
+               * Add all map key/value pairs to `metadata` map. A map is initialized for the first
+               * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+               * original map. See {@link
+               * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData#metadata}
+               * for the field documentation.
+               */
+              public Builder putAllMetadata(Map<String, String> map) {
+                if (this.metadata == null) {
+                  this.metadata = new HashMap<>();
+                }
+                this.metadata.putAll(map);
+                return this;
+              }
+
+              /**
+               * <strong>Required.</strong> The product's name, meant to be displayable to the
+               * customer.
+               */
+              public Builder setName(String name) {
+                this.name = name;
+                return this;
+              }
+
+              /**
+               * Tax details for this product, including the <a
+               * href="https://docs.stripe.com/tax/tax-codes">tax code</a> and an optional
+               * performance location.
+               */
+              public Builder setTaxDetails(
+                  OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData
+                          .TaxDetails
+                      taxDetails) {
+                this.taxDetails = taxDetails;
+                return this;
+              }
+
+              /** A label that represents units of this product, such as seats or licenses. */
+              public Builder setUnitLabel(String unitLabel) {
+                this.unitLabel = unitLabel;
+                return this;
+              }
+            }
+
+            @Getter
+            @EqualsAndHashCode(callSuper = false)
+            public static class TaxDetails {
+              /**
+               * Map of extra parameters for custom features not available in this client library.
+               * The content in this map is not serialized under this field's
+               * {@code @SerializedName} value. Instead, each key/value pair is serialized as if the
+               * key is a root-level field (serialized) name in this param object. Effectively, this
+               * map is flattened to its parent instance.
+               */
+              @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+              Map<String, Object> extraParams;
+
+              /**
+               * A tax location ID. Depending on the <a
+               * href="https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+               * code</a>, this is required, optional, or not supported.
+               */
+              @SerializedName("performance_location")
+              String performanceLocation;
+
+              /** A <a href="https://docs.stripe.com/tax/tax-categories">tax code</a> ID. */
+              @SerializedName("tax_code")
+              String taxCode;
+
+              private TaxDetails(
+                  Map<String, Object> extraParams, String performanceLocation, String taxCode) {
+                this.extraParams = extraParams;
+                this.performanceLocation = performanceLocation;
+                this.taxCode = taxCode;
+              }
+
+              public static Builder builder() {
+                return new Builder();
+              }
+
+              public static class Builder {
+                private Map<String, Object> extraParams;
+
+                private String performanceLocation;
+
+                private String taxCode;
+
+                /** Finalize and obtain parameter instance from this builder. */
+                public OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData
+                        .ProductData.TaxDetails
+                    build() {
+                  return new OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData
+                      .ProductData.TaxDetails(
+                      this.extraParams, this.performanceLocation, this.taxCode);
+                }
+
+                /**
+                 * Add a key/value pair to `extraParams` map. A map is initialized for the first
+                 * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+                 * original map. See {@link
+                 * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData.TaxDetails#extraParams}
+                 * for the field documentation.
+                 */
+                public Builder putExtraParam(String key, Object value) {
+                  if (this.extraParams == null) {
+                    this.extraParams = new HashMap<>();
+                  }
+                  this.extraParams.put(key, value);
+                  return this;
+                }
+
+                /**
+                 * Add all map key/value pairs to `extraParams` map. A map is initialized for the
+                 * first `put/putAll` call, and subsequent calls add additional key/value pairs to
+                 * the original map. See {@link
+                 * OffSessionPaymentCreateParams.Item.OneTimePrice.InnerItem.PriceData.ProductData.TaxDetails#extraParams}
+                 * for the field documentation.
+                 */
+                public Builder putAllExtraParam(Map<String, Object> map) {
+                  if (this.extraParams == null) {
+                    this.extraParams = new HashMap<>();
+                  }
+                  this.extraParams.putAll(map);
+                  return this;
+                }
+
+                /**
+                 * A tax location ID. Depending on the <a
+                 * href="https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+                 * code</a>, this is required, optional, or not supported.
+                 */
+                public Builder setPerformanceLocation(String performanceLocation) {
+                  this.performanceLocation = performanceLocation;
+                  return this;
+                }
+
+                /** A <a href="https://docs.stripe.com/tax/tax-categories">tax code</a> ID. */
+                public Builder setTaxCode(String taxCode) {
+                  this.taxCode = taxCode;
+                  return this;
+                }
+              }
+            }
+          }
+
+          public enum TaxBehavior implements ApiRequestParams.EnumParam {
+            @SerializedName("exclusive")
+            EXCLUSIVE("exclusive"),
+
+            @SerializedName("inclusive")
+            INCLUSIVE("inclusive"),
+
+            @SerializedName("unspecified")
+            UNSPECIFIED("unspecified");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            TaxBehavior(String value) {
+              this.value = value;
+            }
+          }
+        }
+      }
+    }
+
+    public enum Type implements ApiRequestParams.EnumParam {
+      @SerializedName("one_time_price")
+      ONE_TIME_PRICE("one_time_price");
+
+      @Getter(onMethod_ = {@Override})
+      private final String value;
+
+      Type(String value) {
+        this.value = value;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
   public static class PaymentDetails {
     /**
      * A unique value to identify the customer. This field is applicable only for card payments. For
@@ -1554,15 +2616,30 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /** The last four digits of the underlying card number. */
+      @SerializedName("last4")
+      String last4;
+
+      /** The network token credential to use with the card. */
+      @SerializedName("network_token")
+      NetworkToken networkToken;
+
       /** The card number. */
       @SerializedName("number")
       String number;
 
       private Card(
-          String expMonth, String expYear, Map<String, Object> extraParams, String number) {
+          String expMonth,
+          String expYear,
+          Map<String, Object> extraParams,
+          String last4,
+          NetworkToken networkToken,
+          String number) {
         this.expMonth = expMonth;
         this.expYear = expYear;
         this.extraParams = extraParams;
+        this.last4 = last4;
+        this.networkToken = networkToken;
         this.number = number;
       }
 
@@ -1577,12 +2654,21 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private String last4;
+
+        private NetworkToken networkToken;
+
         private String number;
 
         /** Finalize and obtain parameter instance from this builder. */
         public OffSessionPaymentCreateParams.PaymentMethodData.Card build() {
           return new OffSessionPaymentCreateParams.PaymentMethodData.Card(
-              this.expMonth, this.expYear, this.extraParams, this.number);
+              this.expMonth,
+              this.expYear,
+              this.extraParams,
+              this.last4,
+              this.networkToken,
+              this.number);
         }
 
         /** <strong>Required.</strong> The card expiration month. */
@@ -1625,10 +2711,182 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
           return this;
         }
 
+        /** The last four digits of the underlying card number. */
+        public Builder setLast4(String last4) {
+          this.last4 = last4;
+          return this;
+        }
+
+        /** The network token credential to use with the card. */
+        public Builder setNetworkToken(
+            OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken networkToken) {
+          this.networkToken = networkToken;
+          return this;
+        }
+
         /** The card number. */
         public Builder setNumber(String number) {
           this.number = number;
           return this;
+        }
+      }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class NetworkToken {
+        /**
+         * <strong>Required.</strong> Two-digit number representing the network token's expiration
+         * month.
+         */
+        @SerializedName("exp_month")
+        String expMonth;
+
+        /**
+         * <strong>Required.</strong> Four-digit number representing the network token's expiration
+         * year.
+         */
+        @SerializedName("exp_year")
+        String expYear;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** <strong>Required.</strong> The full network token number. */
+        @SerializedName("number")
+        String number;
+
+        /**
+         * <strong>Required.</strong> The tokenization method used to generate the network token.
+         */
+        @SerializedName("tokenization_method")
+        TokenizationMethod tokenizationMethod;
+
+        private NetworkToken(
+            String expMonth,
+            String expYear,
+            Map<String, Object> extraParams,
+            String number,
+            TokenizationMethod tokenizationMethod) {
+          this.expMonth = expMonth;
+          this.expYear = expYear;
+          this.extraParams = extraParams;
+          this.number = number;
+          this.tokenizationMethod = tokenizationMethod;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private String expMonth;
+
+          private String expYear;
+
+          private Map<String, Object> extraParams;
+
+          private String number;
+
+          private TokenizationMethod tokenizationMethod;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken build() {
+            return new OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken(
+                this.expMonth,
+                this.expYear,
+                this.extraParams,
+                this.number,
+                this.tokenizationMethod);
+          }
+
+          /**
+           * <strong>Required.</strong> Two-digit number representing the network token's expiration
+           * month.
+           */
+          public Builder setExpMonth(String expMonth) {
+            this.expMonth = expMonth;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> Four-digit number representing the network token's
+           * expiration year.
+           */
+          public Builder setExpYear(String expYear) {
+            this.expYear = expYear;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link
+           * OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** <strong>Required.</strong> The full network token number. */
+          public Builder setNumber(String number) {
+            this.number = number;
+            return this;
+          }
+
+          /**
+           * <strong>Required.</strong> The tokenization method used to generate the network token.
+           */
+          public Builder setTokenizationMethod(
+              OffSessionPaymentCreateParams.PaymentMethodData.Card.NetworkToken.TokenizationMethod
+                  tokenizationMethod) {
+            this.tokenizationMethod = tokenizationMethod;
+            return this;
+          }
+        }
+
+        public enum TokenizationMethod implements ApiRequestParams.EnumParam {
+          @SerializedName("apple_pay")
+          APPLE_PAY("apple_pay"),
+
+          @SerializedName("google_pay_dpan")
+          GOOGLE_PAY_DPAN("google_pay_dpan"),
+
+          @SerializedName("google_pay_ecommerce_token")
+          GOOGLE_PAY_ECOMMERCE_TOKEN("google_pay_ecommerce_token");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          TokenizationMethod(String value) {
+            this.value = value;
+          }
         }
       }
     }
@@ -1748,10 +3006,22 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       @SerializedName("network_transaction_id")
       String networkTransactionId;
 
-      private Card(Map<String, Object> extraParams, String mcc, String networkTransactionId) {
+      /**
+       * <strong>Required.</strong> Indicates whether the saved card is used for a recurring or
+       * unscheduled payment.
+       */
+      @SerializedName("stored_credential_usage")
+      StoredCredentialUsage storedCredentialUsage;
+
+      private Card(
+          Map<String, Object> extraParams,
+          String mcc,
+          String networkTransactionId,
+          StoredCredentialUsage storedCredentialUsage) {
         this.extraParams = extraParams;
         this.mcc = mcc;
         this.networkTransactionId = networkTransactionId;
+        this.storedCredentialUsage = storedCredentialUsage;
       }
 
       public static Builder builder() {
@@ -1765,10 +3035,12 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
 
         private String networkTransactionId;
 
+        private StoredCredentialUsage storedCredentialUsage;
+
         /** Finalize and obtain parameter instance from this builder. */
         public OffSessionPaymentCreateParams.PaymentMethodOptions.Card build() {
           return new OffSessionPaymentCreateParams.PaymentMethodOptions.Card(
-              this.extraParams, this.mcc, this.networkTransactionId);
+              this.extraParams, this.mcc, this.networkTransactionId, this.storedCredentialUsage);
         }
 
         /**
@@ -1822,6 +3094,32 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
         public Builder setNetworkTransactionId(String networkTransactionId) {
           this.networkTransactionId = networkTransactionId;
           return this;
+        }
+
+        /**
+         * <strong>Required.</strong> Indicates whether the saved card is used for a recurring or
+         * unscheduled payment.
+         */
+        public Builder setStoredCredentialUsage(
+            OffSessionPaymentCreateParams.PaymentMethodOptions.Card.StoredCredentialUsage
+                storedCredentialUsage) {
+          this.storedCredentialUsage = storedCredentialUsage;
+          return this;
+        }
+      }
+
+      public enum StoredCredentialUsage implements ApiRequestParams.EnumParam {
+        @SerializedName("recurring")
+        RECURRING("recurring"),
+
+        @SerializedName("unscheduled")
+        UNSCHEDULED("unscheduled");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        StoredCredentialUsage(String value) {
+          this.value = value;
         }
       }
     }
@@ -1907,7 +3205,81 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
 
   @Getter
   @EqualsAndHashCode(callSuper = false)
-  public static class RetryDetails {
+  public static class RawAmount {
+    /** <strong>Required.</strong> The amount to collect and its currency. */
+    @SerializedName("amount")
+    Amount amount;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private RawAmount(Amount amount, Map<String, Object> extraParams) {
+      this.amount = amount;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Amount amount;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public OffSessionPaymentCreateParams.RawAmount build() {
+        return new OffSessionPaymentCreateParams.RawAmount(this.amount, this.extraParams);
+      }
+
+      /** <strong>Required.</strong> The amount to collect and its currency. */
+      public Builder setAmount(Amount amount) {
+        this.amount = amount;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * OffSessionPaymentCreateParams.RawAmount#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link OffSessionPaymentCreateParams.RawAmount#extraParams} for the field
+       * documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Retries {
+    /** <strong>Required.</strong> Whether Stripe should retry failed payment attempts. */
+    @SerializedName("enabled")
+    Boolean enabled;
+
     /**
      * Map of extra parameters for custom features not available in this client library. The content
      * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -1921,15 +3293,10 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
     @SerializedName("retry_policy")
     String retryPolicy;
 
-    /** Indicates the strategy for how you want Stripe to retry the payment. */
-    @SerializedName("retry_strategy")
-    RetryStrategy retryStrategy;
-
-    private RetryDetails(
-        Map<String, Object> extraParams, String retryPolicy, RetryStrategy retryStrategy) {
+    private Retries(Boolean enabled, Map<String, Object> extraParams, String retryPolicy) {
+      this.enabled = enabled;
       this.extraParams = extraParams;
       this.retryPolicy = retryPolicy;
-      this.retryStrategy = retryStrategy;
     }
 
     public static Builder builder() {
@@ -1937,22 +3304,28 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
     }
 
     public static class Builder {
+      private Boolean enabled;
+
       private Map<String, Object> extraParams;
 
       private String retryPolicy;
 
-      private RetryStrategy retryStrategy;
-
       /** Finalize and obtain parameter instance from this builder. */
-      public OffSessionPaymentCreateParams.RetryDetails build() {
-        return new OffSessionPaymentCreateParams.RetryDetails(
-            this.extraParams, this.retryPolicy, this.retryStrategy);
+      public OffSessionPaymentCreateParams.Retries build() {
+        return new OffSessionPaymentCreateParams.Retries(
+            this.enabled, this.extraParams, this.retryPolicy);
+      }
+
+      /** <strong>Required.</strong> Whether Stripe should retry failed payment attempts. */
+      public Builder setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
       }
 
       /**
        * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
        * call, and subsequent calls add additional key/value pairs to the original map. See {@link
-       * OffSessionPaymentCreateParams.RetryDetails#extraParams} for the field documentation.
+       * OffSessionPaymentCreateParams.Retries#extraParams} for the field documentation.
        */
       public Builder putExtraParam(String key, Object value) {
         if (this.extraParams == null) {
@@ -1965,8 +3338,7 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       /**
        * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
        * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
-       * See {@link OffSessionPaymentCreateParams.RetryDetails#extraParams} for the field
-       * documentation.
+       * See {@link OffSessionPaymentCreateParams.Retries#extraParams} for the field documentation.
        */
       public Builder putAllExtraParam(Map<String, Object> map) {
         if (this.extraParams == null) {
@@ -1980,28 +3352,6 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
       public Builder setRetryPolicy(String retryPolicy) {
         this.retryPolicy = retryPolicy;
         return this;
-      }
-
-      /** Indicates the strategy for how you want Stripe to retry the payment. */
-      public Builder setRetryStrategy(
-          OffSessionPaymentCreateParams.RetryDetails.RetryStrategy retryStrategy) {
-        this.retryStrategy = retryStrategy;
-        return this;
-      }
-    }
-
-    public enum RetryStrategy implements ApiRequestParams.EnumParam {
-      @SerializedName("best_available")
-      BEST_AVAILABLE("best_available"),
-
-      @SerializedName("none")
-      NONE("none");
-
-      @Getter(onMethod_ = {@Override})
-      private final String value;
-
-      RetryStrategy(String value) {
-        this.value = value;
       }
     }
   }
@@ -2107,21 +3457,6 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
         this.extraParams.putAll(map);
         return this;
       }
-    }
-  }
-
-  public enum Cadence implements ApiRequestParams.EnumParam {
-    @SerializedName("recurring")
-    RECURRING("recurring"),
-
-    @SerializedName("unscheduled")
-    UNSCHEDULED("unscheduled");
-
-    @Getter(onMethod_ = {@Override})
-    private final String value;
-
-    Cadence(String value) {
-      this.value = value;
     }
   }
 

@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.CustomerSessionCreateParams;
 import java.util.List;
 import java.util.Map;
@@ -339,9 +338,11 @@ public class CustomerSession extends ApiResource {
         String paymentMethodSave;
 
         /**
-         * Allows overriding the value of allow_override when saving a new payment method when
-         * payment_method_save is set to disabled. Use values: &quot;always&quot;,
-         * &quot;limited&quot;, or &quot;unspecified&quot;.
+         * Allows overriding the value of <a
+         * href="https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay">{@code
+         * allow_redisplay}</a> when saving a new payment method when payment_method_save is set to
+         * disabled. Use values: &quot;always&quot;, &quot;limited&quot;, or
+         * &quot;unspecified&quot;.
          *
          * <p>If not specified, defaults to {@code nil} (no override value).
          *
@@ -518,8 +519,8 @@ public class CustomerSession extends ApiResource {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(customer, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(customer, visitor);
   }
 }

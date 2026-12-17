@@ -159,7 +159,7 @@ public class CustomerTaxExemption extends ApiResource implements HasId {
             "/v1/customers/%s/tax_exemptions/%s",
             ApiResource.urlEncodeId(this.getCustomer()), ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, CustomerTaxExemption.class);
   }
 

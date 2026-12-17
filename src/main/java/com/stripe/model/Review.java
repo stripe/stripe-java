@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.ReviewApproveParams;
 import com.stripe.param.ReviewListParams;
 import com.stripe.param.ReviewRetrieveParams;
@@ -189,7 +188,7 @@ public class Review extends ApiResource implements HasId {
   public Review approve(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/reviews/%s/approve", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Review.class);
   }
 
@@ -203,7 +202,7 @@ public class Review extends ApiResource implements HasId {
     String path = String.format("/v1/reviews/%s/approve", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -353,10 +352,10 @@ public class Review extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(charge, responseGetter);
-    trySetResponseGetter(paymentIntent, responseGetter);
-    trySetResponseGetter(paymentRecord, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(charge, visitor);
+    visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentRecord, visitor);
   }
 }

@@ -11,7 +11,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.FraudLiabilityDebitListParams;
 import com.stripe.param.issuing.FraudLiabilityDebitRetrieveParams;
 import java.util.Map;
@@ -188,8 +187,8 @@ public class FraudLiabilityDebit extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(balanceTransaction, visitor);
   }
 }

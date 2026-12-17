@@ -3166,6 +3166,21 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
+    /**
+     * The last 4 digits of the underlying card. Required if {@code number} is not provided, since
+     * Stripe can't derive the last 4 digits from a network token alone.
+     */
+    @SerializedName("last4")
+    String last4;
+
+    /**
+     * Credentials for an externally managed network token. If provided without {@code number}, this
+     * card is network token-only. If provided alongside {@code number}, Stripe can use the
+     * underlying card number, including as a fallback.
+     */
+    @SerializedName("network_token")
+    NetworkToken networkToken;
+
     /** Contains information about card networks used to process the payment. */
     @SerializedName("networks")
     Networks networks;
@@ -3179,12 +3194,16 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
         Long expMonth,
         Long expYear,
         Map<String, Object> extraParams,
+        String last4,
+        NetworkToken networkToken,
         Networks networks,
         String number) {
       this.cvc = cvc;
       this.expMonth = expMonth;
       this.expYear = expYear;
       this.extraParams = extraParams;
+      this.last4 = last4;
+      this.networkToken = networkToken;
       this.networks = networks;
       this.number = number;
     }
@@ -3202,6 +3221,10 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
 
       private Map<String, Object> extraParams;
 
+      private String last4;
+
+      private NetworkToken networkToken;
+
       private Networks networks;
 
       private String number;
@@ -3209,7 +3232,14 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       /** Finalize and obtain parameter instance from this builder. */
       public PaymentMethodCreateParams.CardDetails build() {
         return new PaymentMethodCreateParams.CardDetails(
-            this.cvc, this.expMonth, this.expYear, this.extraParams, this.networks, this.number);
+            this.cvc,
+            this.expMonth,
+            this.expYear,
+            this.extraParams,
+            this.last4,
+            this.networkToken,
+            this.networks,
+            this.number);
       }
 
       /** The card's CVC. It is highly recommended to always include this value. */
@@ -3256,6 +3286,26 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
         return this;
       }
 
+      /**
+       * The last 4 digits of the underlying card. Required if {@code number} is not provided, since
+       * Stripe can't derive the last 4 digits from a network token alone.
+       */
+      public Builder setLast4(String last4) {
+        this.last4 = last4;
+        return this;
+      }
+
+      /**
+       * Credentials for an externally managed network token. If provided without {@code number},
+       * this card is network token-only. If provided alongside {@code number}, Stripe can use the
+       * underlying card number, including as a fallback.
+       */
+      public Builder setNetworkToken(
+          PaymentMethodCreateParams.CardDetails.NetworkToken networkToken) {
+        this.networkToken = networkToken;
+        return this;
+      }
+
       /** Contains information about card networks used to process the payment. */
       public Builder setNetworks(PaymentMethodCreateParams.CardDetails.Networks networks) {
         this.networks = networks;
@@ -3266,6 +3316,126 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       public Builder setNumber(String number) {
         this.number = number;
         return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NetworkToken {
+      /** Two-digit number representing the card's expiration month. */
+      @SerializedName("exp_month")
+      Long expMonth;
+
+      /** Four-digit number representing the card's expiration year. */
+      @SerializedName("exp_year")
+      Long expYear;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** The card number, as a string without any separators. */
+      @SerializedName("number")
+      String number;
+
+      /** Payment Account Reference. */
+      @SerializedName("payment_account_reference")
+      String paymentAccountReference;
+
+      private NetworkToken(
+          Long expMonth,
+          Long expYear,
+          Map<String, Object> extraParams,
+          String number,
+          String paymentAccountReference) {
+        this.expMonth = expMonth;
+        this.expYear = expYear;
+        this.extraParams = extraParams;
+        this.number = number;
+        this.paymentAccountReference = paymentAccountReference;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Long expMonth;
+
+        private Long expYear;
+
+        private Map<String, Object> extraParams;
+
+        private String number;
+
+        private String paymentAccountReference;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public PaymentMethodCreateParams.CardDetails.NetworkToken build() {
+          return new PaymentMethodCreateParams.CardDetails.NetworkToken(
+              this.expMonth,
+              this.expYear,
+              this.extraParams,
+              this.number,
+              this.paymentAccountReference);
+        }
+
+        /** Two-digit number representing the card's expiration month. */
+        public Builder setExpMonth(Long expMonth) {
+          this.expMonth = expMonth;
+          return this;
+        }
+
+        /** Four-digit number representing the card's expiration year. */
+        public Builder setExpYear(Long expYear) {
+          this.expYear = expYear;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentMethodCreateParams.CardDetails.NetworkToken#extraParams} for the
+         * field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link PaymentMethodCreateParams.CardDetails.NetworkToken#extraParams} for the
+         * field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The card number, as a string without any separators. */
+        public Builder setNumber(String number) {
+          this.number = number;
+          return this;
+        }
+
+        /** Payment Account Reference. */
+        public Builder setPaymentAccountReference(String paymentAccountReference) {
+          this.paymentAccountReference = paymentAccountReference;
+          return this;
+        }
       }
     }
 
@@ -7817,6 +7987,13 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
     @SerializedName("routing_number")
     String routingNumber;
 
+    /**
+     * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as a
+     * payment method.
+     */
+    @SerializedName("token")
+    String token;
+
     private UsBankAccount(
         AccountHolderType accountHolderType,
         String accountNumber,
@@ -7824,7 +8001,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
         ExternalToken externalToken,
         Map<String, Object> extraParams,
         String financialConnectionsAccount,
-        String routingNumber) {
+        String routingNumber,
+        String token) {
       this.accountHolderType = accountHolderType;
       this.accountNumber = accountNumber;
       this.accountType = accountType;
@@ -7832,6 +8010,7 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       this.extraParams = extraParams;
       this.financialConnectionsAccount = financialConnectionsAccount;
       this.routingNumber = routingNumber;
+      this.token = token;
     }
 
     public static Builder builder() {
@@ -7853,6 +8032,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
 
       private String routingNumber;
 
+      private String token;
+
       /** Finalize and obtain parameter instance from this builder. */
       public PaymentMethodCreateParams.UsBankAccount build() {
         return new PaymentMethodCreateParams.UsBankAccount(
@@ -7862,7 +8043,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
             this.externalToken,
             this.extraParams,
             this.financialConnectionsAccount,
-            this.routingNumber);
+            this.routingNumber,
+            this.token);
       }
 
       /** Account holder type: individual or company. */
@@ -7928,6 +8110,15 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       /** Routing number of the bank account. */
       public Builder setRoutingNumber(String routingNumber) {
         this.routingNumber = routingNumber;
+        return this;
+      }
+
+      /**
+       * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as
+       * a payment method.
+       */
+      public Builder setToken(String token) {
+        this.token = token;
         return this;
       }
     }

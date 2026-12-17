@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.issuing.TransactionCreateForceCaptureParams;
 import com.stripe.param.issuing.TransactionCreateUnlinkedRefundParams;
 import com.stripe.param.issuing.TransactionListParams;
@@ -452,7 +451,7 @@ public class Transaction extends ApiResource
     String path =
         String.format("/v1/issuing/transactions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Transaction.class);
   }
 
@@ -474,7 +473,7 @@ public class Transaction extends ApiResource
         String.format("/v1/issuing/transactions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1343,7 +1342,8 @@ public class Transaction extends ApiResource
               "/v1/test_helpers/issuing/transactions/%s/refund",
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiRequest request =
-          new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+          resource.buildApiRequest(
+              BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
       return resource.getResponseGetter().request(request, Transaction.class);
     }
 
@@ -1361,7 +1361,7 @@ public class Transaction extends ApiResource
               ApiResource.urlEncodeId(this.resource.getId()));
       ApiResource.checkNullTypedParams(path, params);
       ApiRequest request =
-          new ApiRequest(
+          resource.buildApiRequest(
               BaseAddress.API,
               ApiResource.RequestMethod.POST,
               path,
@@ -1445,14 +1445,14 @@ public class Transaction extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(authorization, responseGetter);
-    trySetResponseGetter(balanceTransaction, responseGetter);
-    trySetResponseGetter(card, responseGetter);
-    trySetResponseGetter(cardholder, responseGetter);
-    trySetResponseGetter(dispute, responseGetter);
-    trySetResponseGetter(settlement, responseGetter);
-    trySetResponseGetter(token, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(authorization, visitor);
+    visitActiveChild(balanceTransaction, visitor);
+    visitActiveChild(card, visitor);
+    visitActiveChild(cardholder, visitor);
+    visitActiveChild(dispute, visitor);
+    visitActiveChild(settlement, visitor);
+    visitActiveChild(token, visitor);
   }
 }

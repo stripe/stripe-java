@@ -15,7 +15,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.delegatedcheckout.RequestedSessionConfirmParams;
 import com.stripe.param.delegatedcheckout.RequestedSessionCreateParams;
 import com.stripe.param.delegatedcheckout.RequestedSessionExpireParams;
@@ -212,7 +211,7 @@ public class RequestedSession extends ApiResource
             "/v1/delegated_checkout/requested_sessions/%s/confirm",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, RequestedSession.class);
   }
 
@@ -230,7 +229,7 @@ public class RequestedSession extends ApiResource
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -297,7 +296,7 @@ public class RequestedSession extends ApiResource
             "/v1/delegated_checkout/requested_sessions/%s/expire",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, RequestedSession.class);
   }
 
@@ -315,7 +314,7 @@ public class RequestedSession extends ApiResource
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -342,7 +341,7 @@ public class RequestedSession extends ApiResource
             "/v1/delegated_checkout/requested_sessions/%s/orders",
             ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, OrderCollection.class);
   }
 
@@ -361,7 +360,7 @@ public class RequestedSession extends ApiResource
             ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -427,7 +426,7 @@ public class RequestedSession extends ApiResource
         String.format(
             "/v1/delegated_checkout/requested_sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, RequestedSession.class);
   }
 
@@ -444,7 +443,7 @@ public class RequestedSession extends ApiResource
             "/v1/delegated_checkout/requested_sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1391,8 +1390,9 @@ public class RequestedSession extends ApiResource
     public static class MarketplaceSellerDetails extends StripeObject {}
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(networkProfile, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(networkProfile, visitor);
     }
   }
 
@@ -1495,9 +1495,9 @@ public class RequestedSession extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(sellerDetails, responseGetter);
-    trySetResponseGetter(sharedPaymentIssuedToken, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(sellerDetails, visitor);
+    visitActiveChild(sharedPaymentIssuedToken, visitor);
   }
 }

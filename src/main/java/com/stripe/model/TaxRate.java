@@ -138,9 +138,9 @@ public class TaxRate extends ApiResource implements HasId, MetadataStore<TaxRate
   BigDecimal percentage;
 
   /**
-   * Indicates the type of tax rate applied to the taxable amount. This value can be {@code null}
-   * when no tax applies to the location. This field is only present for TaxRates created by Stripe
-   * Tax.
+   * Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe
+   * Tax, this value can be {@code null} when no tax applies to the location. For all other tax
+   * rates, the value is always {@code percentage}.
    *
    * <p>One of {@code flat_amount}, or {@code percentage}.
    */
@@ -293,7 +293,7 @@ public class TaxRate extends ApiResource implements HasId, MetadataStore<TaxRate
   public TaxRate update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/tax_rates/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, TaxRate.class);
   }
 
@@ -307,7 +307,7 @@ public class TaxRate extends ApiResource implements HasId, MetadataStore<TaxRate
     String path = String.format("/v1/tax_rates/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,

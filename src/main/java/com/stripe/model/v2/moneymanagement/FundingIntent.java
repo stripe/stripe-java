@@ -178,7 +178,18 @@ public class FundingIntent extends StripeObject implements HasId {
       /**
        * The reason the attempt failed.
        *
-       * <p>One of {@code insufficient_funds}, {@code not_authorized}, or {@code stripe_rejected}.
+       * <p>One of {@code account_closed}, {@code account_frozen_or_blocked}, {@code
+       * altered_or_fictitious_item}, {@code branch_or_account_sold}, {@code cannot_be_represented},
+       * {@code cannot_determine_amount}, {@code could_not_process}, {@code duplicate_presentment},
+       * {@code endorsement_irregular}, {@code endorsement_missing}, {@code
+       * forged_and_counterfeit_warranty_breach}, {@code forgery}, {@code
+       * image_security_check_failed}, {@code insufficient_funds}, {@code
+       * item_exceeds_dollar_limit}, {@code non_cash_item}, {@code not_authorized}, {@code
+       * post_dated}, {@code rcc_warranty_breach}, {@code refer_to_image}, {@code refer_to_maker},
+       * {@code retired_or_ineligible_routing_number}, {@code signature_irregular}, {@code
+       * signature_missing}, {@code stale_dated}, {@code stop_payment}, {@code stripe_rejected},
+       * {@code unable_to_locate_account}, {@code uncollected_funds}, {@code unusable_image}, or
+       * {@code warranty_breach}.
        */
       @SerializedName("reason")
       String reason;
