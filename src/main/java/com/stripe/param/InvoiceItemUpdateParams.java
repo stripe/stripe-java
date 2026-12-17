@@ -112,7 +112,7 @@ public class InvoiceItemUpdateParams extends ApiRequestParams {
 
   /**
    * Only required if a <a
-   * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+   * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
    * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
    * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
    * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -492,7 +492,7 @@ public class InvoiceItemUpdateParams extends ApiRequestParams {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -819,7 +819,7 @@ public class InvoiceItemUpdateParams extends ApiRequestParams {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -954,7 +954,7 @@ public class InvoiceItemUpdateParams extends ApiRequestParams {
 
       /**
        * Only required if a <a
-       * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+       * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
        * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
        * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
        * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code

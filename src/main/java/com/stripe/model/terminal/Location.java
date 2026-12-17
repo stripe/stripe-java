@@ -15,6 +15,7 @@ import com.stripe.param.terminal.LocationCreateParams;
 import com.stripe.param.terminal.LocationListParams;
 import com.stripe.param.terminal.LocationRetrieveParams;
 import com.stripe.param.terminal.LocationUpdateParams;
+import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -46,6 +47,14 @@ public class Location extends ApiResource implements HasId, MetadataStore<Locati
   @SerializedName("deleted")
   Boolean deleted;
 
+  /** A hash with key as device_type, value as ID of a device deploy group. */
+  @SerializedName("device_deploy_group_details")
+  Map<String, Object> deviceDeployGroupDetails;
+
+  /** An array of device deploy groups. */
+  @SerializedName("device_deploy_groups")
+  List<String> deviceDeployGroups;
+
   /** The display name of the location. */
   @SerializedName("display_name")
   String displayName;
@@ -64,8 +73,8 @@ public class Location extends ApiResource implements HasId, MetadataStore<Locati
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

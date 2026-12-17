@@ -76,7 +76,10 @@ public class AuthorizationCreateParams extends ApiRequestParams {
   /**
    * If set {@code true}, you may provide <a
    * href="https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount">amount</a>
-   * to control how much to hold for the authorization.
+   * to approve a lower amount than requested. You can't approve more than the requested amount,
+   * except for <a
+   * href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+   * dispenser status checks</a>.
    */
   @SerializedName("is_amount_controllable")
   Boolean isAmountControllable;
@@ -98,7 +101,8 @@ public class AuthorizationCreateParams extends ApiRequestParams {
 
   /**
    * Details about the seller (grocery store, e-commerce website, etc.) where the card authorization
-   * happened.
+   * happened. Provide {@code merchant_data.state} and {@code merchant_data.postal_code} only if
+   * {@code merchant_data.country} is {@code US} or {@code CA}, or they will be ignored.
    */
   @SerializedName("merchant_data")
   MerchantData merchantData;
@@ -349,7 +353,10 @@ public class AuthorizationCreateParams extends ApiRequestParams {
     /**
      * If set {@code true}, you may provide <a
      * href="https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount">amount</a>
-     * to control how much to hold for the authorization.
+     * to approve a lower amount than requested. You can't approve more than the requested amount,
+     * except for <a
+     * href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+     * dispenser status checks</a>.
      */
     public Builder setIsAmountControllable(Boolean isAmountControllable) {
       this.isAmountControllable = isAmountControllable;
@@ -379,7 +386,9 @@ public class AuthorizationCreateParams extends ApiRequestParams {
 
     /**
      * Details about the seller (grocery store, e-commerce website, etc.) where the card
-     * authorization happened.
+     * authorization happened. Provide {@code merchant_data.state} and {@code
+     * merchant_data.postal_code} only if {@code merchant_data.country} is {@code US} or {@code CA},
+     * or they will be ignored.
      */
     public Builder setMerchantData(AuthorizationCreateParams.MerchantData merchantData) {
       this.merchantData = merchantData;

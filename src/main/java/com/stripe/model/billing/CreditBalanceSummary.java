@@ -41,8 +41,8 @@ public class CreditBalanceSummary extends ApiResource {
   String customerAccount;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -157,7 +157,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }
@@ -199,7 +199,7 @@ public class CreditBalanceSummary extends ApiResource {
         @SerializedName("currency")
         String currency;
 
-        /** A positive integer representing the amount. */
+        /** A non-negative integer representing the amount. */
         @SerializedName("value")
         Long value;
       }

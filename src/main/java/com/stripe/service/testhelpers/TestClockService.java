@@ -106,14 +106,14 @@ public final class TestClockService extends ApiService {
   }
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(String testClock, TestClockAdvanceParams params) throws StripeException {
     return advance(testClock, params, (RequestOptions) null);
   }
   /**
    * Starts advancing a test clock to a specified time in the future. Advancement is done when
-   * status changes to {@code Ready}.
+   * status changes to {@code ready}.
    */
   public TestClock advance(String testClock, TestClockAdvanceParams params, RequestOptions options)
       throws StripeException {

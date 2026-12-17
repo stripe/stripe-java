@@ -158,8 +158,8 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
   Link link;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -278,7 +278,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
    * paynow}, {@code paypal}, {@code paypay}, {@code payto}, {@code pix}, {@code promptpay}, {@code
    * revolut_pay}, {@code samsung_pay}, {@code satispay}, {@code scalapay}, {@code sepa_debit},
    * {@code sequra}, {@code sofort}, {@code sunbit}, {@code swish}, {@code twint}, {@code upi},
-   * {@code us_bank_account}, {@code wechat_pay}, or {@code zip}.
+   * {@code us_bank_account}, {@code wechat_pay}, {@code wero}, or {@code zip}.
    */
   @SerializedName("type")
   String type;
@@ -291,6 +291,9 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
 
   @SerializedName("wechat_pay")
   WechatPay wechatPay;
+
+  @SerializedName("wero")
+  Wero wero;
 
   @SerializedName("zip")
   Zip zip;
@@ -2824,6 +2827,15 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class WechatPay extends StripeObject {}
+
+  /**
+   * For more details about Wero, please refer to the <a href="https://docs.stripe.com/api">API
+   * Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Wero extends StripeObject {}
 
   /**
    * For more details about Zip, please refer to the <a href="https://docs.stripe.com/api">API

@@ -542,10 +542,10 @@ public class AccountPerson extends StripeObject implements HasId {
      * {@code ke_pin}, {@code kz_iin}, {@code li_peid}, {@code lt_ak}, {@code lu_nif}, {@code
      * lv_pk}, {@code mx_rfc}, {@code my_nric}, {@code mz_nuit}, {@code ng_nin}, {@code nl_bsn},
      * {@code no_nin}, {@code nz_ird}, {@code pe_dni}, {@code pk_cnic}, {@code pk_snic}, {@code
-     * pl_pesel}, {@code pt_nif}, {@code ro_cnp}, {@code sa_tin}, {@code se_pin}, {@code sg_fin},
-     * {@code sg_nric}, {@code sk_dic}, {@code th_lc}, {@code th_pin}, {@code tr_tin}, {@code
-     * us_itin}, {@code us_itin_last_4}, {@code us_ssn}, {@code us_ssn_last_4}, {@code uy_dni}, or
-     * {@code za_id}.
+     * pl_pesel}, {@code pt_nif}, {@code ro_cnp}, {@code rs_jmbg}, {@code sa_tin}, {@code se_pin},
+     * {@code sg_fin}, {@code sg_nric}, {@code sk_dic}, {@code th_lc}, {@code th_pin}, {@code
+     * tr_tin}, {@code us_itin}, {@code us_itin_last_4}, {@code us_ssn}, {@code us_ssn_last_4},
+     * {@code uy_dni}, or {@code za_id}.
      */
     @SerializedName("type")
     String type;

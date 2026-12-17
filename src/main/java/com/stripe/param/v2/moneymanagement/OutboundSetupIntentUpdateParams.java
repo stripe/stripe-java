@@ -116,6 +116,10 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
     @SerializedName("bank_account")
     BankAccount bankAccount;
 
+    /** The type specific details of the card payout method. */
+    @SerializedName("card")
+    Card card;
+
     /**
      * Map of extra parameters for custom features not available in this client library. The content
      * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -129,8 +133,10 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
     @SerializedName("type")
     Type type;
 
-    private PayoutMethodData(BankAccount bankAccount, Map<String, Object> extraParams, Type type) {
+    private PayoutMethodData(
+        BankAccount bankAccount, Card card, Map<String, Object> extraParams, Type type) {
       this.bankAccount = bankAccount;
+      this.card = card;
       this.extraParams = extraParams;
       this.type = type;
     }
@@ -142,6 +148,8 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
     public static class Builder {
       private BankAccount bankAccount;
 
+      private Card card;
+
       private Map<String, Object> extraParams;
 
       private Type type;
@@ -149,13 +157,19 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
       /** Finalize and obtain parameter instance from this builder. */
       public OutboundSetupIntentUpdateParams.PayoutMethodData build() {
         return new OutboundSetupIntentUpdateParams.PayoutMethodData(
-            this.bankAccount, this.extraParams, this.type);
+            this.bankAccount, this.card, this.extraParams, this.type);
       }
 
       /** The type specific details of the bank account payout method. */
       public Builder setBankAccount(
           OutboundSetupIntentUpdateParams.PayoutMethodData.BankAccount bankAccount) {
         this.bankAccount = bankAccount;
+        return this;
+      }
+
+      /** The type specific details of the card payout method. */
+      public Builder setCard(OutboundSetupIntentUpdateParams.PayoutMethodData.Card card) {
+        this.card = card;
         return this;
       }
 
@@ -200,7 +214,10 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
       @SerializedName("account_number")
       Object accountNumber;
 
-      /** Closed Enum. The type of the bank account (checking or savings). */
+      /**
+       * Closed Enum. The type of the bank account. {@code futsu} and {@code toza} are
+       * Japan-specific types.
+       */
       @SerializedName("bank_account_type")
       BankAccountType bankAccountType;
 
@@ -298,7 +315,10 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
           return this;
         }
 
-        /** Closed Enum. The type of the bank account (checking or savings). */
+        /**
+         * Closed Enum. The type of the bank account. {@code futsu} and {@code toza} are
+         * Japan-specific types.
+         */
         public Builder setBankAccountType(
             OutboundSetupIntentUpdateParams.PayoutMethodData.BankAccount.BankAccountType
                 bankAccountType) {
@@ -413,6 +433,155 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
 
         BankAccountType(String value) {
           this.value = value;
+        }
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class Card {
+      /** The currency of the card. */
+      @SerializedName("currency")
+      Object currency;
+
+      /** The expiration month of the card. */
+      @SerializedName("exp_month")
+      Object expMonth;
+
+      /** The expiration year of the card. */
+      @SerializedName("exp_year")
+      Object expYear;
+
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /**
+       * The card number. This can only be passed when creating a new credential on an outbound
+       * setup intent in the requires_payout_method state.
+       */
+      @SerializedName("number")
+      Object number;
+
+      private Card(
+          Object currency,
+          Object expMonth,
+          Object expYear,
+          Map<String, Object> extraParams,
+          Object number) {
+        this.currency = currency;
+        this.expMonth = expMonth;
+        this.expYear = expYear;
+        this.extraParams = extraParams;
+        this.number = number;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Object currency;
+
+        private Object expMonth;
+
+        private Object expYear;
+
+        private Map<String, Object> extraParams;
+
+        private Object number;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public OutboundSetupIntentUpdateParams.PayoutMethodData.Card build() {
+          return new OutboundSetupIntentUpdateParams.PayoutMethodData.Card(
+              this.currency, this.expMonth, this.expYear, this.extraParams, this.number);
+        }
+
+        /** The currency of the card. */
+        public Builder setCurrency(String currency) {
+          this.currency = currency;
+          return this;
+        }
+
+        /** The currency of the card. */
+        public Builder setCurrency(EmptyParam currency) {
+          this.currency = currency;
+          return this;
+        }
+
+        /** The expiration month of the card. */
+        public Builder setExpMonth(String expMonth) {
+          this.expMonth = expMonth;
+          return this;
+        }
+
+        /** The expiration month of the card. */
+        public Builder setExpMonth(EmptyParam expMonth) {
+          this.expMonth = expMonth;
+          return this;
+        }
+
+        /** The expiration year of the card. */
+        public Builder setExpYear(String expYear) {
+          this.expYear = expYear;
+          return this;
+        }
+
+        /** The expiration year of the card. */
+        public Builder setExpYear(EmptyParam expYear) {
+          this.expYear = expYear;
+          return this;
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link OutboundSetupIntentUpdateParams.PayoutMethodData.Card#extraParams} for
+         * the field documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link OutboundSetupIntentUpdateParams.PayoutMethodData.Card#extraParams} for
+         * the field documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /**
+         * The card number. This can only be passed when creating a new credential on an outbound
+         * setup intent in the requires_payout_method state.
+         */
+        public Builder setNumber(String number) {
+          this.number = number;
+          return this;
+        }
+
+        /**
+         * The card number. This can only be passed when creating a new credential on an outbound
+         * setup intent in the requires_payout_method state.
+         */
+        public Builder setNumber(EmptyParam number) {
+          this.number = number;
+          return this;
         }
       }
     }

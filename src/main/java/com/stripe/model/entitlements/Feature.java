@@ -29,8 +29,8 @@ import lombok.Setter;
 @EqualsAndHashCode(callSuper = false)
 public class Feature extends ApiResource implements HasId, MetadataStore<Feature> {
   /**
-   * Inactive features cannot be attached to new products and will not be returned from the features
-   * list endpoint.
+   * Inactive features cannot be attached to new products. The features list endpoint returns them
+   * unless you set {@code archived} to {@code false}.
    */
   @SerializedName("active")
   Boolean active;
@@ -41,8 +41,8 @@ public class Feature extends ApiResource implements HasId, MetadataStore<Feature
   String id;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;

@@ -83,8 +83,8 @@ public class Account extends ApiResource implements HasId {
   String last4;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -522,7 +522,7 @@ public class Account extends ApiResource implements HasId {
   @EqualsAndHashCode(callSuper = false)
   public static class AccountHolder extends StripeObject implements StripeActiveObject {
     /**
-     * The ID of the Stripe account that this account belongs to. Only available when {@code
+     * The ID of the Stripe account that is the account holder. Only available when {@code
      * account_holder.type} is {@code account}.
      */
     @SerializedName("account")
@@ -531,8 +531,8 @@ public class Account extends ApiResource implements HasId {
     ExpandableField<com.stripe.model.Account> account;
 
     /**
-     * The ID for an Account representing a customer that this account belongs to. Only available
-     * when {@code account_holder.type} is {@code customer}.
+     * The ID for an Account representing a customer that is the account holder. Only available when
+     * {@code account_holder.type} is {@code customer}.
      */
     @SerializedName("customer")
     @Getter(lombok.AccessLevel.NONE)
@@ -543,7 +543,7 @@ public class Account extends ApiResource implements HasId {
     String customerAccount;
 
     /**
-     * Type of account holder that this account belongs to.
+     * Type of account holder.
      *
      * <p>One of {@code account}, or {@code customer}.
      */

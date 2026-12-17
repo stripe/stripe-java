@@ -470,6 +470,10 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
   @SerializedName("wechat_pay")
   WechatPay wechatPay;
 
+  /** If this is a Wero PaymentMethod, this hash contains details about the Wero payment method. */
+  @SerializedName("wero")
+  Wero wero;
+
   /**
    * If this is a {@code zip} PaymentMethod, this hash contains details about the Zip payment
    * method.
@@ -544,6 +548,7 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       Upi upi,
       UsBankAccount usBankAccount,
       WechatPay wechatPay,
+      Wero wero,
       Zip zip) {
     this.acssDebit = acssDebit;
     this.affirm = affirm;
@@ -611,6 +616,7 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
     this.upi = upi;
     this.usBankAccount = usBankAccount;
     this.wechatPay = wechatPay;
+    this.wero = wero;
     this.zip = zip;
   }
 
@@ -751,6 +757,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
 
     private WechatPay wechatPay;
 
+    private Wero wero;
+
     private Zip zip;
 
     /** Finalize and obtain parameter instance from this builder. */
@@ -822,6 +830,7 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
           this.upi,
           this.usBankAccount,
           this.wechatPay,
+          this.wero,
           this.zip);
     }
 
@@ -1480,6 +1489,14 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
      */
     public Builder setWechatPay(PaymentMethodCreateParams.WechatPay wechatPay) {
       this.wechatPay = wechatPay;
+      return this;
+    }
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    public Builder setWero(PaymentMethodCreateParams.Wero wero) {
+      this.wero = wero;
       return this;
     }
 
@@ -6312,19 +6329,28 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
     @SerializedName("routing_number")
     String routingNumber;
 
+    /**
+     * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as a
+     * payment method.
+     */
+    @SerializedName("token")
+    String token;
+
     private UsBankAccount(
         AccountHolderType accountHolderType,
         String accountNumber,
         AccountType accountType,
         Map<String, Object> extraParams,
         String financialConnectionsAccount,
-        String routingNumber) {
+        String routingNumber,
+        String token) {
       this.accountHolderType = accountHolderType;
       this.accountNumber = accountNumber;
       this.accountType = accountType;
       this.extraParams = extraParams;
       this.financialConnectionsAccount = financialConnectionsAccount;
       this.routingNumber = routingNumber;
+      this.token = token;
     }
 
     public static Builder builder() {
@@ -6344,6 +6370,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
 
       private String routingNumber;
 
+      private String token;
+
       /** Finalize and obtain parameter instance from this builder. */
       public PaymentMethodCreateParams.UsBankAccount build() {
         return new PaymentMethodCreateParams.UsBankAccount(
@@ -6352,7 +6380,8 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
             this.accountType,
             this.extraParams,
             this.financialConnectionsAccount,
-            this.routingNumber);
+            this.routingNumber,
+            this.token);
       }
 
       /** Account holder type: individual or company. */
@@ -6411,6 +6440,15 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
       /** Routing number of the bank account. */
       public Builder setRoutingNumber(String routingNumber) {
         this.routingNumber = routingNumber;
+        return this;
+      }
+
+      /**
+       * The ID of a bank account <a href="https://stripe.com/api/tokens/object">Token</a> to use as
+       * a payment method.
+       */
+      public Builder setToken(String token) {
+        this.token = token;
         return this;
       }
     }
@@ -6491,6 +6529,62 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
        * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
        * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
        * See {@link PaymentMethodCreateParams.WechatPay#extraParams} for the field documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Wero {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private Wero(Map<String, Object> extraParams) {
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public PaymentMethodCreateParams.Wero build() {
+        return new PaymentMethodCreateParams.Wero(this.extraParams);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * PaymentMethodCreateParams.Wero#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link PaymentMethodCreateParams.Wero#extraParams} for the field documentation.
        */
       public Builder putAllExtraParam(Map<String, Object> map) {
         if (this.extraParams == null) {
@@ -6744,6 +6838,9 @@ public class PaymentMethodCreateParams extends ApiRequestParams {
 
     @SerializedName("wechat_pay")
     WECHAT_PAY("wechat_pay"),
+
+    @SerializedName("wero")
+    WERO("wero"),
 
     @SerializedName("zip")
     ZIP("zip");

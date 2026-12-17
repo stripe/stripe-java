@@ -34,6 +34,10 @@ public class LocationUpdateParams extends ApiRequestParams {
   @SerializedName("configuration_overrides")
   Object configurationOverrides;
 
+  /** An array of device deploy groups. */
+  @SerializedName("device_deploy_groups")
+  Object deviceDeployGroups;
+
   /** A name for the location. */
   @SerializedName("display_name")
   Object displayName;
@@ -77,6 +81,7 @@ public class LocationUpdateParams extends ApiRequestParams {
       AddressKana addressKana,
       AddressKanji addressKanji,
       Object configurationOverrides,
+      Object deviceDeployGroups,
       Object displayName,
       Object displayNameKana,
       Object displayNameKanji,
@@ -88,6 +93,7 @@ public class LocationUpdateParams extends ApiRequestParams {
     this.addressKana = addressKana;
     this.addressKanji = addressKanji;
     this.configurationOverrides = configurationOverrides;
+    this.deviceDeployGroups = deviceDeployGroups;
     this.displayName = displayName;
     this.displayNameKana = displayNameKana;
     this.displayNameKanji = displayNameKanji;
@@ -110,6 +116,8 @@ public class LocationUpdateParams extends ApiRequestParams {
 
     private Object configurationOverrides;
 
+    private Object deviceDeployGroups;
+
     private Object displayName;
 
     private Object displayNameKana;
@@ -131,6 +139,7 @@ public class LocationUpdateParams extends ApiRequestParams {
           this.addressKana,
           this.addressKanji,
           this.configurationOverrides,
+          this.deviceDeployGroups,
           this.displayName,
           this.displayNameKana,
           this.displayNameKanji,
@@ -171,6 +180,46 @@ public class LocationUpdateParams extends ApiRequestParams {
     /** The ID of a configuration that will be used to customize all readers in this location. */
     public Builder setConfigurationOverrides(EmptyParam configurationOverrides) {
       this.configurationOverrides = configurationOverrides;
+      return this;
+    }
+
+    /**
+     * Add an element to `deviceDeployGroups` list. A list is initialized for the first `add/addAll`
+     * call, and subsequent calls adds additional elements to the original list. See {@link
+     * LocationUpdateParams#deviceDeployGroups} for the field documentation.
+     */
+    @SuppressWarnings("unchecked")
+    public Builder addDeviceDeployGroup(String element) {
+      if (this.deviceDeployGroups == null || this.deviceDeployGroups instanceof EmptyParam) {
+        this.deviceDeployGroups = new ArrayList<String>();
+      }
+      ((List<String>) this.deviceDeployGroups).add(element);
+      return this;
+    }
+
+    /**
+     * Add all elements to `deviceDeployGroups` list. A list is initialized for the first
+     * `add/addAll` call, and subsequent calls adds additional elements to the original list. See
+     * {@link LocationUpdateParams#deviceDeployGroups} for the field documentation.
+     */
+    @SuppressWarnings("unchecked")
+    public Builder addAllDeviceDeployGroup(List<String> elements) {
+      if (this.deviceDeployGroups == null || this.deviceDeployGroups instanceof EmptyParam) {
+        this.deviceDeployGroups = new ArrayList<String>();
+      }
+      ((List<String>) this.deviceDeployGroups).addAll(elements);
+      return this;
+    }
+
+    /** An array of device deploy groups. */
+    public Builder setDeviceDeployGroups(EmptyParam deviceDeployGroups) {
+      this.deviceDeployGroups = deviceDeployGroups;
+      return this;
+    }
+
+    /** An array of device deploy groups. */
+    public Builder setDeviceDeployGroups(List<String> deviceDeployGroups) {
+      this.deviceDeployGroups = deviceDeployGroups;
       return this;
     }
 
