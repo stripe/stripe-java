@@ -876,7 +876,7 @@ This release changes the pinned API version to `2025-03-31.preview`.
   * Change `PaymentRecordReportPaymentParams.paymentReference` to be optional
   * Change type of `PaymentAttemptRecord.payment_method_details.custom` and `PaymentRecord.payment_method_details.custom` from `nullable(PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails)` to `PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails`
 
-* [#1966](https://github.com/stripe/stripe-java/pull/1966) , [#1965](https://github.com/stripe/stripe-java/pull/1965) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1965-update-generated.change.md -->
+* [#1966](https://github.com/stripe/stripe-java/pull/1966) Update generated code for beta <!-- .hark/changes/2025-04-01_stripe-openapi_1965-update-generated.change.md -->
 
 ### Changes
 * [#1959](https://github.com/stripe/stripe-java/pull/1959) Update AddBetaVersion behavior <!-- .hark/changes/2025-03-26_mbroshi_update-addbetaversi-behavior.change.md -->
