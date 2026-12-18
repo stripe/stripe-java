@@ -26,7 +26,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.checkout.SessionCreateParams;
 import com.stripe.param.checkout.SessionExpireParams;
 import com.stripe.param.checkout.SessionListLineItemsParams;
@@ -255,8 +254,8 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   LineItemCollection lineItems;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -265,12 +264,13 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
    * The IETF language tag of the locale Checkout is displayed in. If blank or {@code auto}, the
    * browser's locale is used.
    *
-   * <p>One of {@code auto}, {@code bg}, {@code cs}, {@code da}, {@code de}, {@code el}, {@code en},
-   * {@code en-GB}, {@code es}, {@code es-419}, {@code et}, {@code fi}, {@code fil}, {@code fr},
-   * {@code fr-CA}, {@code hi-IN}, {@code hr}, {@code hu}, {@code id}, {@code it}, {@code ja},
-   * {@code ko}, {@code lt}, {@code lv}, {@code ms}, {@code mt}, {@code nb}, {@code nl}, {@code pl},
-   * {@code pt}, {@code pt-BR}, {@code ro}, {@code ru}, {@code sk}, {@code sl}, {@code sv}, {@code
-   * th}, {@code tr}, {@code vi}, {@code zh}, {@code zh-HK}, or {@code zh-TW}.
+   * <p>One of {@code ar}, {@code auto}, {@code bg}, {@code cs}, {@code da}, {@code de}, {@code el},
+   * {@code en}, {@code en-GB}, {@code es}, {@code es-419}, {@code et}, {@code fi}, {@code fil},
+   * {@code fr}, {@code fr-CA}, {@code he}, {@code hi-IN}, {@code hr}, {@code hu}, {@code id},
+   * {@code it}, {@code ja}, {@code ko}, {@code lt}, {@code lv}, {@code ms}, {@code mt}, {@code nb},
+   * {@code nl}, {@code pl}, {@code pt}, {@code pt-BR}, {@code ro}, {@code ru}, {@code sk}, {@code
+   * sl}, {@code sv}, {@code th}, {@code tr}, {@code vi}, {@code zh}, {@code zh-HK}, or {@code
+   * zh-TW}.
    */
   @SerializedName("locale")
   String locale;
@@ -456,7 +456,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   /**
    * Describes the type of transaction being performed by Checkout in order to customize relevant
    * text on the page, such as the submit button. {@code submit_type} can only be specified on
-   * Checkout Sessions in {@code payment} mode. If blank or {@code auto}, {@code pay} is used.
+   * Checkout Sessions in {@code payment} or {@code subscription} mode. If blank or {@code auto},
+   * {@code pay} is used for {@code payment} mode sessions and {@code subscribe} for {@code
+   * subscription} mode sessions.
    *
    * <p>One of {@code auto}, {@code book}, {@code donate}, {@code pay}, or {@code subscribe}.
    */
@@ -720,7 +722,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     String path =
         String.format("/v1/checkout/sessions/%s/expire", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Session.class);
   }
 
@@ -745,7 +747,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         String.format("/v1/checkout/sessions/%s/expire", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -816,7 +818,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     String path =
         String.format("/v1/checkout/sessions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, LineItemCollection.class);
   }
 
@@ -841,7 +843,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         String.format("/v1/checkout/sessions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -887,7 +889,7 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   /**
    * Updates a Checkout Session object.
    *
-   * <p>Related guide: <a href="https://stripe.com/payments/advanced/dynamic-updates">Dynamically
+   * <p>Related guide: <a href="https://stripe.com/payments/checkout/dynamic-updates">Dynamically
    * update a Checkout Session</a>.
    */
   @Override
@@ -898,21 +900,21 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   /**
    * Updates a Checkout Session object.
    *
-   * <p>Related guide: <a href="https://stripe.com/payments/advanced/dynamic-updates">Dynamically
+   * <p>Related guide: <a href="https://stripe.com/payments/checkout/dynamic-updates">Dynamically
    * update a Checkout Session</a>.
    */
   @Override
   public Session update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/checkout/sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Session.class);
   }
 
   /**
    * Updates a Checkout Session object.
    *
-   * <p>Related guide: <a href="https://stripe.com/payments/advanced/dynamic-updates">Dynamically
+   * <p>Related guide: <a href="https://stripe.com/payments/checkout/dynamic-updates">Dynamically
    * update a Checkout Session</a>.
    */
   public Session update(SessionUpdateParams params) throws StripeException {
@@ -922,14 +924,14 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   /**
    * Updates a Checkout Session object.
    *
-   * <p>Related guide: <a href="https://stripe.com/payments/advanced/dynamic-updates">Dynamically
+   * <p>Related guide: <a href="https://stripe.com/payments/checkout/dynamic-updates">Dynamically
    * update a Checkout Session</a>.
    */
   public Session update(SessionUpdateParams params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/checkout/sessions/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1084,14 +1086,16 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(account, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(account, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(liability, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(liability, visitor);
     }
   }
 
@@ -1231,14 +1235,16 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
       String name;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingDetails, visitor);
     }
   }
 
@@ -1685,8 +1691,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(address, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(address, visitor);
     }
   }
 
@@ -1748,9 +1755,10 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(coupon, responseGetter);
-      trySetResponseGetter(promotionCode, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(coupon, visitor);
+      visitActiveChild(promotionCode, visitor);
     }
   }
 
@@ -1914,8 +1922,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         }
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(account, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(account, visitor);
         }
       }
 
@@ -1939,17 +1948,19 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (accountTaxIds != null) {
-          accountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
+          accountTaxIds.forEach(x -> visitActiveChild(x, visitor));
         }
-        trySetResponseGetter(issuer, responseGetter);
+        visitActiveChild(issuer, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(invoiceData, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(invoiceData, visitor);
     }
   }
 
@@ -4626,16 +4637,18 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
       Long taxableAmount;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(rate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(rate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingRate, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingRate, visitor);
       if (taxes != null) {
-        taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+        taxes.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -4678,8 +4691,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingRate, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingRate, visitor);
     }
   }
 
@@ -4769,8 +4783,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         com.stripe.model.Discount discount;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(discount, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(discount, visitor);
         }
       }
 
@@ -4816,25 +4831,28 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
         Long taxableAmount;
 
         @Override
-        public void setResponseGetter(StripeResponseGetter responseGetter) {
-          trySetResponseGetter(rate, responseGetter);
+        public void forEachActiveChild(
+            java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+          visitActiveChild(rate, visitor);
         }
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
         if (discounts != null) {
-          discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+          discounts.forEach(x -> visitActiveChild(x, visitor));
         }
         if (taxes != null) {
-          taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+          taxes.forEach(x -> visitActiveChild(x, visitor));
         }
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(breakdown, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(breakdown, visitor);
     }
   }
 
@@ -4868,26 +4886,26 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(automaticTax, responseGetter);
-    trySetResponseGetter(collectedInformation, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(customerDetails, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(automaticTax, visitor);
+    visitActiveChild(collectedInformation, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(customerDetails, visitor);
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(invoice, responseGetter);
-    trySetResponseGetter(invoiceCreation, responseGetter);
-    trySetResponseGetter(lineItems, responseGetter);
-    trySetResponseGetter(paymentIntent, responseGetter);
-    trySetResponseGetter(paymentLink, responseGetter);
-    trySetResponseGetter(setupIntent, responseGetter);
-    trySetResponseGetter(shippingCost, responseGetter);
+    visitActiveChild(invoice, visitor);
+    visitActiveChild(invoiceCreation, visitor);
+    visitActiveChild(lineItems, visitor);
+    visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentLink, visitor);
+    visitActiveChild(setupIntent, visitor);
+    visitActiveChild(shippingCost, visitor);
     if (shippingOptions != null) {
-      shippingOptions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      shippingOptions.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(subscription, responseGetter);
-    trySetResponseGetter(totalDetails, responseGetter);
+    visitActiveChild(subscription, visitor);
+    visitActiveChild(totalDetails, visitor);
   }
 }

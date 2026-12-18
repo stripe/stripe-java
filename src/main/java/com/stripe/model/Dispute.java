@@ -8,7 +8,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.DisputeCloseParams;
 import com.stripe.param.DisputeListParams;
 import com.stripe.param.DisputeRetrieveParams;
@@ -94,8 +93,8 @@ public class Dispute extends ApiResource
   Boolean isChargeRefundable;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -235,7 +234,7 @@ public class Dispute extends ApiResource
   public Dispute close(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/disputes/%s/close", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Dispute.class);
   }
 
@@ -261,7 +260,7 @@ public class Dispute extends ApiResource
     String path = String.format("/v1/disputes/%s/close", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -367,7 +366,7 @@ public class Dispute extends ApiResource
   public Dispute update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/disputes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Dispute.class);
   }
 
@@ -399,7 +398,7 @@ public class Dispute extends ApiResource
     String path = String.format("/v1/disputes/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1079,16 +1078,17 @@ public class Dispute extends ApiResource
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(cancellationPolicy, responseGetter);
-      trySetResponseGetter(customerCommunication, responseGetter);
-      trySetResponseGetter(customerSignature, responseGetter);
-      trySetResponseGetter(duplicateChargeDocumentation, responseGetter);
-      trySetResponseGetter(receipt, responseGetter);
-      trySetResponseGetter(refundPolicy, responseGetter);
-      trySetResponseGetter(serviceDocumentation, responseGetter);
-      trySetResponseGetter(shippingDocumentation, responseGetter);
-      trySetResponseGetter(uncategorizedFile, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(cancellationPolicy, visitor);
+      visitActiveChild(customerCommunication, visitor);
+      visitActiveChild(customerSignature, visitor);
+      visitActiveChild(duplicateChargeDocumentation, visitor);
+      visitActiveChild(receipt, visitor);
+      visitActiveChild(refundPolicy, visitor);
+      visitActiveChild(serviceDocumentation, visitor);
+      visitActiveChild(shippingDocumentation, visitor);
+      visitActiveChild(uncategorizedFile, visitor);
     }
   }
 
@@ -1100,6 +1100,16 @@ public class Dispute extends ApiResource
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class EvidenceDetails extends StripeObject {
+    /**
+     * If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart
+     * Disputes, or not submitted.
+     *
+     * <p>One of {@code manual}, {@code not_applicable}, {@code not_submitted}, or {@code
+     * smart_disputes}.
+     */
+    @SerializedName("appeal_method")
+    String appealMethod;
+
     /**
      * Date by which evidence must be submitted in order to successfully challenge dispute. Will be
      * 0 if the customer's bank or credit card company doesn't allow a response for this particular
@@ -1317,6 +1327,10 @@ public class Dispute extends ApiResource
       @SerializedName("chargeback_loss_reason_code")
       String chargebackLossReasonCode;
 
+      /** The ID of the dispute in Klarna. */
+      @SerializedName("dispute_id")
+      String disputeId;
+
       /** The reason for the dispute as defined by Klarna. */
       @SerializedName("reason_code")
       String reasonCode;
@@ -1341,13 +1355,13 @@ public class Dispute extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (balanceTransactions != null) {
-      balanceTransactions.forEach(x -> trySetResponseGetter(x, responseGetter));
+      balanceTransactions.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(charge, responseGetter);
-    trySetResponseGetter(evidence, responseGetter);
-    trySetResponseGetter(paymentIntent, responseGetter);
+    visitActiveChild(charge, visitor);
+    visitActiveChild(evidence, visitor);
+    visitActiveChild(paymentIntent, visitor);
   }
 }

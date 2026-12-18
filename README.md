@@ -1,6 +1,6 @@
 # Stripe Java client library
 
-[![Maven Central](https://img.shields.io/badge/maven--central-v34.2.0-blue)](https://mvnrepository.com/artifact/com.stripe/stripe-java)
+[![Maven Central](https://img.shields.io/badge/maven--central-v35.0.0-blue)](https://mvnrepository.com/artifact/com.stripe/stripe-java)
 [![JavaDoc](http://img.shields.io/badge/javadoc-reference-blue.svg)](https://stripe.dev/stripe-java)
 [![Build Status](https://github.com/stripe/stripe-java/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/stripe/stripe-java/actions?query=branch%3Amaster)
 
@@ -26,7 +26,7 @@ We support LTS versions of the JDK. Currently, that's Java versions:
 Add this dependency to your project's build file:
 
 ```groovy
-implementation "com.stripe:stripe-java:34.2.0"
+implementation "com.stripe:stripe-java:35.0.0"
 ```
 
 ### Maven users
@@ -37,7 +37,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.stripe</groupId>
   <artifactId>stripe-java</artifactId>
-  <version>34.2.0</version>
+  <version>35.0.0</version>
 </dependency>
 ```
 
@@ -46,8 +46,8 @@ Add this dependency to your project's POM:
 If you are not using Gradle or Maven, you will need to manually install the following JARs:
 
 1. The Stripe JAR:
-   - Download the latest release version from [Maven Central](https://repo1.maven.org/maven2/com/stripe/stripe-java/34.2.0/stripe-java-34.2.0.jar)
-   - Current release version: 34.2.0
+   - Download the latest release version from [Maven Central](https://repo1.maven.org/maven2/com/stripe/stripe-java/35.0.0/stripe-java-35.0.0.jar)
+   - Current release version: 35.0.0
 
 2. Google Gson:
    - The Stripe JAR builds and tests with Gson version 2.10.1
@@ -139,15 +139,23 @@ client.v1().customers().list(requestOptions);
 client.v1().customers().retrieve("cus_123456789", requestOptions);
 ```
 
-Pass credentials again when calling an instance method on a returned resource.
-For example, `customer.delete()` uses the client's API key. To use a
-per-request key for both calls, pass it to each one:
+Returned resources keep the per-request credential, Stripe account, and Stripe
+context for instance methods. For example, `customer.delete()` uses the
+credential and account from this retrieve call:
 
 ```java
-RequestOptions credentials = RequestOptions.builder().setApiKey("sk_test_...").build();
-Customer customer = client.v1().customers().retrieve("cus_123456789", credentials);
-customer.delete(credentials);
+RequestOptions accountOptions = RequestOptions.builder()
+    .setApiKey(connectedAccountApiKey)
+    .setStripeAccount(connectedAccountId)
+    .build();
+Customer customer = client.v1().customers().retrieve(customerId, accountOptions);
+customer.delete();
 ```
+
+Options passed to an instance method override the values kept from the original
+request. Other settings, such as the idempotency key and base URL, apply only
+to the call that sets them. To use a different client configuration, call the
+service method on that client.
 
 ### Suppressing Stripe notices
 

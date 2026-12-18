@@ -198,6 +198,12 @@ public final class EventDataClassLookup {
 
     classLookup.put("terminal.configuration", com.stripe.model.terminal.Configuration.class);
     classLookup.put("terminal.connection_token", com.stripe.model.terminal.ConnectionToken.class);
+    classLookup.put("terminal.deploy_plan", com.stripe.model.terminal.DeployPlan.class);
+    classLookup.put("terminal.device_asset", com.stripe.model.terminal.DeviceAsset.class);
+    classLookup.put(
+        "terminal.device_asset_version", com.stripe.model.terminal.DeviceAssetVersion.class);
+    classLookup.put(
+        "terminal.device_deploy_group", com.stripe.model.terminal.DeviceDeployGroup.class);
     classLookup.put("terminal.location", com.stripe.model.terminal.Location.class);
     classLookup.put("terminal.onboarding_link", com.stripe.model.terminal.OnboardingLink.class);
     classLookup.put("terminal.reader", com.stripe.model.terminal.Reader.class);

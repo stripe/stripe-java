@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
+/** A Connect platform application. */
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = false)

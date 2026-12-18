@@ -115,19 +115,31 @@ public final class AlertService extends ApiService {
             options);
     return this.request(request, Alert.class);
   }
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(String id, AlertArchiveParams params) throws StripeException {
     return archive(id, params, (RequestOptions) null);
   }
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(String id, RequestOptions options) throws StripeException {
     return archive(id, (AlertArchiveParams) null, options);
   }
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(String id) throws StripeException {
     return archive(id, (AlertArchiveParams) null, (RequestOptions) null);
   }
-  /** Archives this alert, removing it from the list view and APIs. This is non-reversible. */
+  /**
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an
+   * archived alert, but you can’t reactivate it. This is non-reversible.
+   */
   public Alert archive(String id, AlertArchiveParams params, RequestOptions options)
       throws StripeException {
     String path = String.format("/v1/billing/alerts/%s/archive", ApiResource.urlEncodeId(id));

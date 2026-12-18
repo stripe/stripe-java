@@ -10,7 +10,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.InvoiceAddLinesParams;
 import com.stripe.param.InvoiceAttachPaymentParams;
 import com.stripe.param.InvoiceCreateParams;
@@ -408,8 +407,8 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   InvoiceLineItemCollection lines;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -531,7 +530,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   /**
    * The status of the invoice, one of {@code draft}, {@code open}, {@code paid}, {@code
    * uncollectible}, or {@code void}. <a
-   * href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn more</a>
+   * href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>
    */
   @SerializedName("status")
   String status;
@@ -828,7 +827,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/add_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -847,7 +846,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/add_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -929,7 +928,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/attach_payment", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -971,7 +970,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/attach_payment", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1255,7 +1254,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice delete(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.DELETE, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1291,7 +1290,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1312,7 +1311,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/finalize", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1400,7 +1399,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/mark_uncollectible", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1422,7 +1421,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/mark_uncollectible", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1474,7 +1473,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice pay(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s/pay", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1500,7 +1499,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/pay", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1526,7 +1525,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/remove_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1548,7 +1547,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/remove_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1660,7 +1659,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice() throws StripeException {
@@ -1674,7 +1673,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(RequestOptions options) throws StripeException {
@@ -1688,7 +1687,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params) throws StripeException {
@@ -1702,14 +1701,14 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(Map<String, Object> params, RequestOptions options)
       throws StripeException {
     String path = String.format("/v1/invoices/%s/send", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1720,7 +1719,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params) throws StripeException {
@@ -1734,7 +1733,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
    * you can do so. When sending invoices that have already been paid, there will be no reference to
    * the payment in the email.
    *
-   * <p>Requests made in test-mode result in no emails being sent, despite sending an {@code
+   * <p>Requests made in a sandbox result in no emails being sent, despite sending an {@code
    * invoice.sent} event.
    */
   public Invoice sendInvoice(InvoiceSendInvoiceParams params, RequestOptions options)
@@ -1742,7 +1741,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/send", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1753,9 +1752,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1769,9 +1768,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1782,15 +1781,15 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
   public Invoice update(Map<String, Object> params, RequestOptions options) throws StripeException {
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1803,9 +1802,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
 
   /**
    * Draft invoices are fully editable. Once an invoice is <a
-   * href="https://stripe.com/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-   * longer change most of its details, including monetary values and {@code collection_method}. For
-   * most invoices, this also includes {@code description}.
+   * href="https://stripe.com/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+   * you can no longer change most of its details, including monetary values and {@code
+   * collection_method}. For most invoices, this also includes {@code description}.
    *
    * <p>If you would like to stop the Stripe Billing engine from automatically finalizing,
    * reattempting payments on, sending reminders for, or <a
@@ -1816,7 +1815,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1842,7 +1841,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path =
         String.format("/v1/invoices/%s/update_lines", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1864,7 +1863,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
         String.format("/v1/invoices/%s/update_lines", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -1933,7 +1932,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       throws StripeException {
     String path = String.format("/v1/invoices/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, Invoice.class);
   }
 
@@ -1968,7 +1967,7 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     String path = String.format("/v1/invoices/%s/void", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -2064,14 +2063,16 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(account, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(account, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(liability, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(liability, visitor);
     }
   }
 
@@ -2192,8 +2193,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(invoice, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(invoice, visitor);
     }
   }
 
@@ -2238,8 +2240,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(account, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(account, visitor);
     }
   }
 
@@ -2330,14 +2333,16 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(subscription, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(subscription, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(subscriptionDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(subscriptionDetails, visitor);
     }
   }
 
@@ -3037,16 +3042,18 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       Long taxableAmount;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(rate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(rate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(shippingRate, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(shippingRate, visitor);
       if (taxes != null) {
-        taxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+        taxes.forEach(x -> visitActiveChild(x, visitor));
       }
     }
   }
@@ -3177,8 +3184,9 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -3255,9 +3263,10 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(creditBalanceTransaction, responseGetter);
-      trySetResponseGetter(discount, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(creditBalanceTransaction, visitor);
+      visitActiveChild(discount, visitor);
     }
   }
 
@@ -3347,55 +3356,57 @@ public class Invoice extends ApiResource implements HasId, MetadataStore<Invoice
       }
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(taxRate, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(taxRate, visitor);
       }
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(taxRateDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(taxRateDetails, visitor);
     }
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
     if (accountTaxIds != null) {
-      accountTaxIds.forEach(x -> trySetResponseGetter(x, responseGetter));
+      accountTaxIds.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(application, responseGetter);
-    trySetResponseGetter(automaticTax, responseGetter);
-    trySetResponseGetter(customer, responseGetter);
-    trySetResponseGetter(customerAddress, responseGetter);
-    trySetResponseGetter(customerShipping, responseGetter);
-    trySetResponseGetter(defaultPaymentMethod, responseGetter);
-    trySetResponseGetter(defaultSource, responseGetter);
+    visitActiveChild(application, visitor);
+    visitActiveChild(automaticTax, visitor);
+    visitActiveChild(customer, visitor);
+    visitActiveChild(customerAddress, visitor);
+    visitActiveChild(customerShipping, visitor);
+    visitActiveChild(defaultPaymentMethod, visitor);
+    visitActiveChild(defaultSource, visitor);
     if (defaultTaxRates != null) {
-      defaultTaxRates.forEach(x -> trySetResponseGetter(x, responseGetter));
+      defaultTaxRates.forEach(x -> visitActiveChild(x, visitor));
     }
     if (discounts != null) {
-      discounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      discounts.forEach(x -> visitActiveChild(x, visitor));
     }
-    trySetResponseGetter(fromInvoice, responseGetter);
-    trySetResponseGetter(issuer, responseGetter);
-    trySetResponseGetter(lastFinalizationError, responseGetter);
-    trySetResponseGetter(latestRevision, responseGetter);
-    trySetResponseGetter(lines, responseGetter);
-    trySetResponseGetter(onBehalfOf, responseGetter);
-    trySetResponseGetter(parent, responseGetter);
-    trySetResponseGetter(payments, responseGetter);
-    trySetResponseGetter(shippingCost, responseGetter);
-    trySetResponseGetter(shippingDetails, responseGetter);
-    trySetResponseGetter(testClock, responseGetter);
+    visitActiveChild(fromInvoice, visitor);
+    visitActiveChild(issuer, visitor);
+    visitActiveChild(lastFinalizationError, visitor);
+    visitActiveChild(latestRevision, visitor);
+    visitActiveChild(lines, visitor);
+    visitActiveChild(onBehalfOf, visitor);
+    visitActiveChild(parent, visitor);
+    visitActiveChild(payments, visitor);
+    visitActiveChild(shippingCost, visitor);
+    visitActiveChild(shippingDetails, visitor);
+    visitActiveChild(testClock, visitor);
     if (totalDiscountAmounts != null) {
-      totalDiscountAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      totalDiscountAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
     if (totalPretaxCreditAmounts != null) {
-      totalPretaxCreditAmounts.forEach(x -> trySetResponseGetter(x, responseGetter));
+      totalPretaxCreditAmounts.forEach(x -> visitActiveChild(x, visitor));
     }
     if (totalTaxes != null) {
-      totalTaxes.forEach(x -> trySetResponseGetter(x, responseGetter));
+      totalTaxes.forEach(x -> visitActiveChild(x, visitor));
     }
   }
 }

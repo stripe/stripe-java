@@ -13,7 +13,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.ReceivedDebitCreateParams;
 import com.stripe.param.treasury.ReceivedDebitListParams;
 import com.stripe.param.treasury.ReceivedDebitRetrieveParams;
@@ -90,8 +89,8 @@ public class ReceivedDebit extends ApiResource implements HasId {
   LinkedFlows linkedFlows;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -295,8 +294,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
       String name;
 
       @Override
-      public void setResponseGetter(StripeResponseGetter responseGetter) {
-        trySetResponseGetter(address, responseGetter);
+      public void forEachActiveChild(
+          java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+        visitActiveChild(address, visitor);
       }
     }
 
@@ -314,8 +314,8 @@ public class ReceivedDebit extends ApiResource implements HasId {
       String id;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
-       * {@code stripe}.
+       * The rails used to move the funds. A FinancialAccount can only move funds over {@code
+       * stripe}.
        *
        * <p>Equal to {@code stripe}.
        */
@@ -345,8 +345,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(billingDetails, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(billingDetails, visitor);
     }
   }
 
@@ -375,7 +376,7 @@ public class ReceivedDebit extends ApiResource implements HasId {
 
     /**
      * Set if the ReceivedDebit is also viewable as an <a
-     * href="https://docs.stripe.com/api#issuing_disputes">Issuing Dispute</a> object.
+     * href="https://docs.stripe.com/api#issuing_transactions">Issuing Transaction</a> object.
      */
     @SerializedName("issuing_transaction")
     String issuingTransaction;
@@ -468,9 +469,9 @@ public class ReceivedDebit extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(initiatingPaymentMethodDetails, responseGetter);
-    trySetResponseGetter(transaction, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(initiatingPaymentMethodDetails, visitor);
+    visitActiveChild(transaction, visitor);
   }
 }

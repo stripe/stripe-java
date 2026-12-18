@@ -15,7 +15,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.financialconnections.SessionCreateParams;
 import com.stripe.param.financialconnections.SessionRetrieveParams;
 import java.util.List;
@@ -79,8 +78,8 @@ public class Session extends ApiResource implements HasId {
   Limits limits;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -202,7 +201,7 @@ public class Session extends ApiResource implements HasId {
   @EqualsAndHashCode(callSuper = false)
   public static class AccountHolder extends StripeObject implements StripeActiveObject {
     /**
-     * The ID of the Stripe account that this account belongs to. Only available when {@code
+     * The ID of the Stripe account that is the account holder. Only available when {@code
      * account_holder.type} is {@code account}.
      */
     @SerializedName("account")
@@ -211,8 +210,8 @@ public class Session extends ApiResource implements HasId {
     ExpandableField<Account> account;
 
     /**
-     * The ID for an Account representing a customer that this account belongs to. Only available
-     * when {@code account_holder.type} is {@code customer}.
+     * The ID for an Account representing a customer that is the account holder. Only available when
+     * {@code account_holder.type} is {@code customer}.
      */
     @SerializedName("customer")
     @Getter(lombok.AccessLevel.NONE)
@@ -223,7 +222,7 @@ public class Session extends ApiResource implements HasId {
     String customerAccount;
 
     /**
-     * Type of account holder that this account belongs to.
+     * Type of account holder.
      *
      * <p>One of {@code account}, or {@code customer}.
      */
@@ -267,9 +266,10 @@ public class Session extends ApiResource implements HasId {
     }
 
     @Override
-    public void setResponseGetter(StripeResponseGetter responseGetter) {
-      trySetResponseGetter(account, responseGetter);
-      trySetResponseGetter(customer, responseGetter);
+    public void forEachActiveChild(
+        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+      visitActiveChild(account, visitor);
+      visitActiveChild(customer, visitor);
     }
   }
 
@@ -334,10 +334,10 @@ public class Session extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(accountHolder, responseGetter);
-    trySetResponseGetter(accounts, responseGetter);
-    trySetResponseGetter(bankAccountToken, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(accountHolder, visitor);
+    visitActiveChild(accounts, visitor);
+    visitActiveChild(bankAccountToken, visitor);
   }
 }

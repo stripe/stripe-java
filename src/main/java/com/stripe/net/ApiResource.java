@@ -10,6 +10,7 @@ import java.net.URLEncoder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Map;
 import java.util.Objects;
 
 public abstract class ApiResource extends StripeObject implements StripeActiveObject {
@@ -18,6 +19,7 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
   private static StripeResponseGetter globalResponseGetter = new LiveStripeResponseGetter();
 
   private transient StripeResponseGetter responseGetter;
+  private transient RequestOptions requestOptions;
 
   public static final Gson INTERNAL_GSON = createGson(false);
   public static final Gson GSON = createGson(true);
@@ -33,6 +35,7 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
   @Override
   public void setResponseGetter(StripeResponseGetter srg) {
     responseGetter = srg;
+    StripeActiveObject.super.setResponseGetter(srg);
   }
 
   protected StripeResponseGetter getResponseGetter() {
@@ -46,6 +49,43 @@ public abstract class ApiResource extends StripeObject implements StripeActiveOb
       return getGlobalResponseGetter();
     }
     return this.responseGetter;
+  }
+
+  protected ApiRequest buildApiRequest(
+      BaseAddress baseAddress,
+      RequestMethod method,
+      String path,
+      Map<String, Object> params,
+      RequestOptions options) {
+    return new ApiRequest(baseAddress, method, path, params, options, requestOptions);
+  }
+
+  @Override
+  public void setDefaultRequestOptions(RequestOptions options) {
+    this.requestOptions = RequestOptions.credentialAndRoutingOptions(options);
+  }
+
+  /** Attaches the request's credential and routing defaults. For internal SDK use. */
+  public static void retainRequestOptions(StripeObject resource, RequestOptions options) {
+    if (resource instanceof StripeActiveObject) {
+      RequestOptions defaults = RequestOptions.credentialAndRoutingOptions(options);
+      if (defaults != null) {
+        retainRequestOptions((StripeActiveObject) resource, defaults, false);
+      }
+    }
+  }
+
+  private static void retainRequestOptions(
+      StripeActiveObject resource, RequestOptions defaults, boolean nested) {
+    resource.setDefaultRequestOptions(defaults);
+    // A nested collection was not fetched separately, so its default pagination needs the
+    // enclosing resource's options. Top-level collections already have their own paging options.
+    if (nested && resource instanceof StripeCollectionInterface<?>) {
+      ((StripeCollectionInterface<?>) resource).setRequestOptions(defaults);
+    } else if (nested && resource instanceof com.stripe.model.v2.StripeCollection<?>) {
+      ((com.stripe.model.v2.StripeCollection<?>) resource).setRequestOptions(defaults);
+    }
+    resource.forEachActiveChild(child -> retainRequestOptions(child, defaults, true));
   }
 
   private static Gson createGson(boolean shouldSetResponseGetter) {

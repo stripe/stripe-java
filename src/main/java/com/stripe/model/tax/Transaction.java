@@ -10,7 +10,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.tax.TransactionCreateFromCalculationParams;
 import com.stripe.param.tax.TransactionCreateReversalParams;
 import com.stripe.param.tax.TransactionListLineItemsParams;
@@ -24,8 +23,9 @@ import lombok.Setter;
 /**
  * A Tax Transaction records the tax collected from or refunded to your customer.
  *
- * <p>Related guide: <a href="https://docs.stripe.com/tax/custom#tax-transaction">Calculate tax in
- * your custom payment flow</a>
+ * <p>Related guide: <a
+ * href="https://docs.stripe.com/tax/payment-intent/custom#tax-transaction">Calculate tax in your
+ * custom payment flow</a>
  */
 @Getter
 @Setter
@@ -62,8 +62,8 @@ public class Transaction extends ApiResource implements HasId {
   TransactionLineItemCollection lineItems;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -105,11 +105,13 @@ public class Transaction extends ApiResource implements HasId {
   ShippingCost shippingCost;
 
   /**
-   * The calculation uses the tax rules and rates that are in effect at this timestamp. You can use
-   * a date up to 31 days in the past or up to 31 days in the future. If you use a future date,
-   * Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules
-   * and rate that will be in effect on that date. We deploy tax changes before their effective
-   * date, but not within a fixed window.
+   * The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in
+   * seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this
+   * timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates.
+   * You can use a date up to 31 days in the past or up to 31 days in the future. If you use a
+   * future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the
+   * actual rules and rate that will be in effect on that date. We deploy tax changes before their
+   * effective date, but not within a fixed window.
    */
   @SerializedName("tax_date")
   Long taxDate;
@@ -223,7 +225,7 @@ public class Transaction extends ApiResource implements HasId {
     String path =
         String.format("/v1/tax/transactions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, TransactionLineItemCollection.class);
   }
 
@@ -240,7 +242,7 @@ public class Transaction extends ApiResource implements HasId {
         String.format("/v1/tax/transactions/%s/line_items", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -653,8 +655,8 @@ public class Transaction extends ApiResource implements HasId {
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(lineItems, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(lineItems, visitor);
   }
 }

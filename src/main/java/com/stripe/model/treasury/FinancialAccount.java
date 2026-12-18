@@ -11,7 +11,6 @@ import com.stripe.net.ApiRequestParams;
 import com.stripe.net.ApiResource;
 import com.stripe.net.BaseAddress;
 import com.stripe.net.RequestOptions;
-import com.stripe.net.StripeResponseGetter;
 import com.stripe.param.treasury.FinancialAccountCloseParams;
 import com.stripe.param.treasury.FinancialAccountCreateParams;
 import com.stripe.param.treasury.FinancialAccountListParams;
@@ -81,8 +80,8 @@ public class FinancialAccount extends ApiResource
   Boolean isDefault;
 
   /**
-   * If the object exists in live mode, the value is {@code true}. If the object exists in test
-   * mode, the value is {@code false}.
+   * If the object exists in live mode, the value is {@code true}. Otherwise, the value is {@code
+   * false}, including for objects in a sandbox.
    */
   @SerializedName("livemode")
   Boolean livemode;
@@ -172,7 +171,7 @@ public class FinancialAccount extends ApiResource
         String.format(
             "/v1/treasury/financial_accounts/%s/close", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FinancialAccount.class);
   }
 
@@ -195,7 +194,7 @@ public class FinancialAccount extends ApiResource
             "/v1/treasury/financial_accounts/%s/close", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -345,7 +344,7 @@ public class FinancialAccount extends ApiResource
         String.format(
             "/v1/treasury/financial_accounts/%s/features", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.GET, path, params, options);
     return getResponseGetter().request(request, FinancialAccountFeatures.class);
   }
 
@@ -364,7 +363,7 @@ public class FinancialAccount extends ApiResource
             "/v1/treasury/financial_accounts/%s/features", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.GET,
             path,
@@ -386,7 +385,7 @@ public class FinancialAccount extends ApiResource
     String path =
         String.format("/v1/treasury/financial_accounts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FinancialAccount.class);
   }
 
@@ -402,7 +401,7 @@ public class FinancialAccount extends ApiResource
         String.format("/v1/treasury/financial_accounts/%s", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -434,7 +433,7 @@ public class FinancialAccount extends ApiResource
         String.format(
             "/v1/treasury/financial_accounts/%s/features", ApiResource.urlEncodeId(this.getId()));
     ApiRequest request =
-        new ApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
+        buildApiRequest(BaseAddress.API, ApiResource.RequestMethod.POST, path, params, options);
     return getResponseGetter().request(request, FinancialAccountFeatures.class);
   }
 
@@ -452,7 +451,7 @@ public class FinancialAccount extends ApiResource
             "/v1/treasury/financial_accounts/%s/features", ApiResource.urlEncodeId(this.getId()));
     ApiResource.checkNullTypedParams(path, params);
     ApiRequest request =
-        new ApiRequest(
+        buildApiRequest(
             BaseAddress.API,
             ApiResource.RequestMethod.POST,
             path,
@@ -512,7 +511,10 @@ public class FinancialAccount extends ApiResource
       @SerializedName("account_holder_name")
       String accountHolderName;
 
-      /** The account number. */
+      /**
+       * The account number. If your request doesn't have permission to read full FinancialAccount
+       * credentials, we will redact the account number on read requests.
+       */
       @SerializedName("account_number")
       String accountNumber;
 
@@ -524,7 +526,10 @@ public class FinancialAccount extends ApiResource
       @SerializedName("bank_name")
       String bankName;
 
-      /** Routing number for the account. */
+      /**
+       * The routing number for the account. If your request doesn't have permission to read full
+       * FinancialAccount credentials, we will redact the routing number on read requests.
+       */
       @SerializedName("routing_number")
       String routingNumber;
     }
@@ -579,8 +584,8 @@ public class FinancialAccount extends ApiResource
   }
 
   @Override
-  public void setResponseGetter(StripeResponseGetter responseGetter) {
-    super.setResponseGetter(responseGetter);
-    trySetResponseGetter(features, responseGetter);
+  public void forEachActiveChild(
+      java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
+    visitActiveChild(features, visitor);
   }
 }

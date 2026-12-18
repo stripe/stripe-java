@@ -103,7 +103,7 @@ public class PriceCreateParams extends ApiRequestParams {
 
   /**
    * Only required if a <a
-   * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+   * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
    * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
    * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
    * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -450,7 +450,7 @@ public class PriceCreateParams extends ApiRequestParams {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -557,7 +557,7 @@ public class PriceCreateParams extends ApiRequestParams {
 
     /**
      * Only required if a <a
-     * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+     * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
      * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price is
      * considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
      * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -669,7 +669,7 @@ public class PriceCreateParams extends ApiRequestParams {
 
       /**
        * Only required if a <a
-       * href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+       * href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
        * tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the price
        * is considered inclusive of taxes or exclusive of taxes. One of {@code inclusive}, {@code
        * exclusive}, or {@code unspecified}. Once specified as either {@code inclusive} or {@code
@@ -1430,8 +1430,7 @@ public class PriceCreateParams extends ApiRequestParams {
       Map<String, Object> extraParams;
 
       /**
-       * A tax location ID. Depending on the <a
-       * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+       * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
        * code</a>, this is required, optional, or not supported.
        */
       @SerializedName("performance_location")
@@ -1494,8 +1493,7 @@ public class PriceCreateParams extends ApiRequestParams {
         }
 
         /**
-         * A tax location ID. Depending on the <a
-         * href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+         * A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
          * code</a>, this is required, optional, or not supported.
          */
         public Builder setPerformanceLocation(String performanceLocation) {
@@ -1560,8 +1558,9 @@ public class PriceCreateParams extends ApiRequestParams {
     /**
      * Configures how the quantity per period should be determined. Can be either {@code metered} or
      * {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when adding
-     * it to a subscription. {@code metered} aggregates the total usage based on usage records.
-     * Defaults to {@code licensed}.
+     * it to a subscription. {@code metered} bills the total usage reported for the period, such as
+     * meter events sent to the <a href="https://docs.stripe.com/api/billing/meter">meter</a>
+     * attached to the price. Defaults to {@code licensed}.
      */
     @SerializedName("usage_type")
     UsageType usageType;
@@ -1673,8 +1672,10 @@ public class PriceCreateParams extends ApiRequestParams {
       /**
        * Configures how the quantity per period should be determined. Can be either {@code metered}
        * or {@code licensed}. {@code licensed} automatically bills the {@code quantity} set when
-       * adding it to a subscription. {@code metered} aggregates the total usage based on usage
-       * records. Defaults to {@code licensed}.
+       * adding it to a subscription. {@code metered} bills the total usage reported for the period,
+       * such as meter events sent to the <a
+       * href="https://docs.stripe.com/api/billing/meter">meter</a> attached to the price. Defaults
+       * to {@code licensed}.
        */
       public Builder setUsageType(PriceCreateParams.Recurring.UsageType usageType) {
         this.usageType = usageType;

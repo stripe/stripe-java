@@ -78,7 +78,7 @@ public class InvoiceListParams extends ApiRequestParams {
   /**
    * The status of the invoice, one of {@code draft}, {@code open}, {@code paid}, {@code
    * uncollectible}, or {@code void}. <a
-   * href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn more</a>
+   * href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>
    */
   @SerializedName("status")
   Status status;
@@ -291,7 +291,7 @@ public class InvoiceListParams extends ApiRequestParams {
     /**
      * The status of the invoice, one of {@code draft}, {@code open}, {@code paid}, {@code
      * uncollectible}, or {@code void}. <a
-     * href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn more</a>
+     * href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>
      */
     public Builder setStatus(InvoiceListParams.Status status) {
       this.status = status;
