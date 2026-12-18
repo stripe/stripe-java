@@ -508,30 +508,30 @@ Please review details for the breaking changes and alternatives in the [Stripe A
   - Non-200 status codes from V2 endpoints will throw a `StripeException` (e.g. `RateLimitException`, `InvalidRequestException`, etc.) like in V1 instead of a generic `ApiException`
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#2170](https://github.com/stripe/stripe-java/pull/2170), [#2193](https://github.com/stripe/stripe-java/pull/2193), [#2191](https://github.com/stripe/stripe-java/pull/2191) <!-- .hark/changes/2026-03-25_unknown_generated-changes-2170.change.md -->
-  * Add support for `upiPayments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
-  * Add support for `upi` on `Charge.payment_method_details`, `ConfirmationToken.payment_method_preview`, `ConfirmationTokenCreateParams.payment_method_data`, `Mandate.payment_method_details`, `PaymentAttemptRecord.payment_method_details`, `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_data`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_data`, `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_data`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord.payment_method_details`, `SetupAttempt.payment_method_details`, `SetupIntent.payment_method_options`, `SetupIntentConfirmParams.payment_method_data`, `SetupIntentConfirmParams.payment_method_options`, `SetupIntentCreateParams.payment_method_data`, `SetupIntentCreateParams.payment_method_options`, `SetupIntentUpdateParams.payment_method_data`, `SetupIntentUpdateParams.payment_method_options`, `checkout.Session.payment_method_options`, and `checkout.SessionCreateParams.payment_method_options`
-  * Add support for `integrationIdentifier` on `checkout.SessionCreateParams` and `checkout.Session`
-  * Add support for new value `upi` on enums `PaymentIntentConfirmParams.excludedPaymentMethodTypes`, `PaymentIntentCreateParams.excludedPaymentMethodTypes`, `PaymentIntentUpdateParams.excludedPaymentMethodTypes`, `SetupIntentCreateParams.excludedPaymentMethodTypes`, `SetupIntentUpdateParams.excludedPaymentMethodTypes`, and `checkout.SessionCreateParams.excludedPaymentMethodTypes`
-  * Add support for `crypto` on `checkout.SessionCreateParams.payment_method_options`
-  * Add support for new value `upi` on enum `checkout.SessionCreateParams.paymentMethodTypes`
-  * Add support for `pendingInvoiceItemInterval` on `checkout.SessionCreateParams.subscription_data`
-  * Add support for new values `elements`, `embedded_page`, `form`, and `hosted_page` on enum `checkout.SessionCreateParams.uiMode`
-  * Add support for new value `upi` on enums `ConfirmationTokenCreateParams.payment_method_data.type`, `PaymentIntentConfirmParams.payment_method_data.type`, `PaymentIntentCreateParams.payment_method_data.type`, `PaymentIntentUpdateParams.payment_method_data.type`, `SetupIntentConfirmParams.payment_method_data.type`, `SetupIntentCreateParams.payment_method_data.type`, and `SetupIntentUpdateParams.payment_method_data.type`
-  * Add support for `metadata` on `CreditNoteCreateParams.lines[]`, `CreditNoteLineItem`, `CreditNotePreviewLinesParams.lines[]`, and `CreditNotePreviewParams.lines[]`
-  * Add support for new value `upi` on enums `CustomerListPaymentMethodsParams.type`, `PaymentMethodCreateParams.type`, and `PaymentMethodListParams.type`
-  * Add support for `quantityDecimal` on `InvoiceAddLinesParams.lines[]`, `InvoiceCreatePreviewParams.invoice_items[]`, `InvoiceItemCreateParams`, `InvoiceItemUpdateParams`, `InvoiceItem`, `InvoiceLineItemUpdateParams`, `InvoiceLineItem`, and `InvoiceUpdateLinesParams.lines[]`
-  * ⚠️ Add support for `level` on `issuing.AuthorizationCreateParams.risk_assessment.card_testing_risk` and `issuing.AuthorizationCreateParams.risk_assessment.merchant_dispute_risk`
-  * ⚠️ Remove support for `riskLevel` on `issuing.AuthorizationCreateParams.risk_assessment.card_testing_risk` and `issuing.AuthorizationCreateParams.risk_assessment.merchant_dispute_risk`
-  * Add support for `lifecycleControls` on `issuing.CardCreateParams` and `issuing.Card`
-  * Add support for `cryptogram`, `electronicCommerceIndicator`, `exemptionIndicatorApplied`, and `exemptionIndicator` on `PaymentAttemptRecord.payment_method_details.card.three_d_secure` and `PaymentRecord.payment_method_details.card.three_d_secure`
-  * Add support for `upiHandleRedirectOrDisplayQrCode` on `PaymentIntent.next_action` and `SetupIntent.next_action`
-  * Add support for new value `upi` on enums `PaymentLinkCreateParams.paymentMethodTypes` and `PaymentLinkUpdateParams.paymentMethodTypes`
-  * Add support for `recommendedAction` and `signals` on `radar.PaymentEvaluation`
-  * ⚠️ Remove support for `insights` on `radar.PaymentEvaluation`
-  * Add support for new value `crypto_fingerprint` on enum `radar.ValueListCreateParams.itemType`
-  * Add support for new value `2026-03-25.dahlia` on enum `WebhookEndpointCreateParams.apiVersion`
-  * ⚠️ Change type of `v2.core.EventDestinationCreateParams.eventsFrom` from `enum('other_accounts'|'self')` to `string`
+* ⚠️ Generated changes <!-- .hark/changes/2026-03-25_unknown_generated-changes-2170.change.md -->
+  - Add support for `upiPayments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
+  - Add support for `upi` on `Charge.payment_method_details`, `ConfirmationToken.payment_method_preview`, `ConfirmationTokenCreateParams.payment_method_data`, `Mandate.payment_method_details`, `PaymentAttemptRecord.payment_method_details`, `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_data`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_data`, `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_data`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord.payment_method_details`, `SetupAttempt.payment_method_details`, `SetupIntent.payment_method_options`, `SetupIntentConfirmParams.payment_method_data`, `SetupIntentConfirmParams.payment_method_options`, `SetupIntentCreateParams.payment_method_data`, `SetupIntentCreateParams.payment_method_options`, `SetupIntentUpdateParams.payment_method_data`, `SetupIntentUpdateParams.payment_method_options`, `checkout.Session.payment_method_options`, and `checkout.SessionCreateParams.payment_method_options`
+  - Add support for `integrationIdentifier` on `checkout.SessionCreateParams` and `checkout.Session`
+  - Add support for new value `upi` on enums `PaymentIntentConfirmParams.excludedPaymentMethodTypes`, `PaymentIntentCreateParams.excludedPaymentMethodTypes`, `PaymentIntentUpdateParams.excludedPaymentMethodTypes`, `SetupIntentCreateParams.excludedPaymentMethodTypes`, `SetupIntentUpdateParams.excludedPaymentMethodTypes`, and `checkout.SessionCreateParams.excludedPaymentMethodTypes`
+  - Add support for `crypto` on `checkout.SessionCreateParams.payment_method_options`
+  - Add support for new value `upi` on enum `checkout.SessionCreateParams.paymentMethodTypes`
+  - Add support for `pendingInvoiceItemInterval` on `checkout.SessionCreateParams.subscription_data`
+  - Add support for new values `elements`, `embedded_page`, `form`, and `hosted_page` on enum `checkout.SessionCreateParams.uiMode`
+  - Add support for new value `upi` on enums `ConfirmationTokenCreateParams.payment_method_data.type`, `PaymentIntentConfirmParams.payment_method_data.type`, `PaymentIntentCreateParams.payment_method_data.type`, `PaymentIntentUpdateParams.payment_method_data.type`, `SetupIntentConfirmParams.payment_method_data.type`, `SetupIntentCreateParams.payment_method_data.type`, and `SetupIntentUpdateParams.payment_method_data.type`
+  - Add support for `metadata` on `CreditNoteCreateParams.lines[]`, `CreditNoteLineItem`, `CreditNotePreviewLinesParams.lines[]`, and `CreditNotePreviewParams.lines[]`
+  - Add support for new value `upi` on enums `CustomerListPaymentMethodsParams.type`, `PaymentMethodCreateParams.type`, and `PaymentMethodListParams.type`
+  - Add support for `quantityDecimal` on `InvoiceAddLinesParams.lines[]`, `InvoiceCreatePreviewParams.invoice_items[]`, `InvoiceItemCreateParams`, `InvoiceItemUpdateParams`, `InvoiceItem`, `InvoiceLineItemUpdateParams`, `InvoiceLineItem`, and `InvoiceUpdateLinesParams.lines[]`
+  - ⚠️ Add support for `level` on `issuing.AuthorizationCreateParams.risk_assessment.card_testing_risk` and `issuing.AuthorizationCreateParams.risk_assessment.merchant_dispute_risk`
+  - ⚠️ Remove support for `riskLevel` on `issuing.AuthorizationCreateParams.risk_assessment.card_testing_risk` and `issuing.AuthorizationCreateParams.risk_assessment.merchant_dispute_risk`
+  - Add support for `lifecycleControls` on `issuing.CardCreateParams` and `issuing.Card`
+  - Add support for `cryptogram`, `electronicCommerceIndicator`, `exemptionIndicatorApplied`, and `exemptionIndicator` on `PaymentAttemptRecord.payment_method_details.card.three_d_secure` and `PaymentRecord.payment_method_details.card.three_d_secure`
+  - Add support for `upiHandleRedirectOrDisplayQrCode` on `PaymentIntent.next_action` and `SetupIntent.next_action`
+  - Add support for new value `upi` on enums `PaymentLinkCreateParams.paymentMethodTypes` and `PaymentLinkUpdateParams.paymentMethodTypes`
+  - Add support for `recommendedAction` and `signals` on `radar.PaymentEvaluation`
+  - ⚠️ Remove support for `insights` on `radar.PaymentEvaluation`
+  - Add support for new value `crypto_fingerprint` on enum `radar.ValueListCreateParams.itemType`
+  - Add support for new value `2026-03-25.dahlia` on enum `WebhookEndpointCreateParams.apiVersion`
+  - ⚠️ Change type of `v2.core.EventDestinationCreateParams.eventsFrom` from `enum('other_accounts'|'self')` to `string`
 
 ## <a id="31-4-1"></a>31.4.1 - 2026-03-06
 * [#2165](https://github.com/stripe/stripe-java/pull/2165) Add AI Agent information to UserAgent <!-- .hark/changes/2026-03-03_xavdid_add-ai-agent.change.md -->
@@ -724,7 +724,9 @@ This release contains breaking changes (prefixed with ⚠️ below)
   - ⚠️ Move the below event related classes from `com.stripe.model.v2` to `com.stripe.model.v2.core`. This enables us to correctly match the API path to the namespace
        - `com.stripe.model.v2.Event` -> `com.stripe.model.v2.core.Event`
        - `com.stripe.model.v2.EventDestination` -> `com.stripe.model.v2.core.EventDestination`
-* ⚠️ Deprecated the V1 service accessors living directly under StripeClient(e.g. customers, products) as they were copied under the new V1 service in our [last release](https://github.com/stripe/stripe-java/releases/tag/v29.5.0). Service accessors living directly under StripeClient(e.g. customers, products) will be removed from StripeClient in a future release. E.g. <!-- .hark/changes/2025-09-30_unknown_deprecated-v1-service.change.md -->
+* ⚠️ Deprecated V1 service accessors under StripeClient <!-- .hark/changes/2025-09-30_unknown_deprecated-v1-service.change.md -->
+
+  Service accessors living directly under StripeClient (e.g. `client.customers`, `client.products`) are deprecated in favor of accessing them through the `v1` namespace:
 
   ```diff
   StripeClient client = new StripeClient("sk_test...")
@@ -733,8 +735,11 @@ This release contains breaking changes (prefixed with ⚠️ below)
   - client.customers().list()
   + client.v1().customers().list()
   ```
+
+  The top-level services will be removed from StripeClient in a future release.
+
   Refer to the [migration guide](https://github.com/stripe/stripe-java/wiki/v1-namespace-in-StripeClient) for help upgrading.
-* ⚠️ [#2040](https://github.com/stripe/stripe-java/pull/2040) , [#2058](https://github.com/stripe/stripe-java/pull/2058), [#2059](https://github.com/stripe/stripe-java/pull/2059), [#2073](https://github.com/stripe/stripe-java/pull/2073) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_ramya_2058-2059-2073.change.md -->
+* ⚠️ [#2040](https://github.com/stripe/stripe-java/pull/2040) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_ramya_2058-2059-2073.change.md -->
   * ⚠️ Remove support for `balanceReport` and `payoutReconciliationReport` on `AccountSession.components` and `AccountSessionCreateParams.components`
   * ⚠️ Change type of `InvoiceCreatePreviewParams.subscription_details.cancelAt`, `SubscriptionCreateParams.cancelAt` and `SubscriptionUpdateParams.cancelAt` from `DateTime` to `DateTime | enum('max_period_end'|'min_period_end')`
   * ⚠️ Remove support for values `saturday` and `sunday` from enums `AccountCreateParams.settings.payouts.schedule.weeklyPayoutDays` and `AccountUpdateParams.settings.payouts.schedule.weeklyPayoutDays`
@@ -1147,7 +1152,7 @@ However, [a bug](https://github.com/stripe/stripe-java/pull/1906) in the `27.x.y
 ## <a id="27-1-2"></a>27.1.2 - 2024-10-29
 * [#1906](https://github.com/stripe/stripe-java/pull/1906) Update webhook API version validation <!-- .hark/changes/2024-10-23_jar_update-webhook-api.change.md -->
   - Update webhook event processing to accept events from any API version within the supported major release
-* [#1911](https://github.com/stripe/stripe-java/pull/1911) Fixes bug [#1899](https://github.com/stripe/stripe-java/issues/1899) <!-- .hark/changes/2024-10-25_jar_fixes-bug-1899.change.md -->
+* [#1911](https://github.com/stripe/stripe-java/pull/1911) Fix `StripeException#getUserMessage()` on v1 API errors <!-- .hark/changes/2024-10-25_jar_fixes-bug-1899.change.md -->
   - Fixes the bug introduced in v27 where StripeException#getUserMessage on v1 API errors would return null instead of the error message.
 * [#1912](https://github.com/stripe/stripe-java/pull/1912) add `tolerance` argument to `parseThinEvent` <!-- .hark/changes/2024-10-28_xavdid_add-tolerance-argument.change.md -->
   - The default `tolerance` value is still what most users will want, but this fixes an oversight where it wasn't possible to set `tolerance` at all when parsing thin events
@@ -1305,27 +1310,27 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 ## <a id="26-0-0"></a>26.0.0 - 2024-06-24
 This release changes the pinned API version to `2024-06-20`.
 
-* [#1825](https://github.com/stripe/stripe-java/pull/1825) Please read the [API Changelog](https://docs.stripe.com/changelog/2024-06-20) and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_ramya_please-read-api.change.md -->
+* [#1825](https://github.com/stripe/stripe-java/pull/1825) Update generated code <!-- .hark/changes/2024-06-24_ramya_please-read-api.change.md -->
 
   ### ⚠️ Breaking changes
 
-    * Remove the unused resource `PlatformTaxFee`
-    * Rename `volume_decimal` to `quantity_decimal` on
-       * `Issuing.Transaction.purchase_details.fuel`,
-       * `issuing.AuthorizationCaptureParams.purchase_details.fuel`,
-       *  `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel`, and
-       *  `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel`
+  - Remove the unused resource `PlatformTaxFee`
+  - Rename `volume_decimal` to `quantity_decimal` on
+    - `Issuing.Transaction.purchase_details.fuel`,
+    - `issuing.AuthorizationCaptureParams.purchase_details.fuel`,
+    - `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel`, and
+    - `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel`
 
   ### Additions
 
-  * Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
-  * Add support for new values `platform_disabled`, `paused.inactivity` and `other` on enums `Capability.Requirements.disabledReason` and `Capability.FutureRequirements.disabledReason`
-  * Add support for new value `ch_uid` on enums `CustomerCreateParams.tax_id_data[].type`, `InvoiceCreatePreviewParams.customer_details.tax_ids[].type`, `InvoiceUpcomingLinesParams.customer_details.tax_ids[].type`, `InvoiceUpcomingParams.customer_details.tax_ids[].type`, `TaxIdCreateParams.type`, and `tax.CalculationCreateParams.customer_details.tax_ids[].type`
-  * Add support for `fleet` on `Issuing.Authorization`, `Issuing.Transaction.purchase_details`, `issuing.AuthorizationCaptureParams.purchase_details`, `issuing.AuthorizationCreateParams`, `issuing.TransactionCreateForceCaptureParams.purchase_details`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details`
-  * Add support for `fuel` on `Issuing.Authorization` and `issuing.AuthorizationCreateParams`
-  * Add support for `industry_product_code` and `quantity_decimal` on `Issuing.Transaction.purchase_details.fuel`, `issuing.AuthorizationCaptureParams.purchase_details.fuel`, `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel`
-  * Add support for new values `charging_minute`, `imperial_gallon`, `kilogram`, `kilowatt_hour`, and `pound` on enums `issuing.AuthorizationCaptureParams.purchase_details.fuel.unit`, `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel.unit`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel.unit`
-  * Add support for new value `2024-06-20` on enum `WebhookEndpointCreateParams.api_version`
+  - Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
+  - Add support for new values `platform_disabled`, `paused.inactivity` and `other` on enums `Capability.Requirements.disabledReason` and `Capability.FutureRequirements.disabledReason`
+  - Add support for new value `ch_uid` on enums `CustomerCreateParams.tax_id_data[].type`, `InvoiceCreatePreviewParams.customer_details.tax_ids[].type`, `InvoiceUpcomingLinesParams.customer_details.tax_ids[].type`, `InvoiceUpcomingParams.customer_details.tax_ids[].type`, `TaxIdCreateParams.type`, and `tax.CalculationCreateParams.customer_details.tax_ids[].type`
+  - Add support for `fleet` on `Issuing.Authorization`, `Issuing.Transaction.purchase_details`, `issuing.AuthorizationCaptureParams.purchase_details`, `issuing.AuthorizationCreateParams`, `issuing.TransactionCreateForceCaptureParams.purchase_details`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details`
+  - Add support for `fuel` on `Issuing.Authorization` and `issuing.AuthorizationCreateParams`
+  - Add support for `industry_product_code` and `quantity_decimal` on `Issuing.Transaction.purchase_details.fuel`, `issuing.AuthorizationCaptureParams.purchase_details.fuel`, `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel`
+  - Add support for new values `charging_minute`, `imperial_gallon`, `kilogram`, `kilowatt_hour`, and `pound` on enums `issuing.AuthorizationCaptureParams.purchase_details.fuel.unit`, `issuing.TransactionCreateForceCaptureParams.purchase_details.fuel.unit`, and `issuing.TransactionCreateUnlinkedRefundParams.purchase_details.fuel.unit`
+  - Add support for new value `2024-06-20` on enum `WebhookEndpointCreateParams.api_version`
 
 ## <a id="25-13-0"></a>25.13.0 - 2024-06-17
 * [#1823](https://github.com/stripe/stripe-java/pull/1823) Update generated code <!-- .hark/changes/2024-06-17_stripe-openapi_update-generated-code.change.md -->
@@ -1766,7 +1771,6 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="24-0-0"></a>24.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-java`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1672](https://github.com/stripe/stripe-java/pull/1672) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `legal_guardian` on `AccountPersonsParams.relationship` and `TokenCreateParams.person.relationship`
   * Add support for `additional_tos_acceptances` on `TokenCreateParams.person`
@@ -1882,8 +1886,6 @@ This release changes the pinned API version to `2023-08-16`.
   * **Behavior Changes**
     * ⚠️ `RequestOptions.getDefault()` does not apply global configuration options from `Stripe` class, all fields are initialized to `null`.
     * ⚠️ `RequestOptionsBuilder` does not apply global configuration options from `Stripe` class, all fields are initialized to `null`.
-* More information is available in the [stripe-java v23 migration guide](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v23) <!-- .hark/changes/2023-08-16_unknown_more-information-available.change.md -->
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-08-16) and carefully review the API changes before upgrading `stripe-java`. <!-- .hark/changes/2023-08-16_unknown_please-read-api.change.md -->
 * ⚠️ [#1632](https://github.com/stripe/stripe-java/pull/1632) Update generated code <!-- .hark/changes/2023-08-16_stripe-openapi_update-generated-code.change.md -->
   * ⚠️Remove support for values `custom_account_update` and `custom_account_verification` from enum `AccountLinkCreateParams.type`
     * These values are not fully operational. Please use `account_update` and `account_onboarding` instead (see [API reference](https://stripe.com/docs/api/account_links/create#create_account_link-type)).
@@ -2300,8 +2302,12 @@ This release includes breaking changes resulting from:
 
 "⚠️" symbol highlights breaking changes.
 
-* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. Read more detailed description at https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v21. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
-* Moving to use the new API version "2022-08-01". To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01 <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
+
+  Read more detailed description at https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v21.
+* Moving to use the new API version "2022-08-01". <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+
+  To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01
 * [#1407](https://github.com/stripe/stripe-java/pull/1407) Next major release changes <!-- .hark/changes/2022-08-01_pakrym_next-major-release.change.md -->
 * [#1409](https://github.com/stripe/stripe-java/pull/1409) API Updates <!-- .hark/changes/2022-08-02_pakrym_api-updates.change.md -->
 
@@ -2976,7 +2982,7 @@ This release includes breaking changes resulting from:
   * Added support for `documents` on `PersonUpdateParams`, `PersonCollectionCreateParams` and `TokenCreateParams.person`
 
 ## <a id="20-51-0"></a>20.51.0 - 2021-05-19
-* [#1211](https://github.com/stripe/stripe-java/pull/1211) , [#1205](https://github.com/stripe/stripe-java/pull/1205) API Updates <!-- .hark/changes/2021-05-20_richardm_1205-api-updates.change.md -->
+* [#1211](https://github.com/stripe/stripe-java/pull/1211) API Updates <!-- .hark/changes/2021-05-20_richardm_1205-api-updates.change.md -->
   * Add support for the `Identity.VerificationSession` and `Identity.VerificationReport` APIs.
 * [#1206](https://github.com/stripe/stripe-java/pull/1206) API Updates <!-- .hark/changes/2021-05-11_richardm_api-updates.change.md -->
   * Add support for setting `AccountUpdateParams.business_profile.support_url` and `AccountCreateParams.support_url` to `EmptyParam`.
@@ -3620,7 +3626,9 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
 * ⚠️ [#931](https://github.com/stripe/stripe-java/pull/931) Refactor HTTP headers handling <!-- .hark/changes/2020-01-14_ob_refactor-http-headers.change.md -->
 * [#934](https://github.com/stripe/stripe-java/pull/934) Add `maxNetworkRetries` as a global and per-request setting <!-- .hark/changes/2020-01-15_ob_add-maxnetworkre-global.change.md -->
 * ⚠️ [#935](https://github.com/stripe/stripe-java/pull/935) Add `StreamUtils` class <!-- .hark/changes/2020-01-15_ob_add-streamutils-class.change.md -->
-* [#869](https://github.com/stripe/stripe-java/pull/869) Major version release. Refer to our [migration guide for v17](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v17) for a list of new features and backwards incompatible changes to watch out for. <!-- .hark/changes/2020-01-15_ob_major-version-release.change.md -->
+* [#869](https://github.com/stripe/stripe-java/pull/869) Major version release. <!-- .hark/changes/2020-01-15_ob_major-version-release.change.md -->
+
+  Refer to our [migration guide for v17](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v17) for a list of new features and backwards incompatible changes to watch out for.
 * ⚠️ [#938](https://github.com/stripe/stripe-java/pull/938) Remove deprecated properties and parameters <!-- .hark/changes/2020-01-15_ob_remove-deprecated-properties.change.md -->
 * ⚠️ [#936](https://github.com/stripe/stripe-java/pull/936) Remove support for `count` and `total_count` in list objects <!-- .hark/changes/2020-01-15_ob_remove-support-count.change.md -->
 * [#939](https://github.com/stripe/stripe-java/pull/939) Update README <!-- .hark/changes/2020-01-15_ob_update-readme.change.md -->
@@ -3741,13 +3749,15 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
   * The above are technically breaking changes and should have been released with 14.0.0.
 
 ## <a id="14-0-0"></a>14.0.0 - 2019-10-18
-* [#863](https://github.com/stripe/stripe-java/pull/863) Upgrade to new API version [`2019-10-17`](https://docs.stripe.com/changelog/2019-10-17) <!-- .hark/changes/2019-10-18_ob_upgrade-new-api.change.md -->
+* [#863](https://github.com/stripe/stripe-java/pull/863) Upgrade to new API version `2019-10-17` <!-- .hark/changes/2019-10-18_ob_upgrade-new-api.change.md -->
   * Pin to API version `2019-10-17`
   * Remove `account_balance` from Customer model and parameter classes
   * Remove `billing` from Invoice, Subscription and Subscription Schedule model and parameter classes
   * Remove `start` from Subscription model
   * Remove `renewal_behavior` from Subscription Schedule parameter classes
   * **Note:** This release was missing some breaking changes. Please use 14.0.1 instead.
+
+  See [`2019-10-17`](https://docs.stripe.com/changelog/2019-10-17).
 
 ## <a id="13-3-0"></a>13.3.0 - 2019-10-17
 * [#858](https://github.com/stripe/stripe-java/pull/858) Stop propagating UnsupportedEncodingException <!-- .hark/changes/2019-10-16_ob_stop-propagating-unsupportede.change.md -->
@@ -3768,7 +3778,9 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
   * Add support for `deviceType` on `ReaderListParams`
 
 ## <a id="13-0-0"></a>13.0.0 - 2019-10-08
-* [#853](https://github.com/stripe/stripe-java/pull/853) Upgrade to new API version [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08) <!-- .hark/changes/2019-10-09_ob_upgrade-new-api.change.md -->
+* [#853](https://github.com/stripe/stripe-java/pull/853) Upgrade to new API version `2019-10-08` <!-- .hark/changes/2019-10-09_ob_upgrade-new-api.change.md -->
+
+  See [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08).
 
 ## <a id="12-2-0"></a>12.2.0 - 2019-10-08
 * [#851](https://github.com/stripe/stripe-java/pull/851) Update `README.md` <!-- .hark/changes/2019-10-07_ob_update-readme-md.change.md -->
@@ -3837,9 +3849,11 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
 * [#826](https://github.com/stripe/stripe-java/pull/826) Add support for `executive` on `Person` create, update and list <!-- .hark/changes/2019-08-15_remi_add-support-executive.change.md -->
 
 ## <a id="11-0-0"></a>11.0.0 - 2019-08-14
-* [#825](https://github.com/stripe/stripe-java/pull/825) Move to API version [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14) <!-- .hark/changes/2019-08-14_ob_move-api-version.change.md -->
+* [#825](https://github.com/stripe/stripe-java/pull/825) Move to API version `2019-08-14` <!-- .hark/changes/2019-08-14_ob_move-api-version.change.md -->
   * Rename `platform_payments` to `transfers` in `Account`
   * Introduce `executive` as a relationship on `Person`
+
+  See [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14).
 
 ## <a id="10-15-0"></a>10.15.0 - 2019-08-14
 * [#824](https://github.com/stripe/stripe-java/pull/824) Update generated code <!-- .hark/changes/2019-08-14_ob_update-generated-code.change.md -->
@@ -4016,7 +4030,9 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
 * [#723](https://github.com/stripe/stripe-java/pull/723) Use `Optional` for unsafe event data object deserialization <!-- .hark/changes/2019-04-08_mickjermsurawong_use-optional-unsafe.change.md -->
 * [#713](https://github.com/stripe/stripe-java/pull/713) Use ErrorProne in builds <!-- .hark/changes/2019-04-08_ob_use-errorprone-builds.change.md -->
 * [#730](https://github.com/stripe/stripe-java/pull/730) Add support for typed parameters for non-autogenerated classes (`EphemeralKey`, `Event` and `File`) <!-- .hark/changes/2019-04-09_mickjermsurawong_add-support-typed.change.md -->
-* [#700](https://github.com/stripe/stripe-java/pull/700) Major version release. Refer to our [migration guide for v9](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v9) for a list of backward incompatible changes to watch out for. <!-- .hark/changes/2019-04-09_mickjermsurawong_major-version-release.change.md -->
+* [#700](https://github.com/stripe/stripe-java/pull/700) Major version release. <!-- .hark/changes/2019-04-09_mickjermsurawong_major-version-release.change.md -->
+
+  Refer to our [migration guide for v9](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v9) for a list of backward incompatible changes to watch out for.
 
   Pull requests included in this release:
 * [#729](https://github.com/stripe/stripe-java/pull/729) Add missing Javadoc for non-autogenerated classes (`EphemeralKey`, `Event` and `File`) <!-- .hark/changes/2019-04-09_ob_add-missing-javadoc.change.md -->
@@ -4033,7 +4049,9 @@ Pull requests included in this release (cf. [#869](https://github.com/stripe/str
 * [#701](https://github.com/stripe/stripe-java/pull/701) Fix java doc on deprecated `EventData#getObject` and `Event#getDataObjectDeserializer` <!-- .hark/changes/2019-03-20_mickjermsurawong_fix-java-doc.change.md -->
 
 ## <a id="8-0-0"></a>8.0.0 - 2019-03-19
-* [#662](https://github.com/stripe/stripe-java/pull/662) Major version release. Supports a pinned API version [2019-03-14](https://docs.stripe.com/changelog/2019-03-14). Refer to our [migration guide for v8](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8) for API upgrade guide and lists of backwards incompatible changes to watch out for. <!-- .hark/changes/2019-03-19_mickjermsurawong_major-version-release.change.md -->
+* [#662](https://github.com/stripe/stripe-java/pull/662) Major version release. <!-- .hark/changes/2019-03-19_mickjermsurawong_major-version-release.change.md -->
+
+  Supports a pinned API version [2019-03-14](https://docs.stripe.com/changelog/2019-03-14). Refer to our [migration guide for v8](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8) for API upgrade guide and lists of backwards incompatible changes to watch out for.
 
 ## <a id="7-29-0"></a>7.29.0 - 2019-03-18
 * [#695](https://github.com/stripe/stripe-java/pull/695) Add support for `payment_intent` on `Charge`. <!-- .hark/changes/2019-03-19_remi_add-support-paymentinten.change.md -->
@@ -4169,7 +4187,9 @@ Pull requests included in this release:
 
 ## <a id="6-8-0"></a>6.8.0 - 2018-08-28
 * [#579](https://github.com/stripe/stripe-java/pull/579) Add `authorizationCode` to `Charge` <!-- .hark/changes/2018-08-28_ob_add-authorizatio-charge.change.md -->
-* [#577](https://github.com/stripe/stripe-java/pull/577) Update `Customer` and `Plan` models for API version [2018-08-23](https://docs.stripe.com/changelog/2018-08-23) <!-- .hark/changes/2018-08-28_ob_update-customer-plan.change.md -->
+* [#577](https://github.com/stripe/stripe-java/pull/577) Update `Customer` and `Plan` models for API version 2018-08-23 <!-- .hark/changes/2018-08-28_ob_update-customer-plan.change.md -->
+
+  See [2018-08-23](https://docs.stripe.com/changelog/2018-08-23).
 
 ## <a id="6-7-0"></a>6.7.0 - 2018-08-27
 * [#575](https://github.com/stripe/stripe-java/pull/575) Remove support for `BitcoinReceiver` write-actions <!-- .hark/changes/2018-08-27_tomer_remove-support-bitcoinrecei.change.md -->
@@ -4408,7 +4428,9 @@ Pull requests included in this release:
 * Add support for `available_payout_methods` to `Card` model <!-- .hark/changes/2017-04-12_unknown_add-support-availablepay.change.md -->
 
 ## <a id="4-2-0"></a>4.2.0 - 2017-04-06
-* Add support for payouts; see: https://docs.stripe.com/changelog/2017-04-06 <!-- .hark/changes/2017-04-06_unknown_add-support-payouts.change.md -->
+* Add support for payouts <!-- .hark/changes/2017-04-06_unknown_add-support-payouts.change.md -->
+
+  See https://docs.stripe.com/changelog/2017-04-06.
 
 ## <a id="4-1-0"></a>4.1.0 - 2017-04-04
 * Make `rule` under `ChargeOutcome` expandable <!-- .hark/changes/2017-04-04_unknown_make-rule-under.change.md -->
@@ -4568,7 +4590,7 @@ Pull requests included in this release:
 * Bugfix `setTransfer` on `Reversal` <!-- .hark/changes/2015-10-07_unknown_bugfix-settransfer-reversal.change.md -->
 
 ## <a id="1-37-0"></a>1.37.0 - 2015-09-14
-* Products, SKUs, and Orders -- https://stripe.com/relay <!-- .hark/changes/2015-09-14_unknown_products-skus-orders.change.md -->
+* Add Products, SKUs, and Orders <!-- .hark/changes/2015-09-14_unknown_products-skus-orders.change.md -->
 
 ## <a id="1-36-0"></a>1.36.0 - 2015-09-11
 * Add support for new rate limiting responses. <!-- .hark/changes/2015-09-11_unknown_add-support-new.change.md -->
@@ -4634,11 +4656,15 @@ Pull requests included in this release:
 ## <a id="1-24-0"></a>1.24.0 - 2014-12-23
 * The ability to post multipart/form-data was added <!-- .hark/changes/2014-12-23_unknown_ability-post-multipart.change.md -->
 * Requests can now hit different base endpoints, by passing in `apiBase` when creating URLs <!-- .hark/changes/2014-12-23_unknown_requests-can-now.change.md -->
-* Support for the file upload endpoints was added. Documentation is available at https://stripe.com/docs/api#file_uploads <!-- .hark/changes/2014-12-23_unknown_support-file-upload.change.md -->
+* Support for the file upload endpoints was added. <!-- .hark/changes/2014-12-23_unknown_support-file-upload.change.md -->
+
+  Documentation is available at https://stripe.com/docs/api#file_uploads
 * Support for fraud reporting (marking charges as safe or fraudulent) was added <!-- .hark/changes/2014-12-23_unknown_support-fraud-reporting.change.md -->
 
 ## <a id="1-23-0"></a>1.23.0 - 2014-12-08
-* Dispute Evidence has been updated to reflect the new version of Dispute evidence format introduced as part of api version 2014-12-08. See https://docs.stripe.com/changelog/2014-12-08 for details <!-- .hark/changes/2014-12-08_unknown_dispute-evidence-updated.change.md -->
+* Dispute Evidence has been updated to reflect the new version of Dispute evidence format introduced as part of api version 2014-12-08. <!-- .hark/changes/2014-12-08_unknown_dispute-evidence-updated.change.md -->
+
+  See https://docs.stripe.com/changelog/2014-12-08 for details
 * Java 1.5 support dropped. We strongly suggest using newer versions of Java due to runtime, VM, language, and syntax improvements <!-- .hark/changes/2014-12-08_unknown_java-1-5.change.md -->
 
 ## <a id="1-22-0"></a>1.22.0 - 2014-12-03
@@ -4668,7 +4694,9 @@ Pull requests included in this release:
 * A few non-breaking general cleanups <!-- .hark/changes/2014-09-29_unknown_few-non-breaking.change.md -->
 
 ## <a id="1-18-0"></a>1.18.0 - 2014-08-25
-* Added isChargeRefundable and balanceTransactions to Dispute https://docs.stripe.com/changelog/2014-08-20 <!-- .hark/changes/2014-08-25_unknown_added-ischargerefu-balancetrans.change.md -->
+* Added isChargeRefundable and balanceTransactions to Dispute <!-- .hark/changes/2014-08-25_unknown_added-ischargerefu-balancetrans.change.md -->
+
+  See https://docs.stripe.com/changelog/2014-08-20.
 
 ## <a id="1-17-0"></a>1.17.0 - 2014-08-19
 * Added metadata to Coupons <!-- .hark/changes/2014-08-19_unknown_added-metadata-coupons.change.md -->
@@ -4704,7 +4732,9 @@ Pull requests included in this release:
 * Upgrade customer, charge, and coupon collections to new pagination style <!-- .hark/changes/2014-04-07_unknown_upgrade-customer-charge.change.md -->
 
 ## <a id="1-10-0"></a>1.10.0 - 2014-03-28
-* Support for newstyle pagination API (https://groups.google.com/a/lists.stripe.com/forum/#!topic/api-announce/29sLxmICA9E) <!-- .hark/changes/2014-03-28_unknown_support-newstyle-pagination.change.md -->
+* Support for newstyle pagination API <!-- .hark/changes/2014-03-28_unknown_support-newstyle-pagination.change.md -->
+
+  See https://groups.google.com/a/lists.stripe.com/forum/#!topic/api-announce/29sLxmICA9E.
 
 ## <a id="1-9-0"></a>1.9.0 - 2014-03-17
 * Preserve original 'threaqd null ids through to requests' behavior <!-- .hark/changes/2014-03-17_unknown_preserve-original-threaqd.change.md -->

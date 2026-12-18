@@ -1,8 +1,10 @@
 ---
-title: Deprecated the V1 service accessors living directly under StripeClient(e.g. customers, products) as they were copied under the new V1 service in our [last release](https://github.com/stripe/stripe-java/releases/tag/v29.5.0). Service accessors living directly under StripeClient(e.g. customers, products) will be removed from StripeClient in a future release. E.g.
+title: Deprecated V1 service accessors under StripeClient
 semver_level: major
 released_in_version: 30.0.0
 ---
+
+Service accessors living directly under StripeClient (e.g. `client.customers`, `client.products`) are deprecated in favor of accessing them through the `v1` namespace:
 
 ```diff
 StripeClient client = new StripeClient("sk_test...")
@@ -11,4 +13,7 @@ StripeClient client = new StripeClient("sk_test...")
 - client.customers().list()
 + client.v1().customers().list()
 ```
+
+The top-level services will be removed from StripeClient in a future release.
+
 Refer to the [migration guide](https://github.com/stripe/stripe-java/wiki/v1-namespace-in-StripeClient) for help upgrading.
