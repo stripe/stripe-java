@@ -20,7 +20,7 @@ public final class V1BillingMeterErrorReportTriggeredEvent extends Event {
   @Getter
   @Setter
   public static final class EventData {
-    /** Extra field included in the event's {@code data} when fetched from /v2/events. */
+    /** Extra field included in the event's {@code data} when fetched from /v2/core/events. */
     @SerializedName("developer_message_summary")
     String developerMessageSummary;
     /** This contains information about why meter error happens. */
@@ -48,8 +48,8 @@ public final class V1BillingMeterErrorReportTriggeredEvent extends Event {
          * <p>One of {@code archived_meter}, {@code meter_event_customer_not_found}, {@code
          * meter_event_dimension_count_too_high}, {@code meter_event_invalid_value}, {@code
          * meter_event_no_customer_defined}, {@code meter_event_value_too_many_digits}, {@code
-         * missing_dimension_payload_keys}, {@code no_meter}, {@code timestamp_in_future}, or {@code
-         * timestamp_too_far_in_past}.
+         * missing_dimension_payload_keys}, {@code missing_tenant_payload_keys}, {@code no_meter},
+         * {@code timestamp_in_future}, or {@code timestamp_too_far_in_past}.
          */
         @SerializedName("code")
         String code;

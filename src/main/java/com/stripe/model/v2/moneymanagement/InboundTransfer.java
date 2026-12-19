@@ -109,7 +109,10 @@ public class InboundTransfer extends StripeObject implements HasId {
       @SerializedName("type")
       String type;
 
-      /** The destination US bank account identifier. eg &quot;usba_***&quot;. */
+      /**
+       * The ID of the US bank account credential debited for this InboundTransfer, for example
+       * {@code usba_...}.
+       */
       @SerializedName("us_bank_account")
       String usBankAccount;
     }

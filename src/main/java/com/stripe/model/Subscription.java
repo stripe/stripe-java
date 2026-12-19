@@ -218,6 +218,9 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
   /**
    * The most recent invoice this subscription has generated over its lifecycle (for example, when
    * it cycles or is updated).
+   *
+   * <p>If the latest invoice is revised using invoice revisions, then the revised invoice will be
+   * attached as the latest invoice when it is finalized.
    */
   @SerializedName("latest_invoice")
   @Getter(lombok.AccessLevel.NONE)
@@ -2800,9 +2803,10 @@ public class Subscription extends ApiResource implements HasId, MetadataStore<Su
     Long trialEnd;
 
     /**
-     * Indicates if a plan's {@code trial_period_days} should be applied to the subscription.
-     * Setting {@code trial_end} per subscription is preferred, and this defaults to {@code false}.
-     * Setting this flag to {@code true} together with {@code trial_end} is not allowed. See <a
+     * Indicates whether the subscription inherits a plan's {@code trial_period_days} or the trial
+     * period of a price specified in {@code items[].price}. Setting {@code trial_end} per
+     * subscription is preferred, and this defaults to {@code false}. Setting this flag to {@code
+     * true} together with {@code trial_end} is not allowed. See <a
      * href="https://docs.stripe.com/billing/subscriptions/trials/free-trials">Using trial periods
      * on subscriptions</a> to learn more.
      */

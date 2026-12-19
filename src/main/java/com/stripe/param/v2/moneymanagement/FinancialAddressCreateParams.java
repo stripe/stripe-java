@@ -24,16 +24,14 @@ public class FinancialAddressCreateParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /**
-   * <strong>Required.</strong> The ID of the FinancialAccount the new FinancialAddress should be
-   * associated with.
-   */
+  /** The ID of the FinancialAccount the new FinancialAddress should be associated with. */
   @SerializedName("financial_account")
   String financialAccount;
 
   /**
-   * <strong>Required.</strong> The type of FinancialAddress to create. Must agree with which branch
-   * of financial_address_type_properties is set.
+   * <strong>Required.</strong> The type of FinancialAddress to create: bank_account or
+   * crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash
+   * FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
    */
   @SerializedName("type")
   Type type;
@@ -100,18 +98,16 @@ public class FinancialAddressCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /**
-     * <strong>Required.</strong> The ID of the FinancialAccount the new FinancialAddress should be
-     * associated with.
-     */
+    /** The ID of the FinancialAccount the new FinancialAddress should be associated with. */
     public Builder setFinancialAccount(String financialAccount) {
       this.financialAccount = financialAccount;
       return this;
     }
 
     /**
-     * <strong>Required.</strong> The type of FinancialAddress to create. Must agree with which
-     * branch of financial_address_type_properties is set.
+     * <strong>Required.</strong> The type of FinancialAddress to create: bank_account or
+     * crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash
+     * FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
      */
     public Builder setType(FinancialAddressCreateParams.Type type) {
       this.type = type;

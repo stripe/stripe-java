@@ -1428,6 +1428,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @SerializedName("mandate")
       String mandate;
 
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the
+       * payment.
+       */
+      @SerializedName("payment_reference")
+      String paymentReference;
+
       /** Transit number of the bank account. */
       @SerializedName("transit_number")
       String transitNumber;
@@ -1638,6 +1645,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       /** ID of the mandate used to make this payment. */
       @SerializedName("mandate")
       String mandate;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the
+       * payment.
+       */
+      @SerializedName("payment_reference")
+      String paymentReference;
     }
 
     /**
@@ -1668,6 +1682,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       /** ID of the mandate used to make this payment. */
       @SerializedName("mandate")
       String mandate;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the
+       * payment.
+       */
+      @SerializedName("payment_reference")
+      String paymentReference;
 
       /** Sort code of the bank account. (e.g., {@code 10-20-30}) */
       @SerializedName("sort_code")
@@ -4179,6 +4200,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       @SerializedName("last4")
       String last4;
 
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the
+       * payment.
+       */
+      @SerializedName("payment_reference")
+      String paymentReference;
+
       /** The suffix of the bank account number. */
       @SerializedName("suffix")
       String suffix;
@@ -4617,6 +4645,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
        */
       @SerializedName("mandate")
       String mandate;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the
+       * payment.
+       */
+      @SerializedName("payment_reference")
+      String paymentReference;
     }
 
     /**
@@ -4864,6 +4899,13 @@ public class Charge extends ApiResource implements MetadataStore<Charge>, Balanc
       /** Reference number to locate ACH payments with customer's bank. */
       @SerializedName("payment_reference")
       String paymentReference;
+
+      /**
+       * Reference number of the ACH return entry sent by the customer's bank when this payment was
+       * returned.
+       */
+      @SerializedName("return_reference")
+      String returnReference;
 
       /** Routing number of the bank account. */
       @SerializedName("routing_number")
