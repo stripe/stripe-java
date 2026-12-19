@@ -109,6 +109,10 @@ public class Transaction extends ApiResource
   @Setter(lombok.AccessLevel.NONE)
   ExpandableField<Dispute> dispute;
 
+  /** Details about the credential used on this transaction, if flexed. */
+  @SerializedName("flexible_credential")
+  FlexibleCredential flexibleCredential;
+
   /** Unique identifier for the object. */
   @Getter(onMethod_ = {@Override})
   @SerializedName("id")
@@ -691,6 +695,23 @@ public class Transaction extends ApiResource
         String type;
       }
     }
+  }
+
+  /**
+   * For more details about FlexibleCredential, please refer to the <a
+   * href="https://docs.stripe.com/api">API Reference.</a>
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class FlexibleCredential extends StripeObject {
+    /**
+     * The funding source of the secondary credential.
+     *
+     * <p>One of {@code credit}, {@code debit}, or {@code prepaid}.
+     */
+    @SerializedName("funding")
+    String funding;
   }
 
   /**

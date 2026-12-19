@@ -449,6 +449,9 @@ public class InvoiceRenderingTemplate extends ApiResource
       @Setter
       @EqualsAndHashCode(callSuper = false)
       public static class Block extends StripeObject {
+        @SerializedName("custom_html_cel")
+        CustomHtmlCel customHtmlCel;
+
         @SerializedName("custom_plain_text")
         CustomPlainText customPlainText;
 
@@ -462,13 +465,44 @@ public class InvoiceRenderingTemplate extends ApiResource
         /**
          * The type of content block
          *
-         * <p>One of {@code custom_plain_text}, {@code custom_plain_text_cel}, {@code
-         * footer_content}, {@code invoice_details}, {@code line_items}, {@code parties}, {@code
-         * payment_remittance_instructions}, {@code status_and_memo}, {@code tax_footnotes}, or
-         * {@code title_and_logo}.
+         * <p>One of {@code custom_html_cel}, {@code custom_plain_text}, {@code
+         * custom_plain_text_cel}, {@code footer_content}, {@code invoice_details}, {@code
+         * line_items}, {@code parties}, {@code payment_remittance_instructions}, {@code qr_code},
+         * {@code status_and_memo}, {@code tax_footnotes}, or {@code title_and_logo}.
          */
         @SerializedName("type")
         String type;
+
+        /**
+         * For more details about CustomHtmlCel, please refer to the <a
+         * href="https://docs.stripe.com/api">API Reference.</a>
+         */
+        @Getter
+        @Setter
+        @EqualsAndHashCode(callSuper = false)
+        public static class CustomHtmlCel extends StripeObject {
+          /**
+           * The inline CEL expression for this block. Present only when {@code type} is {@code
+           * code_snippet}.
+           */
+          @SerializedName("code_snippet")
+          String codeSnippet;
+
+          /**
+           * ID of the File that contains the CEL expression for this block. Present only when
+           * {@code type} is {@code file}.
+           */
+          @SerializedName("file")
+          String file;
+
+          /**
+           * Where the CEL expression for this block comes from.
+           *
+           * <p>One of {@code code_snippet}, or {@code file}.
+           */
+          @SerializedName("type")
+          String type;
+        }
 
         /**
          * For more details about CustomPlainText, please refer to the <a

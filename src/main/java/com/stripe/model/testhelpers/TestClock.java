@@ -25,6 +25,11 @@ import lombok.Setter;
  * observe webhooks and state changes. After the clock advances, you can either validate the current
  * state of your scenario (and test your assumptions), change the current state of your scenario
  * (and test more complex scenarios), or keep advancing forward in time.
+ *
+ * <p>By default, you can attach up to three customers to each test clock. If you need more
+ * customers than your <a
+ * href="https://stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions">test clock
+ * limit</a> allows, use multiple test clocks.
  */
 @Getter
 @Setter

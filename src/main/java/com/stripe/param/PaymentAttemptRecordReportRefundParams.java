@@ -724,10 +724,7 @@ public class PaymentAttemptRecordReportRefundParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
-    /**
-     * <strong>Required.</strong> When the reported refund completed. Measured in seconds since the
-     * Unix epoch.
-     */
+    /** When the reported refund completed. Measured in seconds since the Unix epoch. */
     @SerializedName("refunded_at")
     Long refundedAt;
 
@@ -778,10 +775,7 @@ public class PaymentAttemptRecordReportRefundParams extends ApiRequestParams {
         return this;
       }
 
-      /**
-       * <strong>Required.</strong> When the reported refund completed. Measured in seconds since
-       * the Unix epoch.
-       */
+      /** When the reported refund completed. Measured in seconds since the Unix epoch. */
       public Builder setRefundedAt(Long refundedAt) {
         this.refundedAt = refundedAt;
         return this;

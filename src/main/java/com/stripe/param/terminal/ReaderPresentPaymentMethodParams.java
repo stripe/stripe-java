@@ -462,6 +462,9 @@ public class ReaderPresentPaymentMethodParams extends ApiRequestParams {
     }
 
     public enum Brand implements ApiRequestParams.EnumParam {
+      @SerializedName("fiserv_valuelink")
+      FISERV_VALUELINK("fiserv_valuelink"),
+
       @SerializedName("svs")
       SVS("svs");
 

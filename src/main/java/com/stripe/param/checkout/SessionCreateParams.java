@@ -260,7 +260,16 @@ public class SessionCreateParams extends ApiRequestParams {
   @SerializedName("integration_identifier")
   String integrationIdentifier;
 
-  /** Generate a post-purchase Invoice for one-time payments. */
+  /**
+   * Generate a post-purchase Invoice for one-time payments.
+   *
+   * <p>You can't use {@code invoice_creation} with manual capture. If you set {@code
+   * payment_intent_data.capture_method} to {@code manual}, omit {@code invoice_creation}. For
+   * supported payment methods, <a
+   * href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+   * PaymentIntent</a> when its status is {@code requires_capture} and before the authorization
+   * expires.
+   */
   @SerializedName("invoice_creation")
   InvoiceCreation invoiceCreation;
 
@@ -1308,7 +1317,16 @@ public class SessionCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Generate a post-purchase Invoice for one-time payments. */
+    /**
+     * Generate a post-purchase Invoice for one-time payments.
+     *
+     * <p>You can't use {@code invoice_creation} with manual capture. If you set {@code
+     * payment_intent_data.capture_method} to {@code manual}, omit {@code invoice_creation}. For
+     * supported payment methods, <a
+     * href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+     * PaymentIntent</a> when its status is {@code requires_capture} and before the authorization
+     * expires.
+     */
     public Builder setInvoiceCreation(SessionCreateParams.InvoiceCreation invoiceCreation) {
       this.invoiceCreation = invoiceCreation;
       return this;

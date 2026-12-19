@@ -2155,7 +2155,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
           /**
            * The brand of the destination gift card collected on the reader.
            *
-           * <p>Equal to {@code svs}.
+           * <p>One of {@code fiserv_valuelink}, or {@code svs}.
            */
           @SerializedName("brand")
           String brand;

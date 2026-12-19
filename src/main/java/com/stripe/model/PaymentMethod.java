@@ -2433,7 +2433,7 @@ public class PaymentMethod extends ApiResource implements HasId, MetadataStore<P
     /**
      * The brand of the gift card.
      *
-     * <p>Equal to {@code svs}.
+     * <p>One of {@code fiserv_valuelink}, or {@code svs}.
      */
     @SerializedName("brand")
     String brand;

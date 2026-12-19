@@ -252,10 +252,10 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
     Map<String, Object> extraParams;
 
     /**
-     * <strong>Required.</strong> ID for the Radar Session to associate with the payment evaluation.
-     * A <a href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a snapshot of
-     * the browser metadata and device details that help Radar make more accurate predictions on
-     * your payments.
+     * ID for the Radar Session to associate with the payment evaluation. A <a
+     * href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a snapshot of the
+     * browser metadata and device details that help Radar make more accurate predictions on your
+     * payments.
      */
     @SerializedName("radar_session")
     String radarSession;
@@ -322,10 +322,10 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
       }
 
       /**
-       * <strong>Required.</strong> ID for the Radar Session to associate with the payment
-       * evaluation. A <a href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a
-       * snapshot of the browser metadata and device details that help Radar make more accurate
-       * predictions on your payments.
+       * ID for the Radar Session to associate with the payment evaluation. A <a
+       * href="https://docs.stripe.com/radar/radar-session">Radar Session</a> is a snapshot of the
+       * browser metadata and device details that help Radar make more accurate predictions on your
+       * payments.
        */
       public Builder setRadarSession(String radarSession) {
         this.radarSession = radarSession;
@@ -1420,7 +1420,7 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
-      /** <strong>Required.</strong> ID of the payment method used in this payment evaluation. */
+      /** ID of the payment method used in this payment evaluation. */
       @SerializedName("payment_method")
       String paymentMethod;
 
@@ -1534,7 +1534,7 @@ public class PaymentEvaluationCreateParams extends ApiRequestParams {
           return this;
         }
 
-        /** <strong>Required.</strong> ID of the payment method used in this payment evaluation. */
+        /** ID of the payment method used in this payment evaluation. */
         public Builder setPaymentMethod(String paymentMethod) {
           this.paymentMethod = paymentMethod;
           return this;

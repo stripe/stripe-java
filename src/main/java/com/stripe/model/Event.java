@@ -208,6 +208,7 @@ public class Event extends ApiResource implements HasId {
    * payout.reconciliation_completed}, {@code payout.updated}, {@code person.created}, {@code
    * person.deleted}, {@code person.updated}, {@code plan.created}, {@code plan.deleted}, {@code
    * plan.updated}, {@code price.created}, {@code price.deleted}, {@code price.updated}, {@code
+   * pricing_group.created}, {@code pricing_group.deleted}, {@code pricing_group.updated}, {@code
    * privacy.redaction_job.canceled}, {@code privacy.redaction_job.created}, {@code
    * privacy.redaction_job.ready}, {@code privacy.redaction_job.succeeded}, {@code
    * privacy.redaction_job.validation_error}, {@code product.created}, {@code product.deleted},
