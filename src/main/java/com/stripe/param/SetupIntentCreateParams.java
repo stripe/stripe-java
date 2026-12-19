@@ -1624,9 +1624,9 @@ public class SetupIntentCreateParams extends ApiRequestParams {
     Twint twint;
 
     /**
-     * <strong>Required.</strong> The type of the PaymentMethod. An additional hash is included on
-     * the PaymentMethod with a name matching this value. It contains additional information
-     * specific to the PaymentMethod type.
+     * The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a
+     * name matching this value. It contains additional information specific to the PaymentMethod
+     * type.
      */
     @SerializedName("type")
     Type type;
@@ -2661,9 +2661,9 @@ public class SetupIntentCreateParams extends ApiRequestParams {
       }
 
       /**
-       * <strong>Required.</strong> The type of the PaymentMethod. An additional hash is included on
-       * the PaymentMethod with a name matching this value. It contains additional information
-       * specific to the PaymentMethod type.
+       * The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a
+       * name matching this value. It contains additional information specific to the PaymentMethod
+       * type.
        */
       public Builder setType(SetupIntentCreateParams.PaymentMethodData.Type type) {
         this.type = type;

@@ -3,6 +3,7 @@ package com.stripe.param.v2.billing;
 
 import com.google.gson.annotations.SerializedName;
 import com.stripe.net.ApiRequestParams;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,6 +14,14 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class ContractCancelParams extends ApiRequestParams {
+  /** Optional cancellation comment. */
+  @SerializedName("comment")
+  String comment;
+
+  /** When cancellation takes effect. Requests immediate cancellation if omitted. */
+  @SerializedName("effective_at")
+  EffectiveAt effectiveAt;
+
   /**
    * Map of extra parameters for custom features not available in this client library. The content
    * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -21,6 +30,10 @@ public class ContractCancelParams extends ApiRequestParams {
    */
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
+
+  /** Optional cancellation feedback. */
+  @SerializedName("feedback")
+  Feedback feedback;
 
   /**
    * Extra data to add to the response. The response doesn't contain the contract's terms or billing
@@ -48,11 +61,17 @@ public class ContractCancelParams extends ApiRequestParams {
   List<ContractCancelParams.Term> terms;
 
   private ContractCancelParams(
+      String comment,
+      EffectiveAt effectiveAt,
       Map<String, Object> extraParams,
+      Feedback feedback,
       List<ContractCancelParams.Include> include,
       ProrationBehavior prorationBehavior,
       List<ContractCancelParams.Term> terms) {
+    this.comment = comment;
+    this.effectiveAt = effectiveAt;
     this.extraParams = extraParams;
+    this.feedback = feedback;
     this.include = include;
     this.prorationBehavior = prorationBehavior;
     this.terms = terms;
@@ -63,7 +82,13 @@ public class ContractCancelParams extends ApiRequestParams {
   }
 
   public static class Builder {
+    private String comment;
+
+    private EffectiveAt effectiveAt;
+
     private Map<String, Object> extraParams;
+
+    private Feedback feedback;
 
     private List<ContractCancelParams.Include> include;
 
@@ -74,7 +99,25 @@ public class ContractCancelParams extends ApiRequestParams {
     /** Finalize and obtain parameter instance from this builder. */
     public ContractCancelParams build() {
       return new ContractCancelParams(
-          this.extraParams, this.include, this.prorationBehavior, this.terms);
+          this.comment,
+          this.effectiveAt,
+          this.extraParams,
+          this.feedback,
+          this.include,
+          this.prorationBehavior,
+          this.terms);
+    }
+
+    /** Optional cancellation comment. */
+    public Builder setComment(String comment) {
+      this.comment = comment;
+      return this;
+    }
+
+    /** When cancellation takes effect. Requests immediate cancellation if omitted. */
+    public Builder setEffectiveAt(ContractCancelParams.EffectiveAt effectiveAt) {
+      this.effectiveAt = effectiveAt;
+      return this;
     }
 
     /**
@@ -100,6 +143,12 @@ public class ContractCancelParams extends ApiRequestParams {
         this.extraParams = new HashMap<>();
       }
       this.extraParams.putAll(map);
+      return this;
+    }
+
+    /** Optional cancellation feedback. */
+    public Builder setFeedback(ContractCancelParams.Feedback feedback) {
+      this.feedback = feedback;
       return this;
     }
 
@@ -164,6 +213,109 @@ public class ContractCancelParams extends ApiRequestParams {
       }
       this.terms.addAll(elements);
       return this;
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class EffectiveAt {
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    /** The cancellation timestamp. Required only when {@code type} is {@code timestamp}. */
+    @SerializedName("timestamp")
+    Instant timestamp;
+
+    /** <strong>Required.</strong> How to determine the cancellation timestamp. */
+    @SerializedName("type")
+    Type type;
+
+    private EffectiveAt(Map<String, Object> extraParams, Instant timestamp, Type type) {
+      this.extraParams = extraParams;
+      this.timestamp = timestamp;
+      this.type = type;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private Map<String, Object> extraParams;
+
+      private Instant timestamp;
+
+      private Type type;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public ContractCancelParams.EffectiveAt build() {
+        return new ContractCancelParams.EffectiveAt(this.extraParams, this.timestamp, this.type);
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * ContractCancelParams.EffectiveAt#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link ContractCancelParams.EffectiveAt#extraParams} for the field documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+
+      /** The cancellation timestamp. Required only when {@code type} is {@code timestamp}. */
+      public Builder setTimestamp(Instant timestamp) {
+        this.timestamp = timestamp;
+        return this;
+      }
+
+      /** <strong>Required.</strong> How to determine the cancellation timestamp. */
+      public Builder setType(ContractCancelParams.EffectiveAt.Type type) {
+        this.type = type;
+        return this;
+      }
+    }
+
+    public enum Type implements ApiRequestParams.EnumParam {
+      @SerializedName("billing_period_end")
+      BILLING_PERIOD_END("billing_period_end"),
+
+      @SerializedName("now")
+      NOW("now"),
+
+      @SerializedName("timestamp")
+      TIMESTAMP("timestamp"),
+
+      @SerializedName("time_commitment_end")
+      TIME_COMMITMENT_END("time_commitment_end");
+
+      @Getter(onMethod_ = {@Override})
+      private final String value;
+
+      Type(String value) {
+        this.value = value;
+      }
     }
   }
 
@@ -403,6 +555,39 @@ public class ContractCancelParams extends ApiRequestParams {
       ProrationBehavior(String value) {
         this.value = value;
       }
+    }
+  }
+
+  public enum Feedback implements ApiRequestParams.EnumParam {
+    @SerializedName("customer_service")
+    CUSTOMER_SERVICE("customer_service"),
+
+    @SerializedName("low_quality")
+    LOW_QUALITY("low_quality"),
+
+    @SerializedName("missing_features")
+    MISSING_FEATURES("missing_features"),
+
+    @SerializedName("other")
+    OTHER("other"),
+
+    @SerializedName("switched_service")
+    SWITCHED_SERVICE("switched_service"),
+
+    @SerializedName("too_complex")
+    TOO_COMPLEX("too_complex"),
+
+    @SerializedName("too_expensive")
+    TOO_EXPENSIVE("too_expensive"),
+
+    @SerializedName("unused")
+    UNUSED("unused");
+
+    @Getter(onMethod_ = {@Override})
+    private final String value;
+
+    Feedback(String value) {
+      this.value = value;
     }
   }
 

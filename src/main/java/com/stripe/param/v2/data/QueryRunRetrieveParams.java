@@ -140,7 +140,10 @@ public class QueryRunRetrieveParams extends ApiRequestParams {
 
   public enum Include implements ApiRequestParams.EnumParam {
     @SerializedName("result.inline")
-    RESULT__INLINE("result.inline");
+    RESULT__INLINE("result.inline"),
+
+    @SerializedName("usage")
+    USAGE("usage");
 
     @Getter(onMethod_ = {@Override})
     private final String value;

@@ -37,11 +37,12 @@ public class EventDestinationCreateParams extends ApiRequestParams {
 
   /**
    * The account or organization scopes that can supply events. Use this with {@code enabled_events}
-   * to define the subscription. {@code @self}: Receive events from the account that owns the event
-   * destination. {@code @accounts}: Receive events emitted from other accounts you manage,
-   * including your v1 and v2 accounts. {@code @organization_members}: Receive events from accounts
-   * directly linked to the organization. {@code @organization_members/@accounts}: Receive events
-   * from all accounts connected to any platform accounts in the organization.
+   * to define the subscription. When {@code event_payload} is {@code snapshot}, you can specify
+   * only one scope in {@code events_from}. {@code @self}: Receive events from the account that owns
+   * the event destination. {@code @accounts}: Receive events emitted from other accounts you
+   * manage, including your v1 and v2 accounts. {@code @organization_members}: Receive events from
+   * accounts directly linked to the organization. {@code @organization_members/@accounts}: Receive
+   * events from all accounts connected to any platform accounts in the organization.
    */
   @SerializedName("events_from")
   List<String> eventsFrom;

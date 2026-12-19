@@ -23,6 +23,9 @@ import com.stripe.events.V1AccountUpdatedEventNotification;
 import com.stripe.events.V1ApplicationFeeCreatedEventNotification;
 import com.stripe.events.V1ApplicationFeeRefundUpdatedEventNotification;
 import com.stripe.events.V1ApplicationFeeRefundedEventNotification;
+import com.stripe.events.V1AppsInstallCreatedEventNotification;
+import com.stripe.events.V1AppsInstallDeletedEventNotification;
+import com.stripe.events.V1AppsInstallUpdatedEventNotification;
 import com.stripe.events.V1BalanceAvailableEventNotification;
 import com.stripe.events.V1BalanceSettingsUpdatedEventNotification;
 import com.stripe.events.V1BillingAlertTriggeredEventNotification;
@@ -216,7 +219,6 @@ import com.stripe.events.V1InvoiceitemDiscountRemovedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationClosedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationCreatedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationExpiredEventNotification;
-import com.stripe.events.V1IssuingAuthorizationRequestEventNotification;
 import com.stripe.events.V1IssuingAuthorizationReversedEventNotification;
 import com.stripe.events.V1IssuingAuthorizationUpdatedEventNotification;
 import com.stripe.events.V1IssuingCardActivatedEventNotification;
@@ -417,6 +419,8 @@ import com.stripe.events.V1TreasuryReceivedDebitFailedEventNotification;
 import com.stripe.events.V1TreasuryReceivedDebitSucceededEventNotification;
 import com.stripe.events.V2BillingContractActivatedEventNotification;
 import com.stripe.events.V2BillingContractCanceledEventNotification;
+import com.stripe.events.V2BillingContractCancellationScheduledEventNotification;
+import com.stripe.events.V2BillingContractCancellationUnscheduledEventNotification;
 import com.stripe.events.V2BillingContractCollectionBlockedEventNotification;
 import com.stripe.events.V2BillingContractCollectionCurrentEventNotification;
 import com.stripe.events.V2BillingContractCollectionPastDueEventNotification;
@@ -431,6 +435,9 @@ import com.stripe.events.V2BillingContractTermRecurringPriceEndedEventNotificati
 import com.stripe.events.V2BillingContractTermRecurringPriceStartedEventNotification;
 import com.stripe.events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification;
 import com.stripe.events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentEndedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentRenewedEventNotification;
+import com.stripe.events.V2BillingContractTermTimeCommitmentStartedEventNotification;
 import com.stripe.events.V2BillingContractTermUpdatedEventNotification;
 import com.stripe.events.V2BillingContractUpdatedEventNotification;
 import com.stripe.events.V2CommerceProductCatalogImportsFailedEventNotification;
@@ -794,6 +801,24 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
   public T onV1ApplicationFeeRefunded(
       EventNotificationCallback<V1ApplicationFeeRefundedEventNotification> callback) {
     this.register("v1.application_fee.refunded", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallCreated(
+      EventNotificationCallback<V1AppsInstallCreatedEventNotification> callback) {
+    this.register("v1.apps.install.created", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallDeleted(
+      EventNotificationCallback<V1AppsInstallDeletedEventNotification> callback) {
+    this.register("v1.apps.install.deleted", callback);
+    return self();
+  }
+
+  public T onV1AppsInstallUpdated(
+      EventNotificationCallback<V1AppsInstallUpdatedEventNotification> callback) {
+    this.register("v1.apps.install.updated", callback);
     return self();
   }
 
@@ -2000,12 +2025,6 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
-  public T onV1IssuingAuthorizationRequest(
-      EventNotificationCallback<V1IssuingAuthorizationRequestEventNotification> callback) {
-    this.register("v1.issuing_authorization.request", callback);
-    return self();
-  }
-
   public T onV1IssuingAuthorizationReversed(
       EventNotificationCallback<V1IssuingAuthorizationReversedEventNotification> callback) {
     this.register("v1.issuing_authorization.reversed", callback);
@@ -3192,6 +3211,19 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
     return self();
   }
 
+  public T onV2BillingContractCancellationScheduled(
+      EventNotificationCallback<V2BillingContractCancellationScheduledEventNotification> callback) {
+    this.register("v2.billing.contract.cancellation_scheduled", callback);
+    return self();
+  }
+
+  public T onV2BillingContractCancellationUnscheduled(
+      EventNotificationCallback<V2BillingContractCancellationUnscheduledEventNotification>
+          callback) {
+    this.register("v2.billing.contract.cancellation_unscheduled", callback);
+    return self();
+  }
+
   public T onV2BillingContractCollectionBlocked(
       EventNotificationCallback<V2BillingContractCollectionBlockedEventNotification> callback) {
     this.register("v2.billing.contract.collection_blocked", callback);
@@ -3287,6 +3319,27 @@ abstract class StripeEventNotificationHandlerBase<T extends StripeEventNotificat
               V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>
           callback) {
     this.register("v2.billing.contract_term.scheduled_fee_service_period_started", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentEnded(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentEndedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_ended", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentRenewed(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentRenewedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_renewed", callback);
+    return self();
+  }
+
+  public T onV2BillingContractTermTimeCommitmentStarted(
+      EventNotificationCallback<V2BillingContractTermTimeCommitmentStartedEventNotification>
+          callback) {
+    this.register("v2.billing.contract_term.time_commitment_started", callback);
     return self();
   }
 
