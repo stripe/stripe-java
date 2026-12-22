@@ -18,7 +18,8 @@ import lombok.Getter;
  * and connection timeouts.
  */
 public class StripeClient {
-  private final StripeResponseGetter responseGetter;
+  // Keep request credentials out of reflective serialization.
+  private final transient StripeResponseGetter responseGetter;
 
   /**
    * Constructs a StripeClient with default settings, using the provided API key. Use the builder
