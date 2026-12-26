@@ -13,10 +13,6 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class SchemaListParams extends ApiRequestParams {
-  /** If supplied, only return schemas belonging to this dataset. */
-  @SerializedName("dataset")
-  Dataset dataset;
-
   /**
    * Map of extra parameters for custom features not available in this client library. The content
    * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -39,12 +35,10 @@ public class SchemaListParams extends ApiRequestParams {
   String name;
 
   private SchemaListParams(
-      Dataset dataset,
       Map<String, Object> extraParams,
       List<SchemaListParams.Include> include,
       Long limit,
       String name) {
-    this.dataset = dataset;
     this.extraParams = extraParams;
     this.include = include;
     this.limit = limit;
@@ -56,8 +50,6 @@ public class SchemaListParams extends ApiRequestParams {
   }
 
   public static class Builder {
-    private Dataset dataset;
-
     private Map<String, Object> extraParams;
 
     private List<SchemaListParams.Include> include;
@@ -68,14 +60,7 @@ public class SchemaListParams extends ApiRequestParams {
 
     /** Finalize and obtain parameter instance from this builder. */
     public SchemaListParams build() {
-      return new SchemaListParams(
-          this.dataset, this.extraParams, this.include, this.limit, this.name);
-    }
-
-    /** If supplied, only return schemas belonging to this dataset. */
-    public Builder setDataset(SchemaListParams.Dataset dataset) {
-      this.dataset = dataset;
-      return this;
+      return new SchemaListParams(this.extraParams, this.include, this.limit, this.name);
     }
 
     /**
@@ -140,18 +125,6 @@ public class SchemaListParams extends ApiRequestParams {
     public Builder setName(String name) {
       this.name = name;
       return this;
-    }
-  }
-
-  public enum Dataset implements ApiRequestParams.EnumParam {
-    @SerializedName("analytical")
-    ANALYTICAL("analytical");
-
-    @Getter(onMethod_ = {@Override})
-    private final String value;
-
-    Dataset(String value) {
-      this.value = value;
     }
   }
 

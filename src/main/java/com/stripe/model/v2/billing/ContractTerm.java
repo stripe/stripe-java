@@ -78,12 +78,17 @@ public class ContractTerm extends StripeObject implements HasId {
   @SerializedName("scheduled_fee")
   ScheduledFee scheduledFee;
 
+  /** Present when {@code type} is {@code time_commitment}. */
+  @SerializedName("time_commitment")
+  TimeCommitment timeCommitment;
+
   /**
    * The kind of term. The attribute with the same name as the type holds the term's details. For
    * example, if {@code type} is {@code recurring_price}, then {@code recurring_price} holds the
    * details of the term.
    *
-   * <p>One of {@code pricing_override}, {@code recurring_price}, or {@code scheduled_fee}.
+   * <p>One of {@code pricing_override}, {@code recurring_price}, {@code scheduled_fee}, or {@code
+   * time_commitment}.
    */
   @SerializedName("type")
   String type;
@@ -430,6 +435,101 @@ public class ContractTerm extends StripeObject implements HasId {
         @SerializedName("timestamp")
         Instant timestamp;
       }
+    }
+  }
+
+  /** Present when {@code type} is {@code time_commitment}. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class TimeCommitment extends StripeObject {
+    /** When the commitment ends. {@code null} means the commitment has no end. */
+    @SerializedName("ends_at")
+    EndsAt endsAt;
+
+    /** Present when {@code type} is {@code notice_period}. */
+    @SerializedName("notice_period")
+    NoticePeriod noticePeriod;
+
+    /** Present when {@code type} is {@code recurring_interval}. */
+    @SerializedName("recurring_interval")
+    RecurringInterval recurringInterval;
+
+    /** When the commitment starts. */
+    @SerializedName("starts_at")
+    StartsAt startsAt;
+
+    /**
+     * The type of cancellation restriction imposed by this commitment.
+     *
+     * <p>One of {@code billing_period}, {@code full_term}, {@code notice_period}, or {@code
+     * recurring_interval}.
+     */
+    @SerializedName("type")
+    String type;
+
+    /** When the commitment ends. {@code null} means the commitment has no end. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class EndsAt extends StripeObject {
+      /** The exclusive end time. */
+      @SerializedName("timestamp")
+      Instant timestamp;
+    }
+
+    /** Present when {@code type} is {@code notice_period}. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class NoticePeriod extends StripeObject {
+      /**
+       * The interval type of notice period commitment.
+       *
+       * <p>One of {@code day}, {@code month}, {@code week}, or {@code year}.
+       */
+      @SerializedName("interval")
+      String interval;
+
+      /** The number of intervals in the notice period. */
+      @SerializedName("interval_count")
+      Long intervalCount;
+    }
+
+    /** Present when {@code type} is {@code recurring_interval}. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class RecurringInterval extends StripeObject {
+      /**
+       * The interval type of recurring interval commitment.
+       *
+       * <p>One of {@code day}, {@code month}, {@code week}, or {@code year}.
+       */
+      @SerializedName("interval")
+      String interval;
+
+      /** The number of intervals in the recurring interval. */
+      @SerializedName("interval_count")
+      Long intervalCount;
+    }
+
+    /** When the commitment starts. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class StartsAt extends StripeObject {
+      /** The start timestamp. */
+      @SerializedName("timestamp")
+      Instant timestamp;
+
+      /**
+       * The type of {@code starts_at}.
+       *
+       * <p>One of {@code activation}, or {@code timestamp}.
+       */
+      @SerializedName("type")
+      String type;
     }
   }
 }

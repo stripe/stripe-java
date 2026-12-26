@@ -643,7 +643,8 @@ public class Authentication extends ApiResource implements HasId {
       /**
        * Type of challenge flow you requested for this 3DS Authentication.
        *
-       * <p>One of {@code mandated}, or {@code preferred}.
+       * <p>One of {@code issuer_requested}, {@code mandated}, {@code preferred}, or {@code
+       * trust_list_prompt_requested}.
        */
       @SerializedName("type")
       String type;
@@ -677,7 +678,8 @@ public class Authentication extends ApiResource implements HasId {
       /**
        * Type of frictionless flow you requested for this 3DS Authentication.
        *
-       * <p>One of {@code low_risk}, or {@code none}.
+       * <p>One of {@code low_risk}, {@code low_value}, {@code none}, {@code sca_already_performed},
+       * {@code secure_corporate_payment}, or {@code trust_list}.
        */
       @SerializedName("type")
       String type;
@@ -852,7 +854,8 @@ public class Authentication extends ApiResource implements HasId {
      * specified but may be overridden (for compliance reasons or protocol version supportability
      * for example).
      *
-     * <p>One of {@code 01}, {@code 02}, {@code 03}, {@code 04}, {@code 05}, or {@code 06}.
+     * <p>One of {@code 01}, {@code 02}, {@code 03}, {@code 04}, {@code 05}, {@code 06}, {@code 07},
+     * {@code 08}, {@code 09}, {@code 10}, {@code 11}, or {@code 13}.
      */
     @SerializedName("requestor_challenge_indicator")
     String requestorChallengeIndicator;

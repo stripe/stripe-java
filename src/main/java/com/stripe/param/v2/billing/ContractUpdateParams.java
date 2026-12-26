@@ -35,6 +35,10 @@ public class ContractUpdateParams extends ApiRequestParams {
   @SerializedName("billing_settings")
   BillingSettings billingSettings;
 
+  /** Update scheduled cancellation. Applies before term actions. */
+  @SerializedName("cancellation")
+  Cancellation cancellation;
+
   /**
    * Your own reference number for the contract, for example {@code C-2026-0001}. You can change it
    * only while the contract is a {@code draft}. It must be unique among your {@code draft} and
@@ -70,12 +74,14 @@ public class ContractUpdateParams extends ApiRequestParams {
   private ContractUpdateParams(
       List<ContractUpdateParams.Action> actions,
       BillingSettings billingSettings,
+      Cancellation cancellation,
       Object contractNumber,
       Map<String, Object> extraParams,
       List<ContractUpdateParams.Include> include,
       Map<String, Object> metadata) {
     this.actions = actions;
     this.billingSettings = billingSettings;
+    this.cancellation = cancellation;
     this.contractNumber = contractNumber;
     this.extraParams = extraParams;
     this.include = include;
@@ -91,6 +97,8 @@ public class ContractUpdateParams extends ApiRequestParams {
 
     private BillingSettings billingSettings;
 
+    private Cancellation cancellation;
+
     private Object contractNumber;
 
     private Map<String, Object> extraParams;
@@ -104,6 +112,7 @@ public class ContractUpdateParams extends ApiRequestParams {
       return new ContractUpdateParams(
           this.actions,
           this.billingSettings,
+          this.cancellation,
           this.contractNumber,
           this.extraParams,
           this.include,
@@ -142,6 +151,12 @@ public class ContractUpdateParams extends ApiRequestParams {
      */
     public Builder setBillingSettings(ContractUpdateParams.BillingSettings billingSettings) {
       this.billingSettings = billingSettings;
+      return this;
+    }
+
+    /** Update scheduled cancellation. Applies before term actions. */
+    public Builder setCancellation(ContractUpdateParams.Cancellation cancellation) {
+      this.cancellation = cancellation;
       return this;
     }
 
@@ -433,6 +448,10 @@ public class ContractUpdateParams extends ApiRequestParams {
       @SerializedName("scheduled_fee")
       ScheduledFee scheduledFee;
 
+      /** Required when {@code type} is {@code time_commitment}. */
+      @SerializedName("time_commitment")
+      TimeCommitment timeCommitment;
+
       /**
        * <strong>Required.</strong> The kind of term. You must also send the attribute with the same
        * name. For example, if {@code type} is {@code scheduled_fee}, send {@code scheduled_fee}.
@@ -448,6 +467,7 @@ public class ContractUpdateParams extends ApiRequestParams {
           PricingOverride pricingOverride,
           RecurringPrice recurringPrice,
           ScheduledFee scheduledFee,
+          TimeCommitment timeCommitment,
           Type type) {
         this.extraParams = extraParams;
         this.lookupKey = lookupKey;
@@ -455,6 +475,7 @@ public class ContractUpdateParams extends ApiRequestParams {
         this.pricingOverride = pricingOverride;
         this.recurringPrice = recurringPrice;
         this.scheduledFee = scheduledFee;
+        this.timeCommitment = timeCommitment;
         this.type = type;
       }
 
@@ -475,6 +496,8 @@ public class ContractUpdateParams extends ApiRequestParams {
 
         private ScheduledFee scheduledFee;
 
+        private TimeCommitment timeCommitment;
+
         private Type type;
 
         /** Finalize and obtain parameter instance from this builder. */
@@ -486,6 +509,7 @@ public class ContractUpdateParams extends ApiRequestParams {
               this.pricingOverride,
               this.recurringPrice,
               this.scheduledFee,
+              this.timeCommitment,
               this.type);
         }
 
@@ -588,6 +612,13 @@ public class ContractUpdateParams extends ApiRequestParams {
         public Builder setScheduledFee(
             ContractUpdateParams.Action.AddTerm.ScheduledFee scheduledFee) {
           this.scheduledFee = scheduledFee;
+          return this;
+        }
+
+        /** Required when {@code type} is {@code time_commitment}. */
+        public Builder setTimeCommitment(
+            ContractUpdateParams.Action.AddTerm.TimeCommitment timeCommitment) {
+          this.timeCommitment = timeCommitment;
           return this;
         }
 
@@ -3093,6 +3124,602 @@ public class ContractUpdateParams extends ApiRequestParams {
         }
       }
 
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class TimeCommitment {
+        /** When the commitment ends. Omission means no end. */
+        @SerializedName("ends_at")
+        EndsAt endsAt;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Required when {@code type} is {@code notice_period}. */
+        @SerializedName("notice_period")
+        NoticePeriod noticePeriod;
+
+        /** Required when {@code type} is {@code recurring_interval}. */
+        @SerializedName("recurring_interval")
+        RecurringInterval recurringInterval;
+
+        /** <strong>Required.</strong> When the commitment starts. */
+        @SerializedName("starts_at")
+        StartsAt startsAt;
+
+        /** <strong>Required.</strong> The type of cancellation restriction to impose. */
+        @SerializedName("type")
+        Type type;
+
+        private TimeCommitment(
+            EndsAt endsAt,
+            Map<String, Object> extraParams,
+            NoticePeriod noticePeriod,
+            RecurringInterval recurringInterval,
+            StartsAt startsAt,
+            Type type) {
+          this.endsAt = endsAt;
+          this.extraParams = extraParams;
+          this.noticePeriod = noticePeriod;
+          this.recurringInterval = recurringInterval;
+          this.startsAt = startsAt;
+          this.type = type;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private EndsAt endsAt;
+
+          private Map<String, Object> extraParams;
+
+          private NoticePeriod noticePeriod;
+
+          private RecurringInterval recurringInterval;
+
+          private StartsAt startsAt;
+
+          private Type type;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public ContractUpdateParams.Action.AddTerm.TimeCommitment build() {
+            return new ContractUpdateParams.Action.AddTerm.TimeCommitment(
+                this.endsAt,
+                this.extraParams,
+                this.noticePeriod,
+                this.recurringInterval,
+                this.startsAt,
+                this.type);
+          }
+
+          /** When the commitment ends. Omission means no end. */
+          public Builder setEndsAt(
+              ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt endsAt) {
+            this.endsAt = endsAt;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link ContractUpdateParams.Action.AddTerm.TimeCommitment#extraParams} for the
+           * field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link ContractUpdateParams.Action.AddTerm.TimeCommitment#extraParams} for the
+           * field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Required when {@code type} is {@code notice_period}. */
+          public Builder setNoticePeriod(
+              ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod noticePeriod) {
+            this.noticePeriod = noticePeriod;
+            return this;
+          }
+
+          /** Required when {@code type} is {@code recurring_interval}. */
+          public Builder setRecurringInterval(
+              ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval
+                  recurringInterval) {
+            this.recurringInterval = recurringInterval;
+            return this;
+          }
+
+          /** <strong>Required.</strong> When the commitment starts. */
+          public Builder setStartsAt(
+              ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt startsAt) {
+            this.startsAt = startsAt;
+            return this;
+          }
+
+          /** <strong>Required.</strong> The type of cancellation restriction to impose. */
+          public Builder setType(ContractUpdateParams.Action.AddTerm.TimeCommitment.Type type) {
+            this.type = type;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class EndsAt {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** The end timestamp. Required only when {@code type} is {@code timestamp}. */
+          @SerializedName("timestamp")
+          Instant timestamp;
+
+          /** <strong>Required.</strong> The type of {@code ends_at}. */
+          @SerializedName("type")
+          Type type;
+
+          private EndsAt(Map<String, Object> extraParams, Instant timestamp, Type type) {
+            this.extraParams = extraParams;
+            this.timestamp = timestamp;
+            this.type = type;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Instant timestamp;
+
+            private Type type;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt build() {
+              return new ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt(
+                  this.extraParams, this.timestamp, this.type);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt#extraParams} for the field
+             * documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt#extraParams} for the field
+             * documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** The end timestamp. Required only when {@code type} is {@code timestamp}. */
+            public Builder setTimestamp(Instant timestamp) {
+              this.timestamp = timestamp;
+              return this;
+            }
+
+            /** <strong>Required.</strong> The type of {@code ends_at}. */
+            public Builder setType(
+                ContractUpdateParams.Action.AddTerm.TimeCommitment.EndsAt.Type type) {
+              this.type = type;
+              return this;
+            }
+          }
+
+          public enum Type implements ApiRequestParams.EnumParam {
+            @SerializedName("never")
+            NEVER("never"),
+
+            @SerializedName("timestamp")
+            TIMESTAMP("timestamp");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Type(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class NoticePeriod {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** <strong>Required.</strong> The interval type of notice period commitment. */
+          @SerializedName("interval")
+          Interval interval;
+
+          /** The number of intervals in the notice period. Defaults to 1 when omitted. */
+          @SerializedName("interval_count")
+          Long intervalCount;
+
+          private NoticePeriod(
+              Map<String, Object> extraParams, Interval interval, Long intervalCount) {
+            this.extraParams = extraParams;
+            this.interval = interval;
+            this.intervalCount = intervalCount;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Interval interval;
+
+            private Long intervalCount;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod build() {
+              return new ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod(
+                  this.extraParams, this.interval, this.intervalCount);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod#extraParams} for the
+             * field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod#extraParams} for the
+             * field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** <strong>Required.</strong> The interval type of notice period commitment. */
+            public Builder setInterval(
+                ContractUpdateParams.Action.AddTerm.TimeCommitment.NoticePeriod.Interval interval) {
+              this.interval = interval;
+              return this;
+            }
+
+            /** The number of intervals in the notice period. Defaults to 1 when omitted. */
+            public Builder setIntervalCount(Long intervalCount) {
+              this.intervalCount = intervalCount;
+              return this;
+            }
+          }
+
+          public enum Interval implements ApiRequestParams.EnumParam {
+            @SerializedName("day")
+            DAY("day"),
+
+            @SerializedName("month")
+            MONTH("month"),
+
+            @SerializedName("week")
+            WEEK("week"),
+
+            @SerializedName("year")
+            YEAR("year");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Interval(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class RecurringInterval {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** <strong>Required.</strong> The interval type of recurring interval commitment. */
+          @SerializedName("interval")
+          Interval interval;
+
+          /** The number of intervals in the recurring interval. Defaults to 1 when omitted. */
+          @SerializedName("interval_count")
+          Long intervalCount;
+
+          private RecurringInterval(
+              Map<String, Object> extraParams, Interval interval, Long intervalCount) {
+            this.extraParams = extraParams;
+            this.interval = interval;
+            this.intervalCount = intervalCount;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Interval interval;
+
+            private Long intervalCount;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval build() {
+              return new ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval(
+                  this.extraParams, this.interval, this.intervalCount);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval#extraParams} for
+             * the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval#extraParams} for
+             * the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** <strong>Required.</strong> The interval type of recurring interval commitment. */
+            public Builder setInterval(
+                ContractUpdateParams.Action.AddTerm.TimeCommitment.RecurringInterval.Interval
+                    interval) {
+              this.interval = interval;
+              return this;
+            }
+
+            /** The number of intervals in the recurring interval. Defaults to 1 when omitted. */
+            public Builder setIntervalCount(Long intervalCount) {
+              this.intervalCount = intervalCount;
+              return this;
+            }
+          }
+
+          public enum Interval implements ApiRequestParams.EnumParam {
+            @SerializedName("day")
+            DAY("day"),
+
+            @SerializedName("month")
+            MONTH("month"),
+
+            @SerializedName("week")
+            WEEK("week"),
+
+            @SerializedName("year")
+            YEAR("year");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Interval(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class StartsAt {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** The start timestamp. Required only when {@code type} is {@code timestamp}. */
+          @SerializedName("timestamp")
+          Instant timestamp;
+
+          /** <strong>Required.</strong> The type of {@code starts_at}. */
+          @SerializedName("type")
+          Type type;
+
+          private StartsAt(Map<String, Object> extraParams, Instant timestamp, Type type) {
+            this.extraParams = extraParams;
+            this.timestamp = timestamp;
+            this.type = type;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Instant timestamp;
+
+            private Type type;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt build() {
+              return new ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt(
+                  this.extraParams, this.timestamp, this.type);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** The start timestamp. Required only when {@code type} is {@code timestamp}. */
+            public Builder setTimestamp(Instant timestamp) {
+              this.timestamp = timestamp;
+              return this;
+            }
+
+            /** <strong>Required.</strong> The type of {@code starts_at}. */
+            public Builder setType(
+                ContractUpdateParams.Action.AddTerm.TimeCommitment.StartsAt.Type type) {
+              this.type = type;
+              return this;
+            }
+          }
+
+          public enum Type implements ApiRequestParams.EnumParam {
+            @SerializedName("activation")
+            ACTIVATION("activation"),
+
+            @SerializedName("now")
+            NOW("now"),
+
+            @SerializedName("timestamp")
+            TIMESTAMP("timestamp");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Type(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        public enum Type implements ApiRequestParams.EnumParam {
+          @SerializedName("billing_period")
+          BILLING_PERIOD("billing_period"),
+
+          @SerializedName("full_term")
+          FULL_TERM("full_term"),
+
+          @SerializedName("notice_period")
+          NOTICE_PERIOD("notice_period"),
+
+          @SerializedName("recurring_interval")
+          RECURRING_INTERVAL("recurring_interval");
+
+          @Getter(onMethod_ = {@Override})
+          private final String value;
+
+          Type(String value) {
+            this.value = value;
+          }
+        }
+      }
+
       public enum Type implements ApiRequestParams.EnumParam {
         @SerializedName("pricing_override")
         PRICING_OVERRIDE("pricing_override"),
@@ -3101,7 +3728,10 @@ public class ContractUpdateParams extends ApiRequestParams {
         RECURRING_PRICE("recurring_price"),
 
         @SerializedName("scheduled_fee")
-        SCHEDULED_FEE("scheduled_fee");
+        SCHEDULED_FEE("scheduled_fee"),
+
+        @SerializedName("time_commitment")
+        TIME_COMMITMENT("time_commitment");
 
         @Getter(onMethod_ = {@Override})
         private final String value;
@@ -3384,19 +4014,25 @@ public class ContractUpdateParams extends ApiRequestParams {
       @SerializedName("term")
       Term term;
 
+      /** Must match the existing term's type. The time commitment type is immutable. */
+      @SerializedName("time_commitment")
+      TimeCommitment timeCommitment;
+
       private UpdateTerm(
           Map<String, Object> extraParams,
           Map<String, Object> metadata,
           PricingOverride pricingOverride,
           RecurringPrice recurringPrice,
           ScheduledFee scheduledFee,
-          Term term) {
+          Term term,
+          TimeCommitment timeCommitment) {
         this.extraParams = extraParams;
         this.metadata = metadata;
         this.pricingOverride = pricingOverride;
         this.recurringPrice = recurringPrice;
         this.scheduledFee = scheduledFee;
         this.term = term;
+        this.timeCommitment = timeCommitment;
       }
 
       public static Builder builder() {
@@ -3416,6 +4052,8 @@ public class ContractUpdateParams extends ApiRequestParams {
 
         private Term term;
 
+        private TimeCommitment timeCommitment;
+
         /** Finalize and obtain parameter instance from this builder. */
         public ContractUpdateParams.Action.UpdateTerm build() {
           return new ContractUpdateParams.Action.UpdateTerm(
@@ -3424,7 +4062,8 @@ public class ContractUpdateParams extends ApiRequestParams {
               this.pricingOverride,
               this.recurringPrice,
               this.scheduledFee,
-              this.term);
+              this.term,
+              this.timeCommitment);
         }
 
         /**
@@ -3529,6 +4168,13 @@ public class ContractUpdateParams extends ApiRequestParams {
         /** <strong>Required.</strong> The term to update, by ID or {@code lookup_key}. */
         public Builder setTerm(ContractUpdateParams.Action.UpdateTerm.Term term) {
           this.term = term;
+          return this;
+        }
+
+        /** Must match the existing term's type. The time commitment type is immutable. */
+        public Builder setTimeCommitment(
+            ContractUpdateParams.Action.UpdateTerm.TimeCommitment timeCommitment) {
+          this.timeCommitment = timeCommitment;
           return this;
         }
       }
@@ -5197,6 +5843,570 @@ public class ContractUpdateParams extends ApiRequestParams {
           }
         }
       }
+
+      @Getter
+      @EqualsAndHashCode(callSuper = false)
+      public static class TimeCommitment {
+        /** When the commitment ends. {@code null} means the commitment has no end. */
+        @SerializedName("ends_at")
+        EndsAt endsAt;
+
+        /**
+         * Map of extra parameters for custom features not available in this client library. The
+         * content in this map is not serialized under this field's {@code @SerializedName} value.
+         * Instead, each key/value pair is serialized as if the key is a root-level field
+         * (serialized) name in this param object. Effectively, this map is flattened to its parent
+         * instance.
+         */
+        @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+        Map<String, Object> extraParams;
+
+        /** Update the {@code notice_period} commitment. */
+        @SerializedName("notice_period")
+        NoticePeriod noticePeriod;
+
+        /** Update the {@code recurring_interval} commitment. */
+        @SerializedName("recurring_interval")
+        RecurringInterval recurringInterval;
+
+        /** When the commitment starts. */
+        @SerializedName("starts_at")
+        StartsAt startsAt;
+
+        private TimeCommitment(
+            EndsAt endsAt,
+            Map<String, Object> extraParams,
+            NoticePeriod noticePeriod,
+            RecurringInterval recurringInterval,
+            StartsAt startsAt) {
+          this.endsAt = endsAt;
+          this.extraParams = extraParams;
+          this.noticePeriod = noticePeriod;
+          this.recurringInterval = recurringInterval;
+          this.startsAt = startsAt;
+        }
+
+        public static Builder builder() {
+          return new Builder();
+        }
+
+        public static class Builder {
+          private EndsAt endsAt;
+
+          private Map<String, Object> extraParams;
+
+          private NoticePeriod noticePeriod;
+
+          private RecurringInterval recurringInterval;
+
+          private StartsAt startsAt;
+
+          /** Finalize and obtain parameter instance from this builder. */
+          public ContractUpdateParams.Action.UpdateTerm.TimeCommitment build() {
+            return new ContractUpdateParams.Action.UpdateTerm.TimeCommitment(
+                this.endsAt,
+                this.extraParams,
+                this.noticePeriod,
+                this.recurringInterval,
+                this.startsAt);
+          }
+
+          /** When the commitment ends. {@code null} means the commitment has no end. */
+          public Builder setEndsAt(
+              ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt endsAt) {
+            this.endsAt = endsAt;
+            return this;
+          }
+
+          /**
+           * Add a key/value pair to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link ContractUpdateParams.Action.UpdateTerm.TimeCommitment#extraParams} for
+           * the field documentation.
+           */
+          public Builder putExtraParam(String key, Object value) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.put(key, value);
+            return this;
+          }
+
+          /**
+           * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+           * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+           * map. See {@link ContractUpdateParams.Action.UpdateTerm.TimeCommitment#extraParams} for
+           * the field documentation.
+           */
+          public Builder putAllExtraParam(Map<String, Object> map) {
+            if (this.extraParams == null) {
+              this.extraParams = new HashMap<>();
+            }
+            this.extraParams.putAll(map);
+            return this;
+          }
+
+          /** Update the {@code notice_period} commitment. */
+          public Builder setNoticePeriod(
+              ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod noticePeriod) {
+            this.noticePeriod = noticePeriod;
+            return this;
+          }
+
+          /** Update the {@code recurring_interval} commitment. */
+          public Builder setRecurringInterval(
+              ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval
+                  recurringInterval) {
+            this.recurringInterval = recurringInterval;
+            return this;
+          }
+
+          /** When the commitment starts. */
+          public Builder setStartsAt(
+              ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt startsAt) {
+            this.startsAt = startsAt;
+            return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class EndsAt {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** The end timestamp. Required only when {@code type} is {@code timestamp}. */
+          @SerializedName("timestamp")
+          Instant timestamp;
+
+          /** <strong>Required.</strong> The type of {@code ends_at}. */
+          @SerializedName("type")
+          Type type;
+
+          private EndsAt(Map<String, Object> extraParams, Instant timestamp, Type type) {
+            this.extraParams = extraParams;
+            this.timestamp = timestamp;
+            this.type = type;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Instant timestamp;
+
+            private Type type;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt build() {
+              return new ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt(
+                  this.extraParams, this.timestamp, this.type);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** The end timestamp. Required only when {@code type} is {@code timestamp}. */
+            public Builder setTimestamp(Instant timestamp) {
+              this.timestamp = timestamp;
+              return this;
+            }
+
+            /** <strong>Required.</strong> The type of {@code ends_at}. */
+            public Builder setType(
+                ContractUpdateParams.Action.UpdateTerm.TimeCommitment.EndsAt.Type type) {
+              this.type = type;
+              return this;
+            }
+          }
+
+          public enum Type implements ApiRequestParams.EnumParam {
+            @SerializedName("never")
+            NEVER("never"),
+
+            @SerializedName("now")
+            NOW("now"),
+
+            @SerializedName("timestamp")
+            TIMESTAMP("timestamp");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Type(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class NoticePeriod {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** <strong>Required.</strong> The interval type of notice period commitment. */
+          @SerializedName("interval")
+          Interval interval;
+
+          /** The number of intervals in the notice period. Defaults to 1 when omitted. */
+          @SerializedName("interval_count")
+          Long intervalCount;
+
+          private NoticePeriod(
+              Map<String, Object> extraParams, Interval interval, Long intervalCount) {
+            this.extraParams = extraParams;
+            this.interval = interval;
+            this.intervalCount = intervalCount;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Interval interval;
+
+            private Long intervalCount;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod build() {
+              return new ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod(
+                  this.extraParams, this.interval, this.intervalCount);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod#extraParams} for
+             * the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod#extraParams} for
+             * the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** <strong>Required.</strong> The interval type of notice period commitment. */
+            public Builder setInterval(
+                ContractUpdateParams.Action.UpdateTerm.TimeCommitment.NoticePeriod.Interval
+                    interval) {
+              this.interval = interval;
+              return this;
+            }
+
+            /** The number of intervals in the notice period. Defaults to 1 when omitted. */
+            public Builder setIntervalCount(Long intervalCount) {
+              this.intervalCount = intervalCount;
+              return this;
+            }
+          }
+
+          public enum Interval implements ApiRequestParams.EnumParam {
+            @SerializedName("day")
+            DAY("day"),
+
+            @SerializedName("month")
+            MONTH("month"),
+
+            @SerializedName("week")
+            WEEK("week"),
+
+            @SerializedName("year")
+            YEAR("year");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Interval(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class RecurringInterval {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** <strong>Required.</strong> The interval type of recurring interval commitment. */
+          @SerializedName("interval")
+          Interval interval;
+
+          /** The number of intervals in the recurring interval. Defaults to 1 when omitted. */
+          @SerializedName("interval_count")
+          Long intervalCount;
+
+          private RecurringInterval(
+              Map<String, Object> extraParams, Interval interval, Long intervalCount) {
+            this.extraParams = extraParams;
+            this.interval = interval;
+            this.intervalCount = intervalCount;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Interval interval;
+
+            private Long intervalCount;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval build() {
+              return new ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval(
+                  this.extraParams, this.interval, this.intervalCount);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** <strong>Required.</strong> The interval type of recurring interval commitment. */
+            public Builder setInterval(
+                ContractUpdateParams.Action.UpdateTerm.TimeCommitment.RecurringInterval.Interval
+                    interval) {
+              this.interval = interval;
+              return this;
+            }
+
+            /** The number of intervals in the recurring interval. Defaults to 1 when omitted. */
+            public Builder setIntervalCount(Long intervalCount) {
+              this.intervalCount = intervalCount;
+              return this;
+            }
+          }
+
+          public enum Interval implements ApiRequestParams.EnumParam {
+            @SerializedName("day")
+            DAY("day"),
+
+            @SerializedName("month")
+            MONTH("month"),
+
+            @SerializedName("week")
+            WEEK("week"),
+
+            @SerializedName("year")
+            YEAR("year");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Interval(String value) {
+              this.value = value;
+            }
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class StartsAt {
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /** The start timestamp. Required only when {@code type} is {@code timestamp}. */
+          @SerializedName("timestamp")
+          Instant timestamp;
+
+          /** <strong>Required.</strong> The type of {@code starts_at}. */
+          @SerializedName("type")
+          Type type;
+
+          private StartsAt(Map<String, Object> extraParams, Instant timestamp, Type type) {
+            this.extraParams = extraParams;
+            this.timestamp = timestamp;
+            this.type = type;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private Map<String, Object> extraParams;
+
+            private Instant timestamp;
+
+            private Type type;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt build() {
+              return new ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt(
+                  this.extraParams, this.timestamp, this.type);
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt#extraParams} for the
+             * field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /** The start timestamp. Required only when {@code type} is {@code timestamp}. */
+            public Builder setTimestamp(Instant timestamp) {
+              this.timestamp = timestamp;
+              return this;
+            }
+
+            /** <strong>Required.</strong> The type of {@code starts_at}. */
+            public Builder setType(
+                ContractUpdateParams.Action.UpdateTerm.TimeCommitment.StartsAt.Type type) {
+              this.type = type;
+              return this;
+            }
+          }
+
+          public enum Type implements ApiRequestParams.EnumParam {
+            @SerializedName("activation")
+            ACTIVATION("activation"),
+
+            @SerializedName("now")
+            NOW("now"),
+
+            @SerializedName("timestamp")
+            TIMESTAMP("timestamp");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Type(String value) {
+              this.value = value;
+            }
+          }
+        }
+      }
     }
 
     public enum Type implements ApiRequestParams.EnumParam {
@@ -5634,6 +6844,164 @@ public class ContractUpdateParams extends ApiRequestParams {
 
       CollectionMethod(String value) {
         this.value = value;
+      }
+    }
+  }
+
+  @Getter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Cancellation {
+    /**
+     * Set {@code type} to {@code none} to remove a pending cancellation. Omission leaves it
+     * unchanged.
+     */
+    @SerializedName("effective_at")
+    EffectiveAt effectiveAt;
+
+    /**
+     * Map of extra parameters for custom features not available in this client library. The content
+     * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
+     * key/value pair is serialized as if the key is a root-level field (serialized) name in this
+     * param object. Effectively, this map is flattened to its parent instance.
+     */
+    @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+    Map<String, Object> extraParams;
+
+    private Cancellation(EffectiveAt effectiveAt, Map<String, Object> extraParams) {
+      this.effectiveAt = effectiveAt;
+      this.extraParams = extraParams;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private EffectiveAt effectiveAt;
+
+      private Map<String, Object> extraParams;
+
+      /** Finalize and obtain parameter instance from this builder. */
+      public ContractUpdateParams.Cancellation build() {
+        return new ContractUpdateParams.Cancellation(this.effectiveAt, this.extraParams);
+      }
+
+      /**
+       * Set {@code type} to {@code none} to remove a pending cancellation. Omission leaves it
+       * unchanged.
+       */
+      public Builder setEffectiveAt(ContractUpdateParams.Cancellation.EffectiveAt effectiveAt) {
+        this.effectiveAt = effectiveAt;
+        return this;
+      }
+
+      /**
+       * Add a key/value pair to `extraParams` map. A map is initialized for the first `put/putAll`
+       * call, and subsequent calls add additional key/value pairs to the original map. See {@link
+       * ContractUpdateParams.Cancellation#extraParams} for the field documentation.
+       */
+      public Builder putExtraParam(String key, Object value) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.put(key, value);
+        return this;
+      }
+
+      /**
+       * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+       * `put/putAll` call, and subsequent calls add additional key/value pairs to the original map.
+       * See {@link ContractUpdateParams.Cancellation#extraParams} for the field documentation.
+       */
+      public Builder putAllExtraParam(Map<String, Object> map) {
+        if (this.extraParams == null) {
+          this.extraParams = new HashMap<>();
+        }
+        this.extraParams.putAll(map);
+        return this;
+      }
+    }
+
+    @Getter
+    @EqualsAndHashCode(callSuper = false)
+    public static class EffectiveAt {
+      /**
+       * Map of extra parameters for custom features not available in this client library. The
+       * content in this map is not serialized under this field's {@code @SerializedName} value.
+       * Instead, each key/value pair is serialized as if the key is a root-level field (serialized)
+       * name in this param object. Effectively, this map is flattened to its parent instance.
+       */
+      @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+      Map<String, Object> extraParams;
+
+      /** <strong>Required.</strong> The cancellation update to apply. */
+      @SerializedName("type")
+      Type type;
+
+      private EffectiveAt(Map<String, Object> extraParams, Type type) {
+        this.extraParams = extraParams;
+        this.type = type;
+      }
+
+      public static Builder builder() {
+        return new Builder();
+      }
+
+      public static class Builder {
+        private Map<String, Object> extraParams;
+
+        private Type type;
+
+        /** Finalize and obtain parameter instance from this builder. */
+        public ContractUpdateParams.Cancellation.EffectiveAt build() {
+          return new ContractUpdateParams.Cancellation.EffectiveAt(this.extraParams, this.type);
+        }
+
+        /**
+         * Add a key/value pair to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link ContractUpdateParams.Cancellation.EffectiveAt#extraParams} for the field
+         * documentation.
+         */
+        public Builder putExtraParam(String key, Object value) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.put(key, value);
+          return this;
+        }
+
+        /**
+         * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+         * `put/putAll` call, and subsequent calls add additional key/value pairs to the original
+         * map. See {@link ContractUpdateParams.Cancellation.EffectiveAt#extraParams} for the field
+         * documentation.
+         */
+        public Builder putAllExtraParam(Map<String, Object> map) {
+          if (this.extraParams == null) {
+            this.extraParams = new HashMap<>();
+          }
+          this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** <strong>Required.</strong> The cancellation update to apply. */
+        public Builder setType(ContractUpdateParams.Cancellation.EffectiveAt.Type type) {
+          this.type = type;
+          return this;
+        }
+      }
+
+      public enum Type implements ApiRequestParams.EnumParam {
+        @SerializedName("none")
+        NONE("none");
+
+        @Getter(onMethod_ = {@Override})
+        private final String value;
+
+        Type(String value) {
+          this.value = value;
+        }
       }
     }
   }

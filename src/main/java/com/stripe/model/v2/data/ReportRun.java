@@ -29,6 +29,14 @@ public class ReportRun extends StripeObject implements HasId {
   Instant created;
 
   /**
+   * Execution duration, rounded to the nearest second, including engine queuing and result
+   * streaming. Excludes time queued before submission to the query engine and subsequent
+   * result-file preparation. Null while running or when execution timing is unavailable.
+   */
+  @SerializedName("execution_seconds")
+  Long executionSeconds;
+
+  /**
    * The file format of the result.
    *
    * <p>Equal to {@code csv}.
@@ -96,6 +104,10 @@ public class ReportRun extends StripeObject implements HasId {
   /** Additional details about the current state of the {@code ReportRun}. */
   @SerializedName("status_details")
   StatusDetails statusDetails;
+
+  /** Timestamps of when the {@code ReportRun} entered each terminal status. */
+  @SerializedName("status_transitions")
+  StatusTransitions statusTransitions;
 
   /** The result of the {@code ReportRun}, populated when it has completed. */
   @Getter
@@ -306,5 +318,23 @@ public class ReportRun extends StripeObject implements HasId {
       @SerializedName("type")
       String type;
     }
+  }
+
+  /** Timestamps of when the {@code ReportRun} entered each terminal status. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class StatusTransitions extends StripeObject {
+    /** Time at which the run was canceled. */
+    @SerializedName("canceled_at")
+    Instant canceledAt;
+
+    /** Time at which the run failed. */
+    @SerializedName("failed_at")
+    Instant failedAt;
+
+    /** Time at which the run succeeded. */
+    @SerializedName("succeeded_at")
+    Instant succeededAt;
   }
 }

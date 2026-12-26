@@ -130,6 +130,15 @@ public class Dispute extends ApiResource
   PaymentMethodDetails paymentMethodDetails;
 
   /**
+   * The PaymentRecord corresponding to the charge that is disputed. This field is populated only
+   * for payments with a corresponding PaymentRecord. Otherwise, it is null.
+   */
+  @SerializedName("payment_record")
+  @Getter(lombok.AccessLevel.NONE)
+  @Setter(lombok.AccessLevel.NONE)
+  ExpandableField<PaymentRecord> paymentRecord;
+
+  /**
    * Reason given by cardholder for dispute. Possible values are {@code bank_cannot_process}, {@code
    * check_returned}, {@code credit_not_processed}, {@code customer_initiated}, {@code
    * debit_not_authorized}, {@code duplicate}, {@code fraudulent}, {@code general}, {@code
@@ -192,6 +201,25 @@ public class Dispute extends ApiResource
   public void setPaymentIntentObject(PaymentIntent expandableObject) {
     this.paymentIntent =
         new ExpandableField<PaymentIntent>(expandableObject.getId(), expandableObject);
+  }
+
+  /** Get ID of expandable {@code paymentRecord} object. */
+  public String getPaymentRecord() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getId() : null;
+  }
+
+  public void setPaymentRecord(String id) {
+    this.paymentRecord = ApiResource.setExpandableFieldId(id, this.paymentRecord);
+  }
+
+  /** Get expanded {@code paymentRecord}. */
+  public PaymentRecord getPaymentRecordObject() {
+    return (this.paymentRecord != null) ? this.paymentRecord.getExpanded() : null;
+  }
+
+  public void setPaymentRecordObject(PaymentRecord expandableObject) {
+    this.paymentRecord =
+        new ExpandableField<PaymentRecord>(expandableObject.getId(), expandableObject);
   }
 
   /**
@@ -1388,5 +1416,6 @@ public class Dispute extends ApiResource
     visitActiveChild(charge, visitor);
     visitActiveChild(evidence, visitor);
     visitActiveChild(paymentIntent, visitor);
+    visitActiveChild(paymentRecord, visitor);
   }
 }

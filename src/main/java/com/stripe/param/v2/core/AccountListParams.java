@@ -35,7 +35,10 @@ public class AccountListParams extends ApiRequestParams {
   @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
   Map<String, Object> extraParams;
 
-  /** The maximum number of items returned by the list request. */
+  /**
+   * The maximum number of items per page, from {@code 1} to {@code 20} inclusive. Defaults to
+   * {@code 20}.
+   */
   @SerializedName("limit")
   Long limit;
 
@@ -131,7 +134,10 @@ public class AccountListParams extends ApiRequestParams {
       return this;
     }
 
-    /** The maximum number of items returned by the list request. */
+    /**
+     * The maximum number of items per page, from {@code 1} to {@code 20} inclusive. Defaults to
+     * {@code 20}.
+     */
     public Builder setLimit(Long limit) {
       this.limit = limit;
       return this;

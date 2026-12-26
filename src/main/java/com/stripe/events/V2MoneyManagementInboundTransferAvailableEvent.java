@@ -18,7 +18,9 @@ public final class V2MoneyManagementInboundTransferAvailableEvent extends Event 
   @Getter
   @Setter
   public static final class EventData {
-    /** The transaction ID of the received credit. */
+    /**
+     * The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
+     */
     @SerializedName("transaction_id")
     String transactionId;
   }
