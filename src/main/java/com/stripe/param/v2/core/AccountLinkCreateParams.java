@@ -25,10 +25,11 @@ public class AccountLinkCreateParams extends ApiRequestParams {
   Map<String, Object> extraParams;
 
   /**
-   * <strong>Required.</strong> Specifies the Stripe-hosted flow for this Account Link. Set {@code
-   * type} and the matching options hash—for example, {@code account_onboarding}—to configure the
-   * flow, including which Account configurations to collect information for and any flow-specific
-   * collection or redirect options.
+   * <strong>Required.</strong> What the account owner can do with the link, such as complete
+   * onboarding or update account information. Set {@code type} to {@code account_onboarding} to
+   * collect the information Stripe needs for the configurations already on the account. By default,
+   * Stripe asks only for information that's due now. Use {@code collection_options} to also ask for
+   * information that's due later.
    */
   @SerializedName("use_case")
   UseCase useCase;
@@ -89,10 +90,11 @@ public class AccountLinkCreateParams extends ApiRequestParams {
     }
 
     /**
-     * <strong>Required.</strong> Specifies the Stripe-hosted flow for this Account Link. Set {@code
-     * type} and the matching options hash—for example, {@code account_onboarding}—to configure the
-     * flow, including which Account configurations to collect information for and any flow-specific
-     * collection or redirect options.
+     * <strong>Required.</strong> What the account owner can do with the link, such as complete
+     * onboarding or update account information. Set {@code type} to {@code account_onboarding} to
+     * collect the information Stripe needs for the configurations already on the account. By
+     * default, Stripe asks only for information that's due now. Use {@code collection_options} to
+     * also ask for information that's due later.
      */
     public Builder setUseCase(AccountLinkCreateParams.UseCase useCase) {
       this.useCase = useCase;
