@@ -153,7 +153,31 @@ public class FeeEntry extends StripeObject implements HasId {
     @Setter
     @EqualsAndHashCode(callSuper = false)
     public static class Network extends StripeObject {
-      /** Human-readable product name, e.g. &quot;Card payments - Stripe fee&quot;. */
+      /**
+       * The card brand for this network cost, e.g. {@code visa}, {@code mastercard}, {@code amex},
+       * {@code cartes_bancaires} or {@code unknown}. The list of values is non-exhaustive. Null for
+       * network fees that aren't tied to a card brand.
+       */
+      @SerializedName("card_brand")
+      String cardBrand;
+
+      /**
+       * The human-readable network plan name, matching the Cost+ IC+ report. This is a display
+       * string, not a stable identifier.
+       */
+      @SerializedName("cost_plan_name")
+      String costPlanName;
+
+      /**
+       * The category of network cost. Currently populated only for IC+ network costs.
+       *
+       * <p>One of {@code card_scheme}, {@code discount}, {@code interchange}, or {@code
+       * non_transactional_card_scheme}.
+       */
+      @SerializedName("cost_type")
+      String costType;
+
+      /** Human-readable product name, e.g. &quot;Card payments - Network fee&quot;. */
       @SerializedName("feature_name")
       String featureName;
     }

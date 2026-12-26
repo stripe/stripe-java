@@ -990,6 +990,16 @@ public class Account extends ApiResource implements HasId {
     Long nextRefreshAvailableAt;
 
     /**
+     * The lookback mode configured for the platform when this refresh was requested: {@code
+     * extended} or {@code standard}. This is not a guarantee of the transaction history range
+     * actually retrieved.
+     *
+     * <p>One of {@code extended}, or {@code standard}.
+     */
+    @SerializedName("requested_lookback")
+    String requestedLookback;
+
+    /**
      * The status of the last refresh attempt.
      *
      * <p>One of {@code failed}, {@code pending}, or {@code succeeded}.

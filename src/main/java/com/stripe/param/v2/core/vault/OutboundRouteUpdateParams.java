@@ -3859,7 +3859,10 @@ public class OutboundRouteUpdateParams extends ApiRequestParams {
     FORM_URLENCODED("FORM_URLENCODED"),
 
     @SerializedName("JSON")
-    JSON("JSON");
+    JSON("JSON"),
+
+    @SerializedName("XML")
+    XML("XML");
 
     @Getter(onMethod_ = {@Override})
     private final String value;

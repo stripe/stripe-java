@@ -314,10 +314,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
   @Getter
   @EqualsAndHashCode(callSuper = false)
   public static class Canceled {
-    /**
-     * <strong>Required.</strong> When the reported payment was canceled. Measured in seconds since
-     * the Unix epoch.
-     */
+    /** When the reported payment was canceled. Measured in seconds since the Unix epoch. */
     @SerializedName("canceled_at")
     Long canceledAt;
 
@@ -368,10 +365,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
             this.canceledAt, this.extraParams, this.paymentEvaluations, this.reason);
       }
 
-      /**
-       * <strong>Required.</strong> When the reported payment was canceled. Measured in seconds
-       * since the Unix epoch.
-       */
+      /** When the reported payment was canceled. Measured in seconds since the Unix epoch. */
       public Builder setCanceledAt(Long canceledAt) {
         this.canceledAt = canceledAt;
         return this;
@@ -470,10 +464,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
-    /**
-     * <strong>Required.</strong> When the reported payment failed. Measured in seconds since the
-     * Unix epoch.
-     */
+    /** When the reported payment failed. Measured in seconds since the Unix epoch. */
     @SerializedName("failed_at")
     Long failedAt;
 
@@ -560,10 +551,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
         return this;
       }
 
-      /**
-       * <strong>Required.</strong> When the reported payment failed. Measured in seconds since the
-       * Unix epoch.
-       */
+      /** When the reported payment failed. Measured in seconds since the Unix epoch. */
       public Builder setFailedAt(Long failedAt) {
         this.failedAt = failedAt;
         return this;
@@ -860,10 +848,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
     @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
     Map<String, Object> extraParams;
 
-    /**
-     * <strong>Required.</strong> When the reported payment was guaranteed. Measured in seconds
-     * since the Unix epoch.
-     */
+    /** When the reported payment was guaranteed. Measured in seconds since the Unix epoch. */
     @SerializedName("guaranteed_at")
     Long guaranteedAt;
 
@@ -933,10 +918,7 @@ public class PaymentRecordReportPaymentAttemptParams extends ApiRequestParams {
         return this;
       }
 
-      /**
-       * <strong>Required.</strong> When the reported payment was guaranteed. Measured in seconds
-       * since the Unix epoch.
-       */
+      /** When the reported payment was guaranteed. Measured in seconds since the Unix epoch. */
       public Builder setGuaranteedAt(Long guaranteedAt) {
         this.guaranteedAt = guaranteedAt;
         return this;

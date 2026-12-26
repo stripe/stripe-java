@@ -24,7 +24,7 @@ public class SessionCreateParams extends ApiRequestParams {
 
   /**
    * Configure actions after a Checkout Session has expired. You can't set this parameter if {@code
-   * ui_mode} is {@code elements}.
+   * ui_mode} is {@code elements} or {@code form}.
    */
   @SerializedName("after_expiration")
   AfterExpiration afterExpiration;
@@ -260,7 +260,16 @@ public class SessionCreateParams extends ApiRequestParams {
   @SerializedName("integration_identifier")
   String integrationIdentifier;
 
-  /** Generate a post-purchase Invoice for one-time payments. */
+  /**
+   * Generate a post-purchase Invoice for one-time payments.
+   *
+   * <p>You can't use {@code invoice_creation} with manual capture. If you set {@code
+   * payment_intent_data.capture_method} to {@code manual}, omit {@code invoice_creation}. For
+   * supported payment methods, <a
+   * href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+   * PaymentIntent</a> when its status is {@code requires_capture} and before the authorization
+   * expires.
+   */
   @SerializedName("invoice_creation")
   InvoiceCreation invoiceCreation;
 
@@ -858,7 +867,7 @@ public class SessionCreateParams extends ApiRequestParams {
 
     /**
      * Configure actions after a Checkout Session has expired. You can't set this parameter if
-     * {@code ui_mode} is {@code elements}.
+     * {@code ui_mode} is {@code elements} or {@code form}.
      */
     public Builder setAfterExpiration(SessionCreateParams.AfterExpiration afterExpiration) {
       this.afterExpiration = afterExpiration;
@@ -1308,7 +1317,16 @@ public class SessionCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** Generate a post-purchase Invoice for one-time payments. */
+    /**
+     * Generate a post-purchase Invoice for one-time payments.
+     *
+     * <p>You can't use {@code invoice_creation} with manual capture. If you set {@code
+     * payment_intent_data.capture_method} to {@code manual}, omit {@code invoice_creation}. For
+     * supported payment methods, <a
+     * href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+     * PaymentIntent</a> when its status is {@code requires_capture} and before the authorization
+     * expires.
+     */
     public Builder setInvoiceCreation(SessionCreateParams.InvoiceCreation invoiceCreation) {
       this.invoiceCreation = invoiceCreation;
       return this;
@@ -3994,7 +4012,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
     /**
      * <strong>Required.</strong> String of your choice that your integration can use to reconcile
-     * this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+     * this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or
+     * hyphens, and be up to 200 characters.
      */
     @SerializedName("key")
     String key;
@@ -4109,7 +4128,8 @@ public class SessionCreateParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> String of your choice that your integration can use to reconcile
-       * this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+       * this field. Must be unique to this field, contain only ASCII letters, digits, underscores,
+       * or hyphens, and be up to 200 characters.
        */
       public Builder setKey(String key) {
         this.key = key;

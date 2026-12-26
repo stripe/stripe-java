@@ -1760,7 +1760,8 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
     /**
      * <strong>Required.</strong> String of your choice that your integration can use to reconcile
-     * this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+     * this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or
+     * hyphens, and be up to 200 characters.
      */
     @SerializedName("key")
     String key;
@@ -1875,7 +1876,8 @@ public class PaymentLinkCreateParams extends ApiRequestParams {
 
       /**
        * <strong>Required.</strong> String of your choice that your integration can use to reconcile
-       * this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+       * this field. Must be unique to this field, contain only ASCII letters, digits, underscores,
+       * or hyphens, and be up to 200 characters.
        */
       public Builder setKey(String key) {
         this.key = key;

@@ -294,7 +294,12 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   @SerializedName("items")
   List<Session.Item> items;
 
-  /** The line items purchased by the customer. */
+  /**
+   * The line items purchased by the customer. When expanded, this list includes only the first 10
+   * items. Check {@code has_more} and use the <a
+   * href="https://stripe.com/api/checkout/sessions/line_items">list line items endpoint</a> to
+   * retrieve the remaining items.
+   */
   @SerializedName("line_items")
   LineItemCollection lineItems;
 
@@ -949,27 +954,27 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   }
 
   /**
-   * When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property
-   * containing the first handful of those items. There is also a URL where you can retrieve the
-   * full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding {@code line_items} includes only the first 10
+   * items. Check {@code has_more} and use this endpoint to retrieve the remaining items with
+   * pagination.
    */
   public LineItemCollection listLineItems() throws StripeException {
     return listLineItems((Map<String, Object>) null, (RequestOptions) null);
   }
 
   /**
-   * When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property
-   * containing the first handful of those items. There is also a URL where you can retrieve the
-   * full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding {@code line_items} includes only the first 10
+   * items. Check {@code has_more} and use this endpoint to retrieve the remaining items with
+   * pagination.
    */
   public LineItemCollection listLineItems(Map<String, Object> params) throws StripeException {
     return listLineItems(params, (RequestOptions) null);
   }
 
   /**
-   * When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property
-   * containing the first handful of those items. There is also a URL where you can retrieve the
-   * full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding {@code line_items} includes only the first 10
+   * items. Check {@code has_more} and use this endpoint to retrieve the remaining items with
+   * pagination.
    */
   public LineItemCollection listLineItems(Map<String, Object> params, RequestOptions options)
       throws StripeException {
@@ -981,9 +986,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   }
 
   /**
-   * When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property
-   * containing the first handful of those items. There is also a URL where you can retrieve the
-   * full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding {@code line_items} includes only the first 10
+   * items. Check {@code has_more} and use this endpoint to retrieve the remaining items with
+   * pagination.
    */
   public LineItemCollection listLineItems(SessionListLineItemsParams params)
       throws StripeException {
@@ -991,9 +996,9 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
   }
 
   /**
-   * When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property
-   * containing the first handful of those items. There is also a URL where you can retrieve the
-   * full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding {@code line_items} includes only the first 10
+   * items. Check {@code has_more} and use this endpoint to retrieve the remaining items with
+   * pagination.
    */
   public LineItemCollection listLineItems(SessionListLineItemsParams params, RequestOptions options)
       throws StripeException {
@@ -2192,7 +2197,8 @@ public class Session extends ApiResource implements HasId, MetadataStore<Session
 
     /**
      * String of your choice that your integration can use to reconcile this field. Must be unique
-     * to this field, alphanumeric, and up to 200 characters.
+     * to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200
+     * characters.
      */
     @SerializedName("key")
     String key;

@@ -132,7 +132,12 @@ public class CustomerCreateParams extends ApiRequestParams {
   @SerializedName("tax_id_data")
   List<CustomerCreateParams.TaxIdData> taxIdData;
 
-  /** ID of the test clock to attach to the customer. */
+  /**
+   * ID of the test clock to attach to the customer. By default, you can attach up to three
+   * customers to each test clock. See <a
+   * href="https://stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions">test
+   * clock limits</a>.
+   */
   @SerializedName("test_clock")
   String testClock;
 
@@ -610,7 +615,12 @@ public class CustomerCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** ID of the test clock to attach to the customer. */
+    /**
+     * ID of the test clock to attach to the customer. By default, you can attach up to three
+     * customers to each test clock. See <a
+     * href="https://stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions">test
+     * clock limits</a>.
+     */
     public Builder setTestClock(String testClock) {
       this.testClock = testClock;
       return this;

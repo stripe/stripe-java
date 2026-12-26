@@ -71,7 +71,11 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
   @SerializedName("shared_metadata")
   Map<String, String> sharedMetadata;
 
-  /** <strong>Required.</strong> Limits on how this SharedPaymentToken can be used. */
+  /**
+   * {% if $features.spt_issuer_scoped_creation_lifecycle %} Limits on how this SharedPaymentToken
+   * can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve
+   * these tokens. {% else /%} Limits on how this SharedPaymentToken can be used. {% /if %}
+   */
   @SerializedName("usage_limits")
   UsageLimits usageLimits;
 
@@ -274,7 +278,11 @@ public class IssuedTokenCreateParams extends ApiRequestParams {
       return this;
     }
 
-    /** <strong>Required.</strong> Limits on how this SharedPaymentToken can be used. */
+    /**
+     * {% if $features.spt_issuer_scoped_creation_lifecycle %} Limits on how this SharedPaymentToken
+     * can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve
+     * these tokens. {% else /%} Limits on how this SharedPaymentToken can be used. {% /if %}
+     */
     public Builder setUsageLimits(IssuedTokenCreateParams.UsageLimits usageLimits) {
       this.usageLimits = usageLimits;
       return this;

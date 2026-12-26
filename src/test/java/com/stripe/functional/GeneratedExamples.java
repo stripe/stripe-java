@@ -29548,7 +29548,7 @@ class GeneratedExamples extends BaseStripeTest {
         new TypeToken<
             com.stripe.model.v2.StripeCollection<
                 com.stripe.model.v2.core.vault.OutboundRoute>>() {}.getType(),
-        "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+        "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.core.vault.OutboundRouteListParams params =
@@ -29574,14 +29574,13 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.core.vault.OutboundRoute.class,
-        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.core.vault.OutboundRouteCreateParams params =
         com.stripe.param.v2.core.vault.OutboundRouteCreateParams.builder()
             .setContentType(
-                com.stripe.param.v2.core.vault.OutboundRouteCreateParams.ContentType
-                    .FORM_URLENCODED)
+                com.stripe.param.v2.core.vault.OutboundRouteCreateParams.ContentType.JSON)
             .setHost("host")
             .setName("name")
             .setOperation(
@@ -29635,7 +29634,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.core.vault.OutboundRoute.class,
-        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.model.v2.core.vault.OutboundRoute outboundRoute =
@@ -29658,7 +29657,7 @@ class GeneratedExamples extends BaseStripeTest {
         null,
         null,
         com.stripe.model.v2.core.vault.OutboundRoute.class,
-        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+        "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
     StripeClient client = new StripeClient(networkSpy);
 
     com.stripe.param.v2.core.vault.OutboundRouteUpdateParams params =

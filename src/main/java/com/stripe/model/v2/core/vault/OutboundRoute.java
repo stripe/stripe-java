@@ -22,7 +22,7 @@ public class OutboundRoute extends StripeObject implements HasId {
   /**
    * The request and response body format.
    *
-   * <p>One of {@code FORM_URLENCODED}, or {@code JSON}.
+   * <p>One of {@code FORM_URLENCODED}, {@code JSON}, or {@code XML}.
    */
   @SerializedName("content_type")
   String contentType;
