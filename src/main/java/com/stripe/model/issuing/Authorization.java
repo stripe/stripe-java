@@ -1446,7 +1446,7 @@ public class Authorization extends ApiResource
       /**
        * The funding source that this credential can support.
        *
-       * <p>Equal to {@code credit}.
+       * <p>One of {@code credit}, {@code debit}, or {@code prepaid}.
        */
       @SerializedName("funding")
       String funding;

@@ -14,6 +14,7 @@ import com.stripe.param.sharedpayment.IssuedTokenCreateParams;
 import com.stripe.param.sharedpayment.IssuedTokenRetrieveParams;
 import com.stripe.param.sharedpayment.IssuedTokenRevokeParams;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -264,6 +265,14 @@ public class IssuedToken extends ApiResource implements HasId {
   @Setter
   @EqualsAndHashCode(callSuper = false)
   public static class NextAction extends StripeObject {
+    /** The selected verification method when {@code next_action.type} is {@code confirm_otp}. */
+    @SerializedName("confirm_otp")
+    ConfirmOtp confirmOtp;
+
+    /** Available verification methods when {@code next_action.type} is {@code initiate_otp}. */
+    @SerializedName("initiate_otp")
+    InitiateOtp initiateOtp;
+
     /**
      * Contains details for handling the next action by redirecting the customer. Present when
      * {@code next_action.type} is {@code redirect_to_url}.
@@ -275,7 +284,8 @@ public class IssuedToken extends ApiResource implements HasId {
      * Specifies the type of next action required. Determines which child attribute contains action
      * details.
      *
-     * <p>One of {@code redirect_to_url}, or {@code use_stripe_sdk}.
+     * <p>One of {@code confirm_otp}, {@code initiate_otp}, {@code redirect_to_url}, or {@code
+     * use_stripe_sdk}.
      */
     @SerializedName("type")
     String type;
@@ -286,6 +296,58 @@ public class IssuedToken extends ApiResource implements HasId {
      */
     @SerializedName("use_stripe_sdk")
     UseStripeSdk useStripeSdk;
+
+    /**
+     * For more details about ConfirmOtp, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class ConfirmOtp extends StripeObject {
+      /** The selected authentication method ID. */
+      @SerializedName("auth_method_id")
+      String authMethodId;
+    }
+
+    /**
+     * For more details about InitiateOtp, please refer to the <a
+     * href="https://docs.stripe.com/api">API Reference.</a>
+     */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class InitiateOtp extends StripeObject {
+      /** The available issuer-provided methods for receiving a verification code. */
+      @SerializedName("auth_methods")
+      List<IssuedToken.NextAction.InitiateOtp.AuthMethod> authMethods;
+
+      /**
+       * For more details about AuthMethod, please refer to the <a
+       * href="https://docs.stripe.com/api">API Reference.</a>
+       */
+      @Getter
+      @Setter
+      @EqualsAndHashCode(callSuper = false)
+      public static class AuthMethod extends StripeObject implements HasId {
+        /** The opaque partner authentication method ID. */
+        @Getter(onMethod_ = {@Override})
+        @SerializedName("id")
+        String id;
+
+        /** The masked phone number or email address supplied by the issuer. */
+        @SerializedName("masked_destination")
+        String maskedDestination;
+
+        /**
+         * The verification code delivery channel.
+         *
+         * <p>One of {@code email}, or {@code sms}.
+         */
+        @SerializedName("type")
+        String type;
+      }
+    }
 
     /**
      * For more details about RedirectToUrl, please refer to the <a

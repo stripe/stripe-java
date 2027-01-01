@@ -536,6 +536,14 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
       @EqualsAndHashCode(callSuper = false)
       public static class Block {
         /**
+         * Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this
+         * hash on a keyed update to retain the saved expression; supply it to replace the
+         * expression.
+         */
+        @SerializedName("custom_html_cel")
+        CustomHtmlCel customHtmlCel;
+
+        /**
          * Configuration for a repeatable literal text block. Omit this hash on a keyed update to
          * retain saved text; supply it to replace the text.
          */
@@ -565,11 +573,13 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
         Type type;
 
         private Block(
+            CustomHtmlCel customHtmlCel,
             CustomPlainText customPlainText,
             CustomPlainTextCel customPlainTextCel,
             Map<String, Object> extraParams,
             String key,
             Type type) {
+          this.customHtmlCel = customHtmlCel;
           this.customPlainText = customPlainText;
           this.customPlainTextCel = customPlainTextCel;
           this.extraParams = extraParams;
@@ -582,6 +592,8 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
         }
 
         public static class Builder {
+          private CustomHtmlCel customHtmlCel;
+
           private CustomPlainText customPlainText;
 
           private CustomPlainTextCel customPlainTextCel;
@@ -595,11 +607,24 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
           /** Finalize and obtain parameter instance from this builder. */
           public InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block build() {
             return new InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block(
+                this.customHtmlCel,
                 this.customPlainText,
                 this.customPlainTextCel,
                 this.extraParams,
                 this.key,
                 this.type);
+          }
+
+          /**
+           * Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this
+           * hash on a keyed update to retain the saved expression; supply it to replace the
+           * expression.
+           */
+          public Builder setCustomHtmlCel(
+              InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel
+                  customHtmlCel) {
+            this.customHtmlCel = customHtmlCel;
+            return this;
           }
 
           /**
@@ -664,6 +689,140 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
               InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.Type type) {
             this.type = type;
             return this;
+          }
+        }
+
+        @Getter
+        @EqualsAndHashCode(callSuper = false)
+        public static class CustomHtmlCel {
+          /**
+           * A CEL expression that returns an HTML string, at most 5,000 characters. Required when
+           * {@code type} is {@code code_snippet}; rejected otherwise.
+           */
+          @SerializedName("code_snippet")
+          String codeSnippet;
+
+          /**
+           * Map of extra parameters for custom features not available in this client library. The
+           * content in this map is not serialized under this field's {@code @SerializedName} value.
+           * Instead, each key/value pair is serialized as if the key is a root-level field
+           * (serialized) name in this param object. Effectively, this map is flattened to its
+           * parent instance.
+           */
+          @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
+          Map<String, Object> extraParams;
+
+          /**
+           * ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text.
+           * Required when {@code type} is {@code file}; rejected otherwise.
+           */
+          @SerializedName("file")
+          String file;
+
+          /** <strong>Required.</strong> How the CEL expression is supplied. */
+          @SerializedName("type")
+          Type type;
+
+          private CustomHtmlCel(
+              String codeSnippet, Map<String, Object> extraParams, String file, Type type) {
+            this.codeSnippet = codeSnippet;
+            this.extraParams = extraParams;
+            this.file = file;
+            this.type = type;
+          }
+
+          public static Builder builder() {
+            return new Builder();
+          }
+
+          public static class Builder {
+            private String codeSnippet;
+
+            private Map<String, Object> extraParams;
+
+            private String file;
+
+            private Type type;
+
+            /** Finalize and obtain parameter instance from this builder. */
+            public InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block
+                    .CustomHtmlCel
+                build() {
+              return new InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block
+                  .CustomHtmlCel(this.codeSnippet, this.extraParams, this.file, this.type);
+            }
+
+            /**
+             * A CEL expression that returns an HTML string, at most 5,000 characters. Required when
+             * {@code type} is {@code code_snippet}; rejected otherwise.
+             */
+            public Builder setCodeSnippet(String codeSnippet) {
+              this.codeSnippet = codeSnippet;
+              return this;
+            }
+
+            /**
+             * Add a key/value pair to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel#extraParams}
+             * for the field documentation.
+             */
+            public Builder putExtraParam(String key, Object value) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.put(key, value);
+              return this;
+            }
+
+            /**
+             * Add all map key/value pairs to `extraParams` map. A map is initialized for the first
+             * `put/putAll` call, and subsequent calls add additional key/value pairs to the
+             * original map. See {@link
+             * InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel#extraParams}
+             * for the field documentation.
+             */
+            public Builder putAllExtraParam(Map<String, Object> map) {
+              if (this.extraParams == null) {
+                this.extraParams = new HashMap<>();
+              }
+              this.extraParams.putAll(map);
+              return this;
+            }
+
+            /**
+             * ID of a File containing one CEL expression that returns an HTML string, as UTF-8
+             * text. Required when {@code type} is {@code file}; rejected otherwise.
+             */
+            public Builder setFile(String file) {
+              this.file = file;
+              return this;
+            }
+
+            /** <strong>Required.</strong> How the CEL expression is supplied. */
+            public Builder setType(
+                InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block
+                        .CustomHtmlCel.Type
+                    type) {
+              this.type = type;
+              return this;
+            }
+          }
+
+          public enum Type implements ApiRequestParams.EnumParam {
+            @SerializedName("code_snippet")
+            CODE_SNIPPET("code_snippet"),
+
+            @SerializedName("file")
+            FILE("file");
+
+            @Getter(onMethod_ = {@Override})
+            private final String value;
+
+            Type(String value) {
+              this.value = value;
+            }
           }
         }
 
@@ -834,6 +993,9 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
         }
 
         public enum Type implements ApiRequestParams.EnumParam {
+          @SerializedName("custom_html_cel")
+          CUSTOM_HTML_CEL("custom_html_cel"),
+
           @SerializedName("custom_plain_text")
           CUSTOM_PLAIN_TEXT("custom_plain_text"),
 
@@ -854,6 +1016,9 @@ public class InvoiceRenderingTemplateCreateParams extends ApiRequestParams {
 
           @SerializedName("payment_remittance_instructions")
           PAYMENT_REMITTANCE_INSTRUCTIONS("payment_remittance_instructions"),
+
+          @SerializedName("qr_code")
+          QR_CODE("qr_code"),
 
           @SerializedName("status_and_memo")
           STATUS_AND_MEMO("status_and_memo"),

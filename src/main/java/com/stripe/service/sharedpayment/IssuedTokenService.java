@@ -56,6 +56,14 @@ public final class IssuedTokenService extends ApiService {
     return create(params, (RequestOptions) null);
   }
   /** Creates a SharedPaymentIssuedToken. */
+  public IssuedToken create(RequestOptions options) throws StripeException {
+    return create((IssuedTokenCreateParams) null, options);
+  }
+  /** Creates a SharedPaymentIssuedToken. */
+  public IssuedToken create() throws StripeException {
+    return create((IssuedTokenCreateParams) null, (RequestOptions) null);
+  }
+  /** Creates a SharedPaymentIssuedToken. */
   public IssuedToken create(IssuedTokenCreateParams params, RequestOptions options)
       throws StripeException {
     String path = "/v1/shared_payment/issued_tokens";

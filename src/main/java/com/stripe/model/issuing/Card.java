@@ -514,7 +514,7 @@ public class Card extends ApiResource implements HasId, MetadataStore<Card> {
       /**
        * The funding source that this credential can support.
        *
-       * <p>Equal to {@code credit}.
+       * <p>One of {@code credit}, {@code debit}, or {@code prepaid}.
        */
       @SerializedName("funding")
       String funding;

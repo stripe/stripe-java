@@ -35426,9 +35426,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
       @EqualsAndHashCode(callSuper = false)
       public static class NetworkToken {
         /**
-         * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
-         * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from your
-         * Token Service Provider.
+         * The cryptogram, also known as the &quot;token authentication verification value&quot;
+         * (TAVV). This value is base64-encoded and is retrieved from your Token Service Provider.
          */
         @SerializedName("cryptogram")
         Object cryptogram;
@@ -35494,9 +35493,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           }
 
           /**
-           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
-           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
-           * your Token Service Provider.
+           * The cryptogram, also known as the &quot;token authentication verification value&quot;
+           * (TAVV). This value is base64-encoded and is retrieved from your Token Service Provider.
            */
           public Builder setCryptogram(String cryptogram) {
             this.cryptogram = cryptogram;
@@ -35504,9 +35502,8 @@ public class PaymentIntentUpdateParams extends ApiRequestParams {
           }
 
           /**
-           * <strong>Required.</strong> The cryptogram, also known as the &quot;token authentication
-           * verification value&quot; (TAVV). This value is base64-encoded and is retrieved from
-           * your Token Service Provider.
+           * The cryptogram, also known as the &quot;token authentication verification value&quot;
+           * (TAVV). This value is base64-encoded and is retrieved from your Token Service Provider.
            */
           public Builder setCryptogram(EmptyParam cryptogram) {
             this.cryptogram = cryptogram;

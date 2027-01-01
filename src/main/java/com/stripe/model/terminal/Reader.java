@@ -1619,8 +1619,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         public static class Tipping extends StripeObject {
           /**
            * Amount used to calculate tip suggestions on tipping selection screen for this
-           * transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents
-           * to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+           * transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100
+           * cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
            */
           @SerializedName("amount_eligible")
           Long amountEligible;
@@ -1935,8 +1935,8 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
         public static class Tipping extends StripeObject {
           /**
            * Amount used to calculate tip suggestions on tipping selection screen for this
-           * transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents
-           * to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+           * transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100
+           * cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
            */
           @SerializedName("amount_eligible")
           Long amountEligible;
@@ -2155,7 +2155,7 @@ public class Reader extends ApiResource implements HasId, MetadataStore<Reader> 
           /**
            * The brand of the destination gift card collected on the reader.
            *
-           * <p>Equal to {@code svs}.
+           * <p>One of {@code fiserv_valuelink}, or {@code svs}.
            */
           @SerializedName("brand")
           String brand;

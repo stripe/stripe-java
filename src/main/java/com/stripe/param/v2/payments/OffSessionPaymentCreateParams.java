@@ -3276,7 +3276,13 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
   @Getter
   @EqualsAndHashCode(callSuper = false)
   public static class Retries {
-    /** <strong>Required.</strong> Whether Stripe should retry failed payment attempts. */
+    /**
+     * <strong>Required.</strong> Whether Stripe retries this payment if an attempt fails. If {@code
+     * true}, Stripe follows the retry settings <a
+     * href="https://dashboard.stripe.com/settings/payment-retries">configured in your
+     * Dashboard</a>. If {@code false}, Stripe makes a single attempt and the payment fails if that
+     * attempt is unsuccessful.
+     */
     @SerializedName("enabled")
     Boolean enabled;
 
@@ -3316,7 +3322,13 @@ public class OffSessionPaymentCreateParams extends ApiRequestParams {
             this.enabled, this.extraParams, this.retryPolicy);
       }
 
-      /** <strong>Required.</strong> Whether Stripe should retry failed payment attempts. */
+      /**
+       * <strong>Required.</strong> Whether Stripe retries this payment if an attempt fails. If
+       * {@code true}, Stripe follows the retry settings <a
+       * href="https://dashboard.stripe.com/settings/payment-retries">configured in your
+       * Dashboard</a>. If {@code false}, Stripe makes a single attempt and the payment fails if
+       * that attempt is unsuccessful.
+       */
       public Builder setEnabled(Boolean enabled) {
         this.enabled = enabled;
         return this;

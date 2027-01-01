@@ -583,7 +583,10 @@ public class OffSessionPayment extends StripeObject implements HasId {
     @SerializedName("attempts")
     Long attempts;
 
-    /** Whether retries are enabled for this OffSessionPayment. */
+    /**
+     * Whether Stripe retries this payment if an attempt fails, following the retry settings in your
+     * Dashboard. If {@code false}, the payment fails after a single unsuccessful attempt.
+     */
     @SerializedName("enabled")
     Boolean enabled;
 

@@ -279,9 +279,10 @@ public class SubscriptionCreateParams extends ApiRequestParams {
   Object trialEnd;
 
   /**
-   * Indicates if a plan's {@code trial_period_days} should be applied to the subscription. Setting
-   * {@code trial_end} per subscription is preferred, and this defaults to {@code false}. Setting
-   * this flag to {@code true} together with {@code trial_end} is not allowed. See <a
+   * Indicates whether the subscription inherits a plan's {@code trial_period_days} or the trial
+   * period of a price specified in {@code items[].price}. Setting {@code trial_end} per
+   * subscription is preferred, and this defaults to {@code false}. Setting this flag to {@code
+   * true} together with {@code trial_end} is not allowed. See <a
    * href="https://docs.stripe.com/billing/subscriptions/trials/free-trials">Using trial periods on
    * subscriptions</a> to learn more.
    */
@@ -1114,9 +1115,10 @@ public class SubscriptionCreateParams extends ApiRequestParams {
     }
 
     /**
-     * Indicates if a plan's {@code trial_period_days} should be applied to the subscription.
-     * Setting {@code trial_end} per subscription is preferred, and this defaults to {@code false}.
-     * Setting this flag to {@code true} together with {@code trial_end} is not allowed. See <a
+     * Indicates whether the subscription inherits a plan's {@code trial_period_days} or the trial
+     * period of a price specified in {@code items[].price}. Setting {@code trial_end} per
+     * subscription is preferred, and this defaults to {@code false}. Setting this flag to {@code
+     * true} together with {@code trial_end} is not allowed. See <a
      * href="https://docs.stripe.com/billing/subscriptions/trials/free-trials">Using trial periods
      * on subscriptions</a> to learn more.
      */

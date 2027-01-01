@@ -123,13 +123,13 @@ public final class OutboundSetupIntentService extends ApiService {
             options);
     return this.request(request, OutboundSetupIntent.class);
   }
-  /** Create an OutboundSetupIntent object from a bank account token. */
+  /** Create an Outbound Setup Intent object from a token. */
   public OutboundSetupIntent createFromToken(OutboundSetupIntentCreateFromTokenParams params)
       throws StripeException, BlockedByStripeException, InvalidPayoutMethodException,
           QuotaExceededException {
     return createFromToken(params, (RequestOptions) null);
   }
-  /** Create an OutboundSetupIntent object from a bank account token. */
+  /** Create an Outbound Setup Intent object from a token. */
   public OutboundSetupIntent createFromToken(
       OutboundSetupIntentCreateFromTokenParams params, RequestOptions options)
       throws StripeException, BlockedByStripeException, InvalidPayoutMethodException,
