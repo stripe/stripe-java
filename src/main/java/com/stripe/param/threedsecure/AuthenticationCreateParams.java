@@ -1401,11 +1401,17 @@ public class AuthenticationCreateParams extends ApiRequestParams {
       }
 
       public enum Type implements ApiRequestParams.EnumParam {
+        @SerializedName("issuer_requested")
+        ISSUER_REQUESTED("issuer_requested"),
+
         @SerializedName("mandated")
         MANDATED("mandated"),
 
         @SerializedName("preferred")
-        PREFERRED("preferred");
+        PREFERRED("preferred"),
+
+        @SerializedName("trust_list_prompt_requested")
+        TRUST_LIST_PROMPT_REQUESTED("trust_list_prompt_requested");
 
         @Getter(onMethod_ = {@Override})
         private final String value;
@@ -1590,8 +1596,20 @@ public class AuthenticationCreateParams extends ApiRequestParams {
         @SerializedName("low_risk")
         LOW_RISK("low_risk"),
 
+        @SerializedName("low_value")
+        LOW_VALUE("low_value"),
+
         @SerializedName("none")
-        NONE("none");
+        NONE("none"),
+
+        @SerializedName("sca_already_performed")
+        SCA_ALREADY_PERFORMED("sca_already_performed"),
+
+        @SerializedName("secure_corporate_payment")
+        SECURE_CORPORATE_PAYMENT("secure_corporate_payment"),
+
+        @SerializedName("trust_list")
+        TRUST_LIST("trust_list");
 
         @Getter(onMethod_ = {@Override})
         private final String value;

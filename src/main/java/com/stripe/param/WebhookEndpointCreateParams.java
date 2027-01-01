@@ -675,7 +675,10 @@ public class WebhookEndpointCreateParams extends ApiRequestParams {
     VERSION_2026_11_18_ENDIVE("2026-11-18.endive"),
 
     @SerializedName("2026-12-16.endive")
-    VERSION_2026_12_16_ENDIVE("2026-12-16.endive");
+    VERSION_2026_12_16_ENDIVE("2026-12-16.endive"),
+
+    @SerializedName("2027-01-27.endive")
+    VERSION_2027_01_27_ENDIVE("2027-01-27.endive");
 
     @Getter(onMethod_ = {@Override})
     private final String value;
