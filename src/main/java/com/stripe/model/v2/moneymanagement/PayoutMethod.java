@@ -194,6 +194,10 @@ public class PayoutMethod extends StripeObject implements HasId {
     @SerializedName("fingerprint")
     String fingerprint;
 
+    /** The SWIFT code of the intermediary bank, if present. */
+    @SerializedName("intermediary_swift_code")
+    String intermediarySwiftCode;
+
     /** The last 4 digits of the account number. */
     @SerializedName("last4")
     String last4;

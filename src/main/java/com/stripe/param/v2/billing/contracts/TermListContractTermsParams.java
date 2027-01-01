@@ -97,7 +97,10 @@ public class TermListContractTermsParams extends ApiRequestParams {
     RECURRING_PRICE("recurring_price"),
 
     @SerializedName("scheduled_fee")
-    SCHEDULED_FEE("scheduled_fee");
+    SCHEDULED_FEE("scheduled_fee"),
+
+    @SerializedName("time_commitment")
+    TIME_COMMITMENT("time_commitment");
 
     @Getter(onMethod_ = {@Override})
     private final String value;

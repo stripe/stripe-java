@@ -5,8 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import com.stripe.model.HasId;
 import com.stripe.model.StripeActiveObject;
 import com.stripe.model.StripeObject;
+import com.stripe.model.v2.StripeCollection;
 import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -40,6 +40,10 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
    */
   @SerializedName("billing_settings")
   BillingSettings billingSettings;
+
+  /** Details around the contract's cancellation, if applicable. */
+  @SerializedName("cancellation")
+  Cancellation cancellation;
 
   /**
    * Whether the customer is up to date with payments for the contract's invoices.
@@ -124,7 +128,7 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
    * terms endpoint to get all terms.
    */
   @SerializedName("terms")
-  Terms terms;
+  StripeCollection<ContractTerm> terms;
 
   /** The test clock this contract's customer is attached to, if any. */
   @SerializedName("test_clock")
@@ -234,6 +238,62 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
     }
   }
 
+  /** Details around the contract's cancellation, if applicable. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Cancellation extends StripeObject {
+    /** Cancellation comment supplied by the user. */
+    @SerializedName("comment")
+    String comment;
+
+    /** When cancellation takes effect. */
+    @SerializedName("effective_at")
+    EffectiveAt effectiveAt;
+
+    /**
+     * Feedback supplied by the user.
+     *
+     * <p>One of {@code customer_service}, {@code low_quality}, {@code missing_features}, {@code
+     * other}, {@code switched_service}, {@code too_complex}, {@code too_expensive}, or {@code
+     * unused}.
+     */
+    @SerializedName("feedback")
+    String feedback;
+
+    /**
+     * Why the contract was canceled or scheduled for cancellation.
+     *
+     * <p>One of {@code canceled_by_retention_policy}, or {@code cancellation_requested}.
+     */
+    @SerializedName("reason")
+    String reason;
+
+    /** When cancellation was requested. */
+    @SerializedName("requested_at")
+    RequestedAt requestedAt;
+
+    /** When cancellation takes effect. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class EffectiveAt extends StripeObject {
+      /** The effective timestamp. */
+      @SerializedName("timestamp")
+      Instant timestamp;
+    }
+
+    /** When cancellation was requested. */
+    @Getter
+    @Setter
+    @EqualsAndHashCode(callSuper = false)
+    public static class RequestedAt extends StripeObject {
+      /** The requested timestamp. */
+      @SerializedName("timestamp")
+      Instant timestamp;
+    }
+  }
+
   /** The times at which {@code collection_status} last changed to each value. */
   @Getter
   @Setter
@@ -290,36 +350,6 @@ public class Contract extends StripeObject implements HasId, StripeActiveObject 
      */
     @SerializedName("ended_at")
     Instant endedAt;
-  }
-
-  /**
-   * The terms of the contract. Each term is one part of the agreement, such as a recurring price or
-   * a pricing override. Present only when you include {@code terms} in the {@code include}
-   * parameter. If the contract has more terms than the response contains, use the List contract
-   * terms endpoint to get all terms.
-   */
-  @Getter
-  @Setter
-  @EqualsAndHashCode(callSuper = false)
-  public static class Terms extends StripeObject implements StripeActiveObject {
-    /** The terms. */
-    @SerializedName("data")
-    List<ContractTerm> data;
-
-    /**
-     * Whether the contract has more terms than this list includes. Use the List contract terms API
-     * to get more terms.
-     */
-    @SerializedName("has_more")
-    Boolean hasMore;
-
-    @Override
-    public void forEachActiveChild(
-        java.util.function.Consumer<com.stripe.model.StripeActiveObject> visitor) {
-      if (data != null) {
-        data.forEach(x -> visitActiveChild(x, visitor));
-      }
-    }
   }
 
   @Override

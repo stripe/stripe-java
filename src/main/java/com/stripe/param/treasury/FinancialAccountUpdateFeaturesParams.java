@@ -466,7 +466,10 @@ public class FinancialAccountUpdateFeaturesParams extends ApiRequestParams {
     @Getter
     @EqualsAndHashCode(callSuper = false)
     public static class Aba {
-      /** Requested bank partner. */
+      /**
+       * Specify {@code financial_addresses.aba.bank} only when creating the FinancialAccount to
+       * request a bank partner for its ABA FinancialAddress.
+       */
       @SerializedName("bank")
       Bank bank;
 
@@ -506,7 +509,10 @@ public class FinancialAccountUpdateFeaturesParams extends ApiRequestParams {
               this.bank, this.extraParams, this.requested);
         }
 
-        /** Requested bank partner. */
+        /**
+         * Specify {@code financial_addresses.aba.bank} only when creating the FinancialAccount to
+         * request a bank partner for its ABA FinancialAddress.
+         */
         public Builder setBank(
             FinancialAccountUpdateFeaturesParams.FinancialAddresses.Aba.Bank bank) {
           this.bank = bank;

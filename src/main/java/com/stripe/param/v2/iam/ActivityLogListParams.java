@@ -357,11 +357,17 @@ public class ActivityLogListParams extends ApiRequestParams {
     @SerializedName("sso_settings_updated")
     SSO_SETTINGS_UPDATED("sso_settings_updated"),
 
+    @SerializedName("stripe_access_started")
+    STRIPE_ACCESS_STARTED("stripe_access_started"),
+
     @SerializedName("two_step_authentication_mandate_disabled")
     TWO_STEP_AUTHENTICATION_MANDATE_DISABLED("two_step_authentication_mandate_disabled"),
 
     @SerializedName("two_step_authentication_mandate_enabled")
     TWO_STEP_AUTHENTICATION_MANDATE_ENABLED("two_step_authentication_mandate_enabled"),
+
+    @SerializedName("user_access_denied")
+    USER_ACCESS_DENIED("user_access_denied"),
 
     @SerializedName("user_access_started")
     USER_ACCESS_STARTED("user_access_started"),
@@ -419,6 +425,9 @@ public class ActivityLogListParams extends ApiRequestParams {
 
     @SerializedName("user_password_reset_succeeded")
     USER_PASSWORD_RESET_SUCCEEDED("user_password_reset_succeeded"),
+
+    @SerializedName("user_provisioned")
+    USER_PROVISIONED("user_provisioned"),
 
     @SerializedName("user_roles_deleted")
     USER_ROLES_DELETED("user_roles_deleted"),
@@ -488,6 +497,9 @@ public class ActivityLogListParams extends ApiRequestParams {
 
     @SerializedName("sso")
     SSO("sso"),
+
+    @SerializedName("stripe_access")
+    STRIPE_ACCESS("stripe_access"),
 
     @SerializedName("user_access")
     USER_ACCESS("user_access"),

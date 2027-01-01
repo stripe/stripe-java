@@ -2644,7 +2644,7 @@ public class QuoteUpdateParams extends ApiRequestParams {
         @SerializedName("metadata")
         Map<String, String> metadata;
 
-        /** <strong>Required.</strong> The ID of the price object. */
+        /** The ID of the price object. */
         @SerializedName("price")
         Object price;
 
@@ -2802,13 +2802,13 @@ public class QuoteUpdateParams extends ApiRequestParams {
             return this;
           }
 
-          /** <strong>Required.</strong> The ID of the price object. */
+          /** The ID of the price object. */
           public Builder setPrice(String price) {
             this.price = price;
             return this;
           }
 
-          /** <strong>Required.</strong> The ID of the price object. */
+          /** The ID of the price object. */
           public Builder setPrice(EmptyParam price) {
             this.price = price;
             return this;
@@ -3724,7 +3724,7 @@ public class QuoteUpdateParams extends ApiRequestParams {
         @SerializedName("metadata")
         Map<String, String> metadata;
 
-        /** <strong>Required.</strong> The ID of the price object. */
+        /** The ID of the price object. */
         @SerializedName("price")
         Object price;
 
@@ -3893,13 +3893,13 @@ public class QuoteUpdateParams extends ApiRequestParams {
             return this;
           }
 
-          /** <strong>Required.</strong> The ID of the price object. */
+          /** The ID of the price object. */
           public Builder setPrice(String price) {
             this.price = price;
             return this;
           }
 
-          /** <strong>Required.</strong> The ID of the price object. */
+          /** The ID of the price object. */
           public Builder setPrice(EmptyParam price) {
             this.price = price;
             return this;

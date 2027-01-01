@@ -180,7 +180,7 @@ public class FinancialAccountFeatures extends StripeObject {
     @EqualsAndHashCode(callSuper = false)
     public static class Aba extends StripeObject {
       /**
-       * Requested bank partner for this Financial Account
+       * Bank partner requested for this FinancialAccount's ABA FinancialAddress.
        *
        * <p>One of {@code evolve}, {@code fifth_third}, or {@code goldman_sachs}.
        */

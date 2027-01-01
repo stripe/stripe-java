@@ -210,7 +210,7 @@ public class Payout extends ApiResource implements MetadataStore<Payout>, Balanc
   @SerializedName("trace_id")
   TraceId traceId;
 
-  /** Can be {@code bank_account} or {@code card}. */
+  /** Can be {@code bank_account}, {@code card}, or {@code payout_method}. */
   @SerializedName("type")
   String type;
 

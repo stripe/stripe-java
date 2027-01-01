@@ -74,6 +74,12 @@ public final class EventNotificationClassLookup {
         "v1.application_fee.refunded",
         com.stripe.events.V1ApplicationFeeRefundedEventNotification.class);
     eventClassLookup.put(
+        "v1.apps.install.created", com.stripe.events.V1AppsInstallCreatedEventNotification.class);
+    eventClassLookup.put(
+        "v1.apps.install.deleted", com.stripe.events.V1AppsInstallDeletedEventNotification.class);
+    eventClassLookup.put(
+        "v1.apps.install.updated", com.stripe.events.V1AppsInstallUpdatedEventNotification.class);
+    eventClassLookup.put(
         "v1.balance.available", com.stripe.events.V1BalanceAvailableEventNotification.class);
     eventClassLookup.put(
         "v1.balance_settings.updated",
@@ -620,9 +626,6 @@ public final class EventNotificationClassLookup {
         "v1.issuing_authorization.expired",
         com.stripe.events.V1IssuingAuthorizationExpiredEventNotification.class);
     eventClassLookup.put(
-        "v1.issuing_authorization.request",
-        com.stripe.events.V1IssuingAuthorizationRequestEventNotification.class);
-    eventClassLookup.put(
         "v1.issuing_authorization.reversed",
         com.stripe.events.V1IssuingAuthorizationReversedEventNotification.class);
     eventClassLookup.put(
@@ -1146,6 +1149,12 @@ public final class EventNotificationClassLookup {
         "v2.billing.contract.canceled",
         com.stripe.events.V2BillingContractCanceledEventNotification.class);
     eventClassLookup.put(
+        "v2.billing.contract.cancellation_scheduled",
+        com.stripe.events.V2BillingContractCancellationScheduledEventNotification.class);
+    eventClassLookup.put(
+        "v2.billing.contract.cancellation_unscheduled",
+        com.stripe.events.V2BillingContractCancellationUnscheduledEventNotification.class);
+    eventClassLookup.put(
         "v2.billing.contract.collection_blocked",
         com.stripe.events.V2BillingContractCollectionBlockedEventNotification.class);
     eventClassLookup.put(
@@ -1192,6 +1201,15 @@ public final class EventNotificationClassLookup {
         "v2.billing.contract_term.scheduled_fee_service_period_started",
         com.stripe.events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification
             .class);
+    eventClassLookup.put(
+        "v2.billing.contract_term.time_commitment_ended",
+        com.stripe.events.V2BillingContractTermTimeCommitmentEndedEventNotification.class);
+    eventClassLookup.put(
+        "v2.billing.contract_term.time_commitment_renewed",
+        com.stripe.events.V2BillingContractTermTimeCommitmentRenewedEventNotification.class);
+    eventClassLookup.put(
+        "v2.billing.contract_term.time_commitment_started",
+        com.stripe.events.V2BillingContractTermTimeCommitmentStartedEventNotification.class);
     eventClassLookup.put(
         "v2.billing.contract_term.updated",
         com.stripe.events.V2BillingContractTermUpdatedEventNotification.class);

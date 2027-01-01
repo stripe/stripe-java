@@ -14,11 +14,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * The {@code QueryRun} resource represents an execution of ad-hoc SQL against a dataset. Once
- * created, Stripe processes the query. When the query has finished running, the object provides a
- * reference to the results. A {@code QueryRun} and its results are retained for 90 days after the
- * run completes. After that, Stripe deletes them and retrieving the {@code QueryRun} returns a
- * {@code 404} error.
+ * The {@code QueryRun} resource represents an execution of ad-hoc SQL. Once created, Stripe
+ * processes the query. When the query has finished running, the object provides a reference to the
+ * results. A {@code QueryRun} and its results are retained for 90 days after the run completes.
+ * After that, Stripe deletes them and retrieving the {@code QueryRun} returns a {@code 404} error.
  */
 @Getter
 @Setter
@@ -29,12 +28,12 @@ public class QueryRun extends StripeObject implements HasId {
   Instant created;
 
   /**
-   * The dataset that was queried.
-   *
-   * <p>Equal to {@code analytical}.
+   * Execution duration, rounded to the nearest second, including engine queuing and result
+   * streaming. Excludes time queued before submission to the query engine and subsequent
+   * result-file preparation. Null while running or when execution timing is unavailable.
    */
-  @SerializedName("dataset")
-  String dataset;
+  @SerializedName("execution_seconds")
+  Long executionSeconds;
 
   /**
    * The file format of the result. Only applicable when the result is a file.
@@ -89,6 +88,20 @@ public class QueryRun extends StripeObject implements HasId {
   /** Additional details about the current state of the {@code QueryRun}. */
   @SerializedName("status_details")
   StatusDetails statusDetails;
+
+  /** Timestamps of when the {@code QueryRun} entered each terminal status. */
+  @SerializedName("status_transitions")
+  StatusTransitions statusTransitions;
+
+  /**
+   * The usage the {@code QueryRun} consumed, for example {@code {"units": "2"}}. Populated only
+   * when you request {@code usage} with {@code include} on retrieve or list. Null when you omit the
+   * include, always null on create, and null while the run is queued or running. Also null,
+   * permanently, when usage is unavailable for the run, such as a run that finished before usage
+   * charging was active for your account. Units are independent of credits, trials, and rates.
+   */
+  @SerializedName("usage")
+  Usage usage;
 
   /** The query that was submitted for execution. */
   @Getter
@@ -309,5 +322,45 @@ public class QueryRun extends StripeObject implements HasId {
       @SerializedName("type")
       String type;
     }
+  }
+
+  /** Timestamps of when the {@code QueryRun} entered each terminal status. */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class StatusTransitions extends StripeObject {
+    /** Time at which the run was canceled. */
+    @SerializedName("canceled_at")
+    Instant canceledAt;
+
+    /** Time at which the run failed. */
+    @SerializedName("failed_at")
+    Instant failedAt;
+
+    /** Time at which the run succeeded. */
+    @SerializedName("succeeded_at")
+    Instant succeededAt;
+  }
+
+  /**
+   * The usage the {@code QueryRun} consumed, for example {@code {"units": "2"}}. Populated only
+   * when you request {@code usage} with {@code include} on retrieve or list. Null when you omit the
+   * include, always null on create, and null while the run is queued or running. Also null,
+   * permanently, when usage is unavailable for the run, such as a run that finished before usage
+   * charging was active for your account. Units are independent of credits, trials, and rates.
+   */
+  @Getter
+  @Setter
+  @EqualsAndHashCode(callSuper = false)
+  public static class Usage extends StripeObject {
+    /**
+     * The number of usage units the run consumed. This is a non-negative integer. It is 0 for a run
+     * that failed or was canceled, and for a run that did no billable work, such as one served from
+     * the query engine's cache or one that returned no rows. It is independent of credits, trials,
+     * and rates.
+     */
+    @SerializedName("units")
+    @JsonAdapter(StringInt64TypeAdapter.class)
+    Long units;
   }
 }

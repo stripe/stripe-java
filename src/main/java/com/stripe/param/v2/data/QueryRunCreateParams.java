@@ -11,10 +11,6 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = false)
 public class QueryRunCreateParams extends ApiRequestParams {
-  /** <strong>Required.</strong> The dataset to query. */
-  @SerializedName("dataset")
-  Dataset dataset;
-
   /**
    * Map of extra parameters for custom features not available in this client library. The content
    * in this map is not serialized under this field's {@code @SerializedName} value. Instead, each
@@ -45,13 +41,11 @@ public class QueryRunCreateParams extends ApiRequestParams {
   ResultOptions resultOptions;
 
   private QueryRunCreateParams(
-      Dataset dataset,
       Map<String, Object> extraParams,
       Format format,
       Map<String, Object> parameters,
       Query query,
       ResultOptions resultOptions) {
-    this.dataset = dataset;
     this.extraParams = extraParams;
     this.format = format;
     this.parameters = parameters;
@@ -64,8 +58,6 @@ public class QueryRunCreateParams extends ApiRequestParams {
   }
 
   public static class Builder {
-    private Dataset dataset;
-
     private Map<String, Object> extraParams;
 
     private Format format;
@@ -79,18 +71,7 @@ public class QueryRunCreateParams extends ApiRequestParams {
     /** Finalize and obtain parameter instance from this builder. */
     public QueryRunCreateParams build() {
       return new QueryRunCreateParams(
-          this.dataset,
-          this.extraParams,
-          this.format,
-          this.parameters,
-          this.query,
-          this.resultOptions);
-    }
-
-    /** <strong>Required.</strong> The dataset to query. */
-    public Builder setDataset(QueryRunCreateParams.Dataset dataset) {
-      this.dataset = dataset;
-      return this;
+          this.extraParams, this.format, this.parameters, this.query, this.resultOptions);
     }
 
     /**
@@ -320,18 +301,6 @@ public class QueryRunCreateParams extends ApiRequestParams {
       Compression(String value) {
         this.value = value;
       }
-    }
-  }
-
-  public enum Dataset implements ApiRequestParams.EnumParam {
-    @SerializedName("analytical")
-    ANALYTICAL("analytical");
-
-    @Getter(onMethod_ = {@Override})
-    private final String value;
-
-    Dataset(String value) {
-      this.value = value;
     }
   }
 

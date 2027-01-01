@@ -242,6 +242,10 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
       @SerializedName(ApiRequestParams.EXTRA_PARAMS_KEY)
       Map<String, Object> extraParams;
 
+      /** The SWIFT code of the intermediary bank, if present. */
+      @SerializedName("intermediary_swift_code")
+      Object intermediarySwiftCode;
+
       /** The routing number of the bank account, if present. */
       @SerializedName("routing_number")
       Object routingNumber;
@@ -257,6 +261,7 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
           Object country,
           Object currency,
           Map<String, Object> extraParams,
+          Object intermediarySwiftCode,
           Object routingNumber,
           Object swiftCode) {
         this.accountNumber = accountNumber;
@@ -265,6 +270,7 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
         this.country = country;
         this.currency = currency;
         this.extraParams = extraParams;
+        this.intermediarySwiftCode = intermediarySwiftCode;
         this.routingNumber = routingNumber;
         this.swiftCode = swiftCode;
       }
@@ -286,6 +292,8 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
 
         private Map<String, Object> extraParams;
 
+        private Object intermediarySwiftCode;
+
         private Object routingNumber;
 
         private Object swiftCode;
@@ -299,6 +307,7 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
               this.country,
               this.currency,
               this.extraParams,
+              this.intermediarySwiftCode,
               this.routingNumber,
               this.swiftCode);
         }
@@ -387,6 +396,18 @@ public class OutboundSetupIntentUpdateParams extends ApiRequestParams {
             this.extraParams = new HashMap<>();
           }
           this.extraParams.putAll(map);
+          return this;
+        }
+
+        /** The SWIFT code of the intermediary bank, if present. */
+        public Builder setIntermediarySwiftCode(String intermediarySwiftCode) {
+          this.intermediarySwiftCode = intermediarySwiftCode;
+          return this;
+        }
+
+        /** The SWIFT code of the intermediary bank, if present. */
+        public Builder setIntermediarySwiftCode(EmptyParam intermediarySwiftCode) {
+          this.intermediarySwiftCode = intermediarySwiftCode;
           return this;
         }
 
